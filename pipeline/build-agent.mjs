@@ -19,7 +19,7 @@ import {
 } from '../app/js/organ-index.mjs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { assetIndex } from './build-assets.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url)),
   plugin = root + 'plugins/human-atlas/',
@@ -32,7 +32,11 @@ const out = {},
   check = process.argv.includes('--check');
 function save(path, b) {
   if (check) {
-    if (!fs.readFileSync(plugin + path).equals(Buffer.from(b))) throw Error('Stale agent file ' + path);
+    // The same data compresses to other bytes on another system, so compare what is inside.
+    const saved = fs.readFileSync(plugin + path),
+      open = (x) => (path.endsWith('.gz') ? gunzipSync(x) : Buffer.from(x));
+    if (!open(saved).equals(open(b))) throw Error('Stale agent file ' + path);
+    b = saved;
   } else {
     fs.mkdirSync(plugin + path.slice(0, path.lastIndexOf('/') + 1), { recursive: true });
     fs.writeFileSync(plugin + path, b);
