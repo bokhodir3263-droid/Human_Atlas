@@ -1693,9 +1693,11 @@
     gap: 2px;
     align-self: center;
     padding: 2px;
+    max-width: 100%;
     transform: none;
   }
   .org-layout .org-toolbar button {
+    flex: none;
     min-width: 36px;
   }
   .org-layout .org-toolbar button:nth-child(5) {
@@ -1705,7 +1707,8 @@
     display: none;
   }
   .org-layout .org-toolbar select {
-    width: 80px;
+    flex: 0 1 80px;
+    min-width: 0;
     min-height: 36px;
   }
   .org-instruments,
@@ -1756,5 +1759,13 @@
   .org-layout .org-head .org-tree-toggle {
     min-width: 0;
     padding: 0 8px;
+  }
+}
+@media (max-width: 370px) {
+  .org-toolbar {
+    gap: 0;
+  }
+  .org-layout .org-toolbar button:nth-child(5) {
+    padding: 0 4px;
   }
 }
