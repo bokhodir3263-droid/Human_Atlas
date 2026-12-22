@@ -1,10 +1,10 @@
 # Human Atlas · Visual tour
 
-Open the linked views while the [atlas](http://localhost:8000/app/) is running locally. Playback frames and selections can differ. Use the menu or **All views** to change pages, **/** to search or **?** for keyboard help.
+Every heading opens that view in the [online atlas](https://bokhodir3263-droid.github.io/Human_Atlas/). Playback frames and selections can differ. Use the menu or **All views** to change pages, **/** to search or **?** for keyboard help.
 
 ![The start page with the whole body, the anatomy tree and three groups of pictures](start-page.png)
 
-The [start page](http://localhost:8000/app/) shows the whole body beside its anatomy tree. The pictures at the right open organs you can cut, whole-organ scans and recorded movement.
+The [start page](https://bokhodir3263-droid.github.io/Human_Atlas/app/) shows the whole body beside its anatomy tree. The pictures at the right open organs you can cut, whole-organ scans and recorded movement.
 
 ## 1. [Open the photographed heart](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-heart-and-pericardium?spread=100&yaw=42&pitch=19)
 
