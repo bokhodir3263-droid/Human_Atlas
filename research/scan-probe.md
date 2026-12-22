@@ -1,6 +1,6 @@
 # What the crosshairs measure
 
-Open [the heart in torso CT](http://localhost:8000/app/#/organ/ct-atlas?voxel=130,299,146) or [a sample in the left hippocampus](http://localhost:8000/app/#/organ/brain-mri?voxel=160,143,114&enlarge=1). **Probe** ties the three cross-sections and the 3D cut to one grid cell. The turquoise ring marks its projected position, even when another structure is in front. It is a locator. It does not assert that the point belongs to the surface under the ring.
+Open [the heart in torso CT](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/ct-atlas?voxel=130,299,146) or [a sample in the left hippocampus](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/brain-mri?voxel=160,143,114&enlarge=1). **Probe** ties the three cross-sections and the 3D cut to one grid cell. The turquoise ring marks its projected position, even when another structure is in front. It is a locator. It does not assert that the point belongs to the surface under the ring.
 
 1. Select a label in the tree and turn on **Probe**. The viewer picks an example inside a visible mask. A group uses the largest visible mask in that group by voxel count. With nothing selected, it chooses the largest visible mask. The sample lies midway along the horizontal run containing the median voxel in file order. It has no special anatomical significance.
 2. Click the image in any thumbnail to change the point, or click the plane caption to change the slicing direction alone. Enlarge a plane to place the point precisely. Arrow keys move within the image, and Page Up and Page Down change the active slice index.
@@ -27,7 +27,7 @@ The [browser and agent checks](../tests/check-probe.mjs) compare independently d
 
 ## Magnification and grayscale contrast
 
-Open [a magnified brain section](http://localhost:8000/app/#/organ/brain-mri?voxel=160,143,114&enlarge=1&mag=4&black=20&white=125) or [a matching frozen chest CT](http://localhost:8000/app/#/organ/sio-set-chest?voxel=295,141,138&enlarge=1&mag=2&ct=1&white=160). These links use example display settings for exploration. Neither setting is a clinical window.
+Open [a magnified brain section](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/brain-mri?voxel=160,143,114&enlarge=1&mag=4&black=20&white=125) or [a matching frozen chest CT](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-set-chest?voxel=295,141,138&enlarge=1&mag=2&ct=1&white=160). These links use example display settings for exploration. Neither setting is a clinical window.
 
 Choose **+** or **−** below the enlarged section for 1×, 2×, 4× or 8×. The viewer takes a rectangular crop centered on the crosshairs and constrains it to the slice bounds. Pixel edges stay discrete. Small or odd-sized planes use whole cells, so the crop can differ slightly from the nominal factor. Click in a thumbnail to navigate farther than the current crop. The magnification number resets to the whole plane.
 

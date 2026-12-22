@@ -1,6 +1,6 @@
 # Whole organs in 3D X-ray scans
 
-[Open the scans](http://localhost:8000/app/#/scan). Nine whole organs from seven donors can be cut open along any file axis, turned, and read slice by slice. They come from the [Human Organ Atlas](https://human-organ-atlas.esrf.fr/), which scans donated organs with a method called hierarchical phase-contrast tomography (HiP-CT) at the European Synchrotron. License: CC BY 4.0. [Walsh et al. (2026)](https://doi.org/10.1126/sciadv.adz2240) describe the collection.
+[Open the scans](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/scan). Nine whole organs from seven donors can be cut open along any file axis, turned, and read slice by slice. They come from the [Human Organ Atlas](https://human-organ-atlas.esrf.fr/), which scans donated organs with a method called hierarchical phase-contrast tomography (HiP-CT) at the European Synchrotron. License: CC BY 4.0. [Walsh et al. (2026)](https://doi.org/10.1126/sciadv.adz2240) describe the collection.
 
 | Organ | Donor | Voxel in the atlas | Finest scan at the source |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Human Atlas review
 
-[Read all 43 work items](remaining.md) or [open the searchable review](http://localhost:8000/docs/review/) after starting the [local server](../opus-handoff.md). The checklist, HTML and CSVs are a dated snapshot of the app at [0b7251c](https://github.com/bokhodir3263-droid/Human_Atlas/tree/main/). They do not refresh automatically.
+[Read all 43 work items](remaining.md) or [open the searchable review](https://bokhodir3263-droid.github.io/Human_Atlas/docs/review/) after starting the [local server](../opus-handoff.md). The checklist, HTML and CSVs are a dated snapshot of the app at [0b7251c](https://github.com/bokhodir3263-droid/Human_Atlas/tree/main/). They do not refresh automatically.
 
 ![Checklist preview](review.png)
 

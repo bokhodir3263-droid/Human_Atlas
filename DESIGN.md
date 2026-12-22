@@ -17,7 +17,7 @@ The comparison strip plots source samples in sequence and preserves the displaye
 
 ## 1. Explore
 
-[Open the anatomical stage](http://localhost:8000/app/#/body/bp3d)
+[Open the anatomical stage](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/body/bp3d)
 
 A full-height anatomical model sits between a small set of actions and three ways to reach a different scale. The model uses warm bone and muscle colors against deep blue-green. Color distinguishes layers and selection. It does not represent measured pigmentation. Graphite and daylight backgrounds are alternatives.
 
@@ -28,7 +28,7 @@ A full-height anatomical model sits between a small set of actions and three way
 
 ## 2. Learn
 
-[Open the pancreas journey](http://localhost:8000/app/#/learn/pancreas)
+[Open the pancreas journey](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/learn/pancreas)
 
 The specimen photograph carries the first screen. The reading order is question, evidence, next action. The guide follows the actual viewers so every stop remains interactive. Drag the step control, use arrow keys or scroll on the control to cross a source boundary. Zooming directly on the specimen stays local.
 
@@ -36,7 +36,7 @@ The step count is ordinal. The control never implies a shared physical magnifica
 
 ## 3. Compare
 
-[Open the comparison desk](http://localhost:8000/app/#/compare/pancreas/islet)
+[Open the comparison desk](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/compare/pancreas/islet)
 
 Two equal pages on a warm paper background give images priority over application controls. The desk allows independent inspection, separate zoom and individual citations. On a phone, A precedes B vertically. The anatomical reference, HPA tissue stain and published electron micrographs have different origins. There is no synchronized cursor between unrelated data.
 

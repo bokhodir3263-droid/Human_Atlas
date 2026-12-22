@@ -1,6 +1,6 @@
 # How the shoulder blade helps the arm rise
 
-[Watch an arm raise](http://localhost:8000/app/#/organ/shoulder?play=1). The two bones are CT surfaces of a real shoulder. Their positions were recorded 100 times per second with two X-ray video systems.
+[Watch an arm raise](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/shoulder?play=1). The two bones are CT surfaces of a real shoulder. Their positions were recorded 100 times per second with two X-ray video systems.
 
 In this trial the arm reaches **154°** against the torso. At that sample the shoulder joint itself has opened about **108°** or less, and the shoulder blade has turned upward by up to **50°**. The arm cannot rise that far from the joint alone.
 

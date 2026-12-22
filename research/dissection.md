@@ -10,9 +10,9 @@ Choose **Anatomy → Dissection** or use **Dissections** inside a specimen view.
 
 ## Try three comparisons
 
-1. Open [the chest](http://localhost:8000/app/#/organ/sio-set-chest?voxel=295,141,138&enlarge=1). Switch between **Specimen color** and **Frozen CT**. Keep the same grid location. Turn off **Lungs** in the tree. Only the retained labels contribute samples.
-2. Open [the myocardium in context](http://localhost:8000/app/#/organ/sio-set-heart?voxel=360,196,189&enlarge=1) and [the same point in the heart specimen](http://localhost:8000/app/#/organ/sio-heart-and-pericardium?voxel=360,196,189&enlarge=1). Both report RGB (97, 53, 40) and CT code 79. The viewing window changes with the structures shown.
-3. Inspect [both kidneys with the vessels](http://localhost:8000/app/#/organ/sio-set-kidneys). Isolate either kidney or use **Separate** to inspect the component surfaces. Displaced positions are illustrative. Reassemble before measuring.
+1. Open [the chest](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-set-chest?voxel=295,141,138&enlarge=1). Switch between **Specimen color** and **Frozen CT**. Keep the same grid location. Turn off **Lungs** in the tree. Only the retained labels contribute samples.
+2. Open [the myocardium in context](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-set-heart?voxel=360,196,189&enlarge=1) and [the same point in the heart specimen](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-heart-and-pericardium?voxel=360,196,189&enlarge=1). Both report RGB (97, 53, 40) and CT code 79. The viewing window changes with the structures shown.
+3. Inspect [both kidneys with the vessels](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-set-kidneys). Isolate either kidney or use **Separate** to inspect the component surfaces. Displaced positions are illustrative. Reassemble before measuring.
 
 ## Limits
 

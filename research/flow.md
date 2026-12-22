@@ -52,7 +52,7 @@ The largest observed float32 errors are below 0.000008 mm per coordinate, 0.0000
 
 ## Inspect one location through the cycle
 
-Open [CMR point 517](http://localhost:8000/app/#/organ/cmr-flow?probe=517&frame=5) or [inlet point 12](http://localhost:8000/app/#/organ/inlet-flow?probe=12&frame=3). In **Point probe**, select a new point in the field or type its zero-based index. On a phone open **Study settings** to see the probe.
+Open [CMR point 517](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/cmr-flow?probe=517&frame=5) or [inlet point 12](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/inlet-flow?probe=12&frame=3). In **Point probe**, select a new point in the field or type its zero-based index. On a phone open **Study settings** to see the probe.
 
 Each bar shows the speed at the same location for one sample, from zero to the highest sampled speed there. **Peak** pauses playback at the first sample attaining this maximum. The button displays a one-based sample number matching the playback counter. The larger chart summarizes the entire region, including points outside the displayed cut.
 

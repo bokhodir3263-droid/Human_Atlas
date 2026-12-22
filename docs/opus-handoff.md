@@ -12,7 +12,7 @@ node plugins/human-atlas/cli.mjs coverage
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open the [body tree](http://localhost:8000/app/#/organ/regional/all), [eight-view tour](http://localhost:8000/docs/tour/) and [searchable review](http://localhost:8000/docs/review/). In GitHub, use the [illustrated tour](tour/README.md) and [43-item checklist](review/remaining.md). These committed files work without any previous browser output, local caches or user-specific paths.
+Open the [body tree](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/regional/all), [eight-view tour](https://bokhodir3263-droid.github.io/Human_Atlas/docs/tour/) and [searchable review](https://bokhodir3263-droid.github.io/Human_Atlas/docs/review/). In GitHub, use the [illustrated tour](tour/README.md) and [43-item checklist](review/remaining.md). These committed files work without any previous browser output, local caches or user-specific paths.
 
 The audit captures app revision `0b7251c` and plugin 1.11.0. Recheck current data for later commits. The [coverage tables](../research/coverage.md) and [study notes](../research/README.md) take precedence over historical planning documents. See [agent setup](agents.md) for Claude Code, Codex and MCP. The plugin controls a dedicated paired tab. Retrieval works offline. Viewing requires a registered full checkout and WebGL2.
 
@@ -29,7 +29,7 @@ The audit captures app revision `0b7251c` and plugin 1.11.0. Recheck current dat
 
 The owner wants to open any organ and see its interior. Start with [the model inventory](review/organ-models.csv). Of 223 top-level organ entries, 192 have a single surface. The 31 multipart entries include 16 regional sets and repeat anatomy. The [5,873 mapping issues](review/mapping-gaps.csv) describe reference links and identifiers. They cannot establish how many organs are missing.
 
-1. Compare the [six-part photographed heart](http://localhost:8000/app/#/organ/sio-heart-and-pericardium?spread=100&yaw=42&pitch=19) with the [single-surface gallbladder](http://localhost:8000/app/#/organ/sio-gallbladder). Check the tree, isolation, section control, saved link and agent response for each.
+1. Compare the [six-part photographed heart](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-heart-and-pericardium?spread=100&yaw=42&pitch=19) with the [single-surface gallbladder](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-gallbladder). Check the tree, isolation, section control, saved link and agent response for each.
 2. Make the difference between separable parts, a recorded section and a surface-only cut clear before the user acts. The agent currently substitutes a central cut for single-surface separation. Inspect the returned warning. Keep the anatomy unchanged when the source has no internal labels.
 3. For deeper anatomy, choose one high-value organ and document exactly which parts an openly licensed acquisition supplies. Record the source and license before importing assets. Preserve native coordinates, attribution, uncertainty and cropped boundaries. Validate labels and geometry against the source. Report missing evidence explicitly.
 

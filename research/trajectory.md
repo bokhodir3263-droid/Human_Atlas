@@ -1,6 +1,6 @@
 # Following a point in 3D
 
-The [walk](http://localhost:8000/app/#/organ/gait?metric=fit_R.Knee&frame=62), [run](http://localhost:8000/app/#/organ/running?metric=joint_ankle_r_y&frame=610) and [squat](http://localhost:8000/app/#/organ/squat?metric=com_y&frame=109) contain fitted positions for model joints and the mass center. Only the walking example also has observed marker tracks. No study adds a new donor to the anatomical models.
+The [walk](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/gait?metric=fit_R.Knee&frame=62), [run](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/running?metric=joint_ankle_r_y&frame=610) and [squat](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/squat?metric=com_y&frame=109) contain fitted positions for model joints and the mass center. Only the walking example also has observed marker tracks. No study adds a new donor to the anatomical models.
 
 Select **Trace motion** to draw the last half-second of the selected point. With a joint angle selected, the path follows that model joint. A signal with no associated site uses the mass center. Choose **Joint sites** or **Markers** and click a point to select its signal. The signal picker also offers typed search. The chart and CSV span the entire observation. On replay each path starts anew at the first sample.
 
