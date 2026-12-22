@@ -29,6 +29,7 @@ For a game, a simulation, a 3D print, a lesson or an analysis, start with `node 
 | Measured planes and dissection | `app/js/dissection.js`, `organ-studies.js`, `scan-tools.js`, `scan-probe.mjs`, `specimen-textures.js`, [grid conventions](research/scan-probe.md) |
 | Movement, blood velocity and optical studies | `app/js/motion-records.mjs`, `motion-lab.js`, `shoulder.js`, `motion-chart.js`, `motion-scene.js`, `gait.js`, [evidence by study](research/README.md#evidence-by-study) |
 | Tree, isolated organs and viewer control | `app/js/atlas-tree.js`, `organ-index.mjs`, `organ-scene.js`, `organ.js`, `viewer-bridge.js`, `plugins/human-atlas/viewer.mjs` |
+| Languages | `app/js/language.js`, `app/lang/`, [how to translate](CONTRIBUTING.md#translate) |
 | GLB anatomy, dissection and layer lab | `app/js/body.js`, `app/js/lab.js`, `data/catalog/body-*.json` |
 | Study profiles, nerve graph and quiz | `app/vendor/regional/source/src/`, GPL-3.0-or-later. Rebuild with `python3 pipeline/build-regional.py` |
 | Whole-organ and kidney scans | `app/js/scan.js`, `scan-volume.js`, `scan-views.mjs`, `scan-decode.js`, [scan methods](research/organ-scans.md) |
@@ -36,7 +37,7 @@ For a game, a simulation, a 3D print, a lesson or an analysis, start with `node 
 | Reference tables, evidence and labels | `app/js/reference.js`, `reference-rows.mjs`, `research/sources.json`, `pipeline/build-reference.mjs` |
 | Agent retrieval | `plugins/human-atlas/atlas.mjs`, `server.mjs`, `cli.mjs`, `pipeline/build-agent.mjs` |
 | Exports, starters and task guides | `plugins/human-atlas/kit.mjs`, `mesh.mjs`, `volume.mjs`, `tools.mjs`, `templates/`, `guides/`, `pipeline/build-assets.mjs` |
-| Licenses and public release | `LICENSE`, `REUSE.toml`, `LICENSES/`, `pipeline/make-public-copy.mjs`, [release guide](docs/release.md) |
+| Licenses, public release and website | `LICENSE`, `REUSE.toml`, `LICENSES/`, `pipeline/make-public-copy.mjs`, `pipeline/build-site.mjs`, `.github/workflows/site.yml`, [release guide](docs/release.md) |
 | Source lineage and reuse | `data/PROVENANCE.md`, `ATTRIBUTION.md`, `research/sources.json` |
 
 ## Build and verify
@@ -44,6 +45,6 @@ For a game, a simulation, a 3D print, a lesson or an analysis, start with `node 
 Serve from the repository root with `python3 -m http.server 8000 --bind 127.0.0.1`. Open [the atlas](http://localhost:8000/app/). The main app and agent queries need no package installation.
 
 - Rebuild changed source inputs using the appropriate [pipeline](pipeline/README.md). Regenerate coverage and the agent snapshots after relevant changes. The reference row decoder in the plugin is generated from the app.
-- Run `node tests/check-data.mjs`, `node tests/check-agent.mjs`, `node tests/check-kit.mjs` and `node tests/check-licenses.mjs`. A new file needs a license in `REUSE.toml`. For study changes also run `node tests/check-teaching.mjs` with the regional dependencies installed. For UI changes run the affected [browser checks](tests/README.md) and inspect phone and desktop views.
+- Run `node tests/check-data.mjs`, `node tests/check-agent.mjs`, `node tests/check-kit.mjs`, `node tests/check-licenses.mjs`, `node tests/check-links.mjs` and `node tests/check-language.mjs`. New interface text needs a line in `app/lang/uz.txt`. A new file needs a license in `REUSE.toml`. For study changes also run `node tests/check-teaching.mjs` with the regional dependencies installed. For UI changes run the affected [browser checks](tests/README.md) and inspect phone and desktop views.
 - Keep generated outputs together with the corresponding source changes in the requested delivery. Use separate topical commits as described in the rules. When releasing a changed plugin, bump all three manifests, both `package.json` files, `server.json` and `CITATION.cff` together, rebuild, and verify both installations in disposable profiles.
 - No network service is required for local retrieval. Catalogs and the checkout are read-only to agents using the plugin. `atlas_export` and `atlas_create` write only into a new or empty folder, or over their own earlier export. Only atlas_view and atlas_control change the paired browser display. Confirm the resulting renderer state. The app treats measurements, illustrations, independently collected examples and animations as separate evidence.

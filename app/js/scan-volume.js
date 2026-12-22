@@ -227,11 +227,12 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
       type: 'button',
       class: 'btn small',
       text: axis,
+      'data-axis': axis,
       'aria-label': 'Cut along file axis ' + axis,
       'aria-pressed': String(axis === view.axis),
       onclick: () => {
         view.axis = axis;
-        for (const b of axes) b.setAttribute('aria-pressed', String(b.textContent === axis));
+        for (const b of axes) b.setAttribute('aria-pressed', String(b.dataset.axis === axis));
         moving();
       },
     }),

@@ -44,6 +44,7 @@
   <link rel="modulepreload" href="vendor/three/three.module.min.js">
   <link rel="modulepreload" href="vendor/three/addons/controls/OrbitControls.js">
   <link rel="modulepreload" href="js/volume.js">
+  <link rel="modulepreload" href="js/language.js">
   <link rel="modulepreload" href="js/guides.js">
   <link rel="modulepreload" href="js/workspace.js">
   <link rel="modulepreload" href="js/cells.js">
@@ -106,6 +107,7 @@
       <button id="modes" type="button" aria-haspopup="dialog" title="Every page, grouped (M)"><span>All views</span></button>
       <button id="btn-tour" hidden>Guided tour</button>
       <button id="btn-sources" hidden>Sources</button>
+      <button id="language" type="button" translate="no"></button>
       <button id="preferences" type="button" title="Settings" aria-label="Settings"></button>
     </div>
     <div class="page-bar"></div>
@@ -235,6 +237,7 @@
       }
     }
   </script>
+  <script type="module" src="js/language.js"></script>
   <script type="module" src="js/main.js" onerror="atlasRetry()"></script>
 </body>
 </html>

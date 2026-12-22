@@ -1,3 +1,4 @@
+import { toEnglish } from './language.js';
 import { el, esc } from './ui.js';
 import { modelTree } from './organ-index.mjs';
 import { partColor, color } from './organ-scene.js';
@@ -246,7 +247,7 @@ export function treeController({ items, item, settings, params, container, refre
   let cap = 100,
     lastRows;
   function draw(target) {
-    const q = clean(filter.value);
+    const q = clean(toEnglish(filter.value));
     const prior = document.activeElement?.closest('.an-row');
     const focusID = prior?.dataset.node,
       focusOp = document.activeElement?.dataset.op;
@@ -398,9 +399,9 @@ export function treeController({ items, item, settings, params, container, refre
     if (e.key === 'Enter' || e.key === 'ArrowDown') {
       const node =
         [...list.children].find(
-          (row) => clean(nodes.get(row.dataset.node)?.title || '') === clean(filter.value),
+          (row) => clean(nodes.get(row.dataset.node)?.title || '') === clean(toEnglish(filter.value)),
         ) ||
-        [...list.children].find((row) => nodes.get(row.dataset.node)?.search.includes(clean(filter.value))) ||
+        [...list.children].find((row) => nodes.get(row.dataset.node)?.search.includes(clean(toEnglish(filter.value)))) ||
         list.firstElementChild;
       const b = node?.querySelector('.an-label');
       if (e.key === 'Enter') b?.click();

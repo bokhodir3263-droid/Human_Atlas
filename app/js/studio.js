@@ -12,6 +12,7 @@ import { sections } from './sections.js';
 import { el } from './ui.js';
 import { choice, fieldPage } from './field.js';
 import { reloadOnce } from './steady-fetch.mjs';
+import { language, languages, setLanguage, toEnglish, plain, translateFrame } from './language.js';
 import { setupGuides, leaveSequence, syncGuide, learn, present, saveCurrent, research } from './guides.js';
 import { closePanels } from './workspace.js';
 const $ = (s) => document.querySelector(s);
@@ -178,10 +179,10 @@ function modeSelector() {
   );
   dialog.classList.add('nav-modes');
   filter.oninput = () => {
-    const query = filter.value.toLowerCase().trim();
+    const query = plain(filter.value),
+      other = plain(toEnglish(filter.value));
     menu.classList.toggle('filtered', !!query);
-    const words = query.split(/\s+/);
-    const match = (value) => words.every((w) => value.toLowerCase().includes(w));
+    const match = (value) => [query, other].some((q) => q.split(/\s+/).every((w) => plain(value).includes(w)));
     for (const section of columns) {
       const links = [...section.querySelectorAll('a')];
       for (const a of links)
@@ -245,6 +246,10 @@ function modeSelector() {
 function settings() {
   const list = el('div', { class: 'settings' });
   const heading = (key, title) => list.append(el('h3', {}, icon(key), title));
+  heading('library', 'Language');
+  const tongue = choice('Language', languages, language, setLanguage);
+  for (const option of tongue.options ?? tongue.querySelectorAll('option')) option.setAttribute('translate', 'no');
+  list.append(el('label', {}, 'Language', tongue));
   heading('tree', 'Start and anatomy tree');
   function row(name, key, values, def, effect) {
     const item = choice(name, values, preference(key, def), (v) => {
@@ -596,6 +601,10 @@ export function setupStudio(context) {
   $('#modes').onclick = modeSelector;
   $('#preferences').append(icon('settings'));
   $('#preferences').onclick = settings;
+  const [code, name] = languages.find(([id]) => id !== language);
+  $('#language').textContent = code.toUpperCase();
+  for (const [k, v] of Object.entries({ title: name, 'aria-label': name, lang: code })) $('#language').setAttribute(k, v);
+  $('#language').onclick = () => setLanguage(code);
   navigation = setupNavigation({ modal, modeSelector });
   $('#search-button').replaceChildren(icon('search'));
   $('.search').append(el('kbd', { text: navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K' }));
@@ -725,6 +734,7 @@ function regional(page, [, id, encoded]) {
   params.set('embedded', '1');
   const src = 'vendor/regional/index.html?' + params;
   const viewer = el('iframe', { src, title: 'Regional anatomy, nerve maps and practice', id: 'regional' });
+  viewer.addEventListener('load', () => translateFrame(viewer));
   page.replaceChildren(el('h1', { class: 'spoken', text: 'Regions and nerves' }), viewer);
 }
 

@@ -90,7 +90,7 @@ export async function dissectionDialog(signal) {
       );
       return q.every((term) => terms.includes(term));
     });
-    for (const b of mode.children) b.setAttribute('aria-pressed', String(b.textContent === active));
+    for (const b of mode.children) b.setAttribute('aria-pressed', String(b.dataset.mode === active));
     message.hidden = !!models.length;
     message.textContent = models.length ? '' : 'No region contains these terms. Try a shorter name.';
     list.dataset.mode = active === '3D' ? 'solid' : 'section';
@@ -154,6 +154,7 @@ export async function dissectionDialog(signal) {
       el(
         'button',
         {
+          'data-mode': id,
           onclick: () => {
             active = id;
             refresh();

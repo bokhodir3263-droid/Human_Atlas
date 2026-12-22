@@ -57,6 +57,8 @@ Run `node tests/check-gait.mjs`, `node tests/check-flow.mjs` and `node tests/che
 
 The data suite also runs `check-running.mjs`, `check-squat.mjs`, `check-ct-atlas.mjs` and `check-scope-heart.mjs`. The browser tests exercise the seven CT groups, boundaries, selection, movement-specific layers, optical playback and opt-in behavior. The clinical video must remain unloaded on initial navigation.
 
+Run `node tests/check-language.mjs` to compare every translated text with the English one, including its numbers. With `--browser` it opens 18 pages in each language at 320, 390, 1024 and 1380 pixels, looks for cut words and tries the language button, filters and search. It starts its own server.
+
 Run `node tests/check-site.mjs` to check the 31 pages and their addresses, the retry after a dropped connection and the scan thumbnails. It also runs with `check-data.mjs`.
 
 Run `node tests/check-navigation.mjs` against the static server to verify the section and page menus, saved routes, pinned pages, focus, keyboard controls and search filters. The new scan and airway data checks are `check-brain-mri.mjs` and `check-airway.mjs`. Both run under `check-data.mjs`.

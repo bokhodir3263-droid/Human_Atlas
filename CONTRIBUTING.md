@@ -1,6 +1,6 @@
 # Contribute
 
-Human Atlas is far from complete. Corrections, open datasets, code, tests and translations of the documents are welcome. You can work alone or with an AI agent. The same rules apply to both.
+Human Atlas is far from complete. Corrections, open datasets, code, tests and translations are welcome. Show what you built with it too. You can work alone or with an AI agent. The same rules apply to both.
 
 ## Report an error in anatomy
 
@@ -16,6 +16,15 @@ Open an issue with the record id or a link to the view, what is wrong, and a sou
 6. Say if values are measured, fitted, simulated or illustrative. Do not fill gaps with guesses.
 
 [RULES.md](RULES.md) has the full rules. [research/further-research.md](research/further-research.md) and [the list of remaining work](docs/review/remaining.md) show what is open.
+
+## Translate
+
+The app is written in English. `app/lang/uz.txt` holds the Uzbek text, one line for each: `English text => translated text`. `{n}` stands for a number and `{*}` for any text, for example a name.
+
+- **Correct Uzbek:** change the line and reload the page. A speaker who knows anatomy has not checked the list yet, so corrections are very welcome.
+- **Add a language:** copy the file to `app/lang/<code>.txt`, translate the right side and add the language to the list at the top of `app/js/language.js`. Text without a translation stays in English.
+
+Names of small structures, citations and records come from the sources and stay as published. `node tests/check-language.mjs` compares the numbers in both languages. Add `--browser` to try every page in Chrome at four widths.
 
 ## Change code
 
@@ -33,6 +42,7 @@ node tests/check-agent.mjs
 node tests/check-kit.mjs
 node tests/check-licenses.mjs
 node tests/check-links.mjs
+node tests/check-language.mjs
 ```
 
 For a change you can see, also run the matching [browser checks](tests/README.md) and look at the page on a phone width. Keep one topic per commit.

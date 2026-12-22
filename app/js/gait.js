@@ -252,7 +252,7 @@ export async function create(ctx) {
       }
       jointPoint.fromArray(focus);
       const title = site.name + (diff ? ' · ' + diff.distanceMm.toFixed(1) + ' mm' : '');
-      if (jointLabel.textContent !== title) jointLabel.textContent = title;
+      if (jointLabel.dataset.label !== title) jointLabel.textContent = jointLabel.dataset.label = title;
     }
     for (let k = 0; k < nodes.length; k++) {
       const a = f.bodies[k],

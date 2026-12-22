@@ -19,7 +19,7 @@ export class TissueView {
     for (const it of t.items) { if (!byOrgan.has(it.organ)) byOrgan.set(it.organ, []); byOrgan.get(it.organ).push(it); }
     const cards = el('div', { class: 'cards' });
     for (const [organ, items] of byOrgan) for (const it of items) {
-      const a = el('a', { class: 'card', href: `#/tissue/${it.id}` },
+      const a = el('a', { class: 'card', 'data-organ': organ, href: `#/tissue/${it.id}` },
         el('img', {src:this.dataUrl+'previews/'+it.id+'.webp',loading:'lazy',alt:'',width:480,height:280}),
         el('span', { class: 'k', text: organ }),
         el('span', { class: 't', text: shortTitle(it) }),
@@ -28,7 +28,7 @@ export class TissueView {
     }
     const filter=el('select',{'aria-label':'Filter diagrams by organ'},el('option',{value:'',text:'All organs'}));
     for(const [organ,group] of byOrgan)filter.append(el('option',{value:organ,text:organ+' ('+group.length+')'}));
-    filter.onchange=()=>{for(const a of cards.children)a.hidden=!!filter.value&&a.querySelector('.k').textContent!==filter.value;};
+    filter.onchange=()=>{for(const a of cards.children)a.hidden=!!filter.value&&a.dataset.organ!==filter.value;};
     this.grid.append(
       pageHead('Tissue units', `The smallest pieces of tissue that do an organ's job, in ${t.items.length} reviewed drawings from the HuBMAP Human Reference Atlas (CC BY 4.0). They are illustrations, not scans.`, filter),
       cards,

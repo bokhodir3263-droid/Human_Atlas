@@ -9,6 +9,7 @@ The atlas itself. Static files, no build step, no server code.
 | `js/site-map.mjs` | The one list of five sections and 31 pages. Menus, page titles, search filters and pins are drawn from it. [Reasons](../research/navigation.md) |
 | `js/navigation.js`, `css/navigation.css` | Section bar, page bar, pinned pages, saved views and keyboard help |
 | `js/organ-layout.js` | Tree width and focus |
+| `js/language.js`, `lang/uz.txt` | English and Uzbek. Replaces the English text on its way to the screen. [How to translate](../CONTRIBUTING.md#translate) |
 | `js/steady-fetch.mjs` | Repeats a request after a dropped connection |
 | `css/tokens.css`, `css/base.css` | Colours, text sizes, corners and shadows of the three themes, then shared controls and panels |
 | `css/pages.css`, `css/reference.css`, `css/motion.css`, `css/dissection.css` | Layout of the single pages |
@@ -44,6 +45,8 @@ Rules
 
 ## Addresses
 
+Add `?lang=uz` or `?lang=en` before the `#` to open a page in that language, for example `app/?lang=uz#/organ/beat`.
+
 | Address | Opens |
 |---|---|
 | `#/body/<sex>` | Whole body: `male` or `female` (the two donors) or `bp3d` (the BodyParts3D body, whose hidden groups load when first shown) |
@@ -67,7 +70,7 @@ Direct addresses take precedence over settings. Anatomy and diagram selections a
 
 ## Anatomy tree
 
-Use [the full tree](http://localhost:8000/app/#/organ/regional/all) or select a root from the source menu. A row name highlights its group in context. Expand with a chevron or Right Arrow. Use the eye, target and split controls for visibility, isolation and separation. The tree filter retains ancestors. The global magnifier searches other references. Click Restore all or undo a change with Ctrl/Command + Z. On mobile the Tree button opens the controls as a sheet.
+Use [the full tree](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/regional/all) or select a root from the source menu. A row name highlights its group in context. Expand with a chevron or Right Arrow. Use the eye, target and split controls for visibility, isolation and separation. The tree filter retains ancestors. The global magnifier searches other references. Click Restore all or undo a change with Ctrl/Command + Z. On mobile the Tree button opens the controls as a sheet.
 
 - `#/organ/regional/all?part=z%3Aorgans-thorax-heart` highlights the regional heart.
 - `#/organ/female/VH_F_heart?spread=100` displays individual HRA parts.

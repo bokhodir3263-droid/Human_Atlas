@@ -42,9 +42,9 @@ const tag = (text, cls) => el('span', { text, class: cls });
 const slider = (name, min, max, value, change) =>
   el('input', { type: 'range', min, max, value, 'aria-label': name, oninput: (e) => change(+e.target.value) });
 const link = (text, href) => el('a', { text, href });
-async function unpack(info, signal, length) {
+async function unpack(info, signal, length, from = base) {
   if (!info) throw Error('Missing section');
-  const r = await steadyFetch(new URL(info.file, base), { signal });
+  const r = await steadyFetch(new URL(info.file, from), { signal });
   if (!r.ok) throw Error('Could not load ' + info.file);
   let data = await r.arrayBuffer();
   if (new Uint8Array(data)[0] === 31)
@@ -458,7 +458,7 @@ async function reader(root, parts, signal, catalog, status) {
     timer = setTimeout(async () => {
       try {
         const len = Math.min(catalog.slab, count - key * catalog.slab) * 512 * 512;
-        const a = new Int16Array(await unpack(record.native[key], controller.signal, len * 2));
+        const a = new Int16Array(await unpack(record.native[key], controller.signal, len * 2, catalog.slabs));
         for (let i = 0; i < len; i += 512) for (let j = i + 1; j < i + 512; j++) a[j] += a[j - 1];
         if (native.size >= 3) native.delete(native.keys().next().value);
         native.set(key, a);

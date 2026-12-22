@@ -547,7 +547,7 @@ body.wide :is(.intro, .onstage-guides, .presets),
 @media (max-width: 370px) {
   #dock button {
     min-width: 28px;
-    padding: 4px 6px;
+    padding: 4px;
   }
 }
 

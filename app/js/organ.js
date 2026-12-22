@@ -1,3 +1,4 @@
+import { toEnglish } from './language.js';
 import { dissectionButton } from './dissection.js';
 import { probeGrid, parseVoxel, indices, dimensions } from './scan-probe.mjs';
 import { arrangeExplorer } from './organ-layout.js';
@@ -53,13 +54,14 @@ function chooser(items, signal, initial = 'All models') {
     Multipart: (m) => m.parts.length > 1,
   };
   let filter = initial;
-  for (const title of Object.keys(categories))
-    filters.append(
-      btn(title, () => {
-        filter = title;
-        find();
-      }),
-    );
+  for (const title of Object.keys(categories)) {
+    const option = btn(title, () => {
+      filter = title;
+      find();
+    });
+    option.dataset.filter = title;
+    filters.append(option);
+  }
   const thumbIds = new Set([
     ...Object.keys(motionRecords),
     'sio-heart-and-pericardium',
@@ -108,8 +110,8 @@ function chooser(items, signal, initial = 'All models') {
     'organ:sio-thyroid-gland',
   ];
   const find = () => {
-    const q = input.value.trim().toLowerCase().replace(/[_-]/g, ' ');
-    for (const b of filters.children) b.setAttribute('aria-pressed', String(b.textContent === filter));
+    const q = toEnglish(input.value).trim().toLowerCase().replace(/[_-]/g, ' ');
+    for (const b of filters.children) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
     const matched =
       q || filter !== 'All models'
         ? items
@@ -481,7 +483,7 @@ export async function organs(page, parts, signal, ctx) {
     spot.style.top = (1 - point.y) * 50 + '%';
     spot.classList.toggle('to-left', point.x > -0.18);
     const label = tree.selection();
-    if (spot.firstChild.textContent !== label) spot.firstChild.textContent = label;
+    if (spot.dataset.label !== label) spot.firstChild.textContent = spot.dataset.label = label;
   });
   function sync() {
     if (!ready || signal.aborted) return;

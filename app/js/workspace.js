@@ -178,13 +178,14 @@ export function landmarks(b) {
       const label = b.catalog.nodes[key].l;
       const prompt = 'Reveal ' + (i + 1);
       const text = el('span', { text: study ? prompt : label });
+      let shown = false;
       return el(
         'button',
         {
           class: 'landmark ' + side,
           style: 'top:' + y + 'px;' + side + ':' + edge + 'px;width:' + gap + 'px',
           onclick: () => {
-            if (study) text.textContent = text.textContent === prompt ? label : prompt;
+            if (study) text.textContent = (shown = !shown) ? label : prompt;
             else location.hash = '#/body/' + b.sex + '/' + key;
           },
         },

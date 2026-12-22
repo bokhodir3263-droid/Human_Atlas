@@ -1,3 +1,4 @@
+import { toEnglish } from './language.js';
 import { icon } from './icons.js';
 import { motionRecords } from './motion-records.mjs';
 import { el } from './ui.js';
@@ -43,6 +44,7 @@ export function bindSearch(data, state, bodies, closePanels) {
     categories.append(
       el('button', {
         type: 'button',
+        'data-scope': category,
         text: category,
         onclick: () => {
           scope = category;
@@ -225,11 +227,11 @@ export function bindSearch(data, state, bodies, closePanels) {
     location.hash = url;
   }
   function run() {
-    const q = clean(input.value);
+    const q = clean(toEnglish(input.value));
     if (!q && !box.contains(document.activeElement)) return hide();
     box.classList.add('searching');
     for (const btn of categories.children)
-      btn.setAttribute('aria-pressed', String(btn.textContent === scope));
+      btn.setAttribute('aria-pressed', String(btn.dataset.scope === scope));
     if (!q && scope === 'All') {
       found.textContent = 'Quick access';
       hits = [

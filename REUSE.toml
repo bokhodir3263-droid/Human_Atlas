@@ -21,6 +21,8 @@ path = [
   "data/PROVENANCE.md",
   "plugins/human-atlas/guides/**",
   "plugins/human-atlas/skills/**",
+  "app/lang/**",
+  ".github/ISSUE_TEMPLATE/**",
   "data/catalog/**",
 ]
 precedence = "override"
