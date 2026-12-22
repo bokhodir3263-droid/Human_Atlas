@@ -1,0 +1,6709 @@
+{
+ "inputs": {
+  "cycle.zst": {
+   "url": "https://zenodo.org/records/23058223/files/HCM2_cycle_light.tar.zst",
+   "sha256": "0190c8b9b4dd68ece16889fd71926cdaf354f3327f580d4afe932a9d826d5994",
+   "bytes": 33554432,
+   "byteRange": "0-33554431"
+  },
+  "heart.tgz": {
+   "url": "https://zenodo.org/records/4590294/files/01.tar.gz",
+   "sha256": "a89f4c667d56e49e368b7bab8ba67e7eb42def0aa076a700ad82487e98a18aaf",
+   "bytes": 91057486,
+   "byteRange": null
+  },
+  "duke.zip": {
+   "url": "https://github.com/Project-MONAI/monai-physio/releases/download/2026.07.1/Duke-Heart-4DLabelmaps.zip",
+   "sha256": "00195910521e80c65187e9603d90da56c78d363307dca0c57b6690dbc7605f4e",
+   "bytes": 99057317,
+   "byteRange": null
+  },
+  "labels.xlsx": {
+   "url": "https://zenodo.org/records/15882019/files/SIO%20Object%20Labels.xlsx",
+   "sha256": "964804656a7b4320bf103c96cadd115da05eb187d1ab0f638ca1b81bf73afac8",
+   "bytes": 13707,
+   "byteRange": null
+  },
+  "sio.zip": {
+   "url": "https://zenodo.org/records/15882019/files/VOXEL-MAN_segmented-internal-organs.zip",
+   "sha256": "b45f2f965b7ed6577b3ab78dd74eb0cab3d44a52c6e8c97dd80981747c56120b",
+   "bytes": 395086431,
+   "byteRange": null
+  },
+  "mitralvalve_case01_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case01_user1.stl",
+   "sha256": "ab49905db55c7dc67a2fafe0341d72211b48a7c80d8de22a5620bbe09c2e268f",
+   "bytes": 1104574,
+   "byteRange": null
+  },
+  "mitralvalve_case01_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case01_user2.stl",
+   "sha256": "73954cee3749be7edf866fe51df14c8120a1fb7010e3734ce611d5e70fd32667",
+   "bytes": 789902,
+   "byteRange": null
+  },
+  "mitralvalve_case01_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case01_user3.stl",
+   "sha256": "0c67ec88ec4878746d8c840ce51fb8a91d6a86f5b52fdb0b9daef8c59705fc88",
+   "bytes": 814152,
+   "byteRange": null
+  },
+  "mitralvalve_case02_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case02_user1.stl",
+   "sha256": "9983ab50aad22b351fcbc285908429c9127ee662ef049e8cc86b5bbe8f718ec7",
+   "bytes": 756934,
+   "byteRange": null
+  },
+  "mitralvalve_case02_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case02_user2.stl",
+   "sha256": "468720260da71545967621914ecc775a40bfee565571a4ac431c0c9f1375e473",
+   "bytes": 681156,
+   "byteRange": null
+  },
+  "mitralvalve_case02_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case02_user3.stl",
+   "sha256": "60cfbb33f5d3f44ff6da2da9aea698c062d5fa9be6cee15c67d9318656ee52c7",
+   "bytes": 654959,
+   "byteRange": null
+  },
+  "mitralvalve_case03_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case03_user1.stl",
+   "sha256": "bc7ba18ec87c9d7760e4495188e827cd89eb5bda853ac30430d2e8467cfc0f52",
+   "bytes": 682425,
+   "byteRange": null
+  },
+  "mitralvalve_case03_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case03_user2.stl",
+   "sha256": "2e4291ee6e85db2fed20123afc97661f6ed73399dc2db350c9d437e97c3a0a7d",
+   "bytes": 504173,
+   "byteRange": null
+  },
+  "mitralvalve_case03_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case03_user3.stl",
+   "sha256": "dd607faa2c484786713e448896c1a92a092c6c645e304f131dc69116fb861b3e",
+   "bytes": 506387,
+   "byteRange": null
+  },
+  "mitralvalve_case04_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case04_user1.stl",
+   "sha256": "19bf80e52da1d58a8c92c066c5e0130a3fab17fca92eca6f8e65a737ecb11578",
+   "bytes": 725726,
+   "byteRange": null
+  },
+  "mitralvalve_case04_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case04_user2.stl",
+   "sha256": "8c03da82252157dfdadb382e150043ee9f86b467a1be6505e02f36e3b5b92799",
+   "bytes": 643556,
+   "byteRange": null
+  },
+  "mitralvalve_case04_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case04_user3.stl",
+   "sha256": "9b8edd3a1e2c1b987727b1a5cd207ca58ef699ed8c17376cf0376302a5062e5d",
+   "bytes": 619034,
+   "byteRange": null
+  },
+  "mitralvalve_case05_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case05_user1.stl",
+   "sha256": "efdcec6bda1917eb0e5c8a9c5be0e0cb4ba76520ae4aa088781c02720396bb13",
+   "bytes": 502626,
+   "byteRange": null
+  },
+  "mitralvalve_case05_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case05_user2.stl",
+   "sha256": "3516459a180d76bd759e6277cbe0adec6b6a11d1126d354dbafdab9c521ee0ab",
+   "bytes": 497792,
+   "byteRange": null
+  },
+  "mitralvalve_case05_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case05_user3.stl",
+   "sha256": "5cd57dda2c8926cfeef0632cdc673f9e9e7a6d440e8a914ceff10afd4c0132c6",
+   "bytes": 440847,
+   "byteRange": null
+  },
+  "mitralvalve_case06_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case06_user1.stl",
+   "sha256": "9ccb13584e6ffa74347702b2c9f22c1b4c7823725feecf979888762917cea842",
+   "bytes": 753996,
+   "byteRange": null
+  },
+  "mitralvalve_case06_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case06_user2.stl",
+   "sha256": "a0db6ec7acb9e2562431dabda507c6e7e6e527d24b8e38514a6292c202a1e18f",
+   "bytes": 607093,
+   "byteRange": null
+  },
+  "mitralvalve_case06_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case06_user3.stl",
+   "sha256": "e65f33a6c0eae88c1c4e8279c14e3eb0299e7fd9ae87fcb9f64f347595192b9f",
+   "bytes": 608768,
+   "byteRange": null
+  },
+  "mitralvalve_case07_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case07_user1.stl",
+   "sha256": "ea8776c1c663b000dd864d96a09b47e7f81064e87fd837981f81cc31ff89b147",
+   "bytes": 526447,
+   "byteRange": null
+  },
+  "mitralvalve_case07_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case07_user2.stl",
+   "sha256": "8f9409b4d9431ed073298286f1390e67dccb3524783d7348334bff25a261b7cf",
+   "bytes": 417451,
+   "byteRange": null
+  },
+  "mitralvalve_case07_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case07_user3.stl",
+   "sha256": "7c057644f7a5586c341dc63cb3a12da1687d8d704d60fab7abde259f60de18c8",
+   "bytes": 518480,
+   "byteRange": null
+  },
+  "mitralvalve_case08_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case08_user1.stl",
+   "sha256": "f268449dac8286c9e43dd43c52161ffc34338b316b418c0b1de9676db3acd2d1",
+   "bytes": 372431,
+   "byteRange": null
+  },
+  "mitralvalve_case08_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case08_user2.stl",
+   "sha256": "1f73359da17ce21451472b4b2f02006e12bec1a6af190ba89f73f641a99da1ca",
+   "bytes": 362673,
+   "byteRange": null
+  },
+  "mitralvalve_case08_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case08_user3.stl",
+   "sha256": "a44dfcc9a3293aeec535ce386dca3d71634ee8aef65248355cbb1d5412ebf694",
+   "bytes": 384976,
+   "byteRange": null
+  },
+  "mitralvalve_case09_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case09_user1.stl",
+   "sha256": "8ed5eee214d4bc1e5ad0af12aeef85847642c91f337d80adf6c50febe8d1158d",
+   "bytes": 594990,
+   "byteRange": null
+  },
+  "mitralvalve_case09_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case09_user2.stl",
+   "sha256": "d3b0f7f3b7ae21c92977e7b78f5d904baea9e8114f4cec9e597df9843214834f",
+   "bytes": 632130,
+   "byteRange": null
+  },
+  "mitralvalve_case09_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case09_user3.stl",
+   "sha256": "d8973b5f6e1dbe87d78ac5282391cedc8c6988fb920bd9fd900a46e6b96ce0ee",
+   "bytes": 463930,
+   "byteRange": null
+  },
+  "mitralvalve_case10_user1.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case10_user1.stl",
+   "sha256": "e6c44736428e27d385660ca0e2b30e763f1903d69dc71a1dda9546fc31103619",
+   "bytes": 544850,
+   "byteRange": null
+  },
+  "mitralvalve_case10_user2.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case10_user2.stl",
+   "sha256": "aed002deeef77da80553ef509a517c77a6cbeac2be04573dd4acf5d7c99bf117",
+   "bytes": 548366,
+   "byteRange": null
+  },
+  "mitralvalve_case10_user3.stl": {
+   "url": "https://zenodo.org/records/2702813/files/mitralvalve_case10_user3.stl",
+   "sha256": "fddeba79e5ce2265f50fd42b35d7efd1e21ccd211efca4196d96bd412c934163",
+   "bytes": 436269,
+   "byteRange": null
+  }
+ },
+ "sources": {
+  "mitral": {
+   "id": "mitral",
+   "name": "Tautz et al. · CT segmented mitral valves in open state",
+   "level": [
+    "organ"
+   ],
+   "url": "https://doi.org/10.5281/zenodo.2702813",
+   "version": "2702813 · cases 01–10",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "used_in_atlas": "bundled"
+  },
+  "sio": {
+   "id": "sio",
+   "name": "Höhne et al. · Segmented Internal Organs of the Visible Human Male",
+   "level": [
+    "organ"
+   ],
+   "url": "https://doi.org/10.5281/zenodo.15882019",
+   "version": "v1",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "used_in_atlas": "bundled"
+  },
+  "kcl-heart": {
+   "id": "kcl-heart",
+   "name": "Rodero et al. · Virtual cohort of adult healthy four-chamber heart meshes from CT images",
+   "level": [
+    "organ"
+   ],
+   "url": "https://doi.org/10.5281/zenodo.4590294",
+   "version": "4590294 · case 01",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "used_in_atlas": "bundled"
+  },
+  "duke-heart": {
+   "id": "duke-heart",
+   "name": "Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University · PROMISE cardiac CT labelmaps via MONAI Physio",
+   "level": [
+    "organ"
+   ],
+   "url": "https://github.com/Project-MONAI/monai-physio/blob/e9ac83f1edbec787b2f6f242f2feade7cbc45e33/data/Duke-Heart-4DLabelmaps/README.md",
+   "version": "2026.07.1 · pm0027",
+   "license": "CC BY",
+   "license_verified": true,
+   "used_in_atlas": "bundled"
+  },
+  "hcm-flow": {
+   "id": "hcm-flow",
+   "name": "Rodero et al. · Closed-loop cardiac cycle simulations in hypertrophic cardiomyopathy patients",
+   "level": [
+    "organ"
+   ],
+   "url": "https://doi.org/10.5281/zenodo.23058223",
+   "version": "1.1.0 · HCM2 · sample 843",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "used_in_atlas": "bundled"
+  }
+ },
+ "models": [
+  {
+   "id": "ct-heart",
+   "title": "Heart",
+   "source": "kcl-heart",
+   "subtitle": "Four chambers · CT 01",
+   "parts": [
+    {
+     "key": "ct-1",
+     "title": "Left ventricle myocardium",
+     "triangles": 100324,
+     "labels": [
+      1
+     ],
+     "tetrahedra": 1340385
+    },
+    {
+     "key": "ct-2",
+     "title": "Right ventricle myocardium",
+     "triangles": 99968,
+     "labels": [
+      2
+     ],
+     "tetrahedra": 508707
+    },
+    {
+     "key": "ct-3",
+     "title": "Left atrium myocardium",
+     "triangles": 61196,
+     "labels": [
+      3
+     ],
+     "tetrahedra": 190095
+    },
+    {
+     "key": "ct-4",
+     "title": "Right atrium myocardium",
+     "triangles": 72072,
+     "labels": [
+      4
+     ],
+     "tetrahedra": 207278
+    },
+    {
+     "key": "ct-5",
+     "title": "Aorta wall",
+     "triangles": 28882,
+     "labels": [
+      5
+     ],
+     "tetrahedra": 81425
+    },
+    {
+     "key": "ct-6",
+     "title": "Pulmonary artery wall",
+     "triangles": 7534,
+     "labels": [
+      6
+     ],
+     "tetrahedra": 29780
+    },
+    {
+     "key": "ct-7",
+     "title": "Mitral valve plane",
+     "triangles": 5164,
+     "labels": [
+      7
+     ],
+     "tetrahedra": 16962
+    },
+    {
+     "key": "ct-8",
+     "title": "Tricuspid valve plane",
+     "triangles": 9880,
+     "labels": [
+      8
+     ],
+     "tetrahedra": 46152
+    },
+    {
+     "key": "ct-9",
+     "title": "Aortic valve plane",
+     "triangles": 3648,
+     "labels": [
+      9
+     ],
+     "tetrahedra": 13732
+    },
+    {
+     "key": "ct-10",
+     "title": "Pulmonary valve plane",
+     "triangles": 3370,
+     "labels": [
+      10
+     ],
+     "tetrahedra": 8288
+    },
+    {
+     "key": "ct-11",
+     "title": "Left atrium appendage inlet",
+     "triangles": 888,
+     "labels": [
+      11
+     ],
+     "tetrahedra": 1869
+    },
+    {
+     "key": "ct-12",
+     "title": "Left superior pulmonary vein inlet",
+     "triangles": 1182,
+     "labels": [
+      12
+     ],
+     "tetrahedra": 2700
+    },
+    {
+     "key": "ct-13",
+     "title": "Left inferior pulmonary vein inlet",
+     "triangles": 1070,
+     "labels": [
+      13
+     ],
+     "tetrahedra": 2146
+    },
+    {
+     "key": "ct-14",
+     "title": "Right inferior pulmonary vein inlet",
+     "triangles": 886,
+     "labels": [
+      14
+     ],
+     "tetrahedra": 1814
+    },
+    {
+     "key": "ct-15",
+     "title": "Right superior pulmonary vein inlet",
+     "triangles": 1550,
+     "labels": [
+      15
+     ],
+     "tetrahedra": 3491
+    },
+    {
+     "key": "ct-16",
+     "title": "Superior vena cava inlet",
+     "triangles": 1630,
+     "labels": [
+      16
+     ],
+     "tetrahedra": 3623
+    },
+    {
+     "key": "ct-17",
+     "title": "Inferior vena cava inlet",
+     "triangles": 1412,
+     "labels": [
+      17
+     ],
+     "tetrahedra": 3252
+    },
+    {
+     "key": "ct-18",
+     "title": "Left atrial appendage border",
+     "triangles": 1814,
+     "labels": [
+      18
+     ],
+     "tetrahedra": 3942
+    },
+    {
+     "key": "ct-19",
+     "title": "Right inferior pulmonary vein border",
+     "triangles": 1406,
+     "labels": [
+      19
+     ],
+     "tetrahedra": 2754
+    },
+    {
+     "key": "ct-20",
+     "title": "Left inferior pulmonary vein border",
+     "triangles": 1228,
+     "labels": [
+      20
+     ],
+     "tetrahedra": 1558
+    },
+    {
+     "key": "ct-21",
+     "title": "Left superior pulmonary vein border",
+     "triangles": 1098,
+     "labels": [
+      21
+     ],
+     "tetrahedra": 1863
+    },
+    {
+     "key": "ct-22",
+     "title": "Right superior pulmonary vein border",
+     "triangles": 1260,
+     "labels": [
+      22
+     ],
+     "tetrahedra": 2036
+    },
+    {
+     "key": "ct-23",
+     "title": "Superior vena cava border",
+     "triangles": 1374,
+     "labels": [
+      23
+     ],
+     "tetrahedra": 2287
+    },
+    {
+     "key": "ct-24",
+     "title": "Inferior vena cava border",
+     "triangles": 1064,
+     "labels": [
+      24
+     ],
+     "tetrahedra": 1727
+    }
+   ],
+   "method": "Boundary faces of 24 labelled tetrahedral domains. End-diastolic, smoothed CT model. Valve planes and vessel openings are computational regions. They do not reproduce leaflets.",
+   "asset": "specimens/ct-heart.glb",
+   "bytes": 1013148,
+   "sha256": "d7fab33d8c6e1fa2593a5035672cbb7a410f2768cc1530cb57414be4b432372b"
+  },
+  {
+   "id": "beat",
+   "title": "Heart",
+   "source": "duke-heart",
+   "subtitle": "Cardiac cycle · 4D CT",
+   "frames": [
+    {
+     "phase": 0,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 393318,
+        "labels": [
+         1
+        ],
+        "voxels": 2373684,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 401908,
+        "labels": [
+         2
+        ],
+        "voxels": 3053975,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 332352,
+        "labels": [
+         3
+        ],
+        "voxels": 1269158,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 264228,
+        "labels": [
+         4
+        ],
+        "voxels": 1417101,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 799426,
+        "labels": [
+         5
+        ],
+        "voxels": 2916782,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 0,
+      "asset": "specimens/beat-native-0.glb",
+      "bytes": 1623084,
+      "sha256": "2c2f44f92f540930f911d0a9bf7b71dc5e7bd93596106921baf7495b194cf754"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g000_s0.500_n0392_8_labelmap.nii.gz",
+     "inputSha256": "6fa013bebc489569266a104192f3117694f4ea806b947a1d538c7f28a51188a8",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 98180,
+       "labels": [
+        1
+       ],
+       "voxels": 2373684,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 100408,
+       "labels": [
+        2
+       ],
+       "voxels": 3053975,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 82866,
+       "labels": [
+        3
+       ],
+       "voxels": 1269158,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 65808,
+       "labels": [
+        4
+       ],
+       "voxels": 1417101,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 199612,
+       "labels": [
+        5
+       ],
+       "voxels": 2916782,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-0.glb",
+     "bytes": 431372,
+     "sha256": "3e6e2c4017b32510da3867ae05ca2c92e6619370c131a9f6fe078f2004f24c57"
+    },
+    {
+     "phase": 10,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 367436,
+        "labels": [
+         1
+        ],
+        "voxels": 2121832,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 377084,
+        "labels": [
+         2
+        ],
+        "voxels": 2745786,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 342044,
+        "labels": [
+         3
+        ],
+        "voxels": 1317117,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 278748,
+        "labels": [
+         4
+        ],
+        "voxels": 1507630,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 757050,
+        "labels": [
+         5
+        ],
+        "voxels": 2942874,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 10,
+      "asset": "specimens/beat-native-10.glb",
+      "bytes": 1485588,
+      "sha256": "d29b0adbd17805fd8649086ec2409c124407e9ac02c7f4629c5b02fa59f8aeb4"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g010_s0.500_n0392_9_labelmap.nii.gz",
+     "inputSha256": "60eb2f16d9370fc05fee5e42200e9b94cb0c1b5f50cbcae7910dc5767e1b1c31",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 91752,
+       "labels": [
+        1
+       ],
+       "voxels": 2121832,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 94212,
+       "labels": [
+        2
+       ],
+       "voxels": 2745786,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 85220,
+       "labels": [
+        3
+       ],
+       "voxels": 1317117,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 69256,
+       "labels": [
+        4
+       ],
+       "voxels": 1507630,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 188932,
+       "labels": [
+        5
+       ],
+       "voxels": 2942874,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-10.glb",
+     "bytes": 408396,
+     "sha256": "6ed25f6de65b899a73a490d46985274330b9c106fdbf3e5ac479160bae9ce800"
+    },
+    {
+     "phase": 20,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 295952,
+        "labels": [
+         1
+        ],
+        "voxels": 1518768,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 320376,
+        "labels": [
+         2
+        ],
+        "voxels": 2104696,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 365650,
+        "labels": [
+         3
+        ],
+        "voxels": 1648994,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 339052,
+        "labels": [
+         4
+        ],
+        "voxels": 2040014,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 634744,
+        "labels": [
+         5
+        ],
+        "voxels": 2882197,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 20,
+      "asset": "specimens/beat-native-20.glb",
+      "bytes": 1463324,
+      "sha256": "9e62047eb3fd6bc2c21590fcf94197e4b26aae3eaab3dbde2da69f132bf12f3c"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g020_s0.500_n0392_10_labelmap.nii.gz",
+     "inputSha256": "5fb33deeb47c633bc6a5e9adf4ba03f39b24189a01fdf1a43e5166a6b887aaa7",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 73732,
+       "labels": [
+        1
+       ],
+       "voxels": 1518768,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 79968,
+       "labels": [
+        2
+       ],
+       "voxels": 2104696,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 91080,
+       "labels": [
+        3
+       ],
+       "voxels": 1648994,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 84460,
+       "labels": [
+        4
+       ],
+       "voxels": 2040014,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 158324,
+       "labels": [
+        5
+       ],
+       "voxels": 2882197,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-20.glb",
+     "bytes": 398016,
+     "sha256": "85f79f7bba37277b2e91af5f2404374085acdd51cead5febfe5b5e2b7e1aae89"
+    },
+    {
+     "phase": 30,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 233260,
+        "labels": [
+         1
+        ],
+        "voxels": 1058272,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 287012,
+        "labels": [
+         2
+        ],
+        "voxels": 1785945,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 384636,
+        "labels": [
+         3
+        ],
+        "voxels": 1849629,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 371316,
+        "labels": [
+         4
+        ],
+        "voxels": 2395282,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 554426,
+        "labels": [
+         5
+        ],
+        "voxels": 2915635,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 30,
+      "asset": "specimens/beat-native-30.glb",
+      "bytes": 1377552,
+      "sha256": "2955809525cc2e84bb448d94414ae10b80b28927ba0bb26ad5bc19ef39373e93"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g030_s0.500_n0392_11_labelmap.nii.gz",
+     "inputSha256": "4784a9c80154b8cb8c0a3025e19f5874c2ce1ffbf1948d77f9db9992ba61943e",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 58080,
+       "labels": [
+        1
+       ],
+       "voxels": 1058272,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 71560,
+       "labels": [
+        2
+       ],
+       "voxels": 1785945,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 95992,
+       "labels": [
+        3
+       ],
+       "voxels": 1849629,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 92564,
+       "labels": [
+        4
+       ],
+       "voxels": 2395282,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 138372,
+       "labels": [
+        5
+       ],
+       "voxels": 2915635,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-30.glb",
+     "bytes": 366540,
+     "sha256": "e53882921e397f28822ba314f9aa4d25e9dc43f41b509880360acce758f9b7bf"
+    },
+    {
+     "phase": 40,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 217944,
+        "labels": [
+         1
+        ],
+        "voxels": 944031,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 268684,
+        "labels": [
+         2
+        ],
+        "voxels": 1686147,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 393612,
+        "labels": [
+         3
+        ],
+        "voxels": 1990735,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 381584,
+        "labels": [
+         4
+        ],
+        "voxels": 2480248,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 533000,
+        "labels": [
+         5
+        ],
+        "voxels": 2856360,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 40,
+      "asset": "specimens/beat-native-40.glb",
+      "bytes": 1369932,
+      "sha256": "a87cf94573e4374c6720440270e4141e9d7353d6379f15ca613ed71daba7c2b7"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g040_s0.500_n0392_12_labelmap.nii.gz",
+     "inputSha256": "da5fe33b09768d92ce6d0e0db0b51f1ba9d1694902128570c19dfe34106c7e4b",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 54518,
+       "labels": [
+        1
+       ],
+       "voxels": 944031,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 67088,
+       "labels": [
+        2
+       ],
+       "voxels": 1686147,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 98284,
+       "labels": [
+        3
+       ],
+       "voxels": 1990735,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 95188,
+       "labels": [
+        4
+       ],
+       "voxels": 2480248,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 133168,
+       "labels": [
+        5
+       ],
+       "voxels": 2856360,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-40.glb",
+     "bytes": 351196,
+     "sha256": "6203ddea899d7bdd71e3ef266cf0615b3326adc87d7e87ea1dc5563a39e7e896"
+    },
+    {
+     "phase": 50,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 263100,
+        "labels": [
+         1
+        ],
+        "voxels": 1211679,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 300956,
+        "labels": [
+         2
+        ],
+        "voxels": 1971697,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 392180,
+        "labels": [
+         3
+        ],
+        "voxels": 1949348,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 364104,
+        "labels": [
+         4
+        ],
+        "voxels": 2249804,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 590700,
+        "labels": [
+         5
+        ],
+        "voxels": 2736778,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 50,
+      "asset": "specimens/beat-native-50.glb",
+      "bytes": 1435688,
+      "sha256": "d5aad510dc0a5201a858bab350ecf298ce46b5c57b25ea053c0c7dd34f6372e1"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g050_s0.500_n0392_13_labelmap.nii.gz",
+     "inputSha256": "45c2b94dc01ee7c40a98a3126264d7cc89e4f8872755506b6ed3493d7337c95f",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 65620,
+       "labels": [
+        1
+       ],
+       "voxels": 1211679,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 75212,
+       "labels": [
+        2
+       ],
+       "voxels": 1971697,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 97792,
+       "labels": [
+        3
+       ],
+       "voxels": 1949348,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 90748,
+       "labels": [
+        4
+       ],
+       "voxels": 2249804,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 147400,
+       "labels": [
+        5
+       ],
+       "voxels": 2736778,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-50.glb",
+     "bytes": 392408,
+     "sha256": "1eea90705c6d9db44e9aa59ec58ed9cab5c32772888eca15fec1a5454802a97c"
+    },
+    {
+     "phase": 60,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 329908,
+        "labels": [
+         1
+        ],
+        "voxels": 1695830,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 359384,
+        "labels": [
+         2
+        ],
+        "voxels": 2597304,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 371932,
+        "labels": [
+         3
+        ],
+        "voxels": 1669963,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 330308,
+        "labels": [
+         4
+        ],
+        "voxels": 2010003,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 703216,
+        "labels": [
+         5
+        ],
+        "voxels": 2964669,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 60,
+      "asset": "specimens/beat-native-60.glb",
+      "bytes": 1557540,
+      "sha256": "dc0e345a861778499506151508a0cce2e7ee5aac926b12278319b5c9cb4b43c0"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g060_s0.500_n0392_14_labelmap.nii.gz",
+     "inputSha256": "8ba971a6314729ff5bdc0a3f28a1680e31bd8a9f057dd0bdf9d5742541679361",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 82420,
+       "labels": [
+        1
+       ],
+       "voxels": 1695830,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 89772,
+       "labels": [
+        2
+       ],
+       "voxels": 2597304,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 92712,
+       "labels": [
+        3
+       ],
+       "voxels": 1669963,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 82344,
+       "labels": [
+        4
+       ],
+       "voxels": 2010003,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 175602,
+       "labels": [
+        5
+       ],
+       "voxels": 2964669,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-60.glb",
+     "bytes": 429240,
+     "sha256": "7549d83134b2373362a05a00aa484540fa6f91faa55748a8491e46f6ae70e16f"
+    },
+    {
+     "phase": 70,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 362816,
+        "labels": [
+         1
+        ],
+        "voxels": 1958664,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 374976,
+        "labels": [
+         2
+        ],
+        "voxels": 2726972,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 369980,
+        "labels": [
+         3
+        ],
+        "voxels": 1664616,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 336084,
+        "labels": [
+         4
+        ],
+        "voxels": 2061066,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 746596,
+        "labels": [
+         5
+        ],
+        "voxels": 2921838,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 70,
+      "asset": "specimens/beat-native-70.glb",
+      "bytes": 1663760,
+      "sha256": "cc9faeedeb9144a194dc516131313b62350b4ecff6385de34da48bc4cd7bb5af"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g070_s0.500_n0392_15_ref_labelmap.nii.gz",
+     "inputSha256": "78c9a07bdde7a938356bcbc625b1cfac9972e4b22b912d05734b94b987d458cc",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 90296,
+       "labels": [
+        1
+       ],
+       "voxels": 1958664,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 93668,
+       "labels": [
+        2
+       ],
+       "voxels": 2726972,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 92404,
+       "labels": [
+        3
+       ],
+       "voxels": 1664616,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 83836,
+       "labels": [
+        4
+       ],
+       "voxels": 2061066,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 186084,
+       "labels": [
+        5
+       ],
+       "voxels": 2921838,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-70.glb",
+     "bytes": 451984,
+     "sha256": "b12e73eb58c0bb41225b6c241ff4c2a36e45c6915198ad29a874d180c9cc3394"
+    },
+    {
+     "phase": 80,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 365972,
+        "labels": [
+         1
+        ],
+        "voxels": 1980903,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 374040,
+        "labels": [
+         2
+        ],
+        "voxels": 2716484,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 374652,
+        "labels": [
+         3
+        ],
+        "voxels": 1718115,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 336596,
+        "labels": [
+         4
+        ],
+        "voxels": 2029105,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 750020,
+        "labels": [
+         5
+        ],
+        "voxels": 2924456,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 80,
+      "asset": "specimens/beat-native-80.glb",
+      "bytes": 1644252,
+      "sha256": "3a58cfd73c09397f2fa52266770cd88bd7e12f2fa9b9845ac5723136bb2269ca"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g080_s0.500_n0392_16_labelmap.nii.gz",
+     "inputSha256": "363867c06c51862bdd4b343c945ed175ae4a7836f079fa98f6c7b0856e56dc37",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 91108,
+       "labels": [
+        1
+       ],
+       "voxels": 1980903,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 93416,
+       "labels": [
+        2
+       ],
+       "voxels": 2716484,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 93420,
+       "labels": [
+        3
+       ],
+       "voxels": 1718115,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 83992,
+       "labels": [
+        4
+       ],
+       "voxels": 2029105,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 186916,
+       "labels": [
+        5
+       ],
+       "voxels": 2924456,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-80.glb",
+     "bytes": 429900,
+     "sha256": "fea09b44ee551da8c1cd1786859887107eb4902b66fc48074f6041d6aa6707c4"
+    },
+    {
+     "phase": 90,
+     "native": {
+      "parts": [
+       {
+        "key": "beat-1",
+        "title": "Left ventricle",
+        "triangles": 376506,
+        "labels": [
+         1
+        ],
+        "voxels": 2092584,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-2",
+        "title": "Right ventricle",
+        "triangles": 376976,
+        "labels": [
+         2
+        ],
+        "voxels": 2782383,
+        "touchesEdge": false
+       },
+       {
+        "key": "beat-3",
+        "title": "Left atrium",
+        "triangles": 367268,
+        "labels": [
+         3
+        ],
+        "voxels": 1642019,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-4",
+        "title": "Right atrium",
+        "triangles": 318484,
+        "labels": [
+         4
+        ],
+        "voxels": 1796671,
+        "touchesEdge": true
+       },
+       {
+        "key": "beat-5",
+        "title": "Myocardium",
+        "triangles": 766294,
+        "labels": [
+         5
+        ],
+        "voxels": 2909713,
+        "touchesEdge": false
+       }
+      ],
+      "phase": 90,
+      "asset": "specimens/beat-native-90.glb",
+      "bytes": 1654096,
+      "sha256": "11d024275546f29a1d24133625bbedeb65c5d2180a4732583a8260cf1c416be9"
+     },
+     "file": "pm0027/pm0027_dupr_304-0059_304_4700_g090_s0.500_n0392_17_labelmap.nii.gz",
+     "inputSha256": "00ba2a58a494df427b2bc458f825fa890c91d32208af0a1a1cb1c3cfbcb40773",
+     "affine": [
+      [
+       -0.4300000071525574,
+       0,
+       0,
+       57.03125
+      ],
+      [
+       0,
+       0.4300000071525574,
+       0,
+       -97.85501098632812
+      ],
+      [
+       0,
+       0,
+       0.301025390625,
+       1618.299072265625
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "voxelMm3": 0.05565959657822969,
+     "parts": [
+      {
+       "key": "beat-1",
+       "title": "Left ventricle",
+       "triangles": 93810,
+       "labels": [
+        1
+       ],
+       "voxels": 2092584,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-2",
+       "title": "Right ventricle",
+       "triangles": 94244,
+       "labels": [
+        2
+       ],
+       "voxels": 2782383,
+       "touchesEdge": false
+      },
+      {
+       "key": "beat-3",
+       "title": "Left atrium",
+       "triangles": 91468,
+       "labels": [
+        3
+       ],
+       "voxels": 1642019,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-4",
+       "title": "Right atrium",
+       "triangles": 79520,
+       "labels": [
+        4
+       ],
+       "voxels": 1796671,
+       "touchesEdge": true
+      },
+      {
+       "key": "beat-5",
+       "title": "Myocardium",
+       "triangles": 191174,
+       "labels": [
+        5
+       ],
+       "voxels": 2909713,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "specimens/beat-90.glb",
+     "bytes": 441304,
+     "sha256": "b63d890022f26215d93a7ca879ff006138bea834e2d2ad472779027a447b9d98"
+    }
+   ],
+   "method": "Duke PROMISE case pm0027. Five segmentation labels across ten gated CT phases. Playback samples every second voxel per axis. Full grid uses every voxel for paused inspection. Volumes always use all label voxels. Vessel and synthetic exterior labels omitted. Playback speed is illustrative."
+  },
+  {
+   "id": "sio-aorta",
+   "title": "Aorta",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-514",
+     "title": "abdominal aorta",
+     "triangles": 34982,
+     "labels": [
+      514
+     ],
+     "voxels": 30793,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-512",
+     "title": "arch of aorta",
+     "triangles": 11056,
+     "labels": [
+      512
+     ],
+     "voxels": 11971,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-511",
+     "title": "ascending aorta",
+     "triangles": 15960,
+     "labels": [
+      511
+     ],
+     "voxels": 17542,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-513",
+     "title": "descending aorta",
+     "triangles": 22734,
+     "labels": [
+      513
+     ],
+     "voxels": 27368,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-aorta.glb",
+   "bytes": 70464,
+   "sha256": "b0c4fbbc5079ccd4a12f5e143cc74fd333b2c67f50afa42af778cf0c0abf54f1"
+  },
+  {
+   "id": "sio-ampulla",
+   "title": "Ampulla",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1598",
+     "title": "ampulla",
+     "triangles": 15812,
+     "labels": [
+      1598,
+      1599,
+      2601
+     ],
+     "voxels": 16704,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-ampulla.glb",
+   "bytes": 16960,
+   "sha256": "c3f4d2d707d151e3178f87f87f00979a84f07c0dd1f27c8a2691808f5ef21221"
+  },
+  {
+   "id": "sio-colon",
+   "title": "Colon",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1545",
+     "title": "ascending colon",
+     "triangles": 109602,
+     "labels": [
+      1545,
+      1546,
+      1547,
+      1548,
+      1549,
+      1551
+     ],
+     "voxels": 294728,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-1538",
+     "title": "descending colon",
+     "triangles": 109658,
+     "labels": [
+      1538,
+      1539,
+      1540,
+      1541,
+      1543,
+      1574
+     ],
+     "voxels": 221096,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-1503",
+     "title": "left colic flexure",
+     "triangles": 88962,
+     "labels": [
+      1503,
+      1505,
+      1507,
+      1509,
+      1511
+     ],
+     "voxels": 161840,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-1518",
+     "title": "right colic flexure",
+     "triangles": 131034,
+     "labels": [
+      1518,
+      1519,
+      1521,
+      1522,
+      1523
+     ],
+     "voxels": 371739,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-1566",
+     "title": "sigmoid colon",
+     "triangles": 155050,
+     "labels": [
+      1566,
+      1567,
+      1568,
+      1569,
+      1570,
+      1572,
+      1584,
+      1587
+     ],
+     "voxels": 176094,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-1526",
+     "title": "transverse colon",
+     "triangles": 100242,
+     "labels": [
+      1526,
+      1527,
+      1528,
+      1529,
+      1530
+     ],
+     "voxels": 273127,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-colon.glb",
+   "bytes": 558320,
+   "sha256": "0337ff43820b3ef7b5dc8f0ef87a0aad6ecb7999709d055c93f3fde26dcf59a6"
+  },
+  {
+   "id": "sio-azygos-vein",
+   "title": "Azygos vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-532",
+     "title": "azygos vein",
+     "triangles": 14974,
+     "labels": [
+      532
+     ],
+     "voxels": 9242,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-azygos-vein.glb",
+   "bytes": 13668,
+   "sha256": "1cf214cb4f2c95835b3722c8fb011243c68868eb8fb06b1c272e6b3efd587f50"
+  },
+  {
+   "id": "sio-stomach",
+   "title": "Stomach",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-2512",
+     "title": "body of stomach",
+     "triangles": 77280,
+     "labels": [
+      2512,
+      2513,
+      2514,
+      2519,
+      2524,
+      2526,
+      2559,
+      2571,
+      2573
+     ],
+     "voxels": 169632,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-2528",
+     "title": "cardia",
+     "triangles": 9578,
+     "labels": [
+      2528,
+      2529,
+      2530,
+      2535,
+      2538,
+      2555
+     ],
+     "voxels": 8158,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-2503",
+     "title": "fundus of stomach",
+     "triangles": 62128,
+     "labels": [
+      2503,
+      2505,
+      2506,
+      2507,
+      2509,
+      2537,
+      2554
+     ],
+     "voxels": 216770,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-2515",
+     "title": "greater curvature",
+     "triangles": 33802,
+     "labels": [
+      2515,
+      2516,
+      2517,
+      2520,
+      2536,
+      2540,
+      2560,
+      2575,
+      2577
+     ],
+     "voxels": 40106,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-2543",
+     "title": "lesser curvature",
+     "triangles": 17936,
+     "labels": [
+      2543,
+      2544,
+      2545,
+      2546,
+      2552,
+      2558,
+      2572,
+      2574,
+      2578
+     ],
+     "voxels": 19132,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-2521",
+     "title": "stomach",
+     "triangles": 11784,
+     "labels": [
+      2521,
+      2522,
+      2523,
+      2531,
+      2533,
+      2547,
+      2549,
+      2556,
+      2566,
+      2580
+     ],
+     "voxels": 11367,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-stomach.glb",
+   "bytes": 178520,
+   "sha256": "93385e0ba74af5bc539ac293ed22ef4389937c329f250383a693cec2c2c0d183"
+  },
+  {
+   "id": "sio-bones-of-the-left-hand",
+   "title": "Bones of the left hand",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6571",
+     "title": "bones of the left hand",
+     "triangles": 132068,
+     "labels": [
+      6571
+     ],
+     "voxels": 84355,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-bones-of-the-left-hand.glb",
+   "bytes": 107308,
+   "sha256": "96367edb2068fd7a54662466d40f1777fa2c9a4a83eda6ef34813b40e563c311"
+  },
+  {
+   "id": "sio-bones-of-the-right-hand",
+   "title": "Bones of the right hand",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6570",
+     "title": "bones of the right hand",
+     "triangles": 136048,
+     "labels": [
+      6570
+     ],
+     "voxels": 86874,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-bones-of-the-right-hand.glb",
+   "bytes": 110772,
+   "sha256": "0c1e3c49e930ed36c46d66740690e2afe0bbe3fd1fbd81a09a8dcaeeee305043"
+  },
+  {
+   "id": "sio-brachiocephalic-vein",
+   "title": "Brachiocephalic vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-509",
+     "title": "brachiocephalic vein",
+     "triangles": 12118,
+     "labels": [
+      509
+     ],
+     "voxels": 12344,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-brachiocephalic-vein.glb",
+   "bytes": 13092,
+   "sha256": "d0e72ddd8f76730bee4b3e76960937f5f842429f8d27f2d43458c32dc80a7f0b"
+  },
+  {
+   "id": "sio-bronchi",
+   "title": "Bronchi",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-2006",
+     "title": "bronchi",
+     "triangles": 26480,
+     "labels": [
+      2006,
+      2009,
+      2022
+     ],
+     "voxels": 12974,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-bronchi.glb",
+   "bytes": 24924,
+   "sha256": "36ebe252502dedb58d4f1fea4666e6eade89b889239571b0377886660fe31b06"
+  },
+  {
+   "id": "sio-caecum",
+   "title": "Caecum",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1555",
+     "title": "caecum",
+     "triangles": 62204,
+     "labels": [
+      1555,
+      1556,
+      1557,
+      1558,
+      1559,
+      1560
+     ],
+     "voxels": 136969,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-caecum.glb",
+   "bytes": 50128,
+   "sha256": "545adf4cb2865ac67e0bde95787a970e99d5e3921c6f80d7e293c5d98fbebba7"
+  },
+  {
+   "id": "sio-cervical-vertebra-c5",
+   "title": "Cervical vertebra C5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6511",
+     "title": "cervical vertebra C5",
+     "triangles": 466,
+     "labels": [
+      6511
+     ],
+     "voxels": 66,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-cervical-vertebra-c5.glb",
+   "bytes": 2056,
+   "sha256": "fa95a4cdb7d1fecd48e607efb4ccc7470c5b01b5683702597ca5c58c3983816f"
+  },
+  {
+   "id": "sio-cervical-vertebra-c6",
+   "title": "Cervical vertebra C6",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6512",
+     "title": "cervical vertebra C6",
+     "triangles": 14562,
+     "labels": [
+      6512
+     ],
+     "voxels": 7680,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-cervical-vertebra-c6.glb",
+   "bytes": 14160,
+   "sha256": "7cfbf8f62c2bf84e822a789a2c9b23f2f0dc9a167477782eeed1cd31dd33f4b1"
+  },
+  {
+   "id": "sio-cervical-vertebra-c7",
+   "title": "Cervical vertebra C7",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6513",
+     "title": "cervical vertebra C7",
+     "triangles": 24164,
+     "labels": [
+      6513
+     ],
+     "voxels": 18738,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-cervical-vertebra-c7.glb",
+   "bytes": 23356,
+   "sha256": "67278d7ed68e87560c238013a470521057ad8a1ae33a058ccec3ae0b79bc8f85"
+  },
+  {
+   "id": "sio-coccyx",
+   "title": "Coccyx",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6561",
+     "title": "coccyx",
+     "triangles": 11320,
+     "labels": [
+      6561
+     ],
+     "voxels": 4706,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-coccyx.glb",
+   "bytes": 13256,
+   "sha256": "9dd07b859187f080b281d527bc4337e9fd755d7f06735c0a7fd1ab56d79fccae"
+  },
+  {
+   "id": "sio-corpus-cavernosum-penis",
+   "title": "Corpus cavernosum penis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7503",
+     "title": "corpus cavernosum penis",
+     "triangles": 37410,
+     "labels": [
+      7503
+     ],
+     "voxels": 37641,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-corpus-cavernosum-penis.glb",
+   "bytes": 34056,
+   "sha256": "3c3091ec0dc4187c09fc574c806e0f986dc834ddfc8a240b9adf7e6daa7dae28"
+  },
+  {
+   "id": "sio-corpus-spongiosum-penis",
+   "title": "Corpus spongiosum penis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7504",
+     "title": "corpus spongiosum penis",
+     "triangles": 18850,
+     "labels": [
+      7504
+     ],
+     "voxels": 5109,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-corpus-spongiosum-penis.glb",
+   "bytes": 20172,
+   "sha256": "46187e80f4b1bf38bb95f4265a81f44e2aefcf695675aba8c4c0d8084872bd5a"
+  },
+  {
+   "id": "sio-cystic-duct",
+   "title": "Cystic duct",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1001",
+     "title": "cystic duct",
+     "triangles": 812,
+     "labels": [
+      1001
+     ],
+     "voxels": 117,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-cystic-duct.glb",
+   "bytes": 3068,
+   "sha256": "a163d12b73c5818185e4069fb8f30ceb0ce73508f32a7fd1b5666e1ba1fd3d2f"
+  },
+  {
+   "id": "sio-diaphragm",
+   "title": "Diaphragm",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-545",
+     "title": "diaphragm",
+     "triangles": 908622,
+     "labels": [
+      545
+     ],
+     "voxels": 330713,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-diaphragm.glb",
+   "bytes": 655832,
+   "sha256": "e960b8c73050dee67ef9bed27dee8ca589b12cbfb52c441f69b5a3a2908ee86c"
+  },
+  {
+   "id": "sio-duodenum-retroperitoneal-part",
+   "title": "Duodenum (retroperitoneal part)",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1591",
+     "title": "duodenum (retroperitoneal part)",
+     "triangles": 96984,
+     "labels": [
+      1591,
+      1592,
+      1593,
+      1594,
+      1595,
+      1596,
+      1597
+     ],
+     "voxels": 101526,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-duodenum-retroperitoneal-part.glb",
+   "bytes": 88380,
+   "sha256": "a46a2cdb5bbeb678fa31c2aef0540a0b8f1d007a5bc0062ad6790dd499109b78"
+  },
+  {
+   "id": "sio-gallbladder",
+   "title": "Gallbladder",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1002",
+     "title": "gallbladder",
+     "triangles": 16458,
+     "labels": [
+      1002
+     ],
+     "voxels": 21182,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-gallbladder.glb",
+   "bytes": 16684,
+   "sha256": "342d8ab3119ae97d5cbde68f9d75009ef3021f37e9ca272def2463d05c4f85e8"
+  },
+  {
+   "id": "sio-grey-matter",
+   "title": "Grey matter",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4598",
+     "title": "grey matter",
+     "triangles": 1248,
+     "labels": [
+      4598
+     ],
+     "voxels": 171,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-grey-matter.glb",
+   "bytes": 3812,
+   "sha256": "f3483b847621a19c786ccf3bb7de65bdac9fb1bbabed1f5f6f6a3b572f8939a3"
+  },
+  {
+   "id": "sio-hepatic-veins",
+   "title": "Hepatic veins",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4020",
+     "title": "hepatic veins",
+     "triangles": 63180,
+     "labels": [
+      4020,
+      4030
+     ],
+     "voxels": 18433,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-hepatic-veins.glb",
+   "bytes": 52088,
+   "sha256": "eb4b46370833e1a0a9ee0d6e2462e774e76596c0a5b6703769894d51ddd71561"
+  },
+  {
+   "id": "sio-inferior-mesenteric-vein",
+   "title": "Inferior mesenteric vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4024",
+     "title": "inferior mesenteric vein",
+     "triangles": 5972,
+     "labels": [
+      4024
+     ],
+     "voxels": 1272,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-inferior-mesenteric-vein.glb",
+   "bytes": 6372,
+   "sha256": "a5f9c154e8b99ae4475c248ef88dd6fdef43878172dda2ae4798ec7f39bc9dfb"
+  },
+  {
+   "id": "sio-inferior-vena-cava",
+   "title": "Inferior vena cava",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4018",
+     "title": "inferior vena cava",
+     "triangles": 60984,
+     "labels": [
+      4018,
+      4019,
+      4025,
+      4028,
+      4029,
+      11013
+     ],
+     "voxels": 70152,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-inferior-vena-cava.glb",
+   "bytes": 46372,
+   "sha256": "9a4f78e2c57e9d64247bcf15628f496f93716f59f5ff0e4e230426b576872af6"
+  },
+  {
+   "id": "sio-intervertebral-disc-c6-c7",
+   "title": "Intervertebral disc C6/C7",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7015",
+     "title": "intervertebral disc C6/C7",
+     "triangles": 2656,
+     "labels": [
+      7015
+     ],
+     "voxels": 1229,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-c6-c7.glb",
+   "bytes": 6528,
+   "sha256": "50ee64b65e18ad734a740d1d38d49ddc2787bbfae31268237f5b0c812b28e6a5"
+  },
+  {
+   "id": "sio-intervertebral-disc-c7-t1",
+   "title": "Intervertebral disc C7/T1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7016",
+     "title": "intervertebral disc C7/T1",
+     "triangles": 2914,
+     "labels": [
+      7016
+     ],
+     "voxels": 1167,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-c7-t1.glb",
+   "bytes": 6348,
+   "sha256": "5f9a3c083789352510cee853a6015ea6eae34cd47ef8fe3b3895e8c00c2c5abb"
+  },
+  {
+   "id": "sio-intervertebral-disc-l1-l2",
+   "title": "Intervertebral disc L1/L2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7029",
+     "title": "intervertebral disc L1/L2",
+     "triangles": 15332,
+     "labels": [
+      7029
+     ],
+     "voxels": 11515,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-l1-l2.glb",
+   "bytes": 14300,
+   "sha256": "19a622c46f438dd61fd4407f557569a467aca1ad56bc78ed374d8fbf5e019498"
+  },
+  {
+   "id": "sio-intervertebral-disc-l2-l3",
+   "title": "Intervertebral disc L2/L3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7030",
+     "title": "intervertebral disc L2/L3",
+     "triangles": 18004,
+     "labels": [
+      7030
+     ],
+     "voxels": 10508,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-l2-l3.glb",
+   "bytes": 18296,
+   "sha256": "3e329a97bbe3e5abec9de4ac641abf1d9c081e86fdf7dfd2c61dc8090b762f3f"
+  },
+  {
+   "id": "sio-intervertebral-disc-l3-l4",
+   "title": "Intervertebral disc L3/L4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7031",
+     "title": "intervertebral disc L3/L4",
+     "triangles": 16874,
+     "labels": [
+      7031
+     ],
+     "voxels": 15740,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-l3-l4.glb",
+   "bytes": 17584,
+   "sha256": "89b0049ae8de96fcf3340e32e33190e978e53ef6219ce2e728d0875ab5c46ec6"
+  },
+  {
+   "id": "sio-intervertebral-disc-l4-l5",
+   "title": "Intervertebral disc L4/L5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7032",
+     "title": "intervertebral disc L4/L5",
+     "triangles": 16102,
+     "labels": [
+      7032
+     ],
+     "voxels": 17315,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-l4-l5.glb",
+   "bytes": 16284,
+   "sha256": "e997d01c35fd7412bb2f7fac4d548047cf5d89d452a355a5b4040dd323bed1a7"
+  },
+  {
+   "id": "sio-intervertebral-disc-l5-s1",
+   "title": "Intervertebral disc L5/S1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7033",
+     "title": "intervertebral disc L5/S1",
+     "triangles": 15776,
+     "labels": [
+      7033
+     ],
+     "voxels": 12456,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-l5-s1.glb",
+   "bytes": 16988,
+   "sha256": "6ac019a289c30de6770a0d521653cba6e82fec2915bacb3f602c344637f532c0"
+  },
+  {
+   "id": "sio-intervertebral-disc-s1-s2",
+   "title": "Intervertebral disc S1/S2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7034",
+     "title": "intervertebral disc S1/S2",
+     "triangles": 2318,
+     "labels": [
+      7034
+     ],
+     "voxels": 712,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-s1-s2.glb",
+   "bytes": 5908,
+   "sha256": "f0522ed4d305a9220c8ca51a256e21f055f53f51570b5ff2b0b7934efdbf954f"
+  },
+  {
+   "id": "sio-intervertebral-disc-t1-t2",
+   "title": "Intervertebral disc T1/T2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7017",
+     "title": "intervertebral disc T1/T2",
+     "triangles": 3332,
+     "labels": [
+      7017
+     ],
+     "voxels": 1254,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t1-t2.glb",
+   "bytes": 5904,
+   "sha256": "0db006d08d6f40b8959399ddab3f2ed89e68815f6f57abbd67380fd9b48bb98a"
+  },
+  {
+   "id": "sio-intervertebral-disc-t10-t11",
+   "title": "Intervertebral disc T10/T11",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7026",
+     "title": "intervertebral disc T10/T11",
+     "triangles": 10572,
+     "labels": [
+      7026
+     ],
+     "voxels": 4863,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t10-t11.glb",
+   "bytes": 12240,
+   "sha256": "7d9f40ad425d70400e507ecc41b5685c8ff0fed981d1f1f0ff88b34441ec7287"
+  },
+  {
+   "id": "sio-intervertebral-disc-t11-t12",
+   "title": "Intervertebral disc T11/T12",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7027",
+     "title": "intervertebral disc T11/T12",
+     "triangles": 14774,
+     "labels": [
+      7027
+     ],
+     "voxels": 6970,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t11-t12.glb",
+   "bytes": 16216,
+   "sha256": "e31c92cefa760ab164d3e1994d6aab113a3ee0d660a7b89d0e70a1b435607fc1"
+  },
+  {
+   "id": "sio-intervertebral-disc-t12-l1",
+   "title": "Intervertebral disc T12/L1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7028",
+     "title": "intervertebral disc T12/L1",
+     "triangles": 14184,
+     "labels": [
+      7028
+     ],
+     "voxels": 8489,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t12-l1.glb",
+   "bytes": 14608,
+   "sha256": "cc2d7ac4e772729d337cf82ea64bcafc9344618dfb18b83127ee9ad544411aab"
+  },
+  {
+   "id": "sio-intervertebral-disc-t2-t3",
+   "title": "Intervertebral disc T2/T3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7018",
+     "title": "intervertebral disc T2/T3",
+     "triangles": 3626,
+     "labels": [
+      7018
+     ],
+     "voxels": 1340,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t2-t3.glb",
+   "bytes": 4948,
+   "sha256": "8ec31001b521775c4591bd084c91f242e9dc77d8c5b86b81269f510f6031e769"
+  },
+  {
+   "id": "sio-intervertebral-disc-t3-t4",
+   "title": "Intervertebral disc T3/T4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7019",
+     "title": "intervertebral disc T3/T4",
+     "triangles": 3530,
+     "labels": [
+      7019
+     ],
+     "voxels": 1369,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t3-t4.glb",
+   "bytes": 7296,
+   "sha256": "8b22e68617aa61e50aadfa419a0e34cb529546ecc5212d1077e12dbce906cfca"
+  },
+  {
+   "id": "sio-intervertebral-disc-t4-t5",
+   "title": "Intervertebral disc T4/T5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7020",
+     "title": "intervertebral disc T4/T5",
+     "triangles": 3758,
+     "labels": [
+      7020
+     ],
+     "voxels": 1536,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t4-t5.glb",
+   "bytes": 7468,
+   "sha256": "578dcf65119cc9503db9ae9ff2ff01712129783aa460bdd5c267bf86ce60a70d"
+  },
+  {
+   "id": "sio-intervertebral-disc-t5-t6",
+   "title": "Intervertebral disc T5/T6",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7021",
+     "title": "intervertebral disc T5/T6",
+     "triangles": 4716,
+     "labels": [
+      7021
+     ],
+     "voxels": 1685,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t5-t6.glb",
+   "bytes": 5128,
+   "sha256": "3504d7a5c78cc2a75fda45efe1a42973bb2430b39e684006bd8f238ab27558a9"
+  },
+  {
+   "id": "sio-intervertebral-disc-t6-t7",
+   "title": "Intervertebral disc T6/T7",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7022",
+     "title": "intervertebral disc T6/T7",
+     "triangles": 5820,
+     "labels": [
+      7022
+     ],
+     "voxels": 1760,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t6-t7.glb",
+   "bytes": 7852,
+   "sha256": "7b1023c1565e2036693e52d01a3f125aa346d90cd3b2b106f3d97f62f00ffe1f"
+  },
+  {
+   "id": "sio-intervertebral-disc-t7-t8",
+   "title": "Intervertebral disc T7/T8",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7023",
+     "title": "intervertebral disc T7/T8",
+     "triangles": 5708,
+     "labels": [
+      7023
+     ],
+     "voxels": 1443,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t7-t8.glb",
+   "bytes": 8772,
+   "sha256": "c39833ce16b19c1fe3a9795e969832e9faa117053078488802b80ffb9bfed2c5"
+  },
+  {
+   "id": "sio-intervertebral-disc-t8-t9",
+   "title": "Intervertebral disc T8/T9",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7024",
+     "title": "intervertebral disc T8/T9",
+     "triangles": 7850,
+     "labels": [
+      7024
+     ],
+     "voxels": 2932,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t8-t9.glb",
+   "bytes": 10312,
+   "sha256": "499465f89fe5efe053617ac3a4590533fbca638cc287cf1bf8abcdc376655bb2"
+  },
+  {
+   "id": "sio-intervertebral-disc-t9-t10",
+   "title": "Intervertebral disc T9/T10",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7025",
+     "title": "intervertebral disc T9/T10",
+     "triangles": 8850,
+     "labels": [
+      7025
+     ],
+     "voxels": 2729,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-intervertebral-disc-t9-t10.glb",
+   "bytes": 11692,
+   "sha256": "08e8c3cc16229ce6a5f0e775214cfba7c19355ba0f68434d33981a889e5f926d"
+  },
+  {
+   "id": "sio-ischiocavernosus",
+   "title": "Ischiocavernosus",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7513",
+     "title": "ischiocavernosus",
+     "triangles": 55578,
+     "labels": [
+      7513
+     ],
+     "voxels": 24074,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-ischiocavernosus.glb",
+   "bytes": 48240,
+   "sha256": "7197542c361696baedd3078b34e3eb1e19bef4b3f0e3d3efd85b24762342dc7a"
+  },
+  {
+   "id": "sio-larynx",
+   "title": "Larynx",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-5161",
+     "title": "larynx",
+     "triangles": 17602,
+     "labels": [
+      5161
+     ],
+     "voxels": 6228,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-larynx.glb",
+   "bytes": 18992,
+   "sha256": "f2726368fc28806b4dc02224f4b049daf7454e65b18d257eb03c5563c32b4fee"
+  },
+  {
+   "id": "sio-heart-and-pericardium",
+   "title": "Heart and pericardium",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-11016",
+     "title": "left atrium",
+     "triangles": 9184,
+     "labels": [
+      11016
+     ],
+     "voxels": 7292,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-11017",
+     "title": "left ventricle",
+     "triangles": 14090,
+     "labels": [
+      11017
+     ],
+     "voxels": 7135,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-11007",
+     "title": "myocardium",
+     "triangles": 397808,
+     "labels": [
+      11007
+     ],
+     "voxels": 358030,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-11009",
+     "title": "pericardium",
+     "triangles": 334568,
+     "labels": [
+      11009
+     ],
+     "voxels": 150108,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-11012",
+     "title": "right atrium",
+     "triangles": 58780,
+     "labels": [
+      11012
+     ],
+     "voxels": 102539,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-11014",
+     "title": "right ventricle",
+     "triangles": 68802,
+     "labels": [
+      11014
+     ],
+     "voxels": 57935,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-heart-and-pericardium.glb",
+   "bytes": 742956,
+   "sha256": "20d11bfcc29d16f64a8bdb4465d428e5e719b9149eee6ad42240ea59b6212f7c"
+  },
+  {
+   "id": "sio-left-clavicle",
+   "title": "Left clavicle",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6502",
+     "title": "left clavicle",
+     "triangles": 41098,
+     "labels": [
+      6502
+     ],
+     "voxels": 31360,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-clavicle.glb",
+   "bytes": 34528,
+   "sha256": "b02c8504cc0719034bf42a78d82e20414efeed04ada207b5f797a6b473693b4b"
+  },
+  {
+   "id": "sio-left-clavicular-cartilage",
+   "title": "Left clavicular cartilage",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7036",
+     "title": "left clavicular cartilage",
+     "triangles": 4288,
+     "labels": [
+      7036
+     ],
+     "voxels": 1137,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-clavicular-cartilage.glb",
+   "bytes": 8672,
+   "sha256": "2d7043eaae7276d5a7f97c3f45e79e4c1a5df6c996635f517352b554a4e43b92"
+  },
+  {
+   "id": "sio-left-costal-cartilage-1",
+   "title": "Left costal cartilage 1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7037",
+     "title": "left costal cartilage 1",
+     "triangles": 8952,
+     "labels": [
+      7037
+     ],
+     "voxels": 5560,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-costal-cartilage-1.glb",
+   "bytes": 12128,
+   "sha256": "8f901db8ef4be6ca2ef6f776c6e440143f81daf82d71ad8c76e45b49411598ff"
+  },
+  {
+   "id": "sio-left-costal-cartilage-2",
+   "title": "Left costal cartilage 2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7038",
+     "title": "left costal cartilage 2",
+     "triangles": 7212,
+     "labels": [
+      7038
+     ],
+     "voxels": 4553,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-costal-cartilage-2.glb",
+   "bytes": 8920,
+   "sha256": "84b1f83367c1964d4cf4c248d9717c4df115b4e61adf9c7e3b24c3b9fdc32b94"
+  },
+  {
+   "id": "sio-left-costal-cartilage-3",
+   "title": "Left costal cartilage 3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7039",
+     "title": "left costal cartilage 3",
+     "triangles": 8184,
+     "labels": [
+      7039
+     ],
+     "voxels": 6245,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-costal-cartilage-3.glb",
+   "bytes": 11276,
+   "sha256": "e4e5c5b388fe674a105c8ce2a46ca10f5c4437e47d2c393a3835a5b1b7d681c3"
+  },
+  {
+   "id": "sio-left-costal-cartilage-4",
+   "title": "Left costal cartilage 4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7040",
+     "title": "left costal cartilage 4",
+     "triangles": 9672,
+     "labels": [
+      7040
+     ],
+     "voxels": 7015,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-costal-cartilage-4.glb",
+   "bytes": 10776,
+   "sha256": "352f45cfaa0b0cfd79f7f40892ed8ce52038b8c63dbdd0ad4f2b7b47f659986f"
+  },
+  {
+   "id": "sio-left-costal-cartilage-5",
+   "title": "Left costal cartilage 5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7041",
+     "title": "left costal cartilage 5",
+     "triangles": 18508,
+     "labels": [
+      7041
+     ],
+     "voxels": 10222,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-costal-cartilage-5.glb",
+   "bytes": 20440,
+   "sha256": "679055630fd59e102609d28acd6d128b290d1ff40991d93eb59668b65e71bc62"
+  },
+  {
+   "id": "sio-left-costal-cartilage-6-9",
+   "title": "Left costal cartilage 6-9",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7042",
+     "title": "left costal cartilage 6-9",
+     "triangles": 71596,
+     "labels": [
+      7042
+     ],
+     "voxels": 43451,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-costal-cartilage-6-9.glb",
+   "bytes": 62184,
+   "sha256": "84701bbc80a65804fe804e1817cee08b7d44b783aee3cf1d0355775ef5d7ab24"
+  },
+  {
+   "id": "sio-left-external-oblique",
+   "title": "Left external oblique",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10508",
+     "title": "left external oblique",
+     "triangles": 338278,
+     "labels": [
+      10508
+     ],
+     "voxels": 295855,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-external-oblique.glb",
+   "bytes": 261344,
+   "sha256": "7130f0a21fdef4c73376d4b965e6b52683dc265c167776bd6c0ebd09881abc98"
+  },
+  {
+   "id": "sio-left-femur",
+   "title": "Left femur",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6565",
+     "title": "left femur",
+     "triangles": 173070,
+     "labels": [
+      6565
+     ],
+     "voxels": 205206,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-femur.glb",
+   "bytes": 144364,
+   "sha256": "716411079187096e1ca03084ae32f8ccfbd46fda67903c4b8932ee8abd9fa47a"
+  },
+  {
+   "id": "sio-left-hip-bone",
+   "title": "Left hip bone",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6563",
+     "title": "left hip bone",
+     "triangles": 400442,
+     "labels": [
+      6563
+     ],
+     "voxels": 337059,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-hip-bone.glb",
+   "bytes": 336260,
+   "sha256": "25e99569e72017346a4d50b5b8b75892d3c7429ace78060d835f5558e573e0f7"
+  },
+  {
+   "id": "sio-left-humerus",
+   "title": "Left humerus",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6547",
+     "title": "left humerus",
+     "triangles": 120466,
+     "labels": [
+      6547
+     ],
+     "voxels": 86822,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-humerus.glb",
+   "bytes": 102320,
+   "sha256": "0ae832afa216a16bdee9fd95a820d7164a1dedfb25c35472e1d3fd6071fd1ecb"
+  },
+  {
+   "id": "sio-left-iliacus",
+   "title": "Left iliacus",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10517",
+     "title": "left iliacus",
+     "triangles": 160890,
+     "labels": [
+      10517
+     ],
+     "voxels": 336184,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-iliacus.glb",
+   "bytes": 100688,
+   "sha256": "a676796fcda4f719ef0500b1fa2cfbb40f386465b71e8b6a3ca5ab471cfe25b2"
+  },
+  {
+   "id": "sio-left-internal-oblique",
+   "title": "Left internal oblique",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10511",
+     "title": "left internal oblique",
+     "triangles": 196990,
+     "labels": [
+      10511
+     ],
+     "voxels": 194274,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-internal-oblique.glb",
+   "bytes": 167096,
+   "sha256": "20ab91d89983e242ee705fb818aa6e59ef2cb4590d75463a036e3dcff91885a3"
+  },
+  {
+   "id": "sio-left-jugular-vein",
+   "title": "Left jugular vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-508",
+     "title": "left jugular vein",
+     "triangles": 8100,
+     "labels": [
+      508
+     ],
+     "voxels": 4093,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-jugular-vein.glb",
+   "bytes": 9968,
+   "sha256": "dd9aedc4b4b9cacafc373af4b9112629f893bf65e21e820f71dd6eb0e54d413b"
+  },
+  {
+   "id": "sio-left-kidney",
+   "title": "Left kidney",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1531",
+     "title": "left kidney",
+     "triangles": 179332,
+     "labels": [
+      1531
+     ],
+     "voxels": 168252,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-1532",
+     "title": "left renal medulla",
+     "triangles": 55276,
+     "labels": [
+      1532
+     ],
+     "voxels": 14316,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-kidney.glb",
+   "bytes": 208764,
+   "sha256": "3aa84794563158be1fbb382632ebece77444b18d67e4340444181c782e4ba5fd"
+  },
+  {
+   "id": "sio-lungs",
+   "title": "Lungs",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-2012",
+     "title": "left lung",
+     "triangles": 736586,
+     "labels": [
+      2012,
+      2014
+     ],
+     "voxels": 1699497,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-2011",
+     "title": "right lung",
+     "triangles": 839144,
+     "labels": [
+      2011,
+      2013
+     ],
+     "voxels": 1726194,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-lungs.glb",
+   "bytes": 1330948,
+   "sha256": "7981d6392293757fd911b881c5947758e29c86c37c9301432f4684595b31d1b7"
+  },
+  {
+   "id": "sio-left-obturator-internus",
+   "title": "Left obturator internus",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7512",
+     "title": "left obturator internus",
+     "triangles": 59346,
+     "labels": [
+      7512
+     ],
+     "voxels": 96521,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-obturator-internus.glb",
+   "bytes": 52636,
+   "sha256": "e3acaba13b268ae0d02e2d1c46bd811f48b867dde6437c16075a4b420bd6618e"
+  },
+  {
+   "id": "sio-left-psoas",
+   "title": "Left psoas",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10514",
+     "title": "left psoas",
+     "triangles": 244166,
+     "labels": [
+      10514
+     ],
+     "voxels": 519569,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-psoas.glb",
+   "bytes": 201884,
+   "sha256": "d1f1440832fe6abc6cbaa72e9a1ae6e0c7d7a71bb31dcc705655268e9f29ba7d"
+  },
+  {
+   "id": "sio-left-radius",
+   "title": "Left radius",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6568",
+     "title": "left radius",
+     "triangles": 43338,
+     "labels": [
+      6568
+     ],
+     "voxels": 31233,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-radius.glb",
+   "bytes": 37164,
+   "sha256": "6a052ed8936a5e2f21faf178dbf729d4e7da664d8edb869598faad0d507364dd"
+  },
+  {
+   "id": "sio-left-rectus-abdominis",
+   "title": "Left rectus abdominis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10002",
+     "title": "left rectus abdominis",
+     "triangles": 187284,
+     "labels": [
+      10002
+     ],
+     "voxels": 270168,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rectus-abdominis.glb",
+   "bytes": 140704,
+   "sha256": "b373bb389cce01a3a23ec637981da97fa5ebbdc93cad553f9644b24ecce7e640"
+  },
+  {
+   "id": "sio-left-renal-vein",
+   "title": "Left renal vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4016",
+     "title": "left renal vein",
+     "triangles": 24900,
+     "labels": [
+      4016
+     ],
+     "voxels": 8089,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-renal-vein.glb",
+   "bytes": 19496,
+   "sha256": "fd8615d53b4ac9e3926f84965b3548bc875ae233ba6bbbef62d3457cd8a20a71"
+  },
+  {
+   "id": "sio-left-rib-1",
+   "title": "Left rib 1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6526",
+     "title": "left rib 1",
+     "triangles": 23528,
+     "labels": [
+      6526
+     ],
+     "voxels": 12185,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-1.glb",
+   "bytes": 22320,
+   "sha256": "c1717bb6397f20460fa2e491aa1645496871e878dc0b46eb224f816c9ca562d2"
+  },
+  {
+   "id": "sio-left-rib-10",
+   "title": "Left rib 10",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6544",
+     "title": "left rib 10",
+     "triangles": 39812,
+     "labels": [
+      6544
+     ],
+     "voxels": 22385,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-10.glb",
+   "bytes": 35860,
+   "sha256": "528f87c5bf614b1de107506703fa5c76adee64e05ad81ac628ae62c2edfe9d05"
+  },
+  {
+   "id": "sio-left-rib-11",
+   "title": "Left rib 11",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6551",
+     "title": "left rib 11",
+     "triangles": 22968,
+     "labels": [
+      6551
+     ],
+     "voxels": 13543,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-11.glb",
+   "bytes": 19608,
+   "sha256": "c43b94e47a1e00f0645c69d6805cbeaea2930f895fba51ef19719034528a50ed"
+  },
+  {
+   "id": "sio-left-rib-12",
+   "title": "Left rib 12",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6552",
+     "title": "left rib 12",
+     "triangles": 11174,
+     "labels": [
+      6552
+     ],
+     "voxels": 5418,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-12.glb",
+   "bytes": 12464,
+   "sha256": "e09dbb0308cf0faf3e4adf7b5574376ffa6396707ab6a23ca7356467dbfd8dcc"
+  },
+  {
+   "id": "sio-left-rib-2",
+   "title": "Left rib 2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6528",
+     "title": "left rib 2",
+     "triangles": 27782,
+     "labels": [
+      6528
+     ],
+     "voxels": 12810,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-2.glb",
+   "bytes": 26088,
+   "sha256": "27998c2739170d4934c7f01fa81f5fb071ee578d41ce0e968ecc52c695a9271d"
+  },
+  {
+   "id": "sio-left-rib-3",
+   "title": "Left rib 3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6530",
+     "title": "left rib 3",
+     "triangles": 39192,
+     "labels": [
+      6530
+     ],
+     "voxels": 17163,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-3.glb",
+   "bytes": 35696,
+   "sha256": "db6973e0e8bc8c8875d2aee6f2e15f87a17b1485ffbc815138ea4bd97aaac865"
+  },
+  {
+   "id": "sio-left-rib-4",
+   "title": "Left rib 4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6532",
+     "title": "left rib 4",
+     "triangles": 47752,
+     "labels": [
+      6532
+     ],
+     "voxels": 21503,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-4.glb",
+   "bytes": 42308,
+   "sha256": "15a50e881bba1b80e92fc36a24b547a4798d31f91de28db752efa047c2288e35"
+  },
+  {
+   "id": "sio-left-rib-5",
+   "title": "Left rib 5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6534",
+     "title": "left rib 5",
+     "triangles": 55950,
+     "labels": [
+      6534
+     ],
+     "voxels": 25802,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-5.glb",
+   "bytes": 48344,
+   "sha256": "f3280146f0d59c359f86e860602ece1eea7000a66a5d5c14a1f4d0fe410c67a7"
+  },
+  {
+   "id": "sio-left-rib-6",
+   "title": "Left rib 6",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6536",
+     "title": "left rib 6",
+     "triangles": 59290,
+     "labels": [
+      6536
+     ],
+     "voxels": 29412,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-6.glb",
+   "bytes": 48704,
+   "sha256": "e1b4683aeaa4a8b5c32785f5d9e3cb87b79485174567e032b8e2d23ac99993c0"
+  },
+  {
+   "id": "sio-left-rib-7",
+   "title": "Left rib 7",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6538",
+     "title": "left rib 7",
+     "triangles": 58158,
+     "labels": [
+      6538
+     ],
+     "voxels": 31593,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-7.glb",
+   "bytes": 50356,
+   "sha256": "00209d2b368a43570cc1d15b11fa387b2dc7ebaddd119b62b097a772179cb4cd"
+  },
+  {
+   "id": "sio-left-rib-8",
+   "title": "Left rib 8",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6540",
+     "title": "left rib 8",
+     "triangles": 50934,
+     "labels": [
+      6540
+     ],
+     "voxels": 28179,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-8.glb",
+   "bytes": 45268,
+   "sha256": "e4e94ecb9370efad1d00cf219f784b3a621f4b36c8a2a4dc518fee9e1ca59ecd"
+  },
+  {
+   "id": "sio-left-rib-9",
+   "title": "Left rib 9",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6542",
+     "title": "left rib 9",
+     "triangles": 56680,
+     "labels": [
+      6542
+     ],
+     "voxels": 27111,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-rib-9.glb",
+   "bytes": 49528,
+   "sha256": "94479d18110f8476b1863d944f40d23d364e57113145126d8280f18bef935e40"
+  },
+  {
+   "id": "sio-left-scapula",
+   "title": "Left scapula",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6548",
+     "title": "left scapula",
+     "triangles": 161498,
+     "labels": [
+      6548
+     ],
+     "voxels": 111722,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-scapula.glb",
+   "bytes": 127148,
+   "sha256": "83c1f53e52559c9c5b0235a946467ba3c9fd3181be2070819245db3e96ac3833"
+  },
+  {
+   "id": "sio-left-subclavian-vein",
+   "title": "Left subclavian vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-506",
+     "title": "left subclavian vein",
+     "triangles": 10732,
+     "labels": [
+      506
+     ],
+     "voxels": 8629,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-subclavian-vein.glb",
+   "bytes": 13192,
+   "sha256": "3eb93edce51a49ba05fd9659be5f8855de16a5836b2dc9c14ea786bf78207257"
+  },
+  {
+   "id": "sio-left-transversus-abdominis",
+   "title": "Left transversus abdominis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10510",
+     "title": "left transversus abdominis",
+     "triangles": 161866,
+     "labels": [
+      10510
+     ],
+     "voxels": 115588,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-transversus-abdominis.glb",
+   "bytes": 126080,
+   "sha256": "76862c1cfc429cc1a497f5fd130372bc70f0e9e904f1c53c10fc2e47f372bfdf"
+  },
+  {
+   "id": "sio-left-ulna",
+   "title": "Left ulna",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6569",
+     "title": "left ulna",
+     "triangles": 18942,
+     "labels": [
+      6569
+     ],
+     "voxels": 13836,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-left-ulna.glb",
+   "bytes": 18620,
+   "sha256": "a3f089f5d0722c8cfb32008f25b15688a27aba19f889946658c24d12b2aa05d3"
+  },
+  {
+   "id": "sio-liver",
+   "title": "Liver",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-3001",
+     "title": "liver",
+     "triangles": 451794,
+     "labels": [
+      3001,
+      3002,
+      3003,
+      3005,
+      3006,
+      3007,
+      3008,
+      3009,
+      3010,
+      3011,
+      3012,
+      3013
+     ],
+     "voxels": 1792152,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-liver.glb",
+   "bytes": 322940,
+   "sha256": "e7924733c4784c68cdc7b6d47ce850ae40b8ae49a7f50cee76393b725f529a84"
+  },
+  {
+   "id": "sio-lumbar-vertebra-l1",
+   "title": "Lumbar vertebra L1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6555",
+     "title": "lumbar vertebra L1",
+     "triangles": 90240,
+     "labels": [
+      6555
+     ],
+     "voxels": 63272,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-lumbar-vertebra-l1.glb",
+   "bytes": 79432,
+   "sha256": "cde0c409283b0dca279b63e2b24682bb457e52378f5347f2b87bdb579d779f42"
+  },
+  {
+   "id": "sio-lumbar-vertebra-l2",
+   "title": "Lumbar vertebra L2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6556",
+     "title": "lumbar vertebra L2",
+     "triangles": 92160,
+     "labels": [
+      6556
+     ],
+     "voxels": 67437,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-lumbar-vertebra-l2.glb",
+   "bytes": 79020,
+   "sha256": "9ecb856f768c297659445df4b657baca7c049c7d52e1f5662f678a19feb9aa37"
+  },
+  {
+   "id": "sio-lumbar-vertebra-l3",
+   "title": "Lumbar vertebra L3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6557",
+     "title": "lumbar vertebra L3",
+     "triangles": 90242,
+     "labels": [
+      6557
+     ],
+     "voxels": 74193,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-lumbar-vertebra-l3.glb",
+   "bytes": 76540,
+   "sha256": "410dd4999e4443016f3d1c4ca0bf8e2bc4ed77331c10ebaf61261093e56f5a08"
+  },
+  {
+   "id": "sio-lumbar-vertebra-l4",
+   "title": "Lumbar vertebra L4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6558",
+     "title": "lumbar vertebra L4",
+     "triangles": 88070,
+     "labels": [
+      6558
+     ],
+     "voxels": 74333,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-lumbar-vertebra-l4.glb",
+   "bytes": 75232,
+   "sha256": "c656c6288a4d5d9e873ebf3c99667bc82d2566339865bfc8e2da184b6e11add0"
+  },
+  {
+   "id": "sio-lumbar-vertebra-l5",
+   "title": "Lumbar vertebra L5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6559",
+     "title": "lumbar vertebra L5",
+     "triangles": 85558,
+     "labels": [
+      6559
+     ],
+     "voxels": 70940,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-lumbar-vertebra-l5.glb",
+   "bytes": 63648,
+   "sha256": "310e627725e663b7829cc699f242d5ec93937ff624d69eb300a220bc83029ade"
+  },
+  {
+   "id": "sio-muscles-of-the-left-arm",
+   "title": "Muscles of the left arm",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7007",
+     "title": "muscles of the left arm",
+     "triangles": 1215380,
+     "labels": [
+      7007
+     ],
+     "voxels": 2165539,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-muscles-of-the-left-arm.glb",
+   "bytes": 1013344,
+   "sha256": "94a3e1a79bef2ffc36c764cab8b12884f182759136c28e84e1331b2e90518871"
+  },
+  {
+   "id": "sio-muscles-of-the-right-arm",
+   "title": "Muscles of the right arm",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7010",
+     "title": "muscles of the right arm",
+     "triangles": 1103414,
+     "labels": [
+      7010
+     ],
+     "voxels": 2346005,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-muscles-of-the-right-arm.glb",
+   "bytes": 877308,
+   "sha256": "3bd1a8fef08cdcfe8bc5c7488b53fe0b95222c21f0a31c2c6272f67e0c8e52dd"
+  },
+  {
+   "id": "sio-pancreas",
+   "title": "Pancreas",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1003",
+     "title": "pancreas",
+     "triangles": 83894,
+     "labels": [
+      1003
+     ],
+     "voxels": 68745,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-pancreas.glb",
+   "bytes": 73880,
+   "sha256": "b6c38020b8b2ad8c2874e5a2cfb6845d1c2dcd5fefc38e6978586380858fb640"
+  },
+  {
+   "id": "sio-pelvic-diaphragm",
+   "title": "Pelvic diaphragm",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7510",
+     "title": "pelvic diaphragm",
+     "triangles": 142972,
+     "labels": [
+      7510
+     ],
+     "voxels": 88185,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-pelvic-diaphragm.glb",
+   "bytes": 123136,
+   "sha256": "66832d8685b5891066d39ed6742164735ba5a34a1f27401d8f4ca2878566808e"
+  },
+  {
+   "id": "sio-penis",
+   "title": "Penis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7505",
+     "title": "penis",
+     "triangles": 165348,
+     "labels": [
+      7505
+     ],
+     "voxels": 77276,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-penis.glb",
+   "bytes": 139740,
+   "sha256": "b8ddc696fe8b7b209cfa2d167baa791d137e6ecb078ec4e4b49eb8281978c635"
+  },
+  {
+   "id": "sio-portal-vein",
+   "title": "Portal vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4014",
+     "title": "portal vein",
+     "triangles": 56710,
+     "labels": [
+      4014,
+      4027
+     ],
+     "voxels": 21684,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-portal-vein.glb",
+   "bytes": 47736,
+   "sha256": "4138ce224a4192ffbbd94ce3306eb8b405cf24ab25b5779d715f64fe634a92bf"
+  },
+  {
+   "id": "sio-prostate",
+   "title": "Prostate",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7506",
+     "title": "prostate",
+     "triangles": 18706,
+     "labels": [
+      7506
+     ],
+     "voxels": 18058,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-prostate.glb",
+   "bytes": 18584,
+   "sha256": "dd9a277276bfccf24411ce6c39ae26bac08f778a41f56ee3872c046280b2611d"
+  },
+  {
+   "id": "sio-pulmonary-arteries",
+   "title": "Pulmonary arteries",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-2007",
+     "title": "pulmonary arteries",
+     "triangles": 155080,
+     "labels": [
+      2007,
+      2017,
+      2032
+     ],
+     "voxels": 60285,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-pulmonary-arteries.glb",
+   "bytes": 126160,
+   "sha256": "7e17e8cb265ed12d361423c4c8a8b9fc9ff686d37e63ba071f43f43c7f23356b"
+  },
+  {
+   "id": "sio-pulmonary-trunk",
+   "title": "Pulmonary trunk",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-11015",
+     "title": "pulmonary trunk",
+     "triangles": 21906,
+     "labels": [
+      11015
+     ],
+     "voxels": 19185,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-pulmonary-trunk.glb",
+   "bytes": 20656,
+   "sha256": "d87801d8b2c47de325fa4176b2c07f77b64146cd1eb43c16e7fce19682d769fe"
+  },
+  {
+   "id": "sio-pulmonary-veins",
+   "title": "Pulmonary veins",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-2021",
+     "title": "pulmonary veins",
+     "triangles": 178544,
+     "labels": [
+      2021,
+      2030
+     ],
+     "voxels": 67427,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-pulmonary-veins.glb",
+   "bytes": 146600,
+   "sha256": "d39a937dc42d4d97acbcb77faf77862d3219eaccdf2a60c52b539f2cd6270d4e"
+  },
+  {
+   "id": "sio-rectum",
+   "title": "Rectum",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1579",
+     "title": "rectum",
+     "triangles": 27050,
+     "labels": [
+      1579,
+      1582,
+      1585
+     ],
+     "voxels": 8465,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-rectum.glb",
+   "bytes": 24828,
+   "sha256": "3a73ed8c05a6ff31f1edd97dc525d411c3f6fa2922464aac6ec920e706bb986d"
+  },
+  {
+   "id": "sio-rectus-sheath",
+   "title": "Rectus sheath",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10003",
+     "title": "rectus sheath",
+     "triangles": 441972,
+     "labels": [
+      10003
+     ],
+     "voxels": 95313,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-rectus-sheath.glb",
+   "bytes": 395356,
+   "sha256": "87cfc01d7b9fb47213dacd260b228e20ac5f68504eda4f45bfeae8f7e6eeff0f"
+  },
+  {
+   "id": "sio-right-clavicle",
+   "title": "Right clavicle",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6503",
+     "title": "right clavicle",
+     "triangles": 39148,
+     "labels": [
+      6503
+     ],
+     "voxels": 32248,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-clavicle.glb",
+   "bytes": 32488,
+   "sha256": "30f14327bf75d90840e575d29d084fadbc635991cec0fcb785739ce30b9b9853"
+  },
+  {
+   "id": "sio-right-clavicular-cartilage",
+   "title": "Right clavicular cartilage",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7044",
+     "title": "right clavicular cartilage",
+     "triangles": 4082,
+     "labels": [
+      7044
+     ],
+     "voxels": 1167,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-clavicular-cartilage.glb",
+   "bytes": 8532,
+   "sha256": "c501b28bbd9f07479f38df775a4d8595648eeac2629b72dd765a107183db3d91"
+  },
+  {
+   "id": "sio-right-costal-cartilage-1",
+   "title": "Right costal cartilage 1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7045",
+     "title": "right costal cartilage 1",
+     "triangles": 9072,
+     "labels": [
+      7045
+     ],
+     "voxels": 5586,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-costal-cartilage-1.glb",
+   "bytes": 11296,
+   "sha256": "1ed9a4170c97daa0e3a4c97af211bf7e8f7756578e8d0440f3792bde14b9bb0a"
+  },
+  {
+   "id": "sio-right-costal-cartilage-2",
+   "title": "Right costal cartilage 2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7046",
+     "title": "right costal cartilage 2",
+     "triangles": 5820,
+     "labels": [
+      7046
+     ],
+     "voxels": 3879,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-costal-cartilage-2.glb",
+   "bytes": 9256,
+   "sha256": "15123c79883baf5e8fd5db79a29191814938e725bc6f76ff8c37b61a033b35da"
+  },
+  {
+   "id": "sio-right-costal-cartilage-3",
+   "title": "Right costal cartilage 3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7047",
+     "title": "right costal cartilage 3",
+     "triangles": 8878,
+     "labels": [
+      7047
+     ],
+     "voxels": 6724,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-costal-cartilage-3.glb",
+   "bytes": 11820,
+   "sha256": "373efb304d1f4f60d6ec4befe444be78dd02c28daf48dedbc76a1c371bb57b03"
+  },
+  {
+   "id": "sio-right-costal-cartilage-4",
+   "title": "Right costal cartilage 4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7048",
+     "title": "right costal cartilage 4",
+     "triangles": 11696,
+     "labels": [
+      7048
+     ],
+     "voxels": 7998,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-costal-cartilage-4.glb",
+   "bytes": 13700,
+   "sha256": "824e2ebccac0cf3bbb703c6d593e1db2d860e8e7bbdc73ea2e18fd02d583e76d"
+  },
+  {
+   "id": "sio-right-costal-cartilage-5",
+   "title": "Right costal cartilage 5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7049",
+     "title": "right costal cartilage 5",
+     "triangles": 11588,
+     "labels": [
+      7049
+     ],
+     "voxels": 7343,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-costal-cartilage-5.glb",
+   "bytes": 13676,
+   "sha256": "0322c02471e92251f8dd9bccba9787389a9c48b88797de3d50f33e27564c45dd"
+  },
+  {
+   "id": "sio-right-costal-cartilage-6-9",
+   "title": "Right costal cartilage 6-9",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7050",
+     "title": "right costal cartilage 6-9",
+     "triangles": 80318,
+     "labels": [
+      7050
+     ],
+     "voxels": 43879,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-costal-cartilage-6-9.glb",
+   "bytes": 64928,
+   "sha256": "04ffe1403913e8c1e6e3a45f49d3c6df558c48ace12befcf542a4473a5839a32"
+  },
+  {
+   "id": "sio-right-external-oblique",
+   "title": "Right external oblique",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10503",
+     "title": "right external oblique",
+     "triangles": 350728,
+     "labels": [
+      10503
+     ],
+     "voxels": 316528,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-external-oblique.glb",
+   "bytes": 297056,
+   "sha256": "fff69c01450bfebf4e2b7a91b2050705d0a8088a7156360e266d68ff039ad2e4"
+  },
+  {
+   "id": "sio-right-femur",
+   "title": "Right femur",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6564",
+     "title": "right femur",
+     "triangles": 177118,
+     "labels": [
+      6564
+     ],
+     "voxels": 197352,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-femur.glb",
+   "bytes": 148468,
+   "sha256": "2d16dfd7a1d80a5a981fb282700f88d07b369c4a2cb8d5dc1a3bf6267bab1b8c"
+  },
+  {
+   "id": "sio-right-hip-bone",
+   "title": "Right hip bone",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6562",
+     "title": "right hip bone",
+     "triangles": 383222,
+     "labels": [
+      6562
+     ],
+     "voxels": 339449,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-hip-bone.glb",
+   "bytes": 261864,
+   "sha256": "6aceb75fd7cc81d9bee977f234e8808ee73195198801df0e57c8d223cc2c6377"
+  },
+  {
+   "id": "sio-right-humerus",
+   "title": "Right humerus",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6546",
+     "title": "right humerus",
+     "triangles": 129918,
+     "labels": [
+      6546
+     ],
+     "voxels": 103245,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-humerus.glb",
+   "bytes": 110880,
+   "sha256": "f04348d01a4235d781ad6b0138d8821c5c88bd3f74f84af170b1dbba89f1219b"
+  },
+  {
+   "id": "sio-right-iliacus",
+   "title": "Right iliacus",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10519",
+     "title": "right iliacus",
+     "triangles": 158028,
+     "labels": [
+      10519
+     ],
+     "voxels": 293896,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-iliacus.glb",
+   "bytes": 119192,
+   "sha256": "611981c9ca8f1b60ddd95349ce7ad8a276683c82b9b895d2907acb9e77dfc102"
+  },
+  {
+   "id": "sio-right-internal-oblique",
+   "title": "Right internal oblique",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10504",
+     "title": "right internal oblique",
+     "triangles": 174832,
+     "labels": [
+      10504
+     ],
+     "voxels": 161019,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-internal-oblique.glb",
+   "bytes": 150980,
+   "sha256": "5a984d3a89d7c73f50ec4206ee09b27abe60afff589d30c6bb5fb9384ee0f181"
+  },
+  {
+   "id": "sio-right-jugular-vein",
+   "title": "Right jugular vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-505",
+     "title": "right jugular vein",
+     "triangles": 8100,
+     "labels": [
+      505
+     ],
+     "voxels": 6426,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-jugular-vein.glb",
+   "bytes": 10172,
+   "sha256": "0524661e32ff9b73474c551d1c9d73e13b1427ce986a109a8a983bf7aa272ce5"
+  },
+  {
+   "id": "sio-right-kidney",
+   "title": "Right kidney",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1534",
+     "title": "right kidney",
+     "triangles": 158392,
+     "labels": [
+      1534
+     ],
+     "voxels": 130680,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-1536",
+     "title": "right renal medulla",
+     "triangles": 41002,
+     "labels": [
+      1536
+     ],
+     "voxels": 10518,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-kidney.glb",
+   "bytes": 178952,
+   "sha256": "1611afea7d71ad4e80890281552d68813d00b5f8d1ae1063ef3ab4255fe08930"
+  },
+  {
+   "id": "sio-right-obturator-internus",
+   "title": "Right obturator internus",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7511",
+     "title": "right obturator internus",
+     "triangles": 51504,
+     "labels": [
+      7511
+     ],
+     "voxels": 82996,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-obturator-internus.glb",
+   "bytes": 45848,
+   "sha256": "cac1991eeb4c80652868b15aa479b14550d1206151d561139e8049dbde766136"
+  },
+  {
+   "id": "sio-right-psoas",
+   "title": "Right psoas",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10518",
+     "title": "right psoas",
+     "triangles": 282248,
+     "labels": [
+      10518
+     ],
+     "voxels": 515580,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-psoas.glb",
+   "bytes": 231668,
+   "sha256": "b7ab9b2ec4133e0df9fbbe8c616b3403a07aab0f59fc46d761d40b8e9b32910b"
+  },
+  {
+   "id": "sio-right-radius",
+   "title": "Right radius",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6566",
+     "title": "right radius",
+     "triangles": 55560,
+     "labels": [
+      6566
+     ],
+     "voxels": 39123,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-radius.glb",
+   "bytes": 45536,
+   "sha256": "a8c13d22b0d37bbe3c813cf38a58b2584b6e7e0fb3514874ed894ec592e35466"
+  },
+  {
+   "id": "sio-right-rectus-abdominis",
+   "title": "Right rectus abdominis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10001",
+     "title": "right rectus abdominis",
+     "triangles": 176000,
+     "labels": [
+      10001
+     ],
+     "voxels": 263992,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rectus-abdominis.glb",
+   "bytes": 121960,
+   "sha256": "b21f78281297ed6811fa1c72fefe39c74111d530caeea0f65ca42be36311f9c5"
+  },
+  {
+   "id": "sio-right-renal-vein",
+   "title": "Right renal vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4017",
+     "title": "right renal vein",
+     "triangles": 12912,
+     "labels": [
+      4017
+     ],
+     "voxels": 2938,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-renal-vein.glb",
+   "bytes": 13184,
+   "sha256": "bc288e3562545a913cea91d8b21bfe3b08f4e5f938cf7f9d7fe1cd6e600d6bfa"
+  },
+  {
+   "id": "sio-right-rib-1",
+   "title": "Right rib 1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6525",
+     "title": "right rib 1",
+     "triangles": 23690,
+     "labels": [
+      6525
+     ],
+     "voxels": 12811,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-1.glb",
+   "bytes": 18664,
+   "sha256": "8eac5f592d85f00751fa2721bd08c3a5f9c7613cbae17c216936359f71a6fb95"
+  },
+  {
+   "id": "sio-right-rib-10",
+   "title": "Right rib 10",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6543",
+     "title": "right rib 10",
+     "triangles": 39480,
+     "labels": [
+      6543
+     ],
+     "voxels": 22388,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-10.glb",
+   "bytes": 34456,
+   "sha256": "9752b1a468cdbaf70de067a5e8c358fdd545bc375c178942b7b1295fef0b264d"
+  },
+  {
+   "id": "sio-right-rib-11",
+   "title": "Right rib 11",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6550",
+     "title": "right rib 11",
+     "triangles": 25394,
+     "labels": [
+      6550
+     ],
+     "voxels": 14762,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-11.glb",
+   "bytes": 23584,
+   "sha256": "999b39251e297736f930f3ed884b5b115bc83a63cc254d856086b0e23e94546f"
+  },
+  {
+   "id": "sio-right-rib-12",
+   "title": "Right rib 12",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6553",
+     "title": "right rib 12",
+     "triangles": 14240,
+     "labels": [
+      6553
+     ],
+     "voxels": 7108,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-12.glb",
+   "bytes": 14592,
+   "sha256": "6475fae77a2d6fa6f709086186ff8fb136c72b141ce938ffc7d8b7858a944be0"
+  },
+  {
+   "id": "sio-right-rib-2",
+   "title": "Right rib 2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6527",
+     "title": "right rib 2",
+     "triangles": 30292,
+     "labels": [
+      6527
+     ],
+     "voxels": 13133,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-2.glb",
+   "bytes": 26972,
+   "sha256": "f5ccb4ca3f83a18e4e8d779d510e11730512953981dbe77bc76454deb2a96289"
+  },
+  {
+   "id": "sio-right-rib-3",
+   "title": "Right rib 3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6529",
+     "title": "right rib 3",
+     "triangles": 36614,
+     "labels": [
+      6529
+     ],
+     "voxels": 16712,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-3.glb",
+   "bytes": 33432,
+   "sha256": "22dd37ecc76e07d0533e819217d3d3d27cfd840f932957d2a3a1c4a4d72c69d5"
+  },
+  {
+   "id": "sio-right-rib-4",
+   "title": "Right rib 4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6531",
+     "title": "right rib 4",
+     "triangles": 45308,
+     "labels": [
+      6531
+     ],
+     "voxels": 22251,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-4.glb",
+   "bytes": 32328,
+   "sha256": "e22ff09ab379578c737bbfa173baa72b49b02be21cf6beb8e4f8a467e61f7f3e"
+  },
+  {
+   "id": "sio-right-rib-5",
+   "title": "Right rib 5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6533",
+     "title": "right rib 5",
+     "triangles": 54590,
+     "labels": [
+      6533
+     ],
+     "voxels": 25450,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-5.glb",
+   "bytes": 42952,
+   "sha256": "4cdb90cc4efd302f0970fa82a99c5780fa90f9b5b36fed33a34f6fc1e3002847"
+  },
+  {
+   "id": "sio-right-rib-6",
+   "title": "Right rib 6",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6535",
+     "title": "right rib 6",
+     "triangles": 57560,
+     "labels": [
+      6535
+     ],
+     "voxels": 31967,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-6.glb",
+   "bytes": 48504,
+   "sha256": "ff87a4ec3002112ae164ffe2c0df28ea52dbb03640906a22c5c8498a0c8080ff"
+  },
+  {
+   "id": "sio-right-rib-7",
+   "title": "Right rib 7",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6537",
+     "title": "right rib 7",
+     "triangles": 57352,
+     "labels": [
+      6537
+     ],
+     "voxels": 32897,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-7.glb",
+   "bytes": 48244,
+   "sha256": "78b3248dce74b01fbcf1c77ad968f3ee1f6ed450c11fa7405f6d6fa09e61fbe1"
+  },
+  {
+   "id": "sio-right-rib-8",
+   "title": "Right rib 8",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6539",
+     "title": "right rib 8",
+     "triangles": 50650,
+     "labels": [
+      6539
+     ],
+     "voxels": 30139,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-8.glb",
+   "bytes": 41252,
+   "sha256": "1f8540d28f8608314f4d47f2e944bf580929bf28421b98a98f8ce1c6acf7ead6"
+  },
+  {
+   "id": "sio-right-rib-9",
+   "title": "Right rib 9",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6541",
+     "title": "right rib 9",
+     "triangles": 51708,
+     "labels": [
+      6541
+     ],
+     "voxels": 25973,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-rib-9.glb",
+   "bytes": 40824,
+   "sha256": "9bf225bf2ee9e989292a0cb73f18c34546c8f2b6ef3d62c8fe34ba4ddd8868bb"
+  },
+  {
+   "id": "sio-right-scapula",
+   "title": "Right scapula",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6549",
+     "title": "right scapula",
+     "triangles": 160654,
+     "labels": [
+      6549
+     ],
+     "voxels": 117238,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-scapula.glb",
+   "bytes": 130016,
+   "sha256": "b7b5296abddadef6ef8f2c9b39e0b510944e1324b5f80ab7eef2ce13c23437b5"
+  },
+  {
+   "id": "sio-right-subclavian-vein",
+   "title": "Right subclavian vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-502",
+     "title": "right subclavian vein",
+     "triangles": 8492,
+     "labels": [
+      502
+     ],
+     "voxels": 6405,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-subclavian-vein.glb",
+   "bytes": 9208,
+   "sha256": "b16742ec4d6d78d36c70feb8f7580c019bd48311fa1f6a32ea502a5e0f61426b"
+  },
+  {
+   "id": "sio-right-transversus-abdominis",
+   "title": "Right transversus abdominis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-10505",
+     "title": "right transversus abdominis",
+     "triangles": 154326,
+     "labels": [
+      10505
+     ],
+     "voxels": 114167,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-transversus-abdominis.glb",
+   "bytes": 122876,
+   "sha256": "033b8ea1ea3a6ca124704329c07d3d223992f45af3234987582c05c13cb7e55a"
+  },
+  {
+   "id": "sio-right-ulna",
+   "title": "Right ulna",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6567",
+     "title": "right ulna",
+     "triangles": 33910,
+     "labels": [
+      6567
+     ],
+     "voxels": 24800,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-right-ulna.glb",
+   "bytes": 29832,
+   "sha256": "3b4854b5b2efed50195b302113e10255e21a3dc61b4779b9f53c89b0da25583b"
+  },
+  {
+   "id": "sio-sacrum",
+   "title": "Sacrum",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6560",
+     "title": "sacrum",
+     "triangles": 268934,
+     "labels": [
+      6560
+     ],
+     "voxels": 171643,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-sacrum.glb",
+   "bytes": 226644,
+   "sha256": "616a2ef9c4598741a0c04ba63eea16e34a641dccfcca0500069d0b8ab67f2746"
+  },
+  {
+   "id": "sio-scrotum",
+   "title": "Scrotum",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7509",
+     "title": "scrotum",
+     "triangles": 97144,
+     "labels": [
+      7509
+     ],
+     "voxels": 72127,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-scrotum.glb",
+   "bytes": 80672,
+   "sha256": "4665d814c9d3a0f0de984b1e1835c04198db75a055aeae3ce384c5d46fcf1f41"
+  },
+  {
+   "id": "sio-seminal-gland",
+   "title": "Seminal gland",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7507",
+     "title": "seminal gland",
+     "triangles": 51364,
+     "labels": [
+      7507
+     ],
+     "voxels": 15079,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-seminal-gland.glb",
+   "bytes": 50160,
+   "sha256": "fd299c160b3e65888c5be0081095e4cde692d8b26e21fab6bc2b7f4e3d266762"
+  },
+  {
+   "id": "sio-skin-of-the-left-arm",
+   "title": "Skin of the left arm",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7006",
+     "title": "skin of the left arm",
+     "triangles": 998724,
+     "labels": [
+      7006
+     ],
+     "voxels": 247997,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-skin-of-the-left-arm.glb",
+   "bytes": 575708,
+   "sha256": "6bffe1bdaf45cdf00338742d62475ce898270d393f9f13c4321e315ce2ffaec6"
+  },
+  {
+   "id": "sio-skin-of-the-right-arm",
+   "title": "Skin of the right arm",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7009",
+     "title": "skin of the right arm",
+     "triangles": 1143636,
+     "labels": [
+      7009
+     ],
+     "voxels": 283840,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-skin-of-the-right-arm.glb",
+   "bytes": 831796,
+   "sha256": "dcb255ae7184ca6bc89c39a0e1da0599890628fd8aabfd20fbee8e7130cd4815"
+  },
+  {
+   "id": "sio-small-intestine",
+   "title": "Small intestine",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-1513",
+     "title": "small intestine",
+     "triangles": 901814,
+     "labels": [
+      1513,
+      1515,
+      1516,
+      1520,
+      1524,
+      1533,
+      1553,
+      1561,
+      1564
+     ],
+     "voxels": 1036992,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-small-intestine.glb",
+   "bytes": 774924,
+   "sha256": "04b457a59c0492ad0d6cd8bfed7dba521cfdd384ddd9574cac4fda8a37c1c6bf"
+  },
+  {
+   "id": "sio-spleen",
+   "title": "Spleen",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-3501",
+     "title": "spleen",
+     "triangles": 86700,
+     "labels": [
+      3501
+     ],
+     "voxels": 235573,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-spleen.glb",
+   "bytes": 70256,
+   "sha256": "767329f0896d23370eac78e246910b7eb324044f197287224bcd59ae3020f20a"
+  },
+  {
+   "id": "sio-splenic-vein",
+   "title": "Splenic vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4015",
+     "title": "splenic vein",
+     "triangles": 25102,
+     "labels": [
+      4015,
+      4022,
+      4026
+     ],
+     "voxels": 8078,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-splenic-vein.glb",
+   "bytes": 22548,
+   "sha256": "2c2dd01d5d510cea34504a0524bd48980c11d1f6d91357b539bf42fd9ab1bf7e"
+  },
+  {
+   "id": "sio-sternum",
+   "title": "Sternum",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6504",
+     "title": "sternum",
+     "triangles": 119036,
+     "labels": [
+      6504
+     ],
+     "voxels": 62308,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-sternum.glb",
+   "bytes": 90732,
+   "sha256": "b9de989901392c90df251750f4bd64c027455253c456162c07d09286a711d94a"
+  },
+  {
+   "id": "sio-superior-mesenteric-vein",
+   "title": "Superior mesenteric vein",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4021",
+     "title": "superior mesenteric vein",
+     "triangles": 25908,
+     "labels": [
+      4021,
+      4023
+     ],
+     "voxels": 11903,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-superior-mesenteric-vein.glb",
+   "bytes": 23720,
+   "sha256": "123d6e029d0400190e333afd3717adb254d1255dfb3c426290d9e83825f53f7f"
+  },
+  {
+   "id": "sio-superior-vena-cava",
+   "title": "Superior vena cava",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-510",
+     "title": "superior vena cava",
+     "triangles": 27134,
+     "labels": [
+      510,
+      11011
+     ],
+     "voxels": 28655,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-superior-vena-cava.glb",
+   "bytes": 20920,
+   "sha256": "aebff87bc0522f3b2b572d181f141348b8b771febd719cfbfc3e72346b9c8219"
+  },
+  {
+   "id": "sio-testis",
+   "title": "Testis",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7502",
+     "title": "testis",
+     "triangles": 11104,
+     "labels": [
+      7502
+     ],
+     "voxels": 16865,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-testis.glb",
+   "bytes": 12348,
+   "sha256": "4b03d3634c37293bb0f51866b4ee484c6dbcd38822b85c31878661df5e642a2e"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t1",
+   "title": "Thoracic vertebra T1",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6514",
+     "title": "thoracic vertebra T1",
+     "triangles": 32952,
+     "labels": [
+      6514
+     ],
+     "voxels": 24660,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t1.glb",
+   "bytes": 30964,
+   "sha256": "3442e68f7bf1752d1db584c9617dbfe2dcda108eab5759be659913a2e5eb6d76"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t10",
+   "title": "Thoracic vertebra T10",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6523",
+     "title": "thoracic vertebra T10",
+     "triangles": 77004,
+     "labels": [
+      6523
+     ],
+     "voxels": 35315,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t10.glb",
+   "bytes": 67688,
+   "sha256": "44c84e8ca9c3a7550f8ee30eb2789787d5db0be676be4876276555d6bd643eb0"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t11",
+   "title": "Thoracic vertebra T11",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6524",
+     "title": "thoracic vertebra T11",
+     "triangles": 90884,
+     "labels": [
+      6524
+     ],
+     "voxels": 44202,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t11.glb",
+   "bytes": 78064,
+   "sha256": "8f20c67075b4c2e385b977261df96387aaca0e73b12ab42c976eb5e57455bf54"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t12",
+   "title": "Thoracic vertebra T12",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6554",
+     "title": "thoracic vertebra T12",
+     "triangles": 83354,
+     "labels": [
+      6554
+     ],
+     "voxels": 49730,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t12.glb",
+   "bytes": 73412,
+   "sha256": "11729a109011eeee3d82ea4733bf76e9fe846e246fda8375574af22deea696b7"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t2",
+   "title": "Thoracic vertebra T2",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6515",
+     "title": "thoracic vertebra T2",
+     "triangles": 40612,
+     "labels": [
+      6515
+     ],
+     "voxels": 23594,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t2.glb",
+   "bytes": 37828,
+   "sha256": "e6346b48984fa08192939ab0404c122eb6819ccb2c057206e5b0dc45949da1c3"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t3",
+   "title": "Thoracic vertebra T3",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6516",
+     "title": "thoracic vertebra T3",
+     "triangles": 43532,
+     "labels": [
+      6516
+     ],
+     "voxels": 24956,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t3.glb",
+   "bytes": 37316,
+   "sha256": "db45c2759f60f2a666d70fa2b5a97ca6e85655997b53a154db30077006c83816"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t4",
+   "title": "Thoracic vertebra T4",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6517",
+     "title": "thoracic vertebra T4",
+     "triangles": 47288,
+     "labels": [
+      6517
+     ],
+     "voxels": 26353,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t4.glb",
+   "bytes": 40476,
+   "sha256": "268fa9469da3b3e97b1eabd6c6dbcdb726daf7f30dba7eb77aeab6917fb726ca"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t5",
+   "title": "Thoracic vertebra T5",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6518",
+     "title": "thoracic vertebra T5",
+     "triangles": 48582,
+     "labels": [
+      6518
+     ],
+     "voxels": 27451,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t5.glb",
+   "bytes": 44248,
+   "sha256": "91a6a26aa7264a07d0d86922ef92dbf21fbe54392c36f8957ff6f0b72cbaab33"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t6",
+   "title": "Thoracic vertebra T6",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6519",
+     "title": "thoracic vertebra T6",
+     "triangles": 59824,
+     "labels": [
+      6519
+     ],
+     "voxels": 30493,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t6.glb",
+   "bytes": 54704,
+   "sha256": "07395b879efc3dc9ccb803ee78aadc61a4c8a89dba55b93c542747950b643847"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t7",
+   "title": "Thoracic vertebra T7",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6520",
+     "title": "thoracic vertebra T7",
+     "triangles": 64136,
+     "labels": [
+      6520
+     ],
+     "voxels": 33391,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t7.glb",
+   "bytes": 54532,
+   "sha256": "5df5e59a3de3629b0a554453156fbaad674a89bff87a82c3fc00c90674a5bcf9"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t8",
+   "title": "Thoracic vertebra T8",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6521",
+     "title": "thoracic vertebra T8",
+     "triangles": 69518,
+     "labels": [
+      6521
+     ],
+     "voxels": 35958,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t8.glb",
+   "bytes": 63000,
+   "sha256": "3b6628adba0deee5f1c3cc73860262ca9222bb5eb07c973559fa696434ead4ae"
+  },
+  {
+   "id": "sio-thoracic-vertebra-t9",
+   "title": "Thoracic vertebra T9",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-6522",
+     "title": "thoracic vertebra T9",
+     "triangles": 69558,
+     "labels": [
+      6522
+     ],
+     "voxels": 37443,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thoracic-vertebra-t9.glb",
+   "bytes": 62284,
+   "sha256": "fbe1655523d3b53b7cb8f620d180ca37f42066a3dd99c5e461dcd6619a8f571d"
+  },
+  {
+   "id": "sio-thyroid-gland",
+   "title": "Thyroid gland",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-4595",
+     "title": "thyroid gland",
+     "triangles": 29806,
+     "labels": [
+      4595
+     ],
+     "voxels": 26502,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-thyroid-gland.glb",
+   "bytes": 26548,
+   "sha256": "71b34ce8c43cf0cb1fbaefdd2dfefc7f8a9e76cf8f4ad9d001afc9828f0e9e4d"
+  },
+  {
+   "id": "sio-trachea",
+   "title": "Trachea",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-2003",
+     "title": "trachea lumen",
+     "triangles": 22658,
+     "labels": [
+      2003,
+      5699
+     ],
+     "voxels": 28703,
+     "touchesEdge": false
+    },
+    {
+     "key": "sio-5700",
+     "title": "trachea",
+     "triangles": 46358,
+     "labels": [
+      5700
+     ],
+     "voxels": 10047,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-trachea.glb",
+   "bytes": 59540,
+   "sha256": "5fbcda004cf91a02108281c8552de311a3a045dccea38ef58043f21110bf6bd2"
+  },
+  {
+   "id": "sio-urinary-bladder",
+   "title": "Urinary bladder",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7508",
+     "title": "urinary bladder",
+     "triangles": 53494,
+     "labels": [
+      7508
+     ],
+     "voxels": 84557,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-urinary-bladder.glb",
+   "bytes": 48420,
+   "sha256": "61d5cf0a974463356c3453695c13034741a88c99e4483b85b3d2398fd9ae5f45"
+  },
+  {
+   "id": "sio-visceral-fat",
+   "title": "Visceral fat",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-101",
+     "title": "visceral fat",
+     "triangles": 4416928,
+     "labels": [
+      101
+     ],
+     "voxels": 3672649,
+     "touchesEdge": false
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-visceral-fat.glb",
+   "bytes": 3617156,
+   "sha256": "4bed368a83623a427f72d1ac0e55b220a7d446a518a02748efe2c70552956964"
+  },
+  {
+   "id": "sio-white-matter",
+   "title": "White matter",
+   "source": "sio",
+   "subtitle": "Visible Human · 1 mm",
+   "parts": [
+    {
+     "key": "sio-7011",
+     "title": "white matter",
+     "triangles": 29124,
+     "labels": [
+      7011
+     ],
+     "voxels": 16464,
+     "touchesEdge": true
+    }
+   ],
+   "method": "VOXEL-MAN segmentation of the Visible Human Male. Surfaces trace the 1 mm label grid. Grouping is for browsing. Coverage is limited to labelled voxels within the scan.",
+   "asset": "specimens/sio-white-matter.glb",
+   "bytes": 23476,
+   "sha256": "d09c8e83d4f51dd6afc77b4b5ede53301601cdb4eaa89c1ecc404abb1cf3f3c0"
+  },
+  {
+   "id": "mitral-01-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 01 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-01-1",
+     "title": "Mitral valve",
+     "triangles": 6435,
+     "labels": [
+      "mitralvalve_case01_user1.stl"
+     ]
+    }
+   ],
+   "case": "01",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-01-1.glb",
+   "bytes": 17512,
+   "sha256": "c767b1ab71c2965b6e92d8249ccea98f3df1c19d43dc3cf6e003971871807ef4"
+  },
+  {
+   "id": "mitral-01-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 01 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-01-2",
+     "title": "Mitral valve",
+     "triangles": 4608,
+     "labels": [
+      "mitralvalve_case01_user2.stl"
+     ]
+    }
+   ],
+   "case": "01",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-01-2.glb",
+   "bytes": 13328,
+   "sha256": "bce4aa6940168db9d4ece8e27ab9e5de165d8d98f9eb740fea529775643ad6bc"
+  },
+  {
+   "id": "mitral-01-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 01 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-01-3",
+     "title": "Mitral valve",
+     "triangles": 4744,
+     "labels": [
+      "mitralvalve_case01_user3.stl"
+     ]
+    }
+   ],
+   "case": "01",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-01-3.glb",
+   "bytes": 13504,
+   "sha256": "1606b8cbd9e60f5c01dfa5fa59d80a0f2b631eb3eb0626e1660fa1ce1ebfc2b3"
+  },
+  {
+   "id": "mitral-02-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 02 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-02-1",
+     "title": "Mitral valve",
+     "triangles": 4338,
+     "labels": [
+      "mitralvalve_case02_user1.stl"
+     ]
+    }
+   ],
+   "case": "02",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-02-1.glb",
+   "bytes": 12520,
+   "sha256": "ecee2773972f816ed13e87286baa8f9b263ceec25c948fa2562628b2d4a2592c"
+  },
+  {
+   "id": "mitral-02-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 02 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-02-2",
+     "title": "Mitral valve",
+     "triangles": 3905,
+     "labels": [
+      "mitralvalve_case02_user2.stl"
+     ]
+    }
+   ],
+   "case": "02",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-02-2.glb",
+   "bytes": 11472,
+   "sha256": "ef814b788405a2e231beb773315d8174db0309012ccfab632c48d39a071b9d66"
+  },
+  {
+   "id": "mitral-02-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 02 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-02-3",
+     "title": "Mitral valve",
+     "triangles": 3756,
+     "labels": [
+      "mitralvalve_case02_user3.stl"
+     ]
+    }
+   ],
+   "case": "02",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-02-3.glb",
+   "bytes": 11160,
+   "sha256": "ff77afdaece53074b61f4cc005cdf87a3e97f96807a3576a29094ed16b1b5a8e"
+  },
+  {
+   "id": "mitral-03-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 03 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-03-1",
+     "title": "Mitral valve",
+     "triangles": 3907,
+     "labels": [
+      "mitralvalve_case03_user1.stl"
+     ]
+    }
+   ],
+   "case": "03",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-03-1.glb",
+   "bytes": 11604,
+   "sha256": "f1cff3d75073edf6b51d079a4909cba4cf25a480247b6a53e7e634e40010e8b5"
+  },
+  {
+   "id": "mitral-03-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 03 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-03-2",
+     "title": "Mitral valve",
+     "triangles": 2887,
+     "labels": [
+      "mitralvalve_case03_user2.stl"
+     ]
+    }
+   ],
+   "case": "03",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-03-2.glb",
+   "bytes": 9052,
+   "sha256": "ab5043405162808e5c9d55398870ce963ade041e1d5cd4bd8eb44a8b4d20b527"
+  },
+  {
+   "id": "mitral-03-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 03 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-03-3",
+     "title": "Mitral valve",
+     "triangles": 2900,
+     "labels": [
+      "mitralvalve_case03_user3.stl"
+     ]
+    }
+   ],
+   "case": "03",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-03-3.glb",
+   "bytes": 9100,
+   "sha256": "e0b00be20806e8fb0d89a36ee3eacc3a59cb9c1ff2cdeb56886b74668e6a4e3f"
+  },
+  {
+   "id": "mitral-04-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 04 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-04-1",
+     "title": "Mitral valve",
+     "triangles": 4158,
+     "labels": [
+      "mitralvalve_case04_user1.stl"
+     ]
+    }
+   ],
+   "case": "04",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-04-1.glb",
+   "bytes": 12208,
+   "sha256": "c1b82136822c9e49765ed0ba9a55351a2eaa806846153368fd23f3a80ff199cc"
+  },
+  {
+   "id": "mitral-04-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 04 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-04-2",
+     "title": "Mitral valve",
+     "triangles": 3687,
+     "labels": [
+      "mitralvalve_case04_user2.stl"
+     ]
+    }
+   ],
+   "case": "04",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-04-2.glb",
+   "bytes": 11296,
+   "sha256": "91797001661bfedc24ef6c54e591fc2f0a860acf6c7f33f667b0b5c64deb5a45"
+  },
+  {
+   "id": "mitral-04-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 04 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-04-3",
+     "title": "Mitral valve",
+     "triangles": 3546,
+     "labels": [
+      "mitralvalve_case04_user3.stl"
+     ]
+    }
+   ],
+   "case": "04",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-04-3.glb",
+   "bytes": 10744,
+   "sha256": "501e0a42e09162026c778dd07c9221a382dc70487229587473d6ce87e93d379f"
+  },
+  {
+   "id": "mitral-05-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 05 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-05-1",
+     "title": "Mitral valve",
+     "triangles": 2884,
+     "labels": [
+      "mitralvalve_case05_user1.stl"
+     ]
+    }
+   ],
+   "case": "05",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-05-1.glb",
+   "bytes": 8964,
+   "sha256": "ffe5ac78a9f61fab3464b50995fe1bcb0e85e30d4f4e1316e2e87f591ff89fda"
+  },
+  {
+   "id": "mitral-05-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 05 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-05-2",
+     "title": "Mitral valve",
+     "triangles": 2855,
+     "labels": [
+      "mitralvalve_case05_user2.stl"
+     ]
+    }
+   ],
+   "case": "05",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-05-2.glb",
+   "bytes": 8896,
+   "sha256": "28e4c05093e259ec74c9ea25b1356316033960c7e1ece59d32484aacdbbfb80f"
+  },
+  {
+   "id": "mitral-05-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 05 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-05-3",
+     "title": "Mitral valve",
+     "triangles": 2523,
+     "labels": [
+      "mitralvalve_case05_user3.stl"
+     ]
+    }
+   ],
+   "case": "05",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-05-3.glb",
+   "bytes": 8052,
+   "sha256": "4ff049770741cbaa6d648aac04a9c2776d8cb7db2ee36705e00c2ad54f9d2eb2"
+  },
+  {
+   "id": "mitral-06-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 06 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-06-1",
+     "title": "Mitral valve",
+     "triangles": 4323,
+     "labels": [
+      "mitralvalve_case06_user1.stl"
+     ]
+    }
+   ],
+   "case": "06",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-06-1.glb",
+   "bytes": 12524,
+   "sha256": "d310e155f29c40adb773a373aa36b48ef4968543beb1df053956e843e1f2254e"
+  },
+  {
+   "id": "mitral-06-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 06 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-06-2",
+     "title": "Mitral valve",
+     "triangles": 3482,
+     "labels": [
+      "mitralvalve_case06_user2.stl"
+     ]
+    }
+   ],
+   "case": "06",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-06-2.glb",
+   "bytes": 10560,
+   "sha256": "f169f1612301bcf3021219b98320603e5fe82e5fa0b1570911fae39f6e1719d7"
+  },
+  {
+   "id": "mitral-06-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 06 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-06-3",
+     "title": "Mitral valve",
+     "triangles": 3486,
+     "labels": [
+      "mitralvalve_case06_user3.stl"
+     ]
+    }
+   ],
+   "case": "06",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-06-3.glb",
+   "bytes": 10440,
+   "sha256": "025a171b298e69740773b0088e633d44e14ca2cdef707aebf0b04f97c56d1dcd"
+  },
+  {
+   "id": "mitral-07-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 07 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-07-1",
+     "title": "Mitral valve",
+     "triangles": 3014,
+     "labels": [
+      "mitralvalve_case07_user1.stl"
+     ]
+    }
+   ],
+   "case": "07",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-07-1.glb",
+   "bytes": 9304,
+   "sha256": "56467ad6d49f28a26fc4da4fbfe30a812cd299fa5904e577904f52ef2c2d3fea"
+  },
+  {
+   "id": "mitral-07-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 07 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-07-2",
+     "title": "Mitral valve",
+     "triangles": 2390,
+     "labels": [
+      "mitralvalve_case07_user2.stl"
+     ]
+    }
+   ],
+   "case": "07",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-07-2.glb",
+   "bytes": 7720,
+   "sha256": "405fe253e45e481e3f04b07fb3a1deeb34603e56976c9cd438426b1bbb2c511e"
+  },
+  {
+   "id": "mitral-07-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 07 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-07-3",
+     "title": "Mitral valve",
+     "triangles": 2968,
+     "labels": [
+      "mitralvalve_case07_user3.stl"
+     ]
+    }
+   ],
+   "case": "07",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-07-3.glb",
+   "bytes": 9084,
+   "sha256": "f0ffe4af1fa83049eccd0f45fc54865f5cd9f2957f4bd1e1cf3d56370ea15f45"
+  },
+  {
+   "id": "mitral-08-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 08 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-08-1",
+     "title": "Mitral valve",
+     "triangles": 2136,
+     "labels": [
+      "mitralvalve_case08_user1.stl"
+     ]
+    }
+   ],
+   "case": "08",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-08-1.glb",
+   "bytes": 7056,
+   "sha256": "2b7d338f61bbbea50941356d9079b36f56a47d52d317d8e868c8ff8e91ff8e89"
+  },
+  {
+   "id": "mitral-08-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 08 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-08-2",
+     "title": "Mitral valve",
+     "triangles": 2077,
+     "labels": [
+      "mitralvalve_case08_user2.stl"
+     ]
+    }
+   ],
+   "case": "08",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-08-2.glb",
+   "bytes": 6992,
+   "sha256": "76afd64842f7223bbf2e02be80f4b0309e3db287c629d5759750a1756d974079"
+  },
+  {
+   "id": "mitral-08-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 08 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-08-3",
+     "title": "Mitral valve",
+     "triangles": 2209,
+     "labels": [
+      "mitralvalve_case08_user3.stl"
+     ]
+    }
+   ],
+   "case": "08",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-08-3.glb",
+   "bytes": 7320,
+   "sha256": "d5a795d20ed56b9e94b64494b889e5c80be7d1623e8cd27a47a3ac09c8483196"
+  },
+  {
+   "id": "mitral-09-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 09 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-09-1",
+     "title": "Mitral valve",
+     "triangles": 3408,
+     "labels": [
+      "mitralvalve_case09_user1.stl"
+     ]
+    }
+   ],
+   "case": "09",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-09-1.glb",
+   "bytes": 10104,
+   "sha256": "719dc619da8bf8baf5bcc2a555905e0e14f5a1f4755a019e789642516b329822"
+  },
+  {
+   "id": "mitral-09-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 09 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-09-2",
+     "title": "Mitral valve",
+     "triangles": 3620,
+     "labels": [
+      "mitralvalve_case09_user2.stl"
+     ]
+    }
+   ],
+   "case": "09",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-09-2.glb",
+   "bytes": 10940,
+   "sha256": "5b06a5bc381e1008e03eaff404a153cff417a7b20e785dcccb553b45621cc257"
+  },
+  {
+   "id": "mitral-09-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 09 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-09-3",
+     "title": "Mitral valve",
+     "triangles": 2662,
+     "labels": [
+      "mitralvalve_case09_user3.stl"
+     ]
+    }
+   ],
+   "case": "09",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-09-3.glb",
+   "bytes": 8476,
+   "sha256": "066dcad9b551e47cce1f6f1dc4a376436c151729303ac9f1651c262734461be4"
+  },
+  {
+   "id": "mitral-10-1",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 10 · observer 1",
+   "parts": [
+    {
+     "key": "mitral-10-1",
+     "title": "Mitral valve",
+     "triangles": 3118,
+     "labels": [
+      "mitralvalve_case10_user1.stl"
+     ]
+    }
+   ],
+   "case": "10",
+   "observer": "1",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-10-1.glb",
+   "bytes": 9516,
+   "sha256": "06cd7a88873b68facf9cb739399ad45f14875274826d6700e9e67671d9a9faa4"
+  },
+  {
+   "id": "mitral-10-2",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 10 · observer 2",
+   "parts": [
+    {
+     "key": "mitral-10-2",
+     "title": "Mitral valve",
+     "triangles": 3145,
+     "labels": [
+      "mitralvalve_case10_user2.stl"
+     ]
+    }
+   ],
+   "case": "10",
+   "observer": "2",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-10-2.glb",
+   "bytes": 9740,
+   "sha256": "15d637121ac3a3577e8bf7583502fc238dddeecc829d1ca4ba35a97fc6adf0a1"
+  },
+  {
+   "id": "mitral-10-3",
+   "title": "Mitral valve",
+   "source": "mitral",
+   "subtitle": "Open valve · CT 10 · observer 3",
+   "parts": [
+    {
+     "key": "mitral-10-3",
+     "title": "Mitral valve",
+     "triangles": 2492,
+     "labels": [
+      "mitralvalve_case10_user3.stl"
+     ]
+    }
+   ],
+   "case": "10",
+   "observer": "3",
+   "method": "One CT segmentation of an open mitral valve. Compare observer reconstructions of the same case. STL units are unspecified. Geometry is independent of the other cardiac datasets.",
+   "asset": "specimens/mitral-10-3.glb",
+   "bytes": 8052,
+   "sha256": "6ab7cfca0a3b5c30f5017ce28407e33981739dd1ed503323ee0c88ff67020d5c"
+  }
+ ],
+ "flow": {
+  "source": "hcm-flow",
+  "file": "specimens/flow.json",
+  "sha256": "89a560f3a9f696290f75b2dccf7a17c8cfa240abb45fbdc815c041515c7cb83e",
+  "samples": 984,
+  "stepMs": 1,
+  "inputSha256": {
+   "HCM2_cycle/cycle_843/cav.LV.csv": "6c0e0cafe4bd9b10a2bc636d196409ffb06a7e9870aeba5d0128393e016ed3f9",
+   "HCM2_cycle/cycle_843/valve.TV.csv": "7991d5a0aaf3ca489e425d620d1d7c8ca415e1a1f667f73b63203bd2093b4003",
+   "HCM2_cycle/cycle_843/valve.MV.csv": "d0824dac79d97af33770059a8a35287ea1ef367da8763e1339283711e4076d2e",
+   "HCM2_cycle/cycle_843/cav.RA.csv": "aa35198cac64bd376da3f3e2bf00ca2833a8bbc1905162ca110efe3b38729995",
+   "HCM2_cycle/cycle_843/cav.RV.csv": "945d51de1c196493d56bd6e12d4891f52b4b7988f5618ec7824ac81c15052542",
+   "HCM2_cycle/cycle_843/cav.LA.csv": "683f4cb1e11ba5fdea190fe313d1efb7cd1b336f3cb619bb8e446e4a7ededd02",
+   "HCM2_cycle/cycle_843/valve.AV.csv": "18b731b00892f560bb070de81410ad1b9dcae757a680591603869ac668cd11ce",
+   "HCM2_cycle/cycle_843/valve.PV.csv": "413a16de5c482d5d82d59c14639fd3af859be047d5e6d64ab673e83a5f6554b9"
+  },
+  "startMs": 3936,
+  "bytes": 129698
+ },
+ "compression": "Indexed boundary triangles, Draco 18-bit positions per mesh. Positions divided by 1000 (metres for calibrated inputs, display units for STL). Normals derived on display."
+}

@@ -1,0 +1,328 @@
+/* Modified for Human Atlas on 2026-12-19 and 2026-12-22. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The three Human Atlas themes, copied from app/css/tokens.css. */
+:root {
+  color-scheme: light;
+  --bg: 255 255 255;
+  --panel: 255 255 255;
+  --tool: 244 246 249;
+  --hover: 238 243 250;
+  --active: 230 239 254;
+  --line: 220 226 233;
+  --line-strong: 183 194 208;
+  --text: 22 37 58;
+  --muted: 83 99 121;
+  --accent: 21 95 200;
+  --accent-strong: 14 78 169;
+  --on-accent: 255 255 255;
+  --warn: 125 79 6;
+  --warn-bg: 253 245 228;
+  --bad: 168 47 38;
+  --bad-bg: 252 237 235;
+  --good: 23 107 75;
+  --good-bg: 232 245 239;
+  --canvas: radial-gradient(ellipse at 56% 46%, #fdfefe 0%, #eef2f6 58%, #e8edf3 92%);
+}
+:root[data-theme='deep'] {
+  color-scheme: dark;
+  --bg: 15 26 40;
+  --panel: 20 33 52;
+  --tool: 27 43 66;
+  --hover: 32 51 80;
+  --active: 33 64 106;
+  --line: 44 62 88;
+  --line-strong: 74 96 128;
+  --text: 237 243 253;
+  --muted: 175 190 211;
+  --accent: 139 184 255;
+  --accent-strong: 169 202 255;
+  --on-accent: 12 26 46;
+  --warn: 245 205 141;
+  --warn-bg: 51 40 15;
+  --bad: 255 179 170;
+  --bad-bg: 58 30 31;
+  --good: 143 220 184;
+  --good-bg: 18 50 42;
+  --canvas: radial-gradient(ellipse at 56% 46%, #263a54 0%, #18273b 48%, #101b2a 92%);
+}
+:root[data-theme='ink'] {
+  color-scheme: dark;
+  --bg: 23 25 29;
+  --panel: 30 33 38;
+  --tool: 40 44 51;
+  --hover: 48 53 62;
+  --active: 47 63 88;
+  --line: 54 59 68;
+  --line-strong: 86 93 105;
+  --text: 240 242 245;
+  --muted: 179 186 197;
+  --accent: 148 188 248;
+  --accent-strong: 178 207 251;
+  --on-accent: 19 26 36;
+  --warn: 241 203 144;
+  --warn-bg: 50 41 18;
+  --bad: 255 179 170;
+  --bad-bg: 58 32 33;
+  --good: 148 216 184;
+  --good-bg: 23 50 42;
+  --canvas: radial-gradient(ellipse at 56% 46%, #383c44 0%, #24272d 52%, #17191d 92%);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+}
+:root {
+  scrollbar-color: rgb(var(--line-strong)) transparent;
+  scrollbar-width: thin;
+}
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+.atlas-canvas-bg {
+  background: var(--canvas);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.draft,
+.model-credit,
+.pick-mode,
+.copy-row,
+.pair-source,
+.profile-link,
+.atlas-links,
+.parts,
+.subtabs,
+.solo {
+  font-size: 12px;
+  line-height: 1.42;
+  font-variant-numeric: tabular-nums;
+}
+#root header button {
+  min-height: 32px;
+  padding-inline: 10px;
+  font-weight: 550;
+  border-radius: 8px;
+}
+#root header button:hover {
+  color: rgb(var(--accent));
+  background: rgb(var(--hover));
+}
+#root header button.draft {
+  padding: 4px 10px;
+  white-space: nowrap;
+  color: rgb(var(--warn));
+  background: rgb(var(--warn-bg));
+}
+.model-credit {
+  margin-left: 8px;
+  padding: 4px 0 4px 12px;
+  color: rgb(var(--muted));
+  border-left: 1px solid rgb(var(--line));
+}
+.pick-mode {
+  white-space: nowrap;
+  color: rgb(var(--text));
+  border: 1px solid rgb(var(--line));
+}
+.pick-mode[aria-pressed='true'] {
+  color: rgb(var(--accent));
+  background: rgb(var(--active));
+}
+.copy-row,
+.subtabs,
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-row {
+  padding: 8px 12px;
+  background: rgb(var(--panel));
+}
+.copy-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  background: rgb(var(--panel));
+  border: 1px solid rgb(var(--line));
+  border-radius: 8px;
+}
+.subtabs {
+  gap: 2px;
+  padding: 3px;
+  background: rgb(var(--tool));
+  border: 1px solid rgb(var(--line));
+  border-radius: 10px;
+}
+.subtabs button {
+  flex: auto;
+  min-height: 30px;
+  padding: 4px;
+  font-weight: 550;
+  color: rgb(var(--muted));
+  border-radius: 7px;
+}
+.subtabs button[aria-pressed='true'] {
+  color: rgb(var(--accent));
+  background: rgb(var(--panel));
+  box-shadow: 0 1px 3px #0615281f;
+}
+.filters select {
+  max-width: 60%;
+  min-height: 36px;
+  padding: 6px 8px;
+  appearance: auto;
+  background: rgb(var(--panel));
+  border: 1px solid rgb(var(--line));
+  border-radius: 8px;
+}
+.parts button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  text-align: left;
+  border-radius: 8px;
+}
+.parts button:hover,
+.solo:hover {
+  color: rgb(var(--accent));
+  background: rgb(var(--hover));
+}
+.parts small,
+.match-count {
+  font-size: 12px;
+  color: rgb(var(--muted));
+}
+.match-count {
+  padding: 10px 8px 6px;
+}
+.solo {
+  min-height: 24px;
+  margin-left: auto;
+  padding: 2px 8px;
+  font-weight: 550;
+  color: rgb(var(--accent));
+  border-radius: 6px;
+}
+.pair-source {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0;
+  padding: 4px 12px;
+  color: rgb(var(--muted));
+  border-left: 2px solid rgb(var(--line-strong));
+}
+.atlas-links p {
+  margin-bottom: 4px;
+  font-weight: 550;
+  color: rgb(var(--muted));
+}
+.atlas-links div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.atlas-links a,
+.pair-source a,
+.profile-link,
+[role='dialog'] a {
+  color: rgb(var(--accent));
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.atlas-links a:hover,
+.pair-source a:hover,
+.profile-link:hover,
+[role='dialog'] a:hover {
+  color: rgb(var(--accent-strong));
+}
+.profile-link {
+  display: block;
+  padding: 6px 0;
+}
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: rgb(var(--accent));
+}
+aside[aria-label] .text-xs {
+  font-size: 13px;
+}
+aside:first-child .text-xs {
+  font-size: 12px;
+}
+aside:first-child .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 4px;
+}
+@media (max-width: 1190px) {
+  .model-credit {
+    display: none;
+  }
+  aside[aria-label='Facts, Nerve map, and Quiz sidebar'] {
+    max-width: 38vw;
+  }
+}
+@media (max-width: 999px) {
+  .mobile-shelf {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .model-credit {
+    display: none;
+  }
+  #root header {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  #root header button {
+    padding-inline: 8px;
+  }
+  .atlas-scroll [role='tab'],
+  section [role='tab'] {
+    min-height: 32px;
+  }
+}
+@media (max-width: 420px) {
+  /* The page bar above already names this viewer's credits. */
+  #root header button.draft {
+    display: none;
+  }
+}

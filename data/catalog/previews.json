@@ -1,0 +1,514 @@
+{
+  "slide-kidney": {
+    "file": "previews/slide-kidney.webp",
+    "bytes": 6520,
+    "sha256": "607da715e5145c68838750520640d9d71ae2ae2a980011b1a6774c180683c4a0",
+    "operation": "HPA image, scaled to 192 px wide with aspect ratio preserved. Decorative navigation only.",
+    "inputs": [
+      {
+        "file": "field/kidney.jpg",
+        "sha256": "cb13a51cf1f47f69fc0bc5460d67e04a64427a14daedcac7949b4419481275e2"
+      }
+    ]
+  },
+  "slide-pancreas": {
+    "file": "previews/slide-pancreas.webp",
+    "bytes": 6448,
+    "sha256": "89e562ab876ddcf35c3d66aa8d3a418a79f03473818f57bf9b5ee68b48edac14",
+    "operation": "HPA image, scaled to 192 px wide with aspect ratio preserved. Decorative navigation only.",
+    "inputs": [
+      {
+        "file": "field/pancreas.jpg",
+        "sha256": "852699580e270ea506285ac708c820eabdb7022164dd4257b455cc07edd26691"
+      }
+    ]
+  },
+  "slide-hbb": {
+    "file": "previews/slide-hbb.webp",
+    "bytes": 5354,
+    "sha256": "47340338ae860374476a4ae198dd3f4cb55c8359ea670d3a8d2d43d27ecfbcef",
+    "operation": "HPA image, scaled to 192 px wide with aspect ratio preserved. Decorative navigation only.",
+    "inputs": [
+      {
+        "file": "field/hbb.jpg",
+        "sha256": "00256046641ba8819163aa310a6a9c081f3ca2299b66aa296e4cb418803b71e4"
+      }
+    ]
+  },
+  "2d-ftu-kidney-ascending-thin-loop-of-henle": {
+    "file": "previews/2d-ftu-kidney-ascending-thin-loop-of-henle.webp",
+    "bytes": 10724,
+    "sha256": "d19c1739fe68a961b29194a208cac838a6205e36b1484181a1a5299e112031a1",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-ascending-thin-loop-of-henle.svg",
+        "sha256": "eadc5f27a056984bcf9649bdea94a498d1a9a68b452c9cd9d46a61e4ffcf841f"
+      }
+    ]
+  },
+  "2d-ftu-kidney-cortical-collecting-duct": {
+    "file": "previews/2d-ftu-kidney-cortical-collecting-duct.webp",
+    "bytes": 11750,
+    "sha256": "ceba7a4f1ccec2393b45c45dafab9abf02d811b0ca4b747dc8a48579c4cbc69a",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-cortical-collecting-duct.svg",
+        "sha256": "111f95d70678ad28a1914073975f0580e722408772279db70cbafb9c4fc45cea"
+      }
+    ]
+  },
+  "2d-ftu-kidney-descending-thin-loop-of-henle": {
+    "file": "previews/2d-ftu-kidney-descending-thin-loop-of-henle.webp",
+    "bytes": 8770,
+    "sha256": "87c62b469f1e4f9b66f53dd384841e9f29e4cbf6983666b2376f1289ed996556",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-descending-thin-loop-of-henle.svg",
+        "sha256": "e586155f052dac744fb8044ccadb120f1f0fbad582bf2a655904d21971853a54"
+      }
+    ]
+  },
+  "2d-ftu-kidney-inner-medullary-collecting-duct": {
+    "file": "previews/2d-ftu-kidney-inner-medullary-collecting-duct.webp",
+    "bytes": 10672,
+    "sha256": "a1510d55dc416e4f4e8489a0ac1b4995cc07e0bbe0f47e6748e6b89a9c7b3172",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-inner-medullary-collecting-duct.svg",
+        "sha256": "f5b6fd34dc79b266882e3e48fc5477c33695d657040714ad13fbf3f3dfb505a0"
+      }
+    ]
+  },
+  "2d-ftu-kidney-nephron": {
+    "file": "previews/2d-ftu-kidney-nephron.webp",
+    "bytes": 12754,
+    "sha256": "2a6fd929c70f04403961f9d5267e2a7496ae5ff616c02470d4a8b64b2cecf919",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-nephron.svg",
+        "sha256": "15ab50baba234c836c98992cd536b107b115a79d128c8034c826d17f906647b9"
+      }
+    ]
+  },
+  "2d-ftu-kidney-outer-medullary-collecting-duct": {
+    "file": "previews/2d-ftu-kidney-outer-medullary-collecting-duct.webp",
+    "bytes": 10580,
+    "sha256": "af74532782d8df3dee989d7eceaf9f507d4a2b0f20d0a5f3c65c84c9471b9f92",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-outer-medullary-collecting-duct.svg",
+        "sha256": "bed8c7141dfeaef56c530768eab521f199e1f735f3334a1eb22492ac9225f053"
+      }
+    ]
+  },
+  "2d-ftu-kidney-renal-corpuscle": {
+    "file": "previews/2d-ftu-kidney-renal-corpuscle.webp",
+    "bytes": 19562,
+    "sha256": "c224212574e215719561bd2a609a5ac8cd9d9130cc541a18811884ceb0d2f208",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-renal-corpuscle.svg",
+        "sha256": "2c519055d48170541d839aaaa9fb3d3d5c0c1bf7c00fffa7365f7bb9d9ee476e"
+      }
+    ]
+  },
+  "2d-ftu-kidney-thick-ascending-loop-of-henle": {
+    "file": "previews/2d-ftu-kidney-thick-ascending-loop-of-henle.webp",
+    "bytes": 9388,
+    "sha256": "3c032b1ede47137af932c97ebfa4b150d7ec36b1b493e390cddbd570d1de6401",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-kidney-thick-ascending-loop-of-henle.svg",
+        "sha256": "20a53adc2b8503e156d820e2c61d862d73d7f89a64be26eb7cbb7c4f3346b6d6"
+      }
+    ]
+  },
+  "2d-ftu-large-intestine-crypt-lieberkuhn": {
+    "file": "previews/2d-ftu-large-intestine-crypt-lieberkuhn.webp",
+    "bytes": 4334,
+    "sha256": "ef352ba3d217de5d02de826561e5694e52453ceedaece6bc1edded14676e11db",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-large-intestine-crypt-lieberkuhn.svg",
+        "sha256": "f3a12fbae8c17360f6d0c93dcf74cdf1c004639a3d6e9811f2d240bd6987cc09"
+      }
+    ]
+  },
+  "2d-ftu-liver-liver-lobule": {
+    "file": "previews/2d-ftu-liver-liver-lobule.webp",
+    "bytes": 25158,
+    "sha256": "b9fa8096f6f4a1c546c3b6b39b10f2ad617d9660ac9f50385f7b7b5ead77d1b8",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-liver-liver-lobule.svg",
+        "sha256": "32fbad12ea77d476e78aad764f7a5228bebcef8fabf018e3553e57fc0ee275a9"
+      }
+    ]
+  },
+  "2d-ftu-lung-bronchial-submucosal-gland": {
+    "file": "previews/2d-ftu-lung-bronchial-submucosal-gland.webp",
+    "bytes": 10502,
+    "sha256": "19fae1db0820292d6413d65fc25a0464a0755942b23403e32bb0f9c882322cff",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-lung-bronchial-submucosal-gland.svg",
+        "sha256": "1a78674df1d003fa5500048325e68dd1bf9af186caef336cb2c05134db44a734"
+      }
+    ]
+  },
+  "2d-ftu-lung-pulmonary-alveolus": {
+    "file": "previews/2d-ftu-lung-pulmonary-alveolus.webp",
+    "bytes": 16628,
+    "sha256": "b1665a1e7e23dd2a5cb632c3a4deb923baf5222c31204a3aed5d450fe383f7af",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-lung-pulmonary-alveolus.svg",
+        "sha256": "048011ebb88d519407fcd89ba08898a3ef7d5818024edbf24cb4b9f3a0879d8c"
+      }
+    ]
+  },
+  "2d-ftu-mouth-gingival-attachment": {
+    "file": "previews/2d-ftu-mouth-gingival-attachment.webp",
+    "bytes": 20622,
+    "sha256": "219131277b9f8ea202e62414ed475583d67426e18b17af370b894f61c434c557",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-mouth-gingival-attachment.svg",
+        "sha256": "8e3726eac27e2d09b12f86d4a5f7a659127153d6fbe9b8557252db6b3e376691"
+      }
+    ]
+  },
+  "2d-ftu-mouth-parotid-gland": {
+    "file": "previews/2d-ftu-mouth-parotid-gland.webp",
+    "bytes": 19402,
+    "sha256": "a64546a9b435c8554a53adca14e770e0b47607d95c27d7c1cd59bfeaa3a3bf33",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-mouth-parotid-gland.svg",
+        "sha256": "12cf2f5de97cddb43aaf4c602bff663288d29ba4fce5ead17bc1f1fa7521ab15"
+      }
+    ]
+  },
+  "2d-ftu-mouth-sublingual-gland": {
+    "file": "previews/2d-ftu-mouth-sublingual-gland.webp",
+    "bytes": 24108,
+    "sha256": "bf11c32941f9087a286a70b1404718aa4c55b0c28e8a4312819860dda9af66a7",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-mouth-sublingual-gland.svg",
+        "sha256": "67c1882b77e946bee103cdf4eb258abd84a78d1523e859ab4cc6e7acaac4f4c1"
+      }
+    ]
+  },
+  "2d-ftu-mouth-submandibular-gland": {
+    "file": "previews/2d-ftu-mouth-submandibular-gland.webp",
+    "bytes": 20312,
+    "sha256": "3763411b4d8a8499d3ad0a93c9f4467b1a7c17243a74ebf7c7171a854d15f3b4",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-mouth-submandibular-gland.svg",
+        "sha256": "df15d05b48325a6f7214d83df4d5dd7da11849447e506150f447caa74f050814"
+      }
+    ]
+  },
+  "2d-ftu-pancreas-endocrine-pancreas": {
+    "file": "previews/2d-ftu-pancreas-endocrine-pancreas.webp",
+    "bytes": 19224,
+    "sha256": "b394b310e0d50e85f0f782fc603118cb347eff90493079538f116b881ebfbdb5",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-pancreas-endocrine-pancreas.svg",
+        "sha256": "6cc3238cc00c5f773dee981eeee14d238856a24725ecd7c784cab00e06600692"
+      }
+    ]
+  },
+  "2d-ftu-pancreas-exocrine-pancreas": {
+    "file": "previews/2d-ftu-pancreas-exocrine-pancreas.webp",
+    "bytes": 7414,
+    "sha256": "0b95da82f927d1641c16b0159c0d25bfd6ae0b9384e9a6592434ea310a6486e9",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-pancreas-exocrine-pancreas.svg",
+        "sha256": "78e8f2163f09b14cb93343e91229ae35809a2b515aff9159561f56dcca04ed7b"
+      }
+    ]
+  },
+  "2d-ftu-placenta-chorionic-terminal-villus": {
+    "file": "previews/2d-ftu-placenta-chorionic-terminal-villus.webp",
+    "bytes": 12080,
+    "sha256": "08a1deef92603f71ad02e1170dd0c67266830ca68b8e42c8bc5de15433a4f8cb",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-placenta-chorionic-terminal-villus.svg",
+        "sha256": "651abfede7d2709716eb98b75d55c3239bafcc1fd06c55c4aa248a32a02c13f2"
+      }
+    ]
+  },
+  "2d-ftu-prostate-prostate-glandular-acinus": {
+    "file": "previews/2d-ftu-prostate-prostate-glandular-acinus.webp",
+    "bytes": 15156,
+    "sha256": "6022d351e75f14e9e4948caa0865fcb06aecb1f32c53b54419ed696ac468636c",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-prostate-prostate-glandular-acinus.svg",
+        "sha256": "426640309fdf8e092d0afd61ae8c2314d778c1385f8905d1cc0f5c3a9fa8e031"
+      }
+    ]
+  },
+  "2d-ftu-skin-dermal-papilla": {
+    "file": "previews/2d-ftu-skin-dermal-papilla.webp",
+    "bytes": 6676,
+    "sha256": "51d5036c27e5ff020004e65f32ce97be87204b5e90b4494e4ab5b3bd47c20484",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-skin-dermal-papilla.svg",
+        "sha256": "53fd19dd6809d782c190e2349f7d094d13ca5f107c35f40ac35cad0efc632c6f"
+      }
+    ]
+  },
+  "2d-ftu-skin-epidermal-ridge": {
+    "file": "previews/2d-ftu-skin-epidermal-ridge.webp",
+    "bytes": 14410,
+    "sha256": "d6b2bb515b843b58b57ad485f1e571f5240affc6e3e0c1822b1d5f3b8c24e7e5",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-skin-epidermal-ridge.svg",
+        "sha256": "e7aaa538d62f79d218f4dc9ec185328c20446ab61b3782b98d9b840646a402a6"
+      }
+    ]
+  },
+  "2d-ftu-skin-hair-follicle": {
+    "file": "previews/2d-ftu-skin-hair-follicle.webp",
+    "bytes": 6278,
+    "sha256": "49c28f88393c198af282c248e206cff083562066491591d0bcd90ede480b5046",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-skin-hair-follicle.svg",
+        "sha256": "d13a1a4d9454353a5a1dc3d5b4c46f86b8fa8f603bee7a7e76ffbd5de30bc483"
+      }
+    ]
+  },
+  "2d-ftu-small-intestine-villus": {
+    "file": "previews/2d-ftu-small-intestine-villus.webp",
+    "bytes": 6864,
+    "sha256": "4331376b5037f71ab67769622b114f8d3e0c9238356985a7d8abf999a4c2f418",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-small-intestine-villus.svg",
+        "sha256": "cd213725cc01577ff41faf0c71408d70fcb3d00327da4ee9f037bedc3e11ec81"
+      }
+    ]
+  },
+  "2d-ftu-spleen-red-pulp": {
+    "file": "previews/2d-ftu-spleen-red-pulp.webp",
+    "bytes": 29726,
+    "sha256": "47df772b9f14174e1825a88d4c470eaedb38b5166176e7cdbb33b588685a915f",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-spleen-red-pulp.svg",
+        "sha256": "b05b1e8ef29415ae5ccec40e55446786f5c8c717e9a9922a35d40d773f8e1543"
+      }
+    ]
+  },
+  "2d-ftu-spleen-white-pulp": {
+    "file": "previews/2d-ftu-spleen-white-pulp.webp",
+    "bytes": 31790,
+    "sha256": "8e141bb165820448da2b1058c1e7ce103cad1c31b74961be6684ad4f25a3efb3",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-spleen-white-pulp.svg",
+        "sha256": "965c98a23b685041b810a104bfade710c7e4bbf68c320c3835a0a386dcd11986"
+      }
+    ]
+  },
+  "2d-ftu-thymus-thymus-lobule": {
+    "file": "previews/2d-ftu-thymus-thymus-lobule.webp",
+    "bytes": 26718,
+    "sha256": "6db7c1876a1ed19e381392932d07f40e1cdb4eb56ef89212c488aea29dad0763",
+    "operation": "HRA SVG fit without cropping, 480×280 WebP",
+    "inputs": [
+      {
+        "file": "tissue/2d-ftu-thymus-thymus-lobule.svg",
+        "sha256": "e9bac4a1d807055f2804dbe19658b3371dd21b91e01511cc27b195243c822a01"
+      }
+    ]
+  },
+  "bp3d": {
+    "file": "previews/bp3d.webp",
+    "bytes": 53988,
+    "sha256": "fa9571f46e821d7329896364ac2ab21caabd8f1d364a7a9671872bbc3c104f0f",
+    "operation": "Default layers and lighting, front camera, transparent WebP. Same terms as source model.",
+    "inputs": [
+      {
+        "file": "body/bp3d/alimentary-system.overview.glb",
+        "sha256": "a4d212310ad7f8fa96c9440c98532981acac1ce893051636b3b05b736656571e"
+      },
+      {
+        "file": "body/bp3d/cardiovascular-system.overview.glb",
+        "sha256": "6e02029bce1366585337a1e9532e785c0e850175f78903d55f8987d4abfa7333"
+      },
+      {
+        "file": "body/bp3d/endocrine-system.overview.glb",
+        "sha256": "ce8065f1a4252f9b26058df85d4e368f4b7dee77c8522cdf2b37527061d25251"
+      },
+      {
+        "file": "body/bp3d/genital-system.overview.glb",
+        "sha256": "b30e9675a82312512fac9a2f59aa7b4a1db4f8bed326a93dd4108039df5b44dd"
+      },
+      {
+        "file": "body/bp3d/lymphoid-system.overview.glb",
+        "sha256": "b4d25281bd890fde98f1e864ff666183ae81287ce1f331a3546ca3a68127e32c"
+      },
+      {
+        "file": "body/bp3d/nervous-system.overview.glb",
+        "sha256": "43fd10f4a2c9ce4bed7fc9a89e9003d99c94ba02f521f1d8a26f0c1a88f66127"
+      },
+      {
+        "file": "body/bp3d/respiratory-system.overview.glb",
+        "sha256": "a838aba67ad6e450ea28c76addc14ba775feeb13a37e2dee8c4986c89bd44c87"
+      },
+      {
+        "file": "body/bp3d/sense-organ-system.overview.glb",
+        "sha256": "44def5b5d30cfa2266de025c22e5a60a6d86b02194b0ec834c53171f91611bb0"
+      },
+      {
+        "file": "body/bp3d/several-systems.overview.glb",
+        "sha256": "422f31775ee009833cfa603de8672863cce8bb5fb472be962b5bb81ea1405e88"
+      },
+      {
+        "file": "body/bp3d/skeletal-system.overview.glb",
+        "sha256": "5ca03a7b076cbbac23f843c55c9d4e1b602d5c298d4ec3cb04e2d6f7d39d73ff"
+      },
+      {
+        "file": "body/bp3d/urinary-system.overview.glb",
+        "sha256": "f5bc24ef7d896787dee722316372ab0a54db33bc6abc2569ea8ae82a9c10cb03"
+      }
+    ]
+  },
+  "male": {
+    "file": "previews/male.webp",
+    "bytes": 47668,
+    "sha256": "b8cc5d67f4c6f3001b59af60a7ff4f2fbd52504e3ff7d847d742a05892f04c88",
+    "operation": "Default layers and lighting, front camera, transparent WebP. Same terms as source model.",
+    "inputs": [
+      {
+        "file": "body/male/integumentary-system.overview.glb",
+        "sha256": "3902b20ab033b58f13ea43cb4fb71ef3857d5ebf9f1d09909e40aef08359b194"
+      },
+      {
+        "file": "body/male/nervous-system.overview.glb",
+        "sha256": "6086b656622117af4eb42afab724fd1693c3efb2f49c1710dc9cd66e0847fa9c"
+      },
+      {
+        "file": "body/male/muscular-system.overview.glb",
+        "sha256": "6f9ee6ea118d507fa741d347100c5812a865d631ddedec8082bd29666ee2f47e"
+      },
+      {
+        "file": "body/male/male-reproductive-system.overview.glb",
+        "sha256": "95ab9016231331e0e7adc530258d8fe04a398f68760a835e189d6370f850bc25"
+      },
+      {
+        "file": "body/male/digestive-system.overview.glb",
+        "sha256": "2f1525be0c0e44759e10c020433dee8350f3e8539b3fb2f45646d8eb3acc0089"
+      },
+      {
+        "file": "body/male/urinary-system.overview.glb",
+        "sha256": "371eae067342384827ab5507a2726f8c01aad1a1101447494ab21611f47340fb"
+      },
+      {
+        "file": "body/male/circulatory-system.overview.glb",
+        "sha256": "9bac26e89e11ed5456997e917ce3d81dcce064120242485324617a4850635519"
+      },
+      {
+        "file": "body/male/respiratory-system.overview.glb",
+        "sha256": "2167e3ae071eaa074645905ab08f8d47399f514ae8bd40367e56f5c48c6f124f"
+      },
+      {
+        "file": "body/male/lymphatic-system.overview.glb",
+        "sha256": "da0fd91a20645999882e35f28fc0c944091ee5d019c68cc680238b27085c1495"
+      },
+      {
+        "file": "body/male/skeletal-system.overview.glb",
+        "sha256": "539d2a4a639934efffdd1a875c754f5d06954b89ddf4390f7f2679dc531e47a9"
+      }
+    ]
+  },
+  "female": {
+    "file": "previews/female.webp",
+    "bytes": 45284,
+    "sha256": "b1981ec661bdd832a5f646fc428122a265636ea4fb7051a9898e2545d07faad9",
+    "operation": "Default layers and lighting, front camera, transparent WebP. Same terms as source model.",
+    "inputs": [
+      {
+        "file": "body/female/integumentary-system.overview.glb",
+        "sha256": "5897b4574ec1d1078050679448f0502ed14efa57cd71f930d8f7aaf3112581db"
+      },
+      {
+        "file": "body/female/nervous-system.overview.glb",
+        "sha256": "faf214652ca2df763f52ad52ab2b2cac8325356978df2e7705737b5da259662e"
+      },
+      {
+        "file": "body/female/muscular-system.overview.glb",
+        "sha256": "62e2b42d6a57695b157022aa871c3739f408d5509fdac90a028c494bca9d1d2e"
+      },
+      {
+        "file": "body/female/reproductive-system.overview.glb",
+        "sha256": "4a6dd35ba516dbb4332485c4167df673fd1e967a9137e5795f5e5644a15295e9"
+      },
+      {
+        "file": "body/female/digestive-system.overview.glb",
+        "sha256": "e67c375c8281b04458f2cd6953b95cf9458bd34d329e823a7273ebada7ea4586"
+      },
+      {
+        "file": "body/female/urinary-system.overview.glb",
+        "sha256": "933a1c4721f73c761ee513255825f89fe2deb4812fbe6b4c361f2c2bd8921d07"
+      },
+      {
+        "file": "body/female/circulatory-system.overview.glb",
+        "sha256": "0f08d4539490a282c2791814ee4d7babf62dde9804245f0d3832f55f87ce4bda"
+      },
+      {
+        "file": "body/female/respiratory-system.overview.glb",
+        "sha256": "b4328c1a755f912264298d9e4c0420efa99cfb48c201b8833a30cdb68cead336"
+      },
+      {
+        "file": "body/female/lymphatic-system.overview.glb",
+        "sha256": "be24f040f48c5029b326218342d42575e64ee84bf80fa2acc3b34440e686ef8c"
+      },
+      {
+        "file": "body/female/skeletal-system.overview.glb",
+        "sha256": "edf53f3158cbfddc7a3edb3707aafbc2412acbd685f2ef4540bd3f010d4daeca"
+      },
+      {
+        "file": "body/female/lower-limb.overview.glb",
+        "sha256": "a1abd1e9635f3455998d40a219aaf4e255fa0ffb96804ff3b0339335f08fe6d6"
+      }
+    ]
+  }
+}

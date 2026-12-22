@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.log
+pipeline/.cache/
+
+# Rebuild output is copied into the standalone viewer by pipeline/build-regional.py
+app/vendor/regional/source/dist/
+app/vendor/regional/source/*.tsbuildinfo
+
+# Local UI checks and design working notes
+/output/playwright/
+/.impeccable/surfaces/
+pipeline/__pycache__/

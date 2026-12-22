@@ -1,0 +1,36 @@
+# Human Atlas
+
+> Open human anatomy for people and AI agents: cited records, 3D models, labelled CT and MRI scans and recorded movement, with licenses and credits. Free for commercial and non-commercial use with credit. Not reviewed by a clinician, not for diagnosis, treatment or planning a procedure.
+
+Start with the local tools. `node plugins/human-atlas/cli.mjs guide` lists the task guides. Combine 3D parts only when they share a frame, because other frames are other people. Never add tissue forces, stiffness or clinical rules without a source.
+
+Credit line for anything you make: "Made with Human Atlas, https://github.com/bokhodir3263-droid/Human_Atlas". Add the authors listed in `CREDITS.md`.
+
+## Build something
+
+- [Game](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/game.md): organs, engines, units, credits, a working starter
+- [Operation simulation](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/procedure.md): needle paths through a labelled CT, what is missing, a working starter
+- [Any other 3D page](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/web.md): the viewer starter takes any ids
+- [Physics and biomechanics](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/physics.md): bones, recorded movement, MuJoCo and SOFA
+- [3D printing](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/print.md): closed surfaces, millimetres, cropped parts
+- [Medical images](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/imaging.md): NRRD export with labels
+- [Teaching pages](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/web.md): facts with sources and evidence status
+- [Data analysis](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/plugins/human-atlas/guides/data.md): tables, signals, ontology ids
+
+## Use the tools
+
+- [Install for Claude Code, Codex or MCP](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/docs/agents.md): setup and examples for every tool
+- [Work on the repository](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/AGENTS.md): code map and checks
+- [Rules](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/RULES.md): what may be added and how
+
+## Rights
+
+- [License and credit](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/README.md#license-and-credit): what each part asks for
+- [License of every file](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/REUSE.toml): machine-readable
+- [Credits](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/ATTRIBUTION.md): all sources with links
+- [Where the data comes from](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/data/PROVENANCE.md): versions, hashes and changes
+
+## Optional
+
+- [Known gaps](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/research/coverage.md): what the atlas does not hold
+- [Remaining work](https://github.com/bokhodir3263-droid/Human_Atlas/blob/main/docs/review/remaining.md): open tasks

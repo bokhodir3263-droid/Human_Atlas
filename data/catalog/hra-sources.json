@@ -1,0 +1,1741 @@
+{
+ "release": "v2.6",
+ "listedIn": "https://github.com/hubmapconsortium/hra-kg",
+ "hraKgCommit": "7950003fff8a837f252551eb777055cfd8186e6d",
+ "fetched": "2026-12-18",
+ "tables": {
+  "3d": {
+   "version": "v1.11",
+   "title": "Anatomical Structures, Cell Types and Biomarkers (ASCT+B) Tables to 3D Reference Object Library Crosswalk",
+   "description": "This lookup table associates anatomical structure terms used in the 3D Reference Object Library (https://humanatlas.io/3d-reference-library) to Anatomical Structures, Cell Types and Biomarkers (ASCT+B) Table (https://humanatlas.io/asctb-tables) (Börner et al. 2021) via ontology IDs from Uberon (Mungall et al. 2012) and Foundational Model of Anatomy (Golbreich, Grosjean, and Darmoni 2013; Rosse and Mejino 2003).\n\nBibliography:\n\nBörner, Katy, Sarah A. Teichmann, Ellen M. Quardokus, James C. Gee, Kristen Browne, David Osumi-Sutherland, Bruce W. Herr II, et al. 2021. “Anatomical Structures, Cell Types and Biomarkers of the Human Reference Atlas.” Nature Cell Biology 23 (11): 1117–28. https://doi.org/10.1038/s41556-021-00788-6.\n\nGolbreich, Christine, Julien Grosjean, and Stefan Jacques Darmoni. 2013. “The Foundational Model of Anatomy in OWL 2 and Its Use.” Artificial Intelligence in Medicine 57 (2): 119–32. https://doi.org/10.1016/j.artmed.2012.11.002.\n\nRosse, Cornelius, and José L.V. Mejino. 2003. “A Reference Ontology for Biomedical Informatics: The Foundational Model of Anatomy.” Journal of Biomedical Informatics 36 (6): 478–500. https://doi.org/10.1016/j.jbi.2003.11.007.\n\nMungall, C. J., C. Torniai, G. V. Gkoutos, S. E. Lewis, and M. A. Haendel. 2012. “Uberon, an Integrative Multi-Species Anatomy Ontology.” Genome Biol 13 (1): R5. https://doi.org/10.1186/gb-2012-13-1-r5.",
+   "creators": "Ellen M. Quardokus; Heidi Schlehlein; Bruce W. Herr II; Katy Börner",
+   "date": "2026-12-15",
+   "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "publisher": "HuBMAP",
+   "funder": "National Institutes of Health (OT2OD033756); National Institutes of Health (OT2OD026671)",
+   "hubmapId": "HBM427.RJPJ.835",
+   "doi": "10.48539/HBM427.RJPJ.835",
+   "citation": "Quardokus, Ellen M., Heidi Schlehlein, Bruce W. Herr II, and Katy Börner. 2026. \"Anatomical Structures, Cell Types and Biomarkers (ASCT+B) Tables to 3D Reference Object Library Crosswalk, v1.11.\" https://doi.org/10.48539/HBM427.RJPJ.835. Accessed December 15, 2026."
+  },
+  "2d": {
+   "version": "v1.7",
+   "title": "Anatomical Structures, Cell Types and Biomarkers (ASCT+B) Tables to 2D Functional Tissue Unit (FTU) Reference Object Library Crosswalk",
+   "description": "This lookup table maps Anatomical Structures, Cell Types and Biomarkers (ASCT+B) Table terms to anatomical structure and cell type terms used in the CCF-2D-reference-object-library.",
+   "creators": "Supriya Bidanta; Ellen M. Quardokus",
+   "reviewers": "Katy Börner; Rachel Bajema; Bruce W. Herr II",
+   "date": "2026-12-15",
+   "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "publisher": "HuBMAP",
+   "funder": "National Institutes of Health (OT2OD033756); National Institutes of Health (OT2OD026671)",
+   "hubmapId": "HBM688.GSPL.632",
+   "doi": "10.48539/HBM688.GSPL.632",
+   "citation": "Bidanta, Supriya, and Ellen M. Quardokus. 2026. \"Anatomical Structures, Cell Types and Biomarkers (ASCT+B) Tables to 2D Functional Tissue Unit (FTU) Reference Object Library Crosswalk, v1.7.\" https://doi.org/10.48539/HBM688.GSPL.632. Accessed December 15, 2026."
+  }
+ },
+ "objects": [
+  {
+   "object": "2d-ftu/kidney-ascending-thin-loop-of-henle",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-ascending-thin-loop-of-henle.svg",
+     "bytes": 121393,
+     "sha256": "eadc5f27a056984bcf9649bdea94a498d1a9a68b452c9cd9d46a61e4ffcf841f",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 1547,
+     "sha256": "70938055116659d3f57824923f4b262b241d9bef96a0c2b92f66e3ac419d2b07",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3560,
+     "sha256": "84442ab1884c5977c3023467a8bf2499282a43b7a10b31f0226b64edb58cfcbd",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/kidney-cortical-collecting-duct",
+   "version": "v1.5",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-cortical-collecting-duct.svg",
+     "bytes": 123813,
+     "sha256": "111f95d70678ad28a1914073975f0580e722408772279db70cbafb9c4fc45cea",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 4170,
+     "sha256": "24aa4d75346a96b22413c9ec9948239a7acf77cc49d9be8c810f18088317b4ca",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3504,
+     "sha256": "b83810d5d2115b35ca6fd1e1a78e5d28b676cad6c3c79f16ed0bc465e9d774f0",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/kidney-descending-thin-loop-of-henle",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-descending-thin-loop-of-henle.svg",
+     "bytes": 126709,
+     "sha256": "e586155f052dac744fb8044ccadb120f1f0fbad582bf2a655904d21971853a54",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 1155,
+     "sha256": "03d06130b47b4b3933cb3d8a4074e326ee8a83c474999998223df0a5bb6b4a77",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3901,
+     "sha256": "beaabcd706aeb53f3a1337f7743c229f0f47e377283273f915bb51736380968a",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/kidney-inner-medullary-collecting-duct",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-inner-medullary-collecting-duct.svg",
+     "bytes": 93733,
+     "sha256": "f5b6fd34dc79b266882e3e48fc5477c33695d657040714ad13fbf3f3dfb505a0",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 3983,
+     "sha256": "c9c56489668500962ed58595e23c7c6e5462e681bc8b82403c83d9a3de88f166",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3557,
+     "sha256": "2ad8a4df68ad11f2082e374741aa9efdc1a2f5714a395ef3a09224e67a64f492",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/kidney-nephron",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-nephron.svg",
+     "bytes": 1937421,
+     "sha256": "15ab50baba234c836c98992cd536b107b115a79d128c8034c826d17f906647b9",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 24758,
+     "sha256": "02f52a45fea0a5616b518648d0520cd81a6e2b484106e6f1ca9aef350476ee27",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 4050,
+     "sha256": "6663a7cb14f493071425c89a22ca4dadb89abcb422931d22d1d3d2e05eb62457",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/kidney-outer-medullary-collecting-duct",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-outer-medullary-collecting-duct.svg",
+     "bytes": 126900,
+     "sha256": "bed8c7141dfeaef56c530768eab521f199e1f735f3334a1eb22492ac9225f053",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 4603,
+     "sha256": "231dab84be5df46dbd28e7a7246cd6daf6aff6fba409fb3b84749d532e3b976d",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3558,
+     "sha256": "369bdb2e6beb4458243f6a8689aad598f6e4f3c76b6880dec7fc3d932f6cdb29",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/kidney-renal-corpuscle",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-renal-corpuscle.svg",
+     "bytes": 4543956,
+     "sha256": "2c519055d48170541d839aaaa9fb3d3d5c0c1bf7c00fffa7365f7bb9d9ee476e",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 21389,
+     "sha256": "31d7cfe3004493dd9d274891dbbdda3b96b6efd9e98fd4b4051b5fe1ffadd4fa",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3661,
+     "sha256": "c47939ee95792d12bf55314fbe6ef1436a5c2f91533a5b9fd1b2ca4b4c5121d2",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/kidney-thick-ascending-loop-of-henle",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-kidney-thick-ascending-loop-of-henle.svg",
+     "bytes": 103127,
+     "sha256": "20a53adc2b8503e156d820e2c61d862d73d7f89a64be26eb7cbb7c4f3346b6d6",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 2087,
+     "sha256": "0e2492ed601191522247a7ad0b67e9195eb085e3f5ba8608d7c2b30858bd9e12",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3638,
+     "sha256": "030c069a7560bfab00b58af00c9554b54d771a7732ffce4a6ebf5c2bd5ebb021",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/large-intestine-crypt-lieberkuhn",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "2d-ftu-large-intestine-crypt-lieberkuhn.svg",
+     "bytes": 822524,
+     "sha256": "f3a12fbae8c17360f6d0c93dcf74cdf1c004639a3d6e9811f2d240bd6987cc09",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 34684,
+     "sha256": "088000126fe43aeb532c5e61a283c9502a82aa3b7bae232580ceb425e6f3cd6c",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3724,
+     "sha256": "d7069eca552301c602ff90a55d8442c350170a93e786fe92ffaf9777bd8f0f15",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/liver-liver-lobule",
+   "version": "v1.5",
+   "files": [
+    {
+     "file": "2d-ftu-liver-liver-lobule.svg",
+     "bytes": 1745292,
+     "sha256": "32fbad12ea77d476e78aad764f7a5228bebcef8fabf018e3553e57fc0ee275a9",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 20582,
+     "sha256": "339e663c5c425956d7f1ba540283fd96d925fa32e28575dd70fbfb1d9afa6b44",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3718,
+     "sha256": "a391de3f10032ba50f95af6d0d0e44cce2bf2f233b48b3543bce7b518b37cfd1",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/lung-bronchial-submucosal-gland",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "2d-ftu-lung-bronchial-submucosal-gland.svg",
+     "bytes": 1568866,
+     "sha256": "1a78674df1d003fa5500048325e68dd1bf9af186caef336cb2c05134db44a734",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 54293,
+     "sha256": "db7a2864fed0692611d236a0d4e98c91cf23fe286980286b0cd904417b94c295",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3353,
+     "sha256": "92f9369f42fb6740a4c36e567e3d3b478a09ba14a075374f729a7c0f5a5f7694",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/lung-pulmonary-alveolus",
+   "version": "v1.5",
+   "files": [
+    {
+     "file": "2d-ftu-lung-pulmonary-alveolus.svg",
+     "bytes": 465880,
+     "sha256": "048011ebb88d519407fcd89ba08898a3ef7d5818024edbf24cb4b9f3a0879d8c",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 9826,
+     "sha256": "0bc9cfd527e3019c2de3b7ea4cf9428f36e1ece126a33fcb4e463d56a3b53e04",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3858,
+     "sha256": "d374f230960cd96e2327e7bbad3940d3d223943bf2b9fa5324ae9064062d4175",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/mouth-submandibular-gland",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-mouth-submandibular-gland.svg",
+     "bytes": 1241793,
+     "sha256": "df15d05b48325a6f7214d83df4d5dd7da11849447e506150f447caa74f050814",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 37045,
+     "sha256": "38e0f83106b0634fb906c062e002a1cf7692f27590e6b5be08e840193af8f70a",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3125,
+     "sha256": "470566690696f656e1096db02c1037518c309b9e9888cc2eef999bda33c0075d",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/mouth-sublingual-gland",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-mouth-sublingual-gland.svg",
+     "bytes": 1262666,
+     "sha256": "67c1882b77e946bee103cdf4eb258abd84a78d1523e859ab4cc6e7acaac4f4c1",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 37836,
+     "sha256": "ef92a186222f3141801bd04ebfe95bc92b5dbfe727368e0c96e55353b12f5c09",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3084,
+     "sha256": "1e605c4c9152aa27492bddfef07066f06dfe9bc9679568e9a45dac7c7ce4455c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/mouth-parotid-gland",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-mouth-parotid-gland.svg",
+     "bytes": 1125818,
+     "sha256": "12cf2f5de97cddb43aaf4c602bff663288d29ba4fce5ead17bc1f1fa7521ab15",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 35975,
+     "sha256": "6df2cd98a963398fdcd19b6465772df27fd1de94ad27f2c9cbe44ad1681f5c0d",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3133,
+     "sha256": "e1c5d7a90b8cc808497c41d0ff088a365ae70f717d033071b34080fba35d4592",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/mouth-gingival-attachment",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "2d-ftu-mouth-gingival-attachment.svg",
+     "bytes": 9605773,
+     "sha256": "8e3726eac27e2d09b12f86d4a5f7a659127153d6fbe9b8557252db6b3e376691",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 796183,
+     "sha256": "16781030f05745dd6d1bb76268beb59cb2850d70b226e20472d041d6306f59de",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3377,
+     "sha256": "4f91ba249048033070aebc6e2fb5cb0145197306d3f5bed3ab6723e834ec4c04",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/placenta-chorionic-terminal-villus",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "2d-ftu-placenta-chorionic-terminal-villus.svg",
+     "bytes": 335623,
+     "sha256": "651abfede7d2709716eb98b75d55c3239bafcc1fd06c55c4aa248a32a02c13f2",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 11512,
+     "sha256": "51a704a3028a914ad4d8dab5c08ba6fa6575c536619f773ebb4dd43377ffe067",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3932,
+     "sha256": "bd98d3fd867d91fce5db9d3ca687978821478b600183be5b97044613b8827910",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/pancreas-endocrine-pancreas",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "2d-ftu-pancreas-endocrine-pancreas.svg",
+     "bytes": 2127435,
+     "sha256": "6cc3238cc00c5f773dee981eeee14d238856a24725ecd7c784cab00e06600692",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 57398,
+     "sha256": "24010f5d46a36ecb5ad9d4bb50c30578d026c413c5e90d2afad1a3e1711f5f45",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2084,
+     "sha256": "28f5e6a3ba8e88de64992775a16220cedcf1587e5285600fefedeed1f23bf6c3",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/pancreas-exocrine-pancreas",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "2d-ftu-pancreas-exocrine-pancreas.svg",
+     "bytes": 470544,
+     "sha256": "78e8f2163f09b14cb93343e91229ae35809a2b515aff9159561f56dcca04ed7b",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 6363,
+     "sha256": "f69a558f23f1f8e9bbf5592738c7624875a81e3c90375896ae7b2cfe180e9fe7",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2235,
+     "sha256": "6230dd7eb52195515b6faaa9c46830a8d75f19556f707072273e072d7b672071",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/prostate-prostate-glandular-acinus",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-prostate-prostate-glandular-acinus.svg",
+     "bytes": 1359243,
+     "sha256": "426640309fdf8e092d0afd61ae8c2314d778c1385f8905d1cc0f5c3a9fa8e031",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 104333,
+     "sha256": "34b3d6fc9070a740d3e42e42080fa0ff88a26ae2f3e2d92d662f65ae15e35762",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3602,
+     "sha256": "ca0af0c67f14a54f1a74f6fa397647041705187a93d47fd7a1854f654a5cb438",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/skin-dermal-papilla",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-skin-dermal-papilla.svg",
+     "bytes": 685978,
+     "sha256": "53fd19dd6809d782c190e2349f7d094d13ca5f107c35f40ac35cad0efc632c6f",
+     "where": "git"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 5563,
+     "sha256": "88868170e527247542d58c961987ae0026047addf6827b9eeb7ac19ea31ad3ad",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2232,
+     "sha256": "5eacd27c6e59b5312d748c0bb66cdfa6570d626c5a84a624fa47326220e82916",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/skin-epidermal-ridge",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "2d-ftu-skin-epidermal-ridge.svg",
+     "bytes": 3105622,
+     "sha256": "e7aaa538d62f79d218f4dc9ec185328c20446ab61b3782b98d9b840646a402a6",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 16746,
+     "sha256": "49043de200afd6c4396eef445efba1537dceec750997517497dbc5d23c7d4ff0",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2866,
+     "sha256": "92ac2a80be26a3037f624c6be845f08a2526a0b6e075bc50c8fd4dd655092317",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/skin-hair-follicle",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "2d-ftu-skin-hair-follicle.svg",
+     "bytes": 6300975,
+     "sha256": "d13a1a4d9454353a5a1dc3d5b4c46f86b8fa8f603bee7a7e76ffbd5de30bc483",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 9735,
+     "sha256": "d409c95785e6f1c37fbb7c873def487b04c08fa315c47f6cdcf12004ad27d55c",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2353,
+     "sha256": "56b16985decf55f15d0c0e6fbb9711a0b1dc120ca7caf7a4886b7d05e2f74bc1",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/small-intestine-villus",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "2d-ftu-small-intestine-villus.svg",
+     "bytes": 2023635,
+     "sha256": "cd213725cc01577ff41faf0c71408d70fcb3d00327da4ee9f037bedc3e11ec81",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 74296,
+     "sha256": "7985e01621b79bd60b5efcf4517753979c034b857597ae13c42e7dc1d3eae675",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2433,
+     "sha256": "94f0dcfdcd6af0ff52714cda94c7414adbbb48d548df7e0be17644a1a9e54490",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/spleen-red-pulp",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "2d-ftu-spleen-red-pulp.svg",
+     "bytes": 8483936,
+     "sha256": "b05b1e8ef29415ae5ccec40e55446786f5c8c717e9a9922a35d40d773f8e1543",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 94750,
+     "sha256": "57cc8a66639209abef4815d5fcc2f72564c4118054126f70297d377f5438d54f",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3328,
+     "sha256": "198afd1b4434ea0db1332cfdaa5cb1ea8f622df6a5fdc5e688e36fffbe44425c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/spleen-white-pulp",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "2d-ftu-spleen-white-pulp.svg",
+     "bytes": 8871885,
+     "sha256": "965c98a23b685041b810a104bfade710c7e4bbf68c320c3835a0a386dcd11986",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 126246,
+     "sha256": "390e8af524884fb86b67d9df4097049b15995366fd7fed00328a4a1b2d23200b",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3367,
+     "sha256": "e54f7d5e79d9922206914eaa2ab4a25aaf37d895fa32b7ea6a8ce69378e16534",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/thymus-thymus-lobule",
+   "version": "v1.5",
+   "files": [
+    {
+     "file": "2d-ftu-thymus-thymus-lobule.svg",
+     "bytes": 4471434,
+     "sha256": "e9bac4a1d807055f2804dbe19658b3371dd21b91e01511cc27b195243c822a01",
+     "where": "s3"
+    },
+    {
+     "file": "crosswalk.csv",
+     "bytes": 66560,
+     "sha256": "d0d7c0ba94080485643943f090401fc6eb54e8a57cba7a08a46c3632d5b8d58b",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2746,
+     "sha256": "bdbe3311a0fda53d331ea96e0b3b52921b4724d52d5d6a7c994490830f8a0db6",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "2d-ftu/asct-b-2d-models-crosswalk",
+   "version": "v1.7",
+   "files": [
+    {
+     "file": "asct-b-2d-models-crosswalk.csv",
+     "bytes": 4922212,
+     "sha256": "aa4e61d1f9ced63feb7b833f54313938ed5aef423d2ea141cf48ea4b9f886839",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2064,
+     "sha256": "fffaa52ba2d9da7bb9adda53e3e6da094397149739cc4d4c1dc429beefac8b5f",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/adipose-female",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1719,
+     "sha256": "e74a7d277431900f0466d2151bb846e5d58c933b2ff64c270622566af245ab88",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/adipose-male",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1715,
+     "sha256": "9a0a5e97ef34e85661dfd4f65fd7fed6ee257ce38887d2335a89fe97dff7ab97",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/brain-female",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2865,
+     "sha256": "a1d6034e607bae90ed0a7c106e2db59630d1764ef1101aadf9c7d43dd3481442",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/brain-male",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2746,
+     "sha256": "742049ba390b65fb6c3ff59df551a37513f56d735cd8f34f7093047a7f0db2b3",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/blood-vasculature-female",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2121,
+     "sha256": "2879c2990a388d60cf76fa1ffcce7488d5fddb336fb5504469070966ac430f4c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/epiploic-appendage-of-transverse-colon-male",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1895,
+     "sha256": "acfb24cae30c59efc886d0e42f16b9626ef9a55aaa941757225c8d16ac0d7a12",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/epiploic-appendage-of-transverse-colon-female",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1901,
+     "sha256": "a426f1ccd30a12a98c4c7c60a34050688d4574cc3797e7ab1256dd3c70fd7385",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/eye-female-left",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2622,
+     "sha256": "9a43d576592f36cf9ad7b9ea9299f781740f3a8b945c34db219ff2993c2d6f57",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/eye-female-right",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2646,
+     "sha256": "551c56c4e8f5e53c1cdd0ea579022d7f241d2e101539241a6f2fc9c640a9bb7c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/fallopian-tube-female-left",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2070,
+     "sha256": "02e51ca7350a8f223b7223511d998de1a9993dd001cb647aae0ece9e70a1c66c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/fallopian-tube-female-right",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2144,
+     "sha256": "4f4319d096dc52465e5fa0bd74dbb1da2bf1f338e134e5ce72ec4b652e72f2a1",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/heart-female",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1965,
+     "sha256": "f0af7fb376c854d0d90ac7309720fe44cf698605338e5570a63f9d2d01820b8a",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/intervertebral-disk-female",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1787,
+     "sha256": "7d1c8f94aa3cc6ec902556f112d36fa99fe10cc8cf42914d8475c6a6fc45d5e0",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/intervertebral-disk-male",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1903,
+     "sha256": "e765d432a14c38b219e5410c24735908389e55f3e3d8bab06b32680f5ae56d5c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/kidney-female-left",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2256,
+     "sha256": "b33633ba10c746c4b11964f364c04dede35ed1110eb4f5383a956b71b6defe44",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/kidney-female-right",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2259,
+     "sha256": "9c68af2a7e3ee822d12513848383ccdd0911c99474eda0bef87a0451f6747d57",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/knee-female-left",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1991,
+     "sha256": "0a9524736d24bf2a3ebeb393a18084c0b442b6e431c05374d5bb661d1ca718cc",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/knee-female-right",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1995,
+     "sha256": "f6cb372195f45aebdc3e61cd71191ad23bbb0b89b2d525ecdf9bed79de9c49ed",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/large-intestine-female",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1752,
+     "sha256": "b193788a068c52839127492c5fee7bb32a2b591d28dfa719b8e38303e2f9e75f",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/larynx-female",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2069,
+     "sha256": "b5801a920676f956c3a7cf286dd51755e94459043cb706f6cc61b0a257ec0bc4",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/liver-female",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2151,
+     "sha256": "551e50faeb92b67d2ba0275027aa15e7ab9678a10b6db9994802052e4b2277e5",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/lung-female",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2124,
+     "sha256": "6f005d5d122eefa4b3b6079e25c1babf87cd8bdd706e9e3b1451f254698fecfa",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/lymph-node-female",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2366,
+     "sha256": "db85d29a3c8f7dbf5cf93ebda4f6c55794d9b369ef61c32a1e6b50338f703cd6",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/main-bronchus-female",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2110,
+     "sha256": "16e244e7854ce1673b1d2cfc90d834b3a138c563f64707b2b5590fc40613123f",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/mammary-gland-female-left",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1973,
+     "sha256": "5c2c31810e05dc49ac6211ab186d5e4a10ba40ab5f502154452263a55d89ae52",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/mammary-gland-female-right",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1975,
+     "sha256": "2bf19f144c9a52ee174d55148451ac73e84699d36537b7d4a422b27e162d2a75",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/manubrium-female",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1804,
+     "sha256": "bda4a4fd7745b187941a2960c0fa4dab05a63f4f72967c6be59681da3a310e08",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/mouth-female",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2937,
+     "sha256": "e3d94b91139fa0dc9c5e922115adff41cf994de88581e2ac6278f03b8ec44571",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/omentum-male",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1771,
+     "sha256": "2e03c6029ce23fc1d58f35e68b2d6b64bb8c895a0d17447b299fd138bee7570c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/omentum-female",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1777,
+     "sha256": "5c410c1a60d31840f02f30bc620d8c910717c5dd76ae490f60a6ea12fc1c7e4c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/ovary-female-left",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2108,
+     "sha256": "a1d06507bc691dd51f8638c9226c88bb8a41d933c4959a9b48b3597bc16baa61",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/ovary-female-right",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2111,
+     "sha256": "e461aedbf5cb32833fab1a15b3ee705c48a5d08002ed1126e850ffb5b3ccb30b",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/palatine-tonsil-female-left",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2280,
+     "sha256": "c853976cae4cc48070a5967d0b5d41cc26b71b765707d1bf79670f999837eb51",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/palatine-tonsil-female-right",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2283,
+     "sha256": "1d9d78053be1a458c8b37bcaba42c4f360145db56123263cb8431180e260782a",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/pancreas-female",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2163,
+     "sha256": "1bffa936a7416a273e9bfcf4e13952652aa567153553d1ac4bd17208aede2615",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/pelvis-female",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1988,
+     "sha256": "480ea0f1bf2422fd5cd96a3f8824b52c1ec12ea68d01960a4e8e1133b30c6bb7",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/placenta-full-term-female",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2595,
+     "sha256": "f7bd64017a7700d3146d179ed39270bad8a334d367b9ff2ddce20346e3990b23",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/renal-pelvis-female-left",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2136,
+     "sha256": "45165e38b03f04e15470a314df926cd69b76177972195c43063806ad39c9fed4",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/renal-pelvis-female-right",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2139,
+     "sha256": "f85c0164456b2df272f0e553620bcb5382822b8b52310af18892faf6bc8c32bc",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/renal-pelvis-male-left",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2277,
+     "sha256": "62c5d99a8c0aac0e3ab6c8f70e82f5c7d7ac1083a6e5b24e7cec55aee6429864",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/renal-pelvis-male-right",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2127,
+     "sha256": "332df70fb6ac0f51022ed7cc1409be4eb024b7c5048b217c9d07003bc9698fd9",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/skin-female",
+   "version": "v1.5",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2418,
+     "sha256": "f649170a785c498a40c2c66d980bd0517f205c338165d5bdf67893ac08a012d8",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/small-intestine-female",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2379,
+     "sha256": "25da55bd00ea36e0e082018b50d9f6a28c66ff829061c0532ae82bf55c1e4597",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/spinal-cord-female",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2170,
+     "sha256": "d395b9e57d8c4f3e0da377ee8d0ebf96ce090fbc7bb1e15de679a9e4143f5bba",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/spleen-female",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1938,
+     "sha256": "c6aa6704701b5b63c80a48c81cd623ab91626b86ec18e791de1a577adec53ac5",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/sternum-female",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1751,
+     "sha256": "400ea8e5d5d9c84e6c5526709044e64df4fad2f3545e7ec475074f05ffeb17c2",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/thymus-female",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1934,
+     "sha256": "35e26cf4855181c6d0c593c3fc9fdd70e03ac83ea2260b8c0810695f12595456",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/trachea-female",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1942,
+     "sha256": "92ecf79fb5e80bb1f816abbef8516bd5908a000ba4e75f425a21069f3fa0cdba",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/united-female",
+   "version": "v1.10",
+   "files": [
+    {
+     "file": "3d-vh-f-united.glb",
+     "bytes": 374505632,
+     "sha256": "95f0c3d2f918582608692ca1139e8bdb18c147a16470e9ee9af8b276bd77c422",
+     "where": "s3"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2092,
+     "sha256": "1c283dab41ef44446ee3e82a616618108431413189ea54f6b7a794e0836d07ab",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/ureter-female-left",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2115,
+     "sha256": "690919f8369c78e6ce35ede52caa2dfa2dc08ec43986bd993aafefab7a7cb2af",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/ureter-female-right",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2119,
+     "sha256": "e63d55e3ba4618a6c7f788842c35d99c9bac66a877e54a0c0827d8b7b13e0451",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/urinary-bladder-female",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2017,
+     "sha256": "224bb393756b14ba97630ccf23b9baab9b21b5e6f63ce0c17af1b1bed3677b2c",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/uterus-female",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2077,
+     "sha256": "982c33ac652ccd45c2e42f7c52a3a80942f0389cd4ab31071346a164dd3e130f",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/blood-vasculature-male",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2121,
+     "sha256": "fabf86c94bfffe5eba2279d6f20909ecacdb6e0f8f513aa8f25bc0c39217b316",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/eye-male-left",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2713,
+     "sha256": "2516f9940e02323ebbfdbd5763d1583cb14934676e43f89a5f79002cd72dc0a3",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/eye-male-right",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2784,
+     "sha256": "9ec8d7c9315dd16c9145c2fe4d133e55751bf09bde8025dc5ae255464319a4ba",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/heart-male",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 1998,
+     "sha256": "1a12280db35c2eb5d615b1d707ecfa9e2aed72e658cd3aaa31ddf54460bcfcba",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/kidney-male-left",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2397,
+     "sha256": "98291212bdc7bff32b5b8a79614576acd3e3e856e7cf0c232fe9a81c0119102b",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/kidney-male-right",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2400,
+     "sha256": "a728c19846302d04ad374cf6e2ead990d7834979d3607c15a2e554d8926e8e7b",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/knee-male-left",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2125,
+     "sha256": "bb819963b655ed211e8e1cb819f05e17d047cf58a295c5969393144dae567c8f",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/knee-male-right",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2106,
+     "sha256": "ed4c338523bdfa480b6bb49e9354c5ca12677c070020051e9431ca78e4ac05f9",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/large-intestine-male",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2286,
+     "sha256": "6e0934c6cc7be6f63be8bac814ebab275746832b0c94e4f878cd1d9b82e27a82",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/larynx-male",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2224,
+     "sha256": "1f6a16f8070574c1a4a4b8341631d6cf2822ad4edb7c006d277afa7c037a5659",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/liver-male",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2314,
+     "sha256": "2cda567037b880ba716648b162969206b33382f6ef2aebe4464439fc83a89384",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/lung-male",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2266,
+     "sha256": "1ba505e21496b1fdfaa12b2289ff197e33b28e52697b4b59e35469fa00d97089",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/lymph-node-male",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2252,
+     "sha256": "d38681e888b2763f443619c079be15c557337ca9153764abf5b2ebd60c6480dc",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/main-bronchus-male",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2251,
+     "sha256": "f40ad7e48cc0c32f7a4aca9bf24027ee0de3eb3fb2df320fce3b8173ba6560e9",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/mouth-male",
+   "version": "v1.0",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 3029,
+     "sha256": "29f96141337b90d268dff6ffde6870e5b1d10881eadd1cb14ec1fba1ea030abb",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/palatine-tonsil-male-left",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2104,
+     "sha256": "cdae9aca80b90016f4ae5a78a1746b21c29ee48a69874ed247984297d60ac957",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/palatine-tonsil-male-right",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2178,
+     "sha256": "99b57885c78814fe77939755fc29dacc2ecc91687c96582f4f66ee2c14f6deca",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/pancreas-male",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2304,
+     "sha256": "1c093f0c397a6fcfcb5c86cbd8c27d30f1c11413873328bcc480054be938ee11",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/pelvis-male",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2129,
+     "sha256": "234d835194f1951f8f483fc8a5f1cbec4dbc054ff208b8b68d871f95b8c2c3a8",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/prostate-male",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2130,
+     "sha256": "05654109ccc4c285b6bfb3a6f129db635088fd545bd19f4f738a4132d1b6d7cf",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/skin-male",
+   "version": "v1.4",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2317,
+     "sha256": "c9b895a1e02c49e0c6470af3b71a9ea0579c557a251cf5da112a6e1d5de570ba",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/small-intestine-male",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2529,
+     "sha256": "eba40a325fc737c3b3dff4cfe6f2a11264d36d1e332c26a49ea3109d291dd8f1",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/spinal-cord-male",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2496,
+     "sha256": "56d626a482a974ae640d8b72c7b99709f771fe7126bff9bd758cef948000be89",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/spleen-male",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2053,
+     "sha256": "43d6306b51ce6f886043ab2c36da58cf68d64828c117a86adad193832d3413ca",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/thymus-male",
+   "version": "v1.3",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2120,
+     "sha256": "39c6b7ace5a0f36e9e72fbeb5b2efc9126c0ccf3aaa18b153a6c98f7d6112da7",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/trachea-male",
+   "version": "v1.1",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2205,
+     "sha256": "4eda8d75687d2628f2e0ddb754cb85a6ad0affe7380ce144277764a89882af95",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/united-male",
+   "version": "v1.10",
+   "files": [
+    {
+     "file": "3d-vh-m-united.glb",
+     "bytes": 241633636,
+     "sha256": "fae3ac193835e9e24cd13a0d0f11e6788183b290b0691b9b83ec81d907d94581",
+     "where": "s3"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 2233,
+     "sha256": "265ab9ec841f8dab7699f5947bb2dbfd951bc4d2372dff5601322da07b361df3",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/ureter-male-left",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2256,
+     "sha256": "f80c92f616d7a58081d20c31a776c6ff44a3bdd5e5cf76e3a28b1f1e68dbd5e7",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/ureter-male-right",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2262,
+     "sha256": "a0b59286cdcf1658f528ef8b33862f0e24146f99830e33d38a3b712427db8927",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/urinary-bladder-male",
+   "version": "v1.2",
+   "files": [
+    {
+     "file": "metadata.yaml",
+     "bytes": 2191,
+     "sha256": "76d4d22b93af3ed7ea95313d88b17247b097763b9d864cc166d6420848b86fc5",
+     "where": "git"
+    }
+   ]
+  },
+  {
+   "object": "ref-organ/asct-b-3d-models-crosswalk",
+   "version": "v1.11",
+   "files": [
+    {
+     "file": "VH_F_asct-b-3d-models-crosswalk.csv",
+     "bytes": 170883,
+     "sha256": "8593f6f927e5bdc63baae1f7ca361f414d9cfc9b9b250f1e41d3bc81d88da923",
+     "where": "git"
+    },
+    {
+     "file": "VH_M_asct-b-3d-models-crosswalk.csv",
+     "bytes": 162560,
+     "sha256": "34d0dc07577e854f844ec10b46259a9839c3b67926ce7a615999ed7621e34412",
+     "where": "git"
+    },
+    {
+     "file": "asct-b-3d-models-crosswalk.csv",
+     "bytes": 332145,
+     "sha256": "af693d268cea4b399a7fc9362a5afd9bab3e83247e0bb61a18f40b8b64ae62b9",
+     "where": "git"
+    },
+    {
+     "file": "metadata.yaml",
+     "bytes": 3324,
+     "sha256": "79acad9e0346f7f60ef64059225d8da8380f69ea5b4892a3120427e49ca56391",
+     "where": "git"
+    }
+   ]
+  }
+ ]
+}

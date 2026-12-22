@@ -1,0 +1,148 @@
+/* The only place that sets colour, type, spacing, corner and shadow values.
+   Every other stylesheet reads these names. Three themes share one set of roles. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces, from the page upward */
+  --bg: #ffffff;
+  --board: #eef2f6;
+  --panel: #ffffff;
+  --tool: #f4f6f9;
+  --hover: #eef3fa;
+  --active: #e6effe;
+  --line: #dce2e9;
+  --line-strong: #b7c2d0;
+
+  /* Two text roles and one accent */
+  --text: #16253a;
+  --muted: #536379;
+  --accent: #155fc8;
+  --accent-strong: #0e4ea9;
+  --on-accent: #ffffff;
+
+  /* Meaning, never decoration */
+  --warn: #7d4f06;
+  --warn-bg: #fdf5e4;
+  --bad: #a82f26;
+  --bad-bg: #fcedeb;
+  --good: #176b4b;
+  --good-bg: #e8f5ef;
+  --cool: #067992;
+  --warm: #ba442c;
+  --violet: #75459a;
+  --teal: #0b6a7c;
+
+  /* 3D anatomy stands on this light ground */
+  --canvas: radial-gradient(ellipse at 56% 46%, #fdfefe 0%, #eef2f6 58%, #e8edf3 92%);
+  --canvas-flat: #f3f6f9;
+
+  /* Recorded pictures, scans and tracked movement sit in a dark well in every theme,
+     because their own grey values and colours are read against black. */
+  --well: #0c1624;
+  --well-ground: radial-gradient(ellipse at 49% 42%, #233950, #0d1a2c 72%, #0b1626);
+  --well-bar: #142134;
+  --well-line: #ffffff26;
+  --well-text: #e8f0fb;
+  --well-muted: #afc0d6;
+  --well-accent: #8bb8ff;
+  --well-active: #24405f;
+  --mark: #ffcb54;
+  --mark-cool: #56d3f3;
+
+  --shadow: 0 6px 20px #06152812, 0 1px 2px #06152808;
+  --shadow-high: 0 20px 64px #0f1f3a2e, 0 2px 6px #0f1f3a12;
+  --scrim: #14253a66;
+
+  /* Type: six sizes, three weights */
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 14px;
+  --t-lg: 16px;
+  --t-xl: 20px;
+  --t-2xl: 26px;
+
+  /* Corners: control, card, floating panel, dialog */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+
+  /* Layout */
+  --top: 96px;
+  --edge: clamp(16px, 2vw, 32px);
+  --rail: clamp(320px, 25vw, 384px);
+  --side: clamp(300px, 24vw, 372px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 140ms;
+}
+@media (max-width: 920px) {
+  :root {
+    --top: 94px;
+  }
+}
+
+body[data-theme='deep'] {
+  color-scheme: dark;
+  --bg: #0f1a28;
+  --board: #0f1a28;
+  --panel: #142134;
+  --tool: #1b2b42;
+  --hover: #203350;
+  --active: #21406a;
+  --line: #2c3e58;
+  --line-strong: #4a6080;
+  --text: #edf3fd;
+  --muted: #afbed3;
+  --accent: #8bb8ff;
+  --accent-strong: #a9caff;
+  --on-accent: #0c1a2e;
+  --warn: #f5cd8d;
+  --warn-bg: #33280f;
+  --bad: #ffb3aa;
+  --bad-bg: #3a1e1f;
+  --good: #8fdcb8;
+  --good-bg: #12322a;
+  --cool: #4fcae4;
+  --warm: #ff9176;
+  --violet: #cdb4ff;
+  --teal: #86d6e6;
+  --canvas: radial-gradient(ellipse at 56% 46%, #263a54 0%, #18273b 48%, #101b2a 92%);
+  --canvas-flat: #18273b;
+  --shadow: 0 6px 20px #00000040;
+  --shadow-high: 0 20px 64px #00000080;
+  --scrim: #050b14a6;
+}
+body[data-theme='ink'] {
+  color-scheme: dark;
+  --bg: #17191d;
+  --board: #17191d;
+  --panel: #1e2126;
+  --tool: #282c33;
+  --hover: #30353e;
+  --active: #2f3f58;
+  --line: #363b44;
+  --line-strong: #565d69;
+  --text: #f0f2f5;
+  --muted: #b3bac5;
+  --accent: #94bcf8;
+  --accent-strong: #b2cffb;
+  --on-accent: #131a24;
+  --warn: #f1cb90;
+  --warn-bg: #322912;
+  --bad: #ffb3aa;
+  --bad-bg: #3a2021;
+  --good: #94d8b8;
+  --good-bg: #17322a;
+  --cool: #61c9df;
+  --warm: #ff9880;
+  --violet: #ccb8f5;
+  --teal: #8cd0de;
+  --canvas: radial-gradient(ellipse at 56% 46%, #383c44 0%, #24272d 52%, #17191d 92%);
+  --canvas-flat: #24272d;
+  --shadow: 0 6px 20px #00000040;
+  --shadow-high: 0 20px 64px #00000080;
+  --scrim: #0a0b0da6;
+}

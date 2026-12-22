@@ -1,0 +1,356 @@
+{
+  "method": "Navigation LOD. meshoptimizer 0.24.0, per primitive, target 4%, minimum target 100 triangles, nominal relative error bound 0.007. Draco position 14 bits, normals 10 bits. Triangle totals count the decoded file after compression. No measurements on derivatives.",
+  "systems": {
+    "body/bp3d/alimentary-system.glb": {
+      "file": "body/bp3d/alimentary-system.overview.glb",
+      "sourceHash": "804efa5f86f4685a4a9bed9fdc4723e8ffa341742b0fb9e48d491c08248da7ca",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 46576,
+      "sha256": "a4d212310ad7f8fa96c9440c98532981acac1ce893051636b3b05b736656571e",
+      "trianglesBeforeEncoding": 16750,
+      "triangles": 16750
+    },
+    "body/bp3d/cardiovascular-system.glb": {
+      "file": "body/bp3d/cardiovascular-system.overview.glb",
+      "sourceHash": "8e24ae2bce1425553c427fd628757273eb97bb457ba1b203d8ce1b15dfbbe6a9",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 124924,
+      "sha256": "6e02029bce1366585337a1e9532e785c0e850175f78903d55f8987d4abfa7333",
+      "trianglesBeforeEncoding": 39900,
+      "triangles": 33932
+    },
+    "body/bp3d/endocrine-system.glb": {
+      "file": "body/bp3d/endocrine-system.overview.glb",
+      "sourceHash": "7d1dce55ca1da7c8dbb4c13bad66844d7ddc75a62a3a861d51cf8963a181bffd",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 6452,
+      "sha256": "ce8065f1a4252f9b26058df85d4e368f4b7dee77c8522cdf2b37527061d25251",
+      "trianglesBeforeEncoding": 1684,
+      "triangles": 1684
+    },
+    "body/bp3d/genital-system.glb": {
+      "file": "body/bp3d/genital-system.overview.glb",
+      "sourceHash": "7bf65119ec8949bc34155a9c5084eba240372e148a6031b31f5087fb52284bf7",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 15088,
+      "sha256": "b30e9675a82312512fac9a2f59aa7b4a1db4f8bed326a93dd4108039df5b44dd",
+      "trianglesBeforeEncoding": 3424,
+      "triangles": 3424
+    },
+    "body/bp3d/integumentary-system.glb": {
+      "file": "body/bp3d/integumentary-system.overview.glb",
+      "sourceHash": "da0ed9c269a6796244abb0a957bcd69aab21d3921048c3b36781acf686943290",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 137668,
+      "sha256": "c0c40dd1d5db0da3fb37cc18439d7b426585a282b5b839f2e123b282ef7da782",
+      "trianglesBeforeEncoding": 68180,
+      "triangles": 66412
+    },
+    "body/bp3d/lymphoid-system.glb": {
+      "file": "body/bp3d/lymphoid-system.overview.glb",
+      "sourceHash": "a0c8ef823cf5a36bca91f9263f3805b88f4afbb15018e9d2a2e9446ec930fe21",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 10664,
+      "sha256": "b4d25281bd890fde98f1e864ff666183ae81287ce1f331a3546ca3a68127e32c",
+      "trianglesBeforeEncoding": 3590,
+      "triangles": 3590
+    },
+    "body/bp3d/muscular-system-head.glb": {
+      "file": "body/bp3d/muscular-system-head.overview.glb",
+      "sourceHash": "72bfd31e7c3f8af152919e8036d79c450db6c0b712116ef5cc98ae3a95d8904a",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 141292,
+      "sha256": "8301ecbaba6150cb56be14ffd027d07cb460cb64c2ab57373cae2189d9ba2556",
+      "trianglesBeforeEncoding": 51978,
+      "triangles": 51846
+    },
+    "body/bp3d/muscular-system-lower-limb.glb": {
+      "file": "body/bp3d/muscular-system-lower-limb.overview.glb",
+      "sourceHash": "599dce0b79ec6d92c16d2ef5095e40119c4bf23a942974012c31b7fa7c555c23",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 454380,
+      "sha256": "18e0abb08a62f26942a8e650ce72e2ea7502eacdbdcfbec7c80aab7a1c4e5713",
+      "trianglesBeforeEncoding": 175800,
+      "triangles": 174844
+    },
+    "body/bp3d/muscular-system-neck.glb": {
+      "file": "body/bp3d/muscular-system-neck.overview.glb",
+      "sourceHash": "0480e2cf40c91958a1e7c98554c6cd10e322837eb56c79f2ca7620ff5a6b2cf3",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 90632,
+      "sha256": "5192194927b8769a640163941ab0e8cd360522101e7a6d747b8a63eb5a7db3d0",
+      "trianglesBeforeEncoding": 27638,
+      "triangles": 27610
+    },
+    "body/bp3d/muscular-system-several-regions.glb": {
+      "file": "body/bp3d/muscular-system-several-regions.overview.glb",
+      "sourceHash": "a447a01a150e14912b551b4f5db9d4ec90fb52dfb51c82c8fdee08942f63e3a0",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 391980,
+      "sha256": "1779b803405837d79ce8cd06070f2e3f542564f8594c3a658e4d23a02f593660",
+      "trianglesBeforeEncoding": 154584,
+      "triangles": 153726
+    },
+    "body/bp3d/muscular-system-trunk.glb": {
+      "file": "body/bp3d/muscular-system-trunk.overview.glb",
+      "sourceHash": "e1a1965a74a03b465f9e015c2077f7ac8ab806b87f34318f20ac50bb0042bad2",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 451640,
+      "sha256": "2cd816728c30325b2a3d7c70e17a52365df15feea69fe672a85a0f564273fc30",
+      "trianglesBeforeEncoding": 210494,
+      "triangles": 209190
+    },
+    "body/bp3d/muscular-system-upper-limb.glb": {
+      "file": "body/bp3d/muscular-system-upper-limb.overview.glb",
+      "sourceHash": "d6f1bbd4b7c0ed1d1099db6b70b9f2aac4eb156fa732252f5bcb45c6d096826c",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 305012,
+      "sha256": "506943677cfb90c9b56a2b403edcd51f185b67353bbf46bbf2aaca65c7768fa2",
+      "trianglesBeforeEncoding": 107642,
+      "triangles": 107226
+    },
+    "body/bp3d/nervous-system.glb": {
+      "file": "body/bp3d/nervous-system.overview.glb",
+      "sourceHash": "8ffe7f59546085003c8a8db9485d2d78034767e31e810286e484de0ee61b6c66",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 293024,
+      "sha256": "43fd10f4a2c9ce4bed7fc9a89e9003d99c94ba02f521f1d8a26f0c1a88f66127",
+      "trianglesBeforeEncoding": 99976,
+      "triangles": 99934
+    },
+    "body/bp3d/respiratory-system.glb": {
+      "file": "body/bp3d/respiratory-system.overview.glb",
+      "sourceHash": "40205b883e30972f29e1dde0b6442cb28c68db22bb79efa2c174722c3ec5aaab",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 41492,
+      "sha256": "a838aba67ad6e450ea28c76addc14ba775feeb13a37e2dee8c4986c89bd44c87",
+      "trianglesBeforeEncoding": 15148,
+      "triangles": 15098
+    },
+    "body/bp3d/sense-organ-system.glb": {
+      "file": "body/bp3d/sense-organ-system.overview.glb",
+      "sourceHash": "52eba631c8a94b795b8f343cd5a240a87bc44c1165bddf0e90a5bb506cb161c9",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 3336,
+      "sha256": "44def5b5d30cfa2266de025c22e5a60a6d86b02194b0ec834c53171f91611bb0",
+      "trianglesBeforeEncoding": 948,
+      "triangles": 948
+    },
+    "body/bp3d/several-systems.glb": {
+      "file": "body/bp3d/several-systems.overview.glb",
+      "sourceHash": "6b2f32ad2e6be1ac5bc34207462dae18825a85ed80203ddf49e6509a73f1cdac",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 138268,
+      "sha256": "422f31775ee009833cfa603de8672863cce8bb5fb472be962b5bb81ea1405e88",
+      "trianglesBeforeEncoding": 39324,
+      "triangles": 39298
+    },
+    "body/bp3d/skeletal-system.glb": {
+      "file": "body/bp3d/skeletal-system.overview.glb",
+      "sourceHash": "0579a8ee6ee47aa0863752f722a80050780bda83620759f8627dfc8d5a1e76d6",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 503920,
+      "sha256": "5ca03a7b076cbbac23f843c55c9d4e1b602d5c298d4ec3cb04e2d6f7d39d73ff",
+      "trianglesBeforeEncoding": 150118,
+      "triangles": 150040
+    },
+    "body/bp3d/urinary-system.glb": {
+      "file": "body/bp3d/urinary-system.overview.glb",
+      "sourceHash": "718003b5f9d46f5d9fc1272ee89abbe3f709278f375102d3056fbc43f81419f9",
+      "license": "CC BY-SA 2.1 Japan",
+      "bytes": 8780,
+      "sha256": "f5bc24ef7d896787dee722316372ab0a54db33bc6abc2569ea8ae82a9c10cb03",
+      "trianglesBeforeEncoding": 1862,
+      "triangles": 1862
+    },
+    "body/female/integumentary-system.glb": {
+      "file": "body/female/integumentary-system.overview.glb",
+      "sourceHash": "bc0330f11f908aa7520a20be2db2585dc2d7d419d779ba7d11150dc25c94bc22",
+      "license": "CC BY 4.0",
+      "bytes": 1908452,
+      "sha256": "5897b4574ec1d1078050679448f0502ed14efa57cd71f930d8f7aaf3112581db",
+      "trianglesBeforeEncoding": 712780,
+      "triangles": 711865
+    },
+    "body/female/nervous-system.glb": {
+      "file": "body/female/nervous-system.overview.glb",
+      "sourceHash": "85f8f64b90f31113511f72fa5bb2e9eed894a9c36fafc03e4e3585a1aa260e63",
+      "license": "CC BY 4.0",
+      "bytes": 4227332,
+      "sha256": "faf214652ca2df763f52ad52ab2b2cac8325356978df2e7705737b5da259662e",
+      "trianglesBeforeEncoding": 934726,
+      "triangles": 934250
+    },
+    "body/female/muscular-system.glb": {
+      "file": "body/female/muscular-system.overview.glb",
+      "sourceHash": "202fa3a62dd29699969aa1d15023a92b9d5f5c13bb8747fb385ef866fce0836f",
+      "license": "CC BY 4.0",
+      "bytes": 363356,
+      "sha256": "62e2b42d6a57695b157022aa871c3739f408d5509fdac90a028c494bca9d1d2e",
+      "trianglesBeforeEncoding": 86449,
+      "triangles": 86449
+    },
+    "body/female/reproductive-system.glb": {
+      "file": "body/female/reproductive-system.overview.glb",
+      "sourceHash": "fa26eabe3a5770d5022cba5cf744a01d99f51f3989b02cf675b3d40f5030bba8",
+      "license": "CC BY 4.0",
+      "bytes": 110664,
+      "sha256": "4a6dd35ba516dbb4332485c4167df673fd1e967a9137e5795f5e5644a15295e9",
+      "trianglesBeforeEncoding": 18846,
+      "triangles": 18840
+    },
+    "body/female/digestive-system.glb": {
+      "file": "body/female/digestive-system.overview.glb",
+      "sourceHash": "663fd8b2775b5c78da5cae05e963e072052c761c504addd6333d12d89e26725f",
+      "license": "CC BY 4.0",
+      "bytes": 4750396,
+      "sha256": "e67c375c8281b04458f2cd6953b95cf9458bd34d329e823a7273ebada7ea4586",
+      "trianglesBeforeEncoding": 1773293,
+      "triangles": 1770893
+    },
+    "body/female/urinary-system.glb": {
+      "file": "body/female/urinary-system.overview.glb",
+      "sourceHash": "3d2280df484cabc4c54872e373e975f17ea2e83bc57e27c094c2b85ac71640f2",
+      "license": "CC BY 4.0",
+      "bytes": 208660,
+      "sha256": "933a1c4721f73c761ee513255825f89fe2deb4812fbe6b4c361f2c2bd8921d07",
+      "trianglesBeforeEncoding": 36414,
+      "triangles": 35942
+    },
+    "body/female/circulatory-system.glb": {
+      "file": "body/female/circulatory-system.overview.glb",
+      "sourceHash": "b08bf417176a7d59842f2de4c8364ebd8f557558f00d57bace3414fb530bf793",
+      "license": "CC BY 4.0",
+      "bytes": 754336,
+      "sha256": "0f08d4539490a282c2791814ee4d7babf62dde9804245f0d3832f55f87ce4bda",
+      "trianglesBeforeEncoding": 178957,
+      "triangles": 178919
+    },
+    "body/female/respiratory-system.glb": {
+      "file": "body/female/respiratory-system.overview.glb",
+      "sourceHash": "cdb69a6985ab8c099d81181e4d269a613d3d959b1d516969e444bf71cd77a79c",
+      "license": "CC BY 4.0",
+      "bytes": 1720176,
+      "sha256": "b4328c1a755f912264298d9e4c0420efa99cfb48c201b8833a30cdb68cead336",
+      "trianglesBeforeEncoding": 293992,
+      "triangles": 293842
+    },
+    "body/female/lymphatic-system.glb": {
+      "file": "body/female/lymphatic-system.overview.glb",
+      "sourceHash": "6b29f45e52ceec7f4d59232efeee07cfb33f8be65ed8ad31daa3b28203fa9c21",
+      "license": "CC BY 4.0",
+      "bytes": 126188,
+      "sha256": "be24f040f48c5029b326218342d42575e64ee84bf80fa2acc3b34440e686ef8c",
+      "trianglesBeforeEncoding": 20424,
+      "triangles": 20116
+    },
+    "body/female/skeletal-system.glb": {
+      "file": "body/female/skeletal-system.overview.glb",
+      "sourceHash": "ef59f0d72f9b89fd0a8f5e2e9fc5c5306cc8206daedf3df262739b0f2d798d61",
+      "license": "CC BY 4.0",
+      "bytes": 2475472,
+      "sha256": "edf53f3158cbfddc7a3edb3707aafbc2412acbd685f2ef4540bd3f010d4daeca",
+      "trianglesBeforeEncoding": 627465,
+      "triangles": 627241
+    },
+    "body/female/lower-limb.glb": {
+      "file": "body/female/lower-limb.overview.glb",
+      "sourceHash": "79328a3a0800efe41330348cff6db66724ed414e053a2652116784e79188520e",
+      "license": "CC BY 4.0",
+      "bytes": 66428,
+      "sha256": "a1abd1e9635f3455998d40a219aaf4e255fa0ffb96804ff3b0339335f08fe6d6",
+      "trianglesBeforeEncoding": 6012,
+      "triangles": 6012
+    },
+    "body/male/integumentary-system.glb": {
+      "file": "body/male/integumentary-system.overview.glb",
+      "sourceHash": "79a2192fe3181a9d89acf1577d3b38e01bd314f6fd47239a3f9527091c7224c2",
+      "license": "CC BY 4.0",
+      "bytes": 109472,
+      "sha256": "3902b20ab033b58f13ea43cb4fb71ef3857d5ebf9f1d09909e40aef08359b194",
+      "trianglesBeforeEncoding": 36900,
+      "triangles": 36886
+    },
+    "body/male/nervous-system.glb": {
+      "file": "body/male/nervous-system.overview.glb",
+      "sourceHash": "0d4bb9fb57b58166ca3934f2eb570ffbced117ac11cce8606d0d4d2befbf6260",
+      "license": "CC BY 4.0",
+      "bytes": 4192332,
+      "sha256": "6086b656622117af4eb42afab724fd1693c3efb2f49c1710dc9cd66e0847fa9c",
+      "trianglesBeforeEncoding": 926270,
+      "triangles": 925802
+    },
+    "body/male/muscular-system.glb": {
+      "file": "body/male/muscular-system.overview.glb",
+      "sourceHash": "3e5a9585d15eba1daaf30235ca5aa31840df72a017c7aa35da7d3cc5d08ae283",
+      "license": "CC BY 4.0",
+      "bytes": 383280,
+      "sha256": "6f9ee6ea118d507fa741d347100c5812a865d631ddedec8082bd29666ee2f47e",
+      "trianglesBeforeEncoding": 89393,
+      "triangles": 89393
+    },
+    "body/male/male-reproductive-system.glb": {
+      "file": "body/male/male-reproductive-system.overview.glb",
+      "sourceHash": "eb4a92d337ac45a073755d3cb7b9d133a5081239794d75c33951fe3fe2732380",
+      "license": "CC BY 4.0",
+      "bytes": 61808,
+      "sha256": "95ab9016231331e0e7adc530258d8fe04a398f68760a835e189d6370f850bc25",
+      "trianglesBeforeEncoding": 12713,
+      "triangles": 12701
+    },
+    "body/male/digestive-system.glb": {
+      "file": "body/male/digestive-system.overview.glb",
+      "sourceHash": "efa2f08cb7d5860d2276dac8e7f61dc1c23e582757d8d1af29fc324b94a009fe",
+      "license": "CC BY 4.0",
+      "bytes": 826560,
+      "sha256": "2f1525be0c0e44759e10c020433dee8350f3e8539b3fb2f45646d8eb3acc0089",
+      "trianglesBeforeEncoding": 212875,
+      "triangles": 209003
+    },
+    "body/male/urinary-system.glb": {
+      "file": "body/male/urinary-system.overview.glb",
+      "sourceHash": "24351c9392ce635cb4788ab7a0a4838e034c3ea2bd4127164cb793f20cfe0721",
+      "license": "CC BY 4.0",
+      "bytes": 177864,
+      "sha256": "371eae067342384827ab5507a2726f8c01aad1a1101447494ab21611f47340fb",
+      "trianglesBeforeEncoding": 28400,
+      "triangles": 28366
+    },
+    "body/male/circulatory-system.glb": {
+      "file": "body/male/circulatory-system.overview.glb",
+      "sourceHash": "8b5e31627f113da6f22b42023bedbdd0b022565fc39742e9103d53609011bb71",
+      "license": "CC BY 4.0",
+      "bytes": 761584,
+      "sha256": "9bac26e89e11ed5456997e917ce3d81dcce064120242485324617a4850635519",
+      "trianglesBeforeEncoding": 185277,
+      "triangles": 181608
+    },
+    "body/male/respiratory-system.glb": {
+      "file": "body/male/respiratory-system.overview.glb",
+      "sourceHash": "50f0bb6fef50c12fa7f6970b06047607433f5e7108c3c8a5330ade39b785b151",
+      "license": "CC BY 4.0",
+      "bytes": 447696,
+      "sha256": "2167e3ae071eaa074645905ab08f8d47399f514ae8bd40367e56f5c48c6f124f",
+      "trianglesBeforeEncoding": 81998,
+      "triangles": 81988
+    },
+    "body/male/lymphatic-system.glb": {
+      "file": "body/male/lymphatic-system.overview.glb",
+      "sourceHash": "f4184b4f8615d92d99e712185cd807d2ffebfb10133b6ea396e3cfd62c5babb5",
+      "license": "CC BY 4.0",
+      "bytes": 133652,
+      "sha256": "da0fd91a20645999882e35f28fc0c944091ee5d019c68cc680238b27085c1495",
+      "trianglesBeforeEncoding": 21384,
+      "triangles": 21072
+    },
+    "body/male/skeletal-system.glb": {
+      "file": "body/male/skeletal-system.overview.glb",
+      "sourceHash": "bf510a0d99417b68e786c9098f465984e067faf6ae92869d3a75400fb9475d67",
+      "license": "CC BY 4.0",
+      "bytes": 1389936,
+      "sha256": "539d2a4a639934efffdd1a875c754f5d06954b89ddf4390f7f2679dc531e47a9",
+      "trianglesBeforeEncoding": 304441,
+      "triangles": 302773
+    }
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "source": "sio",
+  "assembliesSha256": "dd93d80d9b4b865f0dff97d9708e87ece44f9f55c6b812f3064e6faa523ff584",
+  "method": "One original coronal plane per scene at maximum mask area. Transparent exterior cropped to occupied bounds. Native, unlit RGB and matching 8-bit frozen CT. Sample nearest the mean visible pixel in the plane.",
+  "plates": {
+    "sio-set-chest": {
+      "ct": {
+        "file": "dissection/sio-set-chest-ct.png",
+        "value": 82,
+        "bytes": 14604,
+        "sha256": "af80114adbfd6ab061b765b86c1c2219cb28ad27bd9dbdc96555566a4d5b10de"
+      },
+      "file": "dissection/sio-set-chest.png",
+      "x0": 164,
+      "y0": 44,
+      "z": 138,
+      "width": 259,
+      "height": 192,
+      "sample": [
+        295,
+        141,
+        138
+      ],
+      "rgb": [
+        193,
+        159,
+        110
+      ],
+      "voxels": 30853,
+      "bytes": 70687,
+      "sha256": "700482336e8f251fd05d500cf46f779089b3ea62c0bddee31b823be074a60394"
+    },
+    "sio-set-heart": {
+      "ct": {
+        "file": "dissection/sio-set-heart-ct.png",
+        "value": 94,
+        "bytes": 15323,
+        "sha256": "5b23c6b2b4ce121ca6fd83f4a7293523a058ad69b83f7d6d17b6fd2189627b17"
+      },
+      "file": "dissection/sio-set-heart.png",
+      "x0": 207,
+      "y0": 39,
+      "z": 161,
+      "width": 172,
+      "height": 457,
+      "sample": [
+        296,
+        206,
+        161
+      ],
+      "rgb": [
+        47,
+        28,
+        21
+      ],
+      "voxels": 13707,
+      "bytes": 34129,
+      "sha256": "8903c2e7d3c005dd7264bf51407cc55501dfe3df57568a82f759d5690f47a021"
+    },
+    "sio-set-breath": {
+      "ct": {
+        "file": "dissection/sio-set-breath-ct.png",
+        "value": 86,
+        "bytes": 29872,
+        "sha256": "2784ebe0ee90b22de08a53a269b1535fa0263ba2e7aabd632a1ce44c0c253000"
+      },
+      "file": "dissection/sio-set-breath.png",
+      "x0": 155,
+      "y0": 47,
+      "z": 111,
+      "width": 287,
+      "height": 302,
+      "sample": [
+        283,
+        159,
+        111
+      ],
+      "rgb": [
+        41,
+        28,
+        21
+      ],
+      "voxels": 31173,
+      "bytes": 70989,
+      "sha256": "085dd4714ecff6811487d353bc312086847077779ad5bc35fb5df62e0e54db67"
+    },
+    "sio-set-neck": {
+      "ct": {
+        "file": "dissection/sio-set-neck-ct.png",
+        "value": 98,
+        "bytes": 6802,
+        "sha256": "53c5b7880c509f30d94cb52f28158a5ee5fb338b09f9430ffe3628b550bdc69b"
+      },
+      "file": "dissection/sio-set-neck.png",
+      "x0": 172,
+      "y0": 0,
+      "z": 167,
+      "width": 225,
+      "height": 163,
+      "sample": [
+        282,
+        63,
+        167
+      ],
+      "rgb": [
+        154,
+        149,
+        115
+      ],
+      "voxels": 6068,
+      "bytes": 15527,
+      "sha256": "cceb665cc4a9bcccff21e74b68fbf0f92e59de566918863d914d150556d9c484"
+    },
+    "sio-set-abdomen": {
+      "ct": {
+        "file": "dissection/sio-set-abdomen-ct.png",
+        "value": 85,
+        "bytes": 22484,
+        "sha256": "48dd12e45a247a37374458627b36734390b677f656c3693d213a89bf307a6485"
+      },
+      "file": "dissection/sio-set-abdomen.png",
+      "x0": 160,
+      "y0": 202,
+      "z": 168,
+      "width": 245,
+      "height": 204,
+      "sample": [
+        253,
+        283,
+        168
+      ],
+      "rgb": [
+        73,
+        37,
+        26
+      ],
+      "voxels": 21869,
+      "bytes": 52785,
+      "sha256": "99782eb3935f649cac47cc61e07e557fa90ac5b6125c8072a2a995639cd27a11"
+    },
+    "sio-set-gut": {
+      "ct": {
+        "file": "dissection/sio-set-gut-ct.png",
+        "value": 80,
+        "bytes": 32130,
+        "sha256": "8f70936b8c773783ab120ad389efceb1a77b36c790912a0a4112f3dd36c5a8d7"
+      },
+      "file": "dissection/sio-set-gut.png",
+      "x0": 181,
+      "y0": 256,
+      "z": 187,
+      "width": 241,
+      "height": 365,
+      "sample": [
+        292,
+        436,
+        187
+      ],
+      "rgb": [
+        152,
+        96,
+        71
+      ],
+      "voxels": 32162,
+      "bytes": 84841,
+      "sha256": "2c68ae4cc46e24e3591e9bffc2dc02c2db70ebe8269c4a1fb8b718cafc77758b"
+    },
+    "sio-set-kidneys": {
+      "ct": {
+        "file": "dissection/sio-set-kidneys-ct.png",
+        "value": 104,
+        "bytes": 21658,
+        "sha256": "7862ebfeec69ed409e6330308a5253172f59b68d132cb2f504f0295ab0eb385d"
+      },
+      "file": "dissection/sio-set-kidneys.png",
+      "x0": 198,
+      "y0": 95,
+      "z": 144,
+      "width": 189,
+      "height": 487,
+      "sample": [
+        276,
+        433,
+        144
+      ],
+      "rgb": [
+        108,
+        74,
+        52
+      ],
+      "voxels": 19679,
+      "bytes": 44631,
+      "sha256": "58064564c7b9978828c69c396aac67cf045f304b481c983f436236507d586489"
+    },
+    "sio-set-veins": {
+      "ct": {
+        "file": "dissection/sio-set-veins-ct.png",
+        "value": 75,
+        "bytes": 18710,
+        "sha256": "62cd674612e08ef145551ddddf1a68c35a9f6b1f5b04a65db725e608c30d4124"
+      },
+      "file": "dissection/sio-set-veins.png",
+      "x0": 159,
+      "y0": 201,
+      "z": 159,
+      "width": 245,
+      "height": 295,
+      "sample": [
+        237,
+        284,
+        159
+      ],
+      "rgb": [
+        91,
+        47,
+        36
+      ],
+      "voxels": 17922,
+      "bytes": 40832,
+      "sha256": "6b78669a29f0b893665dc7290ae73a4d1ff6ad1b6a14b53bdd84824ddc0af4a3"
+    },
+    "sio-set-pelvis": {
+      "ct": {
+        "file": "dissection/sio-set-pelvis-ct.png",
+        "value": 93,
+        "bytes": 23726,
+        "sha256": "1f8f1dd20a91bec885b9cf00f19a6c088f2f04a888bae556ec932368b4524ad0"
+      },
+      "file": "dissection/sio-set-pelvis.png",
+      "x0": 199,
+      "y0": 476,
+      "z": 111,
+      "width": 211,
+      "height": 226,
+      "sample": [
+        289,
+        613,
+        111
+      ],
+      "rgb": [
+        142,
+        101,
+        81
+      ],
+      "voxels": 18192,
+      "bytes": 56316,
+      "sha256": "a18dffc1e3596a67dcb41f0edbb9e42afeca187f0aebe54b3c4e7727be72656d"
+    },
+    "sio-set-spine": {
+      "ct": {
+        "file": "dissection/sio-set-spine-ct.png",
+        "value": 158,
+        "bytes": 20377,
+        "sha256": "21ebf28434feaa2a4c1d25368ac805ff2789766d46bfcd690bdd19ea8648278b"
+      },
+      "file": "dissection/sio-set-spine.png",
+      "x0": 242,
+      "y0": 0,
+      "z": 104,
+      "width": 114,
+      "height": 561,
+      "sample": [
+        295,
+        337,
+        104
+      ],
+      "rgb": [
+        127,
+        71,
+        57
+      ],
+      "voxels": 15032,
+      "bytes": 47379,
+      "sha256": "0f87e847c7c89db6fd99b4343293764f20cc5e097efac801c286b1b15d5596d6"
+    },
+    "sio-set-ribs": {
+      "ct": {
+        "file": "dissection/sio-set-ribs-ct.png",
+        "value": 150,
+        "bytes": 17458,
+        "sha256": "a20a11fc6b5a4d89b59fbb54b40f08bc4491408e94ece68bc94e546bf1c22650"
+      },
+      "file": "dissection/sio-set-ribs.png",
+      "x0": 176,
+      "y0": 53,
+      "z": 65,
+      "width": 237,
+      "height": 323,
+      "sample": [
+        297,
+        212,
+        65
+      ],
+      "rgb": [
+        90,
+        58,
+        42
+      ],
+      "voxels": 11118,
+      "bytes": 38996,
+      "sha256": "582540eb329040fcc2c576e77f2911607469aa7da70d788d95a0ef3d74ed05f9"
+    },
+    "sio-set-wall": {
+      "ct": {
+        "file": "dissection/sio-set-wall-ct.png",
+        "value": 77,
+        "bytes": 18835,
+        "sha256": "99ac144d1c25140d7b66868c6e2cfe1b1f201b76e1033b371ffa2f0599e176f3"
+      },
+      "file": "dissection/sio-set-wall.png",
+      "x0": 157,
+      "y0": 250,
+      "z": 216,
+      "width": 283,
+      "height": 384,
+      "sample": [
+        293,
+        514,
+        216
+      ],
+      "rgb": [
+        195,
+        162,
+        98
+      ],
+      "voxels": 14769,
+      "bytes": 42722,
+      "sha256": "cc5c3b95205212e496a45053cdc9523d6bc1267c0b81b8fa62a63b1a5ed1b73a"
+    },
+    "sio-set-hips": {
+      "ct": {
+        "file": "dissection/sio-set-hips-ct.png",
+        "value": 249,
+        "bytes": 43283,
+        "sha256": "63dce13f3673715bd1b7122e3e182dc261511e7548e7c849bccd72aa4d15f133"
+      },
+      "file": "dissection/sio-set-hips.png",
+      "x0": 139,
+      "y0": 363,
+      "z": 136,
+      "width": 300,
+      "height": 411,
+      "sample": [
+        300,
+        534,
+        136
+      ],
+      "rgb": [
+        139,
+        78,
+        62
+      ],
+      "voxels": 37763,
+      "bytes": 95712,
+      "sha256": "eee97e3ea57e76e713a06bd2cc4d42f5954b68af620e2d7efc742e2fc3531540"
+    },
+    "sio-set-left-arm": {
+      "ct": {
+        "file": "dissection/sio-set-left-arm-ct.png",
+        "value": 141,
+        "bytes": 24228,
+        "sha256": "1f995aea5a0c0d7935eb3f9b738f7ea8562895e07fa34cc71f2893763b45c809"
+      },
+      "file": "dissection/sio-set-left-arm.png",
+      "x0": 413,
+      "y0": 0,
+      "z": 127,
+      "width": 153,
+      "height": 466,
+      "sample": [
+        504,
+        266,
+        127
+      ],
+      "rgb": [
+        73,
+        36,
+        29
+      ],
+      "voxels": 24719,
+      "bytes": 60578,
+      "sha256": "0eb5d25fa1722f9183f1eee119ddcfbc357a9191fad85ad89f918bdf17803c57"
+    },
+    "sio-set-right-arm": {
+      "ct": {
+        "file": "dissection/sio-set-right-arm-ct.png",
+        "value": 122,
+        "bytes": 26199,
+        "sha256": "6939be2929bddfd61f0c5236b97dff9af61347dc4353e18ed30c3eba53f8cd5c"
+      },
+      "file": "dissection/sio-set-right-arm.png",
+      "x0": 11,
+      "y0": 16,
+      "z": 135,
+      "width": 164,
+      "height": 458,
+      "sample": [
+        74,
+        278,
+        135
+      ],
+      "rgb": [
+        64,
+        25,
+        23
+      ],
+      "voxels": 27080,
+      "bytes": 62961,
+      "sha256": "0aa320ff6311e315a90f5ba8cc4813f60b2fa39281019dca881b15084504ac77"
+    },
+    "sio-set-fat": {
+      "ct": {
+        "file": "dissection/sio-set-fat-ct.png",
+        "value": 86,
+        "bytes": 38289,
+        "sha256": "1917ce965c1aa5d02c0735d423c56160bb40e31c5e659e389fa3e665f006c513"
+      },
+      "file": "dissection/sio-set-fat.png",
+      "x0": 124,
+      "y0": 111,
+      "z": 198,
+      "width": 328,
+      "height": 584,
+      "sample": [
+        318,
+        434,
+        198
+      ],
+      "rgb": [
+        194,
+        169,
+        127
+      ],
+      "voxels": 30382,
+      "bytes": 89941,
+      "sha256": "2cc96750c40f91ed03ad00e0fceb9d72aec6249b588c9f5c9e15e58a55e0ddfc"
+    }
+  }
+}

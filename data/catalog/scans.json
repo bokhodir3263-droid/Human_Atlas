@@ -1,0 +1,272 @@
+{
+ "source": "Human Organ Atlas (ESRF), read 2026-12-18",
+ "paper": "https://doi.org/10.1126/sciadv.adz2240",
+ "publishedTransform": {
+  "from": "S-20-28/kidney/25.0um_complete-organ_bm05/",
+  "toSpaceOf": "S-20-28/kidney/2.5um_VOI-04_bm05/",
+  "outputDimensionsMetres": [
+   0.0000025,
+   0.0000025,
+   0.0000025
+  ],
+  "matrix": [
+   [
+    0.9755333389905975,
+    0.2198464085106871,
+    0,
+    -13847.887735288517
+   ],
+   [
+    -0.2198464085106871,
+    0.9755333389905975,
+    0,
+    3736.2582967636
+   ],
+   [
+    0,
+    0,
+    0.9999988694079569,
+    -14336.646002444933
+   ]
+  ],
+  "readFrom": "viewer link on https://human-organ-atlas.esrf.fr/datasets/2191834968 (2026-12-18)",
+  "usedByAtlas": false
+ },
+ "scans": [
+  {
+   "id": "kidney-s-20-28-whole",
+   "title": "Whole kidney, donor S-20-28, 400 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM05, ESRF",
+   "organ": "kidney",
+   "organId": "UBERON:0002113",
+   "donor": {
+    "id": "S-20-28",
+    "age": "84 yo",
+    "sex": "male",
+    "medicalInfo": "died from COVID-19",
+    "note": "Donor details as given on the Human Organ Atlas dataset page."
+   },
+   "sample": "complete kidney from the Hannover Medical School",
+   "preparation": "formalin fixed, progressive transfer to ethanol 70%. Vacuum degassing at each transfer to new ethanol bath, mounted with agar crushed gel at 70% ethanol",
+   "scanDate": "2021-04-04",
+   "dataset": "Complete scan at 25.0 um of a kidney of the body donor S-20-28",
+   "datasetPage": "https://human-organ-atlas.esrf.fr/datasets/2008212321",
+   "doi": "10.15151/ESRF-DC-2008212555",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2008212555. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/S-20-28/kidney/25.0um_complete-organ_bm05/",
+   "level": 4,
+   "levelDimensions": [
+    189,
+    131,
+    278
+   ],
+   "fullDimensions": [
+    3021,
+    2082,
+    4433
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    189,
+    131,
+    278
+   ],
+   "voxelMicrometres": [
+    400,
+    400,
+    400
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/kidney-s-20-28-whole.u8",
+   "bytes": 6883002,
+   "sha256": "885c578170b48944f745fe67f7278d9f7583cb4628df14735e5a1912e9688cd9",
+   "window": [
+    27255,
+    40416
+   ],
+   "windowFrom": "display range in the viewer link on the dataset page",
+   "sourceRange": [
+    26457,
+    52880
+   ],
+   "clippedLow": 0,
+   "clippedHigh": 0.0025,
+   "sourceBlocks": 12,
+   "sourceBlocksMissing": 0,
+   "sourceBytes": 10292661,
+   "sourceSha256": "8a79d4b1bed29a836ddef74153f107062dd27bfc87560f89712a93fe3bd11742"
+  },
+  {
+   "id": "kidney-s-20-28-voi04-10um",
+   "title": "Zoom VOI-04 of the same kidney, 10 µm voxels, central 2.56 mm cube",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM05, ESRF",
+   "organ": "kidney",
+   "organId": "UBERON:0002113",
+   "donor": {
+    "id": "S-20-28",
+    "age": "84 yo",
+    "sex": "male",
+    "medicalInfo": "died from COVID-19",
+    "note": "Donor details as given on the Human Organ Atlas dataset page."
+   },
+   "scanDate": "2021-07-07",
+   "dataset": "Zoom (VOI-04) at 2.5um of the kidney of donor S-20-28, scanned at ESRF on beamline BM05.",
+   "datasetPage": "https://human-organ-atlas.esrf.fr/datasets/2191834968",
+   "doi": "10.15151/ESRF-DC-2191835557",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2191835557. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/S-20-28/kidney/2.5um_VOI-04_bm05/",
+   "level": 2,
+   "levelDimensions": [
+    960,
+    960,
+    1169
+   ],
+   "fullDimensions": [
+    3838,
+    3838,
+    4673
+   ],
+   "origin": [
+    384,
+    384,
+    512
+   ],
+   "size": [
+    256,
+    256,
+    256
+   ],
+   "voxelMicrometres": [
+    10,
+    10,
+    10
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/kidney-s-20-28-voi04-10um.u8",
+   "bytes": 16777216,
+   "sha256": "128f6be4d05176f27b9005539ba6147937151a1de9ee97b1293c3fb76322cf04",
+   "window": [
+    11205,
+    24218
+   ],
+   "windowFrom": "display range in the viewer link on the dataset page",
+   "sourceRange": [
+    9078,
+    65482
+   ],
+   "clippedLow": 0,
+   "clippedHigh": 0.0017,
+   "sourceBlocks": 8,
+   "sourceBlocksMissing": 0,
+   "sourceBytes": 27836214,
+   "sourceSha256": "139f8df35f4e5d26e6c491de7a8199ca91d8a14eaa3a456eafb2cf8c339f2457"
+  },
+  {
+   "id": "kidney-s-20-28-voi04-2.5um",
+   "title": "Zoom VOI-04 of the same kidney, 2.5 µm voxels, central 0.64 mm cube",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM05, ESRF",
+   "organ": "kidney",
+   "organId": "UBERON:0002113",
+   "donor": {
+    "id": "S-20-28",
+    "age": "84 yo",
+    "sex": "male",
+    "medicalInfo": "died from COVID-19",
+    "note": "Donor details as given on the Human Organ Atlas dataset page."
+   },
+   "scanDate": "2021-07-07",
+   "dataset": "Zoom (VOI-04) at 2.5um of the kidney of donor S-20-28, scanned at ESRF on beamline BM05.",
+   "datasetPage": "https://human-organ-atlas.esrf.fr/datasets/2191834968",
+   "doi": "10.15151/ESRF-DC-2191835557",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2191835557. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/S-20-28/kidney/2.5um_VOI-04_bm05/",
+   "level": 0,
+   "levelDimensions": [
+    3838,
+    3838,
+    4673
+   ],
+   "fullDimensions": [
+    3838,
+    3838,
+    4673
+   ],
+   "origin": [
+    1920,
+    1920,
+    2432
+   ],
+   "size": [
+    256,
+    256,
+    256
+   ],
+   "voxelMicrometres": [
+    2.5,
+    2.5,
+    2.5
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/kidney-s-20-28-voi04-2.5um.u8",
+   "bytes": 16777216,
+   "sha256": "0618a4b56bcb37ea1ac77255d3a13e4672c00012d3f7ebc85fc5066f14b7b584",
+   "window": [
+    11205,
+    24218
+   ],
+   "windowFrom": "display range in the viewer link on the dataset page",
+   "sourceRange": [
+    9194,
+    48466
+   ],
+   "clippedLow": 0,
+   "clippedHigh": 0.0177,
+   "sourceBlocks": 8,
+   "sourceBlocksMissing": 0,
+   "sourceBytes": 28885766,
+   "sourceSha256": "f67edd268ad0e9fd63955e07b36e0f60442662c5e2de6f93d10b083fecc3e611",
+   "within": {
+    "piece": "kidney-s-20-28-voi04-10um",
+    "box": [
+     [
+      96,
+      160
+     ],
+     [
+      96,
+      160
+     ],
+     [
+      96,
+      160
+     ]
+    ]
+   }
+  }
+ ]
+}

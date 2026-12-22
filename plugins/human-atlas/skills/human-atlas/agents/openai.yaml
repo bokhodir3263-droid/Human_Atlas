@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human Atlas"
+  short_description: "Search human anatomy and check source evidence"
+  default_prompt: "Use $human-atlas to find the anatomical record, check its evidence and give me its source and limits."

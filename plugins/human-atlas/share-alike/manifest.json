@@ -1,0 +1,10 @@
+{
+  "version": "1.13.0",
+  "sha256": {
+    "bp3d.json.gz": "ac7eebf4cb6ac950718f8a803c322bf1d36faed2874e24f1dd131407513010d8",
+    "z-anatomy.json.gz": "620a7819af288ceeb27b5b1e089905cf26741d5dba39f9884141aaa598bec397",
+    "teaching.json": "c1368ab5ea9a2ecf3b366402aee287c7f90c456c538246fa90df9d3fad4ba1fa",
+    "gpl-3.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "assets.json.gz": "768ff2e3e5ea891c79d04dd0472a2c0ba92ea6e42d978da537f482b378543181"
+  }
+}

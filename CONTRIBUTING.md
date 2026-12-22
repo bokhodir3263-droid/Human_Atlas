@@ -1,0 +1,42 @@
+# Contribute
+
+Human Atlas is far from complete. Corrections, open datasets, code, tests and translations of the documents are welcome. You can work alone or with an AI agent. The same rules apply to both.
+
+## Report an error in anatomy
+
+Open an issue with the record id or a link to the view, what is wrong, and a source for the correct statement. A textbook, a paper or a dataset is fine. If you are an anatomist or a clinician, please say so. Nobody with that training has reviewed the atlas yet, and such reviews help most.
+
+## Add data
+
+1. The license must allow free reuse: CC0, CC BY or equally open. No "non-commercial" and no "no derivatives". Ask in an issue before you prepare share-alike data.
+2. The data must be human and safe to publish. Never send scans or records of a patient that are not already public with a stated license.
+3. Add the source to `research/sources.json` first, with version, link and license.
+4. Write a script in `pipeline/` that turns the original into the files in `data/`. Say in `data/PROVENANCE.md` what it changes.
+5. Add the credit to `ATTRIBUTION.md` and the license to `REUSE.toml`.
+6. Say if values are measured, fitted, simulated or illustrative. Do not fill gaps with guesses.
+
+[RULES.md](RULES.md) has the full rules. [research/further-research.md](research/further-research.md) and [the list of remaining work](docs/review/remaining.md) show what is open.
+
+## Change code
+
+The app has no build step. Serve the folder and open it:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Run these before you open a pull request. They need Node.js and nothing else.
+
+```sh
+node tests/check-data.mjs
+node tests/check-agent.mjs
+node tests/check-kit.mjs
+node tests/check-licenses.mjs
+node tests/check-links.mjs
+```
+
+For a change you can see, also run the matching [browser checks](tests/README.md) and look at the page on a phone width. Keep one topic per commit.
+
+## License of your contribution
+
+Code you send is under the [Apache 2.0 license](LICENSE). Documents you send are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Data keeps the license of its source. Send only work that you may license this way.

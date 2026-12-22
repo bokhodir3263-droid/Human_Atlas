@@ -1,0 +1,4 @@
+{
+  "about": "Hand-written observations on HRA 2D table rows that match no id in their drawing by exact name. A near name is reported, never treated as the same thing: the atlas does not highlight such rows. build-catalog.mjs copies each note into data/catalog/tissue.json; a row with no note here gets the bare fact and near names found by one stated rule. With HRA v2.6 (2D table v1.7) no row is left unmatched, so there are no notes. The eight notes written for HRA v2.0 are in the history of this file (commit 84f6b77).",
+  "notes": {}
+}

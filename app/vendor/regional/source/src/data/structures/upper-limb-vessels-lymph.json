@@ -1,0 +1,610 @@
+[
+  {
+    "id": "subclavian-artery",
+    "type": "artery",
+    "name": "Subclavian artery",
+    "latinName": "Arteria subclavia",
+    "synonyms": ["left subclavian artery"],
+    "region": "upper-limb",
+    "meshes": ["Left subclavian artery"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Left subclavian arises directly from the aortic arch (right from brachiocephalic trunk); arches over the cervical pleura behind scalenus anterior and becomes the [[axillary-artery|axillary artery]] at the outer border of the first rib.",
+        "source": "Gray's Anatomy, 42nd ed. (Great vessels: subclavian artery)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "branches",
+        "text": "1st part (medial to scalenus anterior): vertebral, internal thoracic, thyrocervical trunk. 2nd part (behind scalenus anterior): costocervical trunk. 3rd part (lateral): dorsal scapular artery (variable).",
+        "source": "Last's Anatomy, 12th ed. (Thorax & upper limb: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Compressed alongside the [[inferior-trunk|inferior trunk]] in thoracic outlet syndrome (cervical rib / scalene triangle). Proximal left subclavian stenosis causes subclavian steal syndrome (retrograde vertebral flow during arm exercise).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "axillary-artery",
+    "type": "artery",
+    "name": "Axillary artery",
+    "latinName": "Arteria axillaris",
+    "synonyms": ["axillary"],
+    "region": "upper-limb",
+    "meshes": ["Axillary artery"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "subclavian-artery",
+        "note": "Begins at outer border of first rib",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Continuation of the [[subclavian-artery|subclavian artery]] from the outer border of the first rib to the lower border of [[teres-major|teres major]], where it becomes the [[brachial-artery|brachial artery]]. Divided into three parts by [[pectoralis-minor|pectoralis minor]].",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "branches",
+        "text": "1st part (1 branch): superior thoracic. 2nd part (2 branches): thoracoacromial, lateral thoracic. 3rd part (3 branches): subscapular, anterior & posterior circumflex humeral.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "anastomoses",
+        "text": "Rich scapular anastomosis (suprascapular + dorsal scapular with subscapular/circumflex scapular) allows collateral flow if the axillary artery is ligated between the thyrocervical trunk and subscapular artery.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "brachial-artery",
+    "type": "artery",
+    "name": "Brachial artery",
+    "latinName": "Arteria brachialis",
+    "synonyms": ["brachial"],
+    "region": "upper-limb",
+    "meshes": ["Brachial artery"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "axillary-artery",
+        "note": "Begins at lower border of teres major",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Descends medial to [[biceps-brachii|biceps brachii]] and anterior to [[brachialis|brachialis]], entering the cubital fossa medial to the biceps tendon and lateral to [[median-nerve|median nerve]]; bifurcates at the neck of [[radius|radius]] into [[radial-artery|radial]] and [[ulnar-artery|ulnar]] arteries.",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "branches",
+        "text": "[[profunda-brachii-artery|Profunda brachii artery]], nutrient artery to [[humerus|humerus]], superior and inferior ulnar collateral arteries, muscular branches, and terminal [[radial-artery|radial]] and [[ulnar-artery|ulnar]] arteries.",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Protected anteriorly in the cubital fossa by the bicipital aponeurosis (separating it from the [[median-cubital-vein|median cubital vein]]). Vulnerable in supracondylar humeral fractures (Volkmann ischaemic contracture if unrecognised).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: arm and cubital fossa)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "profunda-brachii-artery",
+    "type": "artery",
+    "name": "Profunda brachii artery",
+    "latinName": "Arteria profunda brachii",
+    "synonyms": ["deep brachial artery"],
+    "region": "upper-limb",
+    "meshes": ["Deep brachial artery"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "brachial-artery",
+        "note": "Largest and highest branch of the brachial artery",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Accompanies the [[radial-nerve|radial nerve]] through the triangular interval into the radial groove of [[humerus|humerus]], supplying [[triceps-brachii|triceps brachii]] and contributing radial and middle collateral arteries to the elbow anastomosis.",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "radial-artery",
+    "type": "artery",
+    "name": "Radial artery",
+    "latinName": "Arteria radialis",
+    "synonyms": ["radial"],
+    "region": "upper-limb",
+    "meshes": ["Radial artery"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "brachial-artery",
+        "note": "Smaller terminal branch of brachial artery at neck of radius",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Descends under [[brachioradialis|brachioradialis]] medial to [[superficial-radial-nerve|superficial radial nerve]], lies superficially at the wrist between [[brachioradialis|brachioradialis]] and [[flexor-carpi-radialis|FCR]] tendons, crosses the anatomical snuffbox over [[scaphoid|scaphoid]] and [[trapezium|trapezium]], and passes between the two heads of 1st dorsal interosseous to form the [[deep-palmar-arch|deep palmar arch]].",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm & wrist: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Perform Allen's test before radial arterial cannulation or radial forearm free flap / CABG conduit harvest to confirm adequate collateral supply via the [[ulnar-artery|ulnar artery]] and palmar arches.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm and wrist)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ulnar-artery",
+    "type": "artery",
+    "name": "Ulnar artery",
+    "latinName": "Arteria ulnaris",
+    "synonyms": ["ulnar"],
+    "region": "upper-limb",
+    "meshes": ["Ulnar artery"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "brachial-artery",
+        "note": "Larger terminal branch of brachial artery at neck of radius",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Passes deep to [[pronator-teres|pronator teres]] and [[median-nerve|median nerve]], gives off the [[common-interosseous-artery|common interosseous artery]], descends under [[flexor-carpi-ulnaris|FCU]] lateral to [[ulnar-nerve|ulnar nerve]], crosses the wrist in Guyon's canal superficial to the flexor retinaculum, and forms the [[superficial-palmar-arch|superficial palmar arch]].",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm & hand: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "common-interosseous-artery",
+    "type": "artery",
+    "name": "Common & posterior interosseous arteries",
+    "latinName": "Arteria interossea communis",
+    "synonyms": ["interosseous artery"],
+    "region": "upper-limb",
+    "meshes": ["Common interosseous artery", "Posterior interosseous artery"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "ulnar-artery",
+        "note": "Short trunk from proximal ulnar artery dividing into anterior & posterior interosseous arteries",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Anterior interosseous artery supplies deep flexors and radius/ulna nutrient branches; posterior interosseous artery crosses above the interosseous membrane to supply the posterior extensor compartment alongside the [[posterior-interosseous-nerve|PIN]].",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superficial-palmar-arch",
+    "type": "artery",
+    "name": "Superficial palmar arch",
+    "latinName": "Arcus palmaris superficialis",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Superficial palmar arch"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "ulnar-artery",
+        "note": "Formed predominantly by the ulnar artery, completed radially by superficial palmar branch of radial artery",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Lies directly deep to the palmar aponeurosis at the level of the distal border of the fully abducted thumb (Kaplan's cardinal line), ~1 cm distal to the [[deep-palmar-arch|deep palmar arch]]. At risk in penetrating palmar trauma and Dupuytren fasciectomy.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "deep-palmar-arch",
+    "type": "artery",
+    "name": "Deep palmar arch",
+    "latinName": "Arcus palmaris profundus",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Deep palmar arch"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "radial-artery",
+        "note": "Formed predominantly by the radial artery, completed ulnarly by deep palmar branch of ulnar artery",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Lies deep to the long flexor tendons across the metacarpal bases accompanied by the [[deep-ulnar-nerve|deep branch of the ulnar nerve]], ~1 cm proximal to the [[superficial-palmar-arch|superficial palmar arch]].",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cephalic-vein",
+    "type": "vein",
+    "name": "Cephalic vein",
+    "latinName": "Vena cephalica",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Cephalic vein"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "axillary-vein",
+        "note": "Pierces clavipectoral fascia in deltopectoral triangle to enter axillary vein",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Arises from the radial side of the dorsal venous network of the hand (over the anatomical snuffbox), ascends anterolaterally in the forearm and lateral to [[biceps-brachii|biceps brachii]], runs in the deltopectoral groove between [[deltoid|deltoid]] and [[pectoralis-major|pectoralis major]], and pierces the clavipectoral fascia to join the [[axillary-vein|axillary vein]].",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Key landmark for the deltopectoral surgical approach to the shoulder (usually retracted laterally with [[deltoid|deltoid]]), pacemaker lead cutdown, and preferred vein for radiocephalic (Brescia–Cimino) and brachiocephalic haemodialysis AV fistulae.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "basilic-vein",
+    "type": "vein",
+    "name": "Basilic vein",
+    "latinName": "Vena basilica",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Basilic vein"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "axillary-vein",
+        "note": "Unites with venae comitantes of brachial artery at lower border of teres major to form axillary vein",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Arises from the ulnar side of the dorsal venous network, ascends posteromedially in the forearm, pierces deep brachial fascia at mid-arm alongside the [[medial-antebrachial-cutaneous-nerve|medial cutaneous nerve of forearm]], and joins [[brachial-veins|brachial veins]] to form the [[axillary-vein|axillary vein]].",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Used for brachiobasilic AV fistula transposition (protect [[medial-antebrachial-cutaneous-nerve|medial cutaneous nerve of forearm]] during mobilisation) and PICC line access.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "median-cubital-vein",
+    "type": "vein",
+    "name": "Median cubital vein",
+    "latinName": "Vena mediana cubiti",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Median cubital vein"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "basilic-vein",
+        "note": "Shunts blood obliquely superomedially from cephalic to basilic vein across cubital fossa",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Standard venepuncture site in the roof of the cubital fossa; separated from the underlying [[brachial-artery|brachial artery]] and [[median-nerve|median nerve]] only by the bicipital aponeurosis of [[biceps-brachii|biceps brachii]].",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: cubital fossa)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "brachial-veins",
+    "type": "vein",
+    "name": "Brachial veins",
+    "latinName": "Venae brachiales",
+    "synonyms": ["venae comitantes of brachial artery"],
+    "region": "upper-limb",
+    "meshes": ["Brachial veins"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "axillary-vein",
+        "note": "Join basilic vein at lower border of teres major",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: deep veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Paired venae comitantes flanking the [[brachial-artery|brachial artery]], draining radial and ulnar deep veins into the [[axillary-vein|axillary vein]].",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: deep veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "axillary-vein",
+    "type": "vein",
+    "name": "Axillary vein",
+    "latinName": "Vena axillaris",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Axillary vein"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "subclavian-vein",
+        "note": "Becomes subclavian vein at outer border of first rib",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Formed at the lower border of [[teres-major|teres major]] by union of [[basilic-vein|basilic]] and [[brachial-veins|brachial veins]]; lies anteromedial to [[axillary-artery|axillary artery]], receives [[cephalic-vein|cephalic vein]], and continues as [[subclavian-vein|subclavian vein]] at the first rib.",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Superior boundary landmark during axillary lymph node clearance (Level I–III); stripping the axillary vein adventitia increases lymphoedema risk.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "subclavian-vein",
+    "type": "vein",
+    "name": "Subclavian vein",
+    "latinName": "Vena subclavia",
+    "synonyms": ["left subclavian vein"],
+    "region": "upper-limb",
+    "meshes": ["Left subclavian vein"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Continuation of [[axillary-vein|axillary vein]] from the outer border of the first rib; passes ANTERIOR to scalenus anterior (separating it from [[subclavian-artery|subclavian artery]] and brachial plexus) to join the internal jugular vein behind the sternoclavicular joint (left venous angle receives the thoracic duct).",
+        "source": "Gray's Anatomy, 42nd ed. (Great vessels: subclavian vein)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Site for infraclavicular central venous cannulation (risk of pneumothorax or thoracic duct chylothorax on the left). Effort thrombosis in athletes is Paget–Schroetter syndrome.",
+        "source": "Last's Anatomy, 12th ed. (Thorax & upper limb: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cubital-supratrochlear-nodes",
+    "type": "lymph",
+    "name": "Cubital & supratrochlear lymph nodes",
+    "latinName": "Nodi lymphoidei cubitales",
+    "synonyms": ["epitrochlear nodes", "cubital nodes", "supratrochlear nodes"],
+    "region": "upper-limb",
+    "meshes": ["Cubital nodes", "Supratrochlear nodes"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "axillary-nodes-level-1",
+        "note": "Efferents ascend along basilic vein to lateral (humeral) axillary nodes",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: lymphatic drainage)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Superficial lymphatics from the ulnar side of the hand (ring and little fingers) and medial forearm running alongside the [[basilic-vein|basilic vein]]; located ~3–5 cm above the medial epicondyle of [[humerus|humerus]].",
+        "source": "Gray's Anatomy, 42nd ed. (Upper limb: lymphatics)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Palpable epitrochlear lymphadenopathy suggests ulnar hand/forearm infection, melanoma on the medial hand/forearm, or systemic lymphoma/sarcoidosis.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: lymphatics)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "axillary-nodes-level-1",
+    "type": "lymph",
+    "name": "Axillary lymph nodes — Level I",
+    "latinName": "Nodi lymphoidei axillares (lateral, pectoral, subscapular)",
+    "synonyms": ["Level 1 axillary nodes", "lateral axillary nodes", "anterior axillary nodes", "posterior axillary nodes", "pectoral nodes", "subscapular nodes", "humeral nodes"],
+    "region": "upper-limb",
+    "meshes": [
+      "Lateral axillary nodes",
+      "Anterior axillary nodes",
+      "Posterior axillary nodes",
+      "Brachial nodes"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "axillary-nodes-level-2",
+        "note": "Drain into central axillary nodes (Level II)",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: lymph nodes)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Located lateral/inferior to the lateral border of [[pectoralis-minor|pectoralis minor]]. Comprises Lateral/Humeral nodes (most of the upper limb), Anterior/Pectoral nodes (anterior chest wall and ~75% of breast), and Posterior/Subscapular nodes (posterior trunk and scapular region).",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: lymph nodes)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Primary sentinel lymph node basin for breast cancer and upper-limb melanoma. Dissection places the [[long-thoracic-nerve|long thoracic]], [[thoracodorsal-nerve|thoracodorsal]], and intercostobrachial nerves at risk.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "axillary-nodes-level-2",
+    "type": "lymph",
+    "name": "Axillary lymph nodes — Level II",
+    "latinName": "Nodi lymphoidei axillares centrales et interpectorales",
+    "synonyms": ["Level 2 axillary nodes", "central axillary nodes", "Rotter's nodes", "interpectoral nodes"],
+    "region": "upper-limb",
+    "meshes": ["Central axillary nodes", "Interpectoral nodes"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "axillary-nodes-level-3",
+        "note": "Drain superomedially into apical axillary nodes (Level III)",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: lymph nodes)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Located deep (posterior) to [[pectoralis-minor|pectoralis minor]] in central axillary fat, plus Interpectoral (Rotter's) nodes between [[pectoralis-major|pectoralis major]] and [[pectoralis-minor|pectoralis minor]]. Receive efferents from all three Level I groups.",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: lymph nodes)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "axillary-nodes-level-3",
+    "type": "lymph",
+    "name": "Axillary lymph nodes — Level III (Apical)",
+    "latinName": "Nodi lymphoidei axillares apicales",
+    "synonyms": ["Level 3 axillary nodes", "apical axillary nodes", "infraclavicular nodes"],
+    "region": "upper-limb",
+    "meshes": ["Apical axillary nodes", "Infraclavicular nodes"],
+    "facts": [],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Located medial/superior to the medial border of [[pectoralis-minor|pectoralis minor]] at the apex of the axilla along the [[axillary-vein|axillary vein]]. Receive efferents from Level II and direct radial/deltopectoral lymphatics along the [[cephalic-vein|cephalic vein]].",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla: lymph nodes)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Efferents unite to form the subclavian lymphatic trunk, draining into the thoracic duct (left) or right lymphatic duct. Level III clearance requires retraction/division of [[pectoralis-minor|pectoralis minor]] and carries higher lymphoedema risk.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

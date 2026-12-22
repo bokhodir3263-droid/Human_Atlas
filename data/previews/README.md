@@ -1,0 +1,1 @@
+WebP navigation images from the original HRA diagrams and three separate body references. See [provenance](../PROVENANCE.md) and [credits](../../ATTRIBUTION.md). Regenerate with `pipeline/build-previews.mjs`.

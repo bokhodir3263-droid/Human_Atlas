@@ -1,0 +1,4406 @@
+{
+ "sources": {
+  "totalsegmentator": {
+   "id": "totalsegmentator",
+   "name": "TotalSegmentator dataset",
+   "level": [
+    "organ",
+    "radiology"
+   ],
+   "version": "2.0.1",
+   "url": "https://zenodo.org/records/10047292",
+   "license": "CC BY 4.0",
+   "license_verified": true,
+   "used_in_atlas": "bundled"
+  }
+ },
+ "upstream": {
+  "record": "https://zenodo.org/records/10047292",
+  "license": "CC BY 4.0",
+  "version": "2.0.1",
+  "case": "s1111",
+  "citation": "Wasserthal, J. (2023). TotalSegmentator v2.0.1. Zenodo. https://doi.org/10.5281/zenodo.10047292",
+  "paper": "https://doi.org/10.1148/ryai.230024",
+  "archiveMd5": "fe250e5718e0a3b5df4c4ea9d58a62fe",
+  "archive": {
+   "url": "https://zenodo.org/records/10047292/files/Totalsegmentator_dataset_v201.zip",
+   "start": 17494768478,
+   "end": 17521462155,
+   "sha256": "f98542be74d553000235131ee42d613b7059e6115e547f0033fb9d2025400ed5"
+  },
+  "file": "s1111/ct.nii.gz",
+  "sha256": "d95e08cc619b845a46002ca4c761e6121cf6e727cab7366f07a08a92f7fce518",
+  "inputShape": [
+   231,
+   231,
+   419
+  ],
+  "affine": [
+   [
+    1.5,
+    0,
+    0,
+    -162.662109375
+   ],
+   [
+    0,
+    1.5,
+    0,
+    -25.162109375
+   ],
+   [
+    0,
+    0,
+    1.5,
+    51
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "units": "unknown",
+  "comparison": {
+   "record": "https://doi.org/10.5281/zenodo.6802614",
+   "archive": {
+    "url": "https://zenodo.org/records/6802614/files/Totalsegmentator_dataset.zip",
+    "start": 20100612962,
+    "end": 20131687155,
+    "sha256": "b7f7e8e043a05c856bd394ea5286e352fd8ee16f274a933ba788ecf9f9ae639c"
+   },
+   "file": "Totalsegmentator_dataset/s1111/ct.nii.gz",
+   "sha256": "69de2ab9f411cd355b5af194b1df575ede9ee89986392fb70bd9b3cb743c1a90",
+   "exactVoxelAndAffineMatch": true
+  },
+  "ethics": "Published retrospective cohort ethics waiver EKNZ BASEC Req-2022–00495. The records do not establish participant-specific consent for release."
+ },
+ "models": [
+  {
+   "id": "ct-atlas",
+   "title": "Torso",
+   "subtitle": "CT · 109 segmented regions",
+   "source": "totalsegmentator",
+   "method": "One clinical CT from TotalSegmentator v2. Gray values come from the same scan. Published segmentations can contain errors, particularly at rib ends and between bowel regions. Some structures continue outside the scan.",
+   "measurement": "Volumes count labelled voxels using the published 1.5 mm isotropic spacing. The NIfTI headers omit units. Masks can overlap and edge volumes cover only the scanned portion.",
+   "transform": "Reverse native rightward index and transpose to slice, row, column. Centre the grid at its midpoint. Viewer axes point left, superior and anterior. Convert to metres for GLB.",
+   "surface": "Marching cubes at 0.5, with a one-voxel empty border. All triangles retained. Scan-edge closures are display boundaries. Draco position quantization uses 18 bits per mesh. C5 has only one labelled voxel.",
+   "intensity": "Clip stored CT values at −1000 and 1000, then map to 8-bit gray. Vertices use a nearest labelled voxel, converted to linear RGB. The crop excludes slices 406–418 from the background.",
+   "grouping": "UI groups organize navigation only. Labels and spatial support come from independent source masks.",
+   "grid": {
+    "shape": [
+     419,
+     231,
+     231
+    ],
+    "zero": {
+     "x": -172.5,
+     "y": -313.5,
+     "z": -172.5
+    },
+    "step": {
+     "x": 1.5,
+     "y": 1.5,
+     "z": 1.5
+    }
+   },
+   "voxelMm3": 3.375,
+   "overlappingVoxels": 3906,
+   "emptyLabels": [
+    {
+     "labels": [
+      "kidney_cyst_left"
+     ],
+     "file": "s1111/segmentations/kidney_cyst_left.nii.gz",
+     "inputSha256": "70fd717a271866d817c1f336c7cd2010e7941f69ef375489b6654dd9299bc3b0"
+    },
+    {
+     "labels": [
+      "kidney_cyst_right"
+     ],
+     "file": "s1111/segmentations/kidney_cyst_right.nii.gz",
+     "inputSha256": "70fd717a271866d817c1f336c7cd2010e7941f69ef375489b6654dd9299bc3b0"
+    },
+    {
+     "labels": [
+      "vertebrae_C4"
+     ],
+     "file": "s1111/segmentations/vertebrae_C4.nii.gz",
+     "inputSha256": "81f4daff6981be11e279ee55cdfea29360e1f8d4efa9de95ed9596684d5ea920"
+    },
+    {
+     "labels": [
+      "vertebrae_C3"
+     ],
+     "file": "s1111/segmentations/vertebrae_C3.nii.gz",
+     "inputSha256": "c0d3008f318d71cbe838a0c18eeb40f7cb7aead8ec75314b87edc1e8fdff00e1"
+    },
+    {
+     "labels": [
+      "vertebrae_C2"
+     ],
+     "file": "s1111/segmentations/vertebrae_C2.nii.gz",
+     "inputSha256": "cf4b8e85160f2b4d9e6b17d57cba50c43377ef77ced62fb085423f5d1aaf2a91"
+    },
+    {
+     "labels": [
+      "vertebrae_C1"
+     ],
+     "file": "s1111/segmentations/vertebrae_C1.nii.gz",
+     "inputSha256": "db06d947d57669f968180f4161a8c5d32451c951256dad593ab93fb9c1e27688"
+    },
+    {
+     "labels": [
+      "brain"
+     ],
+     "file": "s1111/segmentations/brain.nii.gz",
+     "inputSha256": "bc1d48e10075978b75dababe4878cf8d629ac91d87eab7aa3dc5964831a6415b"
+    },
+    {
+     "labels": [
+      "skull"
+     ],
+     "file": "s1111/segmentations/skull.nii.gz",
+     "inputSha256": "70fd717a271866d817c1f336c7cd2010e7941f69ef375489b6654dd9299bc3b0"
+    }
+   ],
+   "parts": [
+    {
+     "key": "ct-atlas-spleen",
+     "title": "Spleen",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "spleen"
+     ],
+     "file": "s1111/segmentations/spleen.nii.gz",
+     "inputSha256": "1f5f577f646c6e21f50307cf047d7ba00202c85a82626efdad05a8bcc38da58b",
+     "voxels": 125462,
+     "volumeMl": 423.43425,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 21340,
+     "triangles": 42676,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/spleen.glb",
+     "bytes": 107880,
+     "sha256": "9846b939589a9e012347eb2f19a7d66db6643635eb869aec462750c72c913fd5"
+    },
+    {
+     "key": "ct-atlas-kidney-right",
+     "title": "Right kidney",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "kidney_right"
+     ],
+     "file": "s1111/segmentations/kidney_right.nii.gz",
+     "inputSha256": "c36e5154b017638a8e77ab25a651cb96c52feecff5cc4bfc9c3da12eadbb7090",
+     "voxels": 39439,
+     "volumeMl": 133.106625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 12070,
+     "triangles": 24136,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/kidney-right.glb",
+     "bytes": 66968,
+     "sha256": "7bb254178a06b6ac799b9f39584855cd615f74e0de8e9c7e9aacad59603340f1"
+    },
+    {
+     "key": "ct-atlas-kidney-left",
+     "title": "Left kidney",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "kidney_left"
+     ],
+     "file": "s1111/segmentations/kidney_left.nii.gz",
+     "inputSha256": "3cf6f2fc3eedc13ec7d54b54150b9a0a08222487508e7e5b828bba64dbb1b307",
+     "voxels": 42449,
+     "volumeMl": 143.265375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 13670,
+     "triangles": 27336,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/kidney-left.glb",
+     "bytes": 74056,
+     "sha256": "8c2e4f3cc6b050b29660396fb869fbcce8597c0ecefedebd0c155ed5ba4b74b6"
+    },
+    {
+     "key": "ct-atlas-gallbladder",
+     "title": "Gallbladder",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "gallbladder"
+     ],
+     "file": "s1111/segmentations/gallbladder.nii.gz",
+     "inputSha256": "48ed8d373401d4966c147c1d9424b49112c41932c4f5b37b904bc46710da8ee3",
+     "voxels": 8532,
+     "volumeMl": 28.7955,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4078,
+     "triangles": 8152,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/gallbladder.glb",
+     "bytes": 23564,
+     "sha256": "36d2768744cf0d7260e43b9679b536c9abcfc0e2ece0afcd92f973f52c62c2ec"
+    },
+    {
+     "key": "ct-atlas-liver",
+     "title": "Liver",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "liver"
+     ],
+     "file": "s1111/segmentations/liver.nii.gz",
+     "inputSha256": "56a9f9c8ea922d56b1c47c14497542b93c1b6f795bc75993b27c854d31b9a06b",
+     "voxels": 465300,
+     "volumeMl": 1570.3875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 67382,
+     "triangles": 134816,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/liver.glb",
+     "bytes": 330664,
+     "sha256": "5d24d861a722f9d0522d9e5cd2cf4f2f4bc85278e2734458cc3d31ba8c83b8f6"
+    },
+    {
+     "key": "ct-atlas-stomach",
+     "title": "Stomach",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "stomach"
+     ],
+     "file": "s1111/segmentations/stomach.nii.gz",
+     "inputSha256": "ef18babc16cbd54267a906dd428c1d930fff0b573463caf3cd1e1f60a86aa03c",
+     "voxels": 73657,
+     "volumeMl": 248.592375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 18368,
+     "triangles": 36732,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/stomach.glb",
+     "bytes": 97500,
+     "sha256": "102dd3f8feffb2814a296970d3baae161348762bcae5a3b509bfc9653df3e6ef"
+    },
+    {
+     "key": "ct-atlas-pancreas",
+     "title": "Pancreas",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "pancreas"
+     ],
+     "file": "s1111/segmentations/pancreas.nii.gz",
+     "inputSha256": "2bd93c2c06cb02b7ab660df8d5934610ef3845c473873c7c1284e650fa9b1e11",
+     "voxels": 18435,
+     "volumeMl": 62.218125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 9225,
+     "triangles": 18458,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/pancreas.glb",
+     "bytes": 50208,
+     "sha256": "6d6dca0adaaf5b46fab3a0c7673005a24eca20c7c96604e39f2b9055d309a5ff"
+    },
+    {
+     "key": "ct-atlas-adrenal-gland-right",
+     "title": "Right adrenal gland",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "adrenal_gland_right"
+     ],
+     "file": "s1111/segmentations/adrenal_gland_right.nii.gz",
+     "inputSha256": "c219bf67c4f16b590629fce4f8ccc7a212c5ee107d117b0cb592a20c94855f45",
+     "voxels": 1710,
+     "volumeMl": 5.77125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 1718,
+     "triangles": 3432,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/adrenal-gland-right.glb",
+     "bytes": 10640,
+     "sha256": "7cb30c3c11245389e08a39ff1a222f3f9a51adeda6c9e5ab68c3b3a332cc3e45"
+    },
+    {
+     "key": "ct-atlas-adrenal-gland-left",
+     "title": "Left adrenal gland",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "adrenal_gland_left"
+     ],
+     "file": "s1111/segmentations/adrenal_gland_left.nii.gz",
+     "inputSha256": "d4c2db4e4775af52809df5ee3521c9a5eec8f9c1d113d3ababa80dca0986b809",
+     "voxels": 1831,
+     "volumeMl": 6.179625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 1886,
+     "triangles": 3768,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/adrenal-gland-left.glb",
+     "bytes": 13832,
+     "sha256": "ffb0a5295e81da0a6ccd63d3a41a5d2946da28fae8bcee85f9d3cce5db57b6ca"
+    },
+    {
+     "key": "ct-atlas-lung-upper-lobe-left",
+     "title": "Upper lobe of left lung",
+     "group": "Chest and neck",
+     "labels": [
+      "lung_upper_lobe_left"
+     ],
+     "file": "s1111/segmentations/lung_upper_lobe_left.nii.gz",
+     "inputSha256": "3492a0b2b52563bad6e0c44e91fcdabd59583b3d214c03e537d0e3d17eb69053",
+     "voxels": 316985,
+     "volumeMl": 1069.824375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 51277,
+     "triangles": 102562,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/lung-upper-lobe-left.glb",
+     "bytes": 272096,
+     "sha256": "5131da11f7ea287b348cb6cfd6d803d599af493154b6e415966f7bf46bbc70e4"
+    },
+    {
+     "key": "ct-atlas-lung-lower-lobe-left",
+     "title": "Lower lobe of left lung",
+     "group": "Chest and neck",
+     "labels": [
+      "lung_lower_lobe_left"
+     ],
+     "file": "s1111/segmentations/lung_lower_lobe_left.nii.gz",
+     "inputSha256": "3a2a0b33786e6339b2d73428d1c06b23e227e6da0b676d4bb4757d81624f2457",
+     "voxels": 240079,
+     "volumeMl": 810.266625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 41313,
+     "triangles": 82658,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/lung-lower-lobe-left.glb",
+     "bytes": 221780,
+     "sha256": "4dfb9cfe58c166cdfb05632bde308121f4cb8451e8d4664012d426e812a31663"
+    },
+    {
+     "key": "ct-atlas-lung-upper-lobe-right",
+     "title": "Upper lobe of right lung",
+     "group": "Chest and neck",
+     "labels": [
+      "lung_upper_lobe_right"
+     ],
+     "file": "s1111/segmentations/lung_upper_lobe_right.nii.gz",
+     "inputSha256": "d4c4e2f0cf110dc7840a2b559e1b480ec352d4cdb080627a74e6449085a02800",
+     "voxels": 265694,
+     "volumeMl": 896.71725,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 39902,
+     "triangles": 79856,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/lung-upper-lobe-right.glb",
+     "bytes": 218920,
+     "sha256": "88ca7330bb059842ea6bcba0acb82a3ec995100ce7bd76c44d249dcaa67cfa0f"
+    },
+    {
+     "key": "ct-atlas-lung-middle-lobe-right",
+     "title": "Middle lobe of right lung",
+     "group": "Chest and neck",
+     "labels": [
+      "lung_middle_lobe_right"
+     ],
+     "file": "s1111/segmentations/lung_middle_lobe_right.nii.gz",
+     "inputSha256": "19c035d569d38742c58e543c476847ae3a5a9e9689f138734ae8be8a924bb924",
+     "voxels": 116748,
+     "volumeMl": 394.0245,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 25013,
+     "triangles": 50122,
+     "dracoMethod": "SEQUENTIAL",
+     "asset": "ct-atlas/lung-middle-lobe-right.glb",
+     "bytes": 423352,
+     "sha256": "34d6b18c1e74e91e1e9a5c73421e1091ce28a35a882e78c2e070e6cc7ca2d293"
+    },
+    {
+     "key": "ct-atlas-lung-lower-lobe-right",
+     "title": "Lower lobe of right lung",
+     "group": "Chest and neck",
+     "labels": [
+      "lung_lower_lobe_right"
+     ],
+     "file": "s1111/segmentations/lung_lower_lobe_right.nii.gz",
+     "inputSha256": "024077a4ad76bb4aa584f6d4194b7d62396a778245b4375016c3f11c38e95402",
+     "voxels": 222476,
+     "volumeMl": 750.8565,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 39890,
+     "triangles": 79824,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/lung-lower-lobe-right.glb",
+     "bytes": 207100,
+     "sha256": "5c177883b427ba2d96063142320b9b37cd5b590ee20dccfba3380b09399c2e1c"
+    },
+    {
+     "key": "ct-atlas-esophagus",
+     "title": "Esophagus",
+     "group": "Chest and neck",
+     "labels": [
+      "esophagus"
+     ],
+     "file": "s1111/segmentations/esophagus.nii.gz",
+     "inputSha256": "6d8dbf33666ea8a125c35a672b409a57224a5639c1857cf7c9fca8041f03ad35",
+     "voxels": 13431,
+     "volumeMl": 45.329625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 7814,
+     "triangles": 15624,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/esophagus.glb",
+     "bytes": 41932,
+     "sha256": "d8f169027b7ad17944cae3d6e5618d1cfb74f92f60027e8238063c20296b4671"
+    },
+    {
+     "key": "ct-atlas-trachea",
+     "title": "Trachea",
+     "group": "Chest and neck",
+     "labels": [
+      "trachea"
+     ],
+     "file": "s1111/segmentations/trachea.nii.gz",
+     "inputSha256": "aec2692dc85504d8bdef31a542dd59c1be6449dc2559d2eb458656d1d7d0b1e6",
+     "voxels": 10060,
+     "volumeMl": 33.9525,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5786,
+     "triangles": 11568,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/trachea.glb",
+     "bytes": 36736,
+     "sha256": "c74521b2ec492cdb0c8f962299530f20764d19ff51230ed2688a6a5f866721c4"
+    },
+    {
+     "key": "ct-atlas-thyroid-gland",
+     "title": "Thyroid gland",
+     "group": "Chest and neck",
+     "labels": [
+      "thyroid_gland"
+     ],
+     "file": "s1111/segmentations/thyroid_gland.nii.gz",
+     "inputSha256": "5fa8ba5d1dc1ca3f8c611f8b148d41cdd95d9b61aaf91a2f4cc5e2ecdeb3c5bf",
+     "voxels": 2959,
+     "volumeMl": 9.986625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 2340,
+     "triangles": 4676,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/thyroid-gland.glb",
+     "bytes": 16532,
+     "sha256": "8876c823aafee7bdcbdb42d5ad4937a3654d778fd9f2671a6b50d23cf48116a9"
+    },
+    {
+     "key": "ct-atlas-small-bowel",
+     "title": "Small bowel",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "small_bowel"
+     ],
+     "file": "s1111/segmentations/small_bowel.nii.gz",
+     "inputSha256": "de31f8bc0ac47884f44a847f0025d7f9b98328cf757263e9feca3f59e2adbb3c",
+     "voxels": 287065,
+     "volumeMl": 968.844375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 101944,
+     "triangles": 204028,
+     "dracoMethod": "SEQUENTIAL",
+     "asset": "ct-atlas/small-bowel.glb",
+     "bytes": 2175452,
+     "sha256": "02cfa9bec10737ed63dd93a7abf0c62bd8e9ded065720e0621863fcf9f2db314"
+    },
+    {
+     "key": "ct-atlas-duodenum",
+     "title": "Duodenum",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "duodenum"
+     ],
+     "file": "s1111/segmentations/duodenum.nii.gz",
+     "inputSha256": "3f4c6e4d2d1993fe5e0c12ced69d6a2f0599221f1c7c6eca5ec5dd9d37737bfc",
+     "voxels": 13644,
+     "volumeMl": 46.0485,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6647,
+     "triangles": 13294,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/duodenum.glb",
+     "bytes": 37460,
+     "sha256": "e34f67de7e5da0b762dd51c8edf2465346ec3e0a0b06dfa55154b9bc948ee805"
+    },
+    {
+     "key": "ct-atlas-colon",
+     "title": "Colon",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "colon"
+     ],
+     "file": "s1111/segmentations/colon.nii.gz",
+     "inputSha256": "9ff62b48d498f5fa0957666f3cc091e3f0c544fc9a19d0c41dfbafe2a9e911d5",
+     "voxels": 209780,
+     "volumeMl": 708.0075,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 63185,
+     "triangles": 126386,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/colon.glb",
+     "bytes": 336800,
+     "sha256": "9cca62a7f8dcd3eafe45afe1691e66d62cfaf66796df5f4d5ca3cbe1b0ed6409"
+    },
+    {
+     "key": "ct-atlas-urinary-bladder",
+     "title": "Urinary bladder",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "urinary_bladder"
+     ],
+     "file": "s1111/segmentations/urinary_bladder.nii.gz",
+     "inputSha256": "4a0344258d1b21e5a0bbe5071a458c38b0d967d9ad5cecfc697f9e542410d797",
+     "voxels": 44732,
+     "volumeMl": 150.9705,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 10260,
+     "triangles": 20516,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/urinary-bladder.glb",
+     "bytes": 58704,
+     "sha256": "cf3a7aed67b41c81df3b21ac5af2decf37b66080841177b69c12c9a4ca5d7107"
+    },
+    {
+     "key": "ct-atlas-prostate",
+     "title": "Prostate",
+     "group": "Abdominal and pelvic organs",
+     "labels": [
+      "prostate"
+     ],
+     "file": "s1111/segmentations/prostate.nii.gz",
+     "inputSha256": "35b26a493224e4dcc18767ed81ca206d990e764c0fbdd5016cc2f7b71ea6034a",
+     "voxels": 5088,
+     "volumeMl": 17.172,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 2206,
+     "triangles": 4408,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/prostate.glb",
+     "bytes": 15932,
+     "sha256": "fa462752abdac55a0a05b73c1edd305299cf2f508a675f8943822cb423c4dc12"
+    },
+    {
+     "key": "ct-atlas-sacrum",
+     "title": "Sacrum",
+     "group": "Spine and cord",
+     "labels": [
+      "sacrum"
+     ],
+     "file": "s1111/segmentations/sacrum.nii.gz",
+     "inputSha256": "7b960fee1eaf43f1b72f9e33a234ea1f104bd42b8bf73fdaaea46ab3e65505e4",
+     "voxels": 57084,
+     "volumeMl": 192.6585,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 28392,
+     "triangles": 57184,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/sacrum.glb",
+     "bytes": 167544,
+     "sha256": "9c1a3f9af39f4bc0daf051316c5009e0d2bfa1fa85cfb071e54f2660b0d67ff8"
+    },
+    {
+     "key": "ct-atlas-vertebrae-s1",
+     "title": "S1 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_S1"
+     ],
+     "file": "s1111/segmentations/vertebrae_S1.nii.gz",
+     "inputSha256": "b6a66745f8b191b7818d25452a8e125ada1b397b15aeb8f655a28a1730cd7d05",
+     "voxels": 16646,
+     "volumeMl": 56.18025,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 7724,
+     "triangles": 15448,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-s1.glb",
+     "bytes": 52060,
+     "sha256": "fc142feebe9937a063079f615d2ee3a77280962e8db7a189d600960b186e98f1"
+    },
+    {
+     "key": "ct-atlas-vertebrae-l5",
+     "title": "L5 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_L5"
+     ],
+     "file": "s1111/segmentations/vertebrae_L5.nii.gz",
+     "inputSha256": "b675615b312b0f5de08c600eb9c3ad3b3bdc791393a7669eb256cc2b4328fb4b",
+     "voxels": 24835,
+     "volumeMl": 83.818125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 12160,
+     "triangles": 24328,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-l5.glb",
+     "bytes": 74752,
+     "sha256": "039244c0dda4b170cca257be91bed7631a67feb357b4900aaf9fe81dcfade025"
+    },
+    {
+     "key": "ct-atlas-vertebrae-l4",
+     "title": "L4 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_L4"
+     ],
+     "file": "s1111/segmentations/vertebrae_L4.nii.gz",
+     "inputSha256": "17c1b308775c60af4882281a3fcc362ec603fafab98a001584f36b4742a721b3",
+     "voxels": 24395,
+     "volumeMl": 82.333125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 12164,
+     "triangles": 24340,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-l4.glb",
+     "bytes": 78224,
+     "sha256": "86bc091098f961e6103b0b0000c55dadbab67e340dd4eaf52d76a758df9043e5"
+    },
+    {
+     "key": "ct-atlas-vertebrae-l3",
+     "title": "L3 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_L3"
+     ],
+     "file": "s1111/segmentations/vertebrae_L3.nii.gz",
+     "inputSha256": "92ea365309ffaa5bd77a86836d9e6abe1421539ac98bdc6812cb5381623c5d53",
+     "voxels": 21418,
+     "volumeMl": 72.28575,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 11619,
+     "triangles": 23246,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-l3.glb",
+     "bytes": 76444,
+     "sha256": "e536953123f258d05c1c6aa044530501517063cb3c767d861b0a9d94a8230912"
+    },
+    {
+     "key": "ct-atlas-vertebrae-l2",
+     "title": "L2 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_L2"
+     ],
+     "file": "s1111/segmentations/vertebrae_L2.nii.gz",
+     "inputSha256": "9f228243edf8c7ed97c5a9523122429ad3fcda7a167d8130fba7bcfc1ce4bd59",
+     "voxels": 18974,
+     "volumeMl": 64.03725,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 10213,
+     "triangles": 20430,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-l2.glb",
+     "bytes": 64136,
+     "sha256": "83a766cf29480e895ae74110eb48b378d70a21d095bce6bc31917386882de45d"
+    },
+    {
+     "key": "ct-atlas-vertebrae-l1",
+     "title": "L1 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_L1"
+     ],
+     "file": "s1111/segmentations/vertebrae_L1.nii.gz",
+     "inputSha256": "c1a956216d746ecf4438acb1ae6008f061c8d982c32ec96adcda1ad5f310e38f",
+     "voxels": 16480,
+     "volumeMl": 55.62,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 8904,
+     "triangles": 17804,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-l1.glb",
+     "bytes": 58868,
+     "sha256": "c2f680883c7cdaa77eb4ccefcafe71984b624cc869a4ca8600b5973c9eb9d9c6"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t12",
+     "title": "T12 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T12"
+     ],
+     "file": "s1111/segmentations/vertebrae_T12.nii.gz",
+     "inputSha256": "3759200ba480ead49facf9c8beada8b0ae524b158e320fde0a1b71678da58584",
+     "voxels": 13437,
+     "volumeMl": 45.349875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 7350,
+     "triangles": 14700,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t12.glb",
+     "bytes": 47232,
+     "sha256": "18282b9d2319f0371238cf029b10d9d9bd5fc14ae8b4d1080791710cd1b4fe0c"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t11",
+     "title": "T11 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T11"
+     ],
+     "file": "s1111/segmentations/vertebrae_T11.nii.gz",
+     "inputSha256": "a986a8adf36e716bb54acf32d34db19fc170ad1b96735585a85b01bf65f983c8",
+     "voxels": 12959,
+     "volumeMl": 43.736625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6810,
+     "triangles": 13620,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t11.glb",
+     "bytes": 45688,
+     "sha256": "64bd146a9820e529a174a1598403f546cc728f21c2ed70fa68149f4d730cc622"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t10",
+     "title": "T10 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T10"
+     ],
+     "file": "s1111/segmentations/vertebrae_T10.nii.gz",
+     "inputSha256": "722d0151b5f3a00f0c91a136e63f762fe5ebe426d9571f6fc4360f089d08d04d",
+     "voxels": 12184,
+     "volumeMl": 41.121,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6694,
+     "triangles": 13388,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t10.glb",
+     "bytes": 45580,
+     "sha256": "01e78deb874c4a66c53e5a28620e56b70a7dbbb923c8f5127bc66180d766d743"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t9",
+     "title": "T9 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T9"
+     ],
+     "file": "s1111/segmentations/vertebrae_T9.nii.gz",
+     "inputSha256": "60795232bad214e0201cd44d1536b0515a6a512e8b7d313de068c874621baf95",
+     "voxels": 11122,
+     "volumeMl": 37.53675,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6498,
+     "triangles": 12996,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t9.glb",
+     "bytes": 42656,
+     "sha256": "1aac0400906e02df5a838d88a35e3a4f7c69b3b0edb2e48cf3dbbf4e73b2d2cb"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t8",
+     "title": "T8 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T8"
+     ],
+     "file": "s1111/segmentations/vertebrae_T8.nii.gz",
+     "inputSha256": "758d0f9ce79cdc2270c039f344bd9c154aedc7cdb6250e00441cff50705062a4",
+     "voxels": 10125,
+     "volumeMl": 34.171875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6231,
+     "triangles": 12474,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t8.glb",
+     "bytes": 41612,
+     "sha256": "3e0fa51dfe8f38569bf85d139376a80a63dab37efe6c7af5a8c73c132c1f7901"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t7",
+     "title": "T7 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T7"
+     ],
+     "file": "s1111/segmentations/vertebrae_T7.nii.gz",
+     "inputSha256": "7b97e371283a73e14d1078d50881c51c6d956d6888eae05f03fe49ee6919fdcc",
+     "voxels": 9571,
+     "volumeMl": 32.302125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6126,
+     "triangles": 12252,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t7.glb",
+     "bytes": 40756,
+     "sha256": "4e4ce7a81c05abee79df8f51bbf83835339c31fef67ccb900f892d8aaad867fc"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t6",
+     "title": "T6 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T6"
+     ],
+     "file": "s1111/segmentations/vertebrae_T6.nii.gz",
+     "inputSha256": "96b2d00e98f16b8b9d888ab0c65ec90695e55232787c2bd14f0c22cc6d06cd4f",
+     "voxels": 8687,
+     "volumeMl": 29.318625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5696,
+     "triangles": 11392,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t6.glb",
+     "bytes": 39540,
+     "sha256": "05d0655d9061835fc0997c2e2ded56800cb514afa33faa093494b76c1c539409"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t5",
+     "title": "T5 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T5"
+     ],
+     "file": "s1111/segmentations/vertebrae_T5.nii.gz",
+     "inputSha256": "ff4937d47ec2aa7419aee0415ab2a11e19f5140599b9b7a2ff19db0657df0e3e",
+     "voxels": 7973,
+     "volumeMl": 26.908875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5644,
+     "triangles": 11288,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t5.glb",
+     "bytes": 37576,
+     "sha256": "d403d541ec9a0b9f35c6677c67341d59496896cdfc38d186a50d8b776d8f6e41"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t4",
+     "title": "T4 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T4"
+     ],
+     "file": "s1111/segmentations/vertebrae_T4.nii.gz",
+     "inputSha256": "6978d2de02ba97a5a785f5603119a3894e0b6e4cc541f8a1c8f1729c7f9467bc",
+     "voxels": 6644,
+     "volumeMl": 22.4235,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5352,
+     "triangles": 10712,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t4.glb",
+     "bytes": 35344,
+     "sha256": "0c2684dbf418a2fa180bf5f56eed965c43e1d6b2541029668061ce47100822f3"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t3",
+     "title": "T3 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T3"
+     ],
+     "file": "s1111/segmentations/vertebrae_T3.nii.gz",
+     "inputSha256": "f7b5626ecbf0ae729e78e230d3560e254a139d6bd7ae7f5061e7c6bd01a30221",
+     "voxels": 7142,
+     "volumeMl": 24.10425,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5567,
+     "triangles": 11134,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t3.glb",
+     "bytes": 38044,
+     "sha256": "a601c4fffee0587ab0784f129e08252c2fb9450f27544326482baa4087904ca4"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t2",
+     "title": "T2 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T2"
+     ],
+     "file": "s1111/segmentations/vertebrae_T2.nii.gz",
+     "inputSha256": "b7f81874fbd8ebdaef2bfe68a2d2cc460da0ad694bed268ba35da253f3bddbab",
+     "voxels": 7170,
+     "volumeMl": 24.19875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5246,
+     "triangles": 10500,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t2.glb",
+     "bytes": 37056,
+     "sha256": "838c79ae42c481031783d11f9635cfef6ad84727094af0a95fb0a47972aa797d"
+    },
+    {
+     "key": "ct-atlas-vertebrae-t1",
+     "title": "T1 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_T1"
+     ],
+     "file": "s1111/segmentations/vertebrae_T1.nii.gz",
+     "inputSha256": "c6d9cfa88407dd624ccd4755c87c9c2ccd8138581cc0468fa5e22a9dddb780c8",
+     "voxels": 6906,
+     "volumeMl": 23.30775,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 5072,
+     "triangles": 10144,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-t1.glb",
+     "bytes": 35528,
+     "sha256": "fe0d3e233584e15686a4ccaceb1fcebff75972bdd38b7287a73c469b5760480f"
+    },
+    {
+     "key": "ct-atlas-vertebrae-c7",
+     "title": "C7 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_C7"
+     ],
+     "file": "s1111/segmentations/vertebrae_C7.nii.gz",
+     "inputSha256": "1db83c5c16e0a375ebe4d6aa7595eee9b11c35a5114cb209003c5735a31611ad",
+     "voxels": 2601,
+     "volumeMl": 8.778375,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 1973,
+     "triangles": 3938,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-c7.glb",
+     "bytes": 16044,
+     "sha256": "9fc43f69b9e0312007ad5d87ba83b80c963dcd087cbb792858074f9e30ab0991"
+    },
+    {
+     "key": "ct-atlas-vertebrae-c6",
+     "title": "C6 vertebra",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_C6"
+     ],
+     "file": "s1111/segmentations/vertebrae_C6.nii.gz",
+     "inputSha256": "d68637aee402821a3e71ca54cbb98ef328082fba0743dfeb0047028ae7ba9fff",
+     "voxels": 432,
+     "volumeMl": 1.458,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 592,
+     "triangles": 1180,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-c6.glb",
+     "bytes": 5908,
+     "sha256": "a39ee67d05334c09b0110d4ecf877de4f022be4ac123a81dbca41d27f3f41c42"
+    },
+    {
+     "key": "ct-atlas-vertebrae-c5",
+     "title": "C5 vertebra · 1 voxel",
+     "group": "Spine and cord",
+     "labels": [
+      "vertebrae_C5"
+     ],
+     "file": "s1111/segmentations/vertebrae_C5.nii.gz",
+     "inputSha256": "1a3a80d6cec51600f718556e4d5bb468266196c74a5b60d1b0758b2fdf8e0b81",
+     "voxels": 1,
+     "volumeMl": 0.003375,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 6,
+     "triangles": 8,
+     "caveat": "Only one labelled voxel on the scan boundary. The vertebral shape is unavailable.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/vertebrae-c5.glb",
+     "bytes": 1212,
+     "sha256": "db20ebbddd68e2eef6b277826aa145dc40483af123952ef528b01dec220bdff6"
+    },
+    {
+     "key": "ct-atlas-heart",
+     "title": "Heart",
+     "group": "Heart and vessels",
+     "labels": [
+      "heart"
+     ],
+     "file": "s1111/segmentations/heart.nii.gz",
+     "inputSha256": "621978fc10421f38fb1d2806b0289ee667bf9a89239fd9b43e97434b37006a26",
+     "voxels": 152382,
+     "volumeMl": 514.28925,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 32073,
+     "triangles": 64122,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/heart.glb",
+     "bytes": 160432,
+     "sha256": "0734a6a2518ee32246b13a50f7b4b0eac2b95cac85011372e20a20aa2e029b81"
+    },
+    {
+     "key": "ct-atlas-aorta",
+     "title": "Aorta",
+     "group": "Heart and vessels",
+     "labels": [
+      "aorta"
+     ],
+     "file": "s1111/segmentations/aorta.nii.gz",
+     "inputSha256": "0ba41d0ddb9d6b9cf1488ac44bf876a8bccc6ff0fe9746933e415012023546b7",
+     "voxels": 80691,
+     "volumeMl": 272.332125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 26170,
+     "triangles": 52336,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/aorta.glb",
+     "bytes": 137972,
+     "sha256": "b1aca6451283846ca67c526da73f5c1388a0ce9736979e5884816dbc224e5462"
+    },
+    {
+     "key": "ct-atlas-pulmonary-vein",
+     "title": "Pulmonary vein",
+     "group": "Heart and vessels",
+     "labels": [
+      "pulmonary_vein"
+     ],
+     "file": "s1111/segmentations/pulmonary_vein.nii.gz",
+     "inputSha256": "cc24eb719ac26852b2537f10f5e6d7c153f420fd6afa665dad2908cc5c29c547",
+     "voxels": 5897,
+     "volumeMl": 19.902375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4844,
+     "triangles": 9676,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/pulmonary-vein.glb",
+     "bytes": 30408,
+     "sha256": "7c079c763a6a9cd90a226c8e9d8b447d688166576cdd9a53c28e1f2482771bb6"
+    },
+    {
+     "key": "ct-atlas-brachiocephalic-trunk",
+     "title": "Brachiocephalic trunk",
+     "group": "Heart and vessels",
+     "labels": [
+      "brachiocephalic_trunk"
+     ],
+     "file": "s1111/segmentations/brachiocephalic_trunk.nii.gz",
+     "inputSha256": "6e5c4b1168f139b06f583afb6e8daeb2269d1cd5b1210f938950f2a4c3edf729",
+     "voxels": 1325,
+     "volumeMl": 4.471875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 1068,
+     "triangles": 2132,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/brachiocephalic-trunk.glb",
+     "bytes": 10032,
+     "sha256": "ce9d3c53c47334c984a8e153088ae10b35e30d16ee4b3b198afd8d2acf46e67a"
+    },
+    {
+     "key": "ct-atlas-subclavian-artery-right",
+     "title": "Right subclavian artery",
+     "group": "Heart and vessels",
+     "labels": [
+      "subclavian_artery_right"
+     ],
+     "file": "s1111/segmentations/subclavian_artery_right.nii.gz",
+     "inputSha256": "d161b16f80b79326ccb5f2d52f42d9a646f05180dc55aac3727a09451322d9ab",
+     "voxels": 3015,
+     "volumeMl": 10.175625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 2554,
+     "triangles": 5104,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/subclavian-artery-right.glb",
+     "bytes": 16824,
+     "sha256": "7568058e2514919bde0e0fb6a15a95249d8ddc3f4b572cd77b12d2dea28d147c"
+    },
+    {
+     "key": "ct-atlas-subclavian-artery-left",
+     "title": "Left subclavian artery",
+     "group": "Heart and vessels",
+     "labels": [
+      "subclavian_artery_left"
+     ],
+     "file": "s1111/segmentations/subclavian_artery_left.nii.gz",
+     "inputSha256": "21548e9e0c1dbc348e682330d83d636ca25cb005a6fa335e066505d16c0c8bef",
+     "voxels": 3094,
+     "volumeMl": 10.44225,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 2930,
+     "triangles": 5856,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/subclavian-artery-left.glb",
+     "bytes": 18960,
+     "sha256": "d3025eebf8d9d3e444353bf646fbccddd0fa4f327192fe1fb7fa841e733d0e7f"
+    },
+    {
+     "key": "ct-atlas-common-carotid-artery-right",
+     "title": "Right common carotid artery",
+     "group": "Heart and vessels",
+     "labels": [
+      "common_carotid_artery_right"
+     ],
+     "file": "s1111/segmentations/common_carotid_artery_right.nii.gz",
+     "inputSha256": "78e66dec2dd7a6827bbdf79167363ba23fd378f13baf077acb7ea797c9a1c002",
+     "voxels": 949,
+     "volumeMl": 3.202875,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 1106,
+     "triangles": 2208,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/common-carotid-artery-right.glb",
+     "bytes": 9252,
+     "sha256": "d48c6717cfb9af454ba141a1651909f5fc77631f943b475926076381b89983cb"
+    },
+    {
+     "key": "ct-atlas-common-carotid-artery-left",
+     "title": "Left common carotid artery",
+     "group": "Heart and vessels",
+     "labels": [
+      "common_carotid_artery_left"
+     ],
+     "file": "s1111/segmentations/common_carotid_artery_left.nii.gz",
+     "inputSha256": "aa0718cae7dfa67f711911db12b35c5ef0b9e3650d13ee8cb302d9d4e4a1fc01",
+     "voxels": 1751,
+     "volumeMl": 5.909625,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 1772,
+     "triangles": 3540,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/common-carotid-artery-left.glb",
+     "bytes": 12268,
+     "sha256": "9f07aa0d8084e44f5e7e8e3894514f24844b163f2899cc704ca70971adfe45d9"
+    },
+    {
+     "key": "ct-atlas-brachiocephalic-vein-left",
+     "title": "Left brachiocephalic vein",
+     "group": "Heart and vessels",
+     "labels": [
+      "brachiocephalic_vein_left"
+     ],
+     "file": "s1111/segmentations/brachiocephalic_vein_left.nii.gz",
+     "inputSha256": "ab0bc0be902ed2bd5e93da62195c9faedf571c052ba4d639cc9932a794edef7b",
+     "voxels": 4113,
+     "volumeMl": 13.881375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 2616,
+     "triangles": 5228,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/brachiocephalic-vein-left.glb",
+     "bytes": 15712,
+     "sha256": "9000f68fb45f82da8f665c7b6111bf4fa3b2b2bbe671a7de1db5a5121797fd0b"
+    },
+    {
+     "key": "ct-atlas-brachiocephalic-vein-right",
+     "title": "Right brachiocephalic vein",
+     "group": "Heart and vessels",
+     "labels": [
+      "brachiocephalic_vein_right"
+     ],
+     "file": "s1111/segmentations/brachiocephalic_vein_right.nii.gz",
+     "inputSha256": "672fcc3dfb85193ddd8d0384a3e4bc61247db0983c587c2dc8b78fff6b3e14e7",
+     "voxels": 2300,
+     "volumeMl": 7.7625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 1506,
+     "triangles": 3008,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/brachiocephalic-vein-right.glb",
+     "bytes": 12696,
+     "sha256": "21afaab39cb8898f5f5ecfef9010eed52c83ba4226c513d983f11332d42da9da"
+    },
+    {
+     "key": "ct-atlas-atrial-appendage-left",
+     "title": "Left atrial appendage",
+     "group": "Heart and vessels",
+     "labels": [
+      "atrial_appendage_left"
+     ],
+     "file": "s1111/segmentations/atrial_appendage_left.nii.gz",
+     "inputSha256": "a155a94870b0671e91ad7911d93e56f3a315096823a38430241b6cca1d3ba709",
+     "voxels": 1653,
+     "volumeMl": 5.578875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 1241,
+     "triangles": 2482,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/atrial-appendage-left.glb",
+     "bytes": 11068,
+     "sha256": "6cb2bb7fcc18e74fceb0d6d03b8a1a5bb90b8987ddd11df973349d627ef611f9"
+    },
+    {
+     "key": "ct-atlas-superior-vena-cava",
+     "title": "Superior vena cava",
+     "group": "Heart and vessels",
+     "labels": [
+      "superior_vena_cava"
+     ],
+     "file": "s1111/segmentations/superior_vena_cava.nii.gz",
+     "inputSha256": "41790280b151ae336a42e9e0856f49269b95a916155304c8eabcad25b2c7b7a4",
+     "voxels": 6606,
+     "volumeMl": 22.29525,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 3251,
+     "triangles": 6502,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/superior-vena-cava.glb",
+     "bytes": 21064,
+     "sha256": "6efb8c160d955ebfd9fd7d5674ba9ac3821062d9487873a1ea7d20642c4604ca"
+    },
+    {
+     "key": "ct-atlas-inferior-vena-cava",
+     "title": "Inferior vena cava",
+     "group": "Heart and vessels",
+     "labels": [
+      "inferior_vena_cava"
+     ],
+     "file": "s1111/segmentations/inferior_vena_cava.nii.gz",
+     "inputSha256": "44189a91c28cce4ecbd4e46584d47b427601318243f536741cdc8239a5679853",
+     "voxels": 19177,
+     "volumeMl": 64.722375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 8902,
+     "triangles": 17800,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/inferior-vena-cava.glb",
+     "bytes": 47888,
+     "sha256": "97204fab93423cc95ede65e857b57c02e82327d618738ac3659db63f7f97a6f5"
+    },
+    {
+     "key": "ct-atlas-portal-vein-and-splenic-vein",
+     "title": "Portal vein and splenic vein",
+     "group": "Heart and vessels",
+     "labels": [
+      "portal_vein_and_splenic_vein"
+     ],
+     "file": "s1111/segmentations/portal_vein_and_splenic_vein.nii.gz",
+     "inputSha256": "2aaa4d3df9ac793e298265a0051f30db21bcd0205351f10ee9b1deba9e5abddc",
+     "voxels": 6734,
+     "volumeMl": 22.72725,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5303,
+     "triangles": 10606,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/portal-vein-and-splenic-vein.glb",
+     "bytes": 30588,
+     "sha256": "1b64360d5324c4d9c2f0b05a0b18ea30fc64ab3c5159fe1c4f039ef1242f7433"
+    },
+    {
+     "key": "ct-atlas-iliac-artery-left",
+     "title": "Left iliac artery",
+     "group": "Heart and vessels",
+     "labels": [
+      "iliac_artery_left"
+     ],
+     "file": "s1111/segmentations/iliac_artery_left.nii.gz",
+     "inputSha256": "c64e3441c9410c36e777477e3a5e6445f83f7ca0c374f09e81cc17f3a105663e",
+     "voxels": 5123,
+     "volumeMl": 17.290125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4522,
+     "triangles": 9040,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/iliac-artery-left.glb",
+     "bytes": 29048,
+     "sha256": "c2b2ffa330c7e3f1bc84a91faf51e3ca665ffe543ae151e5a1f76dd5b54e0077"
+    },
+    {
+     "key": "ct-atlas-iliac-artery-right",
+     "title": "Right iliac artery",
+     "group": "Heart and vessels",
+     "labels": [
+      "iliac_artery_right"
+     ],
+     "file": "s1111/segmentations/iliac_artery_right.nii.gz",
+     "inputSha256": "0a465e860c7522f25c98bbb6ae01d299864f19dd0a03c9b3ca2b39629a585c86",
+     "voxels": 4514,
+     "volumeMl": 15.23475,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4366,
+     "triangles": 8728,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/iliac-artery-right.glb",
+     "bytes": 25924,
+     "sha256": "200ac4b4ae9b622f02e5bbe84217c6e2cecd062dc1d69d38dfb4ebc37ad69ce2"
+    },
+    {
+     "key": "ct-atlas-iliac-vena-left",
+     "title": "Left iliac vein",
+     "group": "Heart and vessels",
+     "labels": [
+      "iliac_vena_left"
+     ],
+     "file": "s1111/segmentations/iliac_vena_left.nii.gz",
+     "inputSha256": "0d007225c822fcad69ff47947f0d3735e1ea182474cb9fd1e39fcf5788ee0935",
+     "voxels": 7628,
+     "volumeMl": 25.7445,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5762,
+     "triangles": 11520,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/iliac-vena-left.glb",
+     "bytes": 34144,
+     "sha256": "921859e5d692851d7ef3fe6a18e3625b7ab70da73a8dfef7fbf4e89f5c359349"
+    },
+    {
+     "key": "ct-atlas-iliac-vena-right",
+     "title": "Right iliac vein",
+     "group": "Heart and vessels",
+     "labels": [
+      "iliac_vena_right"
+     ],
+     "file": "s1111/segmentations/iliac_vena_right.nii.gz",
+     "inputSha256": "3a88ae0db28534be9f7b2691c8c85620c331f0af9988d9f6499aed12295f7b8f",
+     "voxels": 5766,
+     "volumeMl": 19.46025,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4646,
+     "triangles": 9288,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/iliac-vena-right.glb",
+     "bytes": 26808,
+     "sha256": "d45beb057a58bc069efc3bc6c700f74e03bcd2d7c466a04035ddd72f49abb005"
+    },
+    {
+     "key": "ct-atlas-humerus-left",
+     "title": "Left humerus",
+     "group": "Limbs and girdles",
+     "labels": [
+      "humerus_left"
+     ],
+     "file": "s1111/segmentations/humerus_left.nii.gz",
+     "inputSha256": "73e837db77bbbb0a2dbf258f1d27383239e6350cf2b2943eaa69e0cdf158cdec",
+     "voxels": 25194,
+     "volumeMl": 85.02975,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior",
+      "left"
+     ],
+     "vertices": 6720,
+     "triangles": 13436,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/humerus-left.glb",
+     "bytes": 42176,
+     "sha256": "e242b81e4dc5921bc536770c8cdea778238f52ad9c1eaa4c6971e42d3661db0e"
+    },
+    {
+     "key": "ct-atlas-humerus-right",
+     "title": "Right humerus",
+     "group": "Limbs and girdles",
+     "labels": [
+      "humerus_right"
+     ],
+     "file": "s1111/segmentations/humerus_right.nii.gz",
+     "inputSha256": "03cc5d4ebd405cdd196b7026a5177e74947195d16995fb4a73ba2019fc550ce1",
+     "voxels": 21624,
+     "volumeMl": 72.981,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 5946,
+     "triangles": 11888,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/humerus-right.glb",
+     "bytes": 39456,
+     "sha256": "b80054e8badeab2587741ba176396d025b237f2690e9c656eab4ec706f44ab5e"
+    },
+    {
+     "key": "ct-atlas-scapula-left",
+     "title": "Left scapula",
+     "group": "Limbs and girdles",
+     "labels": [
+      "scapula_left"
+     ],
+     "file": "s1111/segmentations/scapula_left.nii.gz",
+     "inputSha256": "0e56ce71ea01cc202ea6323e27e3354b356d7257cdd9481638e7191b11a80f6c",
+     "voxels": 30714,
+     "volumeMl": 103.65975,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 23196,
+     "triangles": 46420,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/scapula-left.glb",
+     "bytes": 142568,
+     "sha256": "baf2503c6e8221fbf0b77fff335734988c41046b78aed5022566ffb5f512702f"
+    },
+    {
+     "key": "ct-atlas-scapula-right",
+     "title": "Right scapula",
+     "group": "Limbs and girdles",
+     "labels": [
+      "scapula_right"
+     ],
+     "file": "s1111/segmentations/scapula_right.nii.gz",
+     "inputSha256": "09ea2c46d3b661110d358b554d0372f8199f9166f8c1bf5eb348d01d59614783",
+     "voxels": 29359,
+     "volumeMl": 99.086625,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 23333,
+     "triangles": 46738,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "SEQUENTIAL",
+     "asset": "ct-atlas/scapula-right.glb",
+     "bytes": 408952,
+     "sha256": "c01e0b385bbfc56e46d67ed6b451905289f41007814ac9fa891d62ffb32ebdae"
+    },
+    {
+     "key": "ct-atlas-clavicula-left",
+     "title": "Left clavicle",
+     "group": "Limbs and girdles",
+     "labels": [
+      "clavicula_left"
+     ],
+     "file": "s1111/segmentations/clavicula_left.nii.gz",
+     "inputSha256": "9b4b8bc41b56e0ef092fb03bb64c7c9d06466eb912dd7391a983dbee3f5b150b",
+     "voxels": 8561,
+     "volumeMl": 28.893375,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 5172,
+     "triangles": 10340,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/clavicula-left.glb",
+     "bytes": 33272,
+     "sha256": "932d9f37497eaacacaa024f848584c1c2d171758e841845fecc98feafe8b5940"
+    },
+    {
+     "key": "ct-atlas-clavicula-right",
+     "title": "Right clavicle",
+     "group": "Limbs and girdles",
+     "labels": [
+      "clavicula_right"
+     ],
+     "file": "s1111/segmentations/clavicula_right.nii.gz",
+     "inputSha256": "f3f48449bb1ef83dc7dfaed7e36ec3a9ec7f52c7f1d176c034fd8e2b861824cc",
+     "voxels": 8186,
+     "volumeMl": 27.62775,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 4932,
+     "triangles": 9860,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/clavicula-right.glb",
+     "bytes": 33216,
+     "sha256": "f1648627ccbbd1a146976ccf4d72c3e323e3218a7d2ae9273aa13a66aa23d459"
+    },
+    {
+     "key": "ct-atlas-femur-left",
+     "title": "Left femur",
+     "group": "Limbs and girdles",
+     "labels": [
+      "femur_left"
+     ],
+     "file": "s1111/segmentations/femur_left.nii.gz",
+     "inputSha256": "be0d89e96354acfd7be6389a8d6872ac7666296485f390419b377b6962ce96e0",
+     "voxels": 61292,
+     "volumeMl": 206.8605,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "inferior"
+     ],
+     "vertices": 14402,
+     "triangles": 28800,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/femur-left.glb",
+     "bytes": 90396,
+     "sha256": "ef9f9172ba91f59207614349e602ab4480266a165440dba9df7c036e86ee899e"
+    },
+    {
+     "key": "ct-atlas-femur-right",
+     "title": "Right femur",
+     "group": "Limbs and girdles",
+     "labels": [
+      "femur_right"
+     ],
+     "file": "s1111/segmentations/femur_right.nii.gz",
+     "inputSha256": "9ddc660ade13c503e4779a21ac41433c34ec3b7bee97ee2e504f6efb262b526c",
+     "voxels": 61248,
+     "volumeMl": 206.712,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "inferior"
+     ],
+     "vertices": 14382,
+     "triangles": 28760,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/femur-right.glb",
+     "bytes": 91860,
+     "sha256": "ed710e3ae6016c960ac4c0bd8a06eba7c0acb305d4493648041a90bd8cd3d5d6"
+    },
+    {
+     "key": "ct-atlas-hip-left",
+     "title": "Left hip",
+     "group": "Limbs and girdles",
+     "labels": [
+      "hip_left"
+     ],
+     "file": "s1111/segmentations/hip_left.nii.gz",
+     "inputSha256": "37955f8f7a0b5a4b6688721ec9b3518739085e50f52670bde2c56dac2374d8b0",
+     "voxels": 113828,
+     "volumeMl": 384.1695,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 42486,
+     "triangles": 84972,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/hip-left.glb",
+     "bytes": 255324,
+     "sha256": "4c16df52768f989caff781df9bd6182a377c4ecb7756f473ae3b6341c4a3481f"
+    },
+    {
+     "key": "ct-atlas-hip-right",
+     "title": "Right hip",
+     "group": "Limbs and girdles",
+     "labels": [
+      "hip_right"
+     ],
+     "file": "s1111/segmentations/hip_right.nii.gz",
+     "inputSha256": "e6967d28937910e156ba06e89626beb411d89ca3e8fc43e7f4d8bb07d3dc2735",
+     "voxels": 114482,
+     "volumeMl": 386.37675,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 41501,
+     "triangles": 83010,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/hip-right.glb",
+     "bytes": 260544,
+     "sha256": "f0c08fc9013d5aff7c832b5084b175729165a13261150801154952f048784e20"
+    },
+    {
+     "key": "ct-atlas-spinal-cord",
+     "title": "Spinal cord",
+     "group": "Spine and cord",
+     "labels": [
+      "spinal_cord"
+     ],
+     "file": "s1111/segmentations/spinal_cord.nii.gz",
+     "inputSha256": "710cd1c560949b522a15f08baba36faf5188d1f015a1d98fa3e2272e5785693c",
+     "voxels": 27917,
+     "volumeMl": 94.219875,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 16582,
+     "triangles": 33160,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/spinal-cord.glb",
+     "bytes": 84832,
+     "sha256": "25e1dc9df64c473c190d24a503a5b4b7a9d459323ad9da4e226920be38b2fd39"
+    },
+    {
+     "key": "ct-atlas-gluteus-maximus-left",
+     "title": "Left gluteus maximus",
+     "group": "Muscles",
+     "labels": [
+      "gluteus_maximus_left"
+     ],
+     "file": "s1111/segmentations/gluteus_maximus_left.nii.gz",
+     "inputSha256": "cfadaa587a041362f104bcbd59accd771c918f47d296a7f484106dcdfb3ab0d4",
+     "voxels": 91361,
+     "volumeMl": 308.343375,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "inferior"
+     ],
+     "vertices": 22754,
+     "triangles": 45504,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/gluteus-maximus-left.glb",
+     "bytes": 117768,
+     "sha256": "b7129f976ec950106110ab66c3e11010b66e70c36c322043f35c328374561f39"
+    },
+    {
+     "key": "ct-atlas-gluteus-maximus-right",
+     "title": "Right gluteus maximus",
+     "group": "Muscles",
+     "labels": [
+      "gluteus_maximus_right"
+     ],
+     "file": "s1111/segmentations/gluteus_maximus_right.nii.gz",
+     "inputSha256": "779b787944960c0660836dde28967186b384c76bb933e9eca1ec670896d981f0",
+     "voxels": 86910,
+     "volumeMl": 293.32125,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "inferior"
+     ],
+     "vertices": 26978,
+     "triangles": 53952,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/gluteus-maximus-right.glb",
+     "bytes": 128528,
+     "sha256": "5ff7c173caa431d8840d9f2141d0a9738e040bc212de858b36555a5bafc21566"
+    },
+    {
+     "key": "ct-atlas-gluteus-medius-left",
+     "title": "Left gluteus medius",
+     "group": "Muscles",
+     "labels": [
+      "gluteus_medius_left"
+     ],
+     "file": "s1111/segmentations/gluteus_medius_left.nii.gz",
+     "inputSha256": "2c4a72d880067772d0b9c03d6958757412114969d4255a22ed5eff611014afc2",
+     "voxels": 55078,
+     "volumeMl": 185.88825,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 16418,
+     "triangles": 32832,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/gluteus-medius-left.glb",
+     "bytes": 82580,
+     "sha256": "1c53ad67c9075bf1329c7ad3b6031297e0dc1b4a2e8d03bc74fbac3fb17a870b"
+    },
+    {
+     "key": "ct-atlas-gluteus-medius-right",
+     "title": "Right gluteus medius",
+     "group": "Muscles",
+     "labels": [
+      "gluteus_medius_right"
+     ],
+     "file": "s1111/segmentations/gluteus_medius_right.nii.gz",
+     "inputSha256": "a1292aa1d8fea338551d2604d97b222510888104e7ebe058465a55ad4db7ec05",
+     "voxels": 51333,
+     "volumeMl": 173.248875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 16576,
+     "triangles": 33148,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/gluteus-medius-right.glb",
+     "bytes": 85092,
+     "sha256": "b8b783a1f61e2c4c7066350d4f58febf03be5169d6b795d8b36a8e64826efe94"
+    },
+    {
+     "key": "ct-atlas-gluteus-minimus-left",
+     "title": "Left gluteus minimus",
+     "group": "Muscles",
+     "labels": [
+      "gluteus_minimus_left"
+     ],
+     "file": "s1111/segmentations/gluteus_minimus_left.nii.gz",
+     "inputSha256": "042e282626afaeb60cddadd63f9878f70ef67b7cd248757fb614067bc6c3a20a",
+     "voxels": 15436,
+     "volumeMl": 52.0965,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 7484,
+     "triangles": 14964,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/gluteus-minimus-left.glb",
+     "bytes": 43196,
+     "sha256": "cb6295eaf94ea357692fd9dcd60fb1514625d75d4756af1f806145303989eafc"
+    },
+    {
+     "key": "ct-atlas-gluteus-minimus-right",
+     "title": "Right gluteus minimus",
+     "group": "Muscles",
+     "labels": [
+      "gluteus_minimus_right"
+     ],
+     "file": "s1111/segmentations/gluteus_minimus_right.nii.gz",
+     "inputSha256": "9d473be8f3da751c3f73300561c3bf9848fb8358baa5d53040f3677a23660f9f",
+     "voxels": 17427,
+     "volumeMl": 58.816125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 9402,
+     "triangles": 18800,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/gluteus-minimus-right.glb",
+     "bytes": 51716,
+     "sha256": "11dabf51d83f943159e0314988911e288e222d3773973d5ef7c2f44ac7d1fe8e"
+    },
+    {
+     "key": "ct-atlas-autochthon-left",
+     "title": "Left autochthonous back muscles",
+     "group": "Muscles",
+     "labels": [
+      "autochthon_left"
+     ],
+     "file": "s1111/segmentations/autochthon_left.nii.gz",
+     "inputSha256": "158ecd0f08341454b78d8081b01356bca956041e37cd0264749ec5b718a7f414",
+     "voxels": 112709,
+     "volumeMl": 380.392875,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 35508,
+     "triangles": 71012,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/autochthon-left.glb",
+     "bytes": 181864,
+     "sha256": "ac81bed9270817369e4e8ba6fd0baedb24901d83113070f8fed362267a59e783"
+    },
+    {
+     "key": "ct-atlas-autochthon-right",
+     "title": "Right autochthonous back muscles",
+     "group": "Muscles",
+     "labels": [
+      "autochthon_right"
+     ],
+     "file": "s1111/segmentations/autochthon_right.nii.gz",
+     "inputSha256": "16f9fe712562d41608c8a03c189f8d5d5e39701c11a195d45a3abe65ed7bf79b",
+     "voxels": 125191,
+     "volumeMl": 422.519625,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 37492,
+     "triangles": 74980,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/autochthon-right.glb",
+     "bytes": 189468,
+     "sha256": "257544c620816d072287a5c7a85fedb707936b2dc8ae967166f8540c2cabb202"
+    },
+    {
+     "key": "ct-atlas-iliopsoas-left",
+     "title": "Left iliopsoas",
+     "group": "Muscles",
+     "labels": [
+      "iliopsoas_left"
+     ],
+     "file": "s1111/segmentations/iliopsoas_left.nii.gz",
+     "inputSha256": "577706bdb2fdc055fcc2bda212624635f2759d53d71756f920e1645453dcb273",
+     "voxels": 49971,
+     "volumeMl": 168.652125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 22856,
+     "triangles": 45708,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/iliopsoas-left.glb",
+     "bytes": 119036,
+     "sha256": "989a0fb4fdab1630566f30e80c3da66b38b79a28a2017e9d54fa01eb8c2bcc62"
+    },
+    {
+     "key": "ct-atlas-iliopsoas-right",
+     "title": "Right iliopsoas",
+     "group": "Muscles",
+     "labels": [
+      "iliopsoas_right"
+     ],
+     "file": "s1111/segmentations/iliopsoas_right.nii.gz",
+     "inputSha256": "1c295fc2cb1e57cf94f18cbd389b54b2b6f111d4c0379b710b26608e7b8f11a7",
+     "voxels": 49847,
+     "volumeMl": 168.233625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 21556,
+     "triangles": 43108,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/iliopsoas-right.glb",
+     "bytes": 108756,
+     "sha256": "47537c781704eaa1bd2f5bb6dfb38eecda798f11562f6e4889e15ca448204f28"
+    },
+    {
+     "key": "ct-atlas-rib-left-1",
+     "title": "Left rib 1",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_1"
+     ],
+     "file": "s1111/segmentations/rib_left_1.nii.gz",
+     "inputSha256": "1e005964f0e9e3edfe58d686e2ed0ddd1ccd7beebf9a3f439351689ecd6a0b3b",
+     "voxels": 3420,
+     "volumeMl": 11.5425,
+     "touchesEdge": true,
+     "edgeFaces": [
+      "superior"
+     ],
+     "vertices": 4049,
+     "triangles": 8106,
+     "caveat": "Mask reaches the scan boundary. The structure may be incomplete.",
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-1.glb",
+     "bytes": 30052,
+     "sha256": "3ab8b191b22fbcb8fc192c30b07426747f9c28aa12314f46483fa15510844ed2"
+    },
+    {
+     "key": "ct-atlas-rib-left-2",
+     "title": "Left rib 2",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_2"
+     ],
+     "file": "s1111/segmentations/rib_left_2.nii.gz",
+     "inputSha256": "d397f958855457dd75adfd5e5aa6e5ba40142fd23fcc1db4ee09f770fb543c06",
+     "voxels": 3590,
+     "volumeMl": 12.11625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4312,
+     "triangles": 8628,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-2.glb",
+     "bytes": 28464,
+     "sha256": "89881c6ef3152ffba0bf5cf7a75bae94044e1b39eafd7b4d57653d853e70df5d"
+    },
+    {
+     "key": "ct-atlas-rib-left-3",
+     "title": "Left rib 3",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_3"
+     ],
+     "file": "s1111/segmentations/rib_left_3.nii.gz",
+     "inputSha256": "fd5bc2ddce6c4cd8c877633393a9984e5dfec52a44c9210965280240d2504d53",
+     "voxels": 5344,
+     "volumeMl": 18.036,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5773,
+     "triangles": 11546,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-3.glb",
+     "bytes": 37964,
+     "sha256": "cba0a7beb301946a80c98cba539b0022ea40d23e01b93d4650d622ef3a933d4d"
+    },
+    {
+     "key": "ct-atlas-rib-left-4",
+     "title": "Left rib 4",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_4"
+     ],
+     "file": "s1111/segmentations/rib_left_4.nii.gz",
+     "inputSha256": "6ab71277f72c1be14be8c3fc67fee36bfc4473ef4756c40587f74094baa4e416",
+     "voxels": 6125,
+     "volumeMl": 20.671875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6413,
+     "triangles": 12822,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-4.glb",
+     "bytes": 42296,
+     "sha256": "c1c0a6bcde3ccfc0ede2c14aed4246be402cc9a9372fe78901969a0927dc88f1"
+    },
+    {
+     "key": "ct-atlas-rib-left-5",
+     "title": "Left rib 5",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_5"
+     ],
+     "file": "s1111/segmentations/rib_left_5.nii.gz",
+     "inputSha256": "d49013325bd52e7229cfd521a9a332bd5f163687025f9136c7ddde37588ec9c3",
+     "voxels": 6465,
+     "volumeMl": 21.819375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6518,
+     "triangles": 13032,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-5.glb",
+     "bytes": 41636,
+     "sha256": "3f211c8fbb8d1e180c266d4fa160213e6590317b768a3d8a0698a55c9c2f9546"
+    },
+    {
+     "key": "ct-atlas-rib-left-6",
+     "title": "Left rib 6",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_6"
+     ],
+     "file": "s1111/segmentations/rib_left_6.nii.gz",
+     "inputSha256": "b4750d1359fa564937a528cfe897915507475c3686f5cc2873e734f090053325",
+     "voxels": 7231,
+     "volumeMl": 24.404625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6694,
+     "triangles": 13384,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-6.glb",
+     "bytes": 45164,
+     "sha256": "04ba83b769d62aec79a0734b1760e54d62605653eec561659287f20cd2503de2"
+    },
+    {
+     "key": "ct-atlas-rib-left-7",
+     "title": "Left rib 7",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_7"
+     ],
+     "file": "s1111/segmentations/rib_left_7.nii.gz",
+     "inputSha256": "192f0947d3da6eb3a62b5251dfb7f8950f6e7dfa013e93467e854bbeff39d9a8",
+     "voxels": 7710,
+     "volumeMl": 26.02125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6885,
+     "triangles": 13770,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-7.glb",
+     "bytes": 45720,
+     "sha256": "e2295b37270c095bef52e65f6a59a60d3846ef56b6ad74a8c39db85a7aff002c"
+    },
+    {
+     "key": "ct-atlas-rib-left-8",
+     "title": "Left rib 8",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_8"
+     ],
+     "file": "s1111/segmentations/rib_left_8.nii.gz",
+     "inputSha256": "cfeb2e0051e09184b102ff2c3fd97d10671fee4c9a57e4e6c91acf475529cc56",
+     "voxels": 6051,
+     "volumeMl": 20.422125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6010,
+     "triangles": 12016,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-8.glb",
+     "bytes": 40808,
+     "sha256": "88aae64bebcab48b7e43ee2ef36b32a04ca96e426835bacd54be39ee681583f3"
+    },
+    {
+     "key": "ct-atlas-rib-left-9",
+     "title": "Left rib 9",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_9"
+     ],
+     "file": "s1111/segmentations/rib_left_9.nii.gz",
+     "inputSha256": "9654d74a757f14cd7c1e2b1a7d9460dcf71a0f5e71c639e637cec06aa51aa4d1",
+     "voxels": 5458,
+     "volumeMl": 18.42075,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5574,
+     "triangles": 11144,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-9.glb",
+     "bytes": 36356,
+     "sha256": "5af451aab5d758c5f2e7ee6bf242264bb33761d7eb049271b76083f41f943be0"
+    },
+    {
+     "key": "ct-atlas-rib-left-10",
+     "title": "Left rib 10",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_10"
+     ],
+     "file": "s1111/segmentations/rib_left_10.nii.gz",
+     "inputSha256": "78b4c6fe433a7ea6c13f3a87fb230840b9c4e3655aa7352df850874770020eac",
+     "voxels": 4955,
+     "volumeMl": 16.723125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5166,
+     "triangles": 10328,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-10.glb",
+     "bytes": 34004,
+     "sha256": "dc2cee0c095c6758abfe1c421b1f2cb13279545a6fd8df0722b9500eb7b31443"
+    },
+    {
+     "key": "ct-atlas-rib-left-11",
+     "title": "Left rib 11",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_11"
+     ],
+     "file": "s1111/segmentations/rib_left_11.nii.gz",
+     "inputSha256": "9c7f1a5d5f5211e988f3920e472f419c572ff71375f974b6f973fb3a31c35494",
+     "voxels": 2854,
+     "volumeMl": 9.63225,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 3500,
+     "triangles": 6996,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-11.glb",
+     "bytes": 25328,
+     "sha256": "d82953bdbbd8db67382f235e24a7e8fbdef519597860b9dee0a1bd5c7a5511e0"
+    },
+    {
+     "key": "ct-atlas-rib-left-12",
+     "title": "Left rib 12",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_left_12"
+     ],
+     "file": "s1111/segmentations/rib_left_12.nii.gz",
+     "inputSha256": "57088e313317b018b51cb30ad857b522eca24ddcd12ad54614ca64eafc208fce",
+     "voxels": 1395,
+     "volumeMl": 4.708125,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 1984,
+     "triangles": 3964,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-left-12.glb",
+     "bytes": 16944,
+     "sha256": "b1750ade67e7f047dec8fab0fb92885a23e57cd05e33d02ab4ee4083ca0b8461"
+    },
+    {
+     "key": "ct-atlas-rib-right-1",
+     "title": "Right rib 1",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_1"
+     ],
+     "file": "s1111/segmentations/rib_right_1.nii.gz",
+     "inputSha256": "ddce07e8d6684e28e97783e776534389833acb061bfc184f833c813fb8ec0342",
+     "voxels": 3564,
+     "volumeMl": 12.0285,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4023,
+     "triangles": 8058,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-1.glb",
+     "bytes": 29048,
+     "sha256": "beb6c0511eae2b309c2441602b9a307fd4041acbb5055783a392fed778d8342d"
+    },
+    {
+     "key": "ct-atlas-rib-right-2",
+     "title": "Right rib 2",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_2"
+     ],
+     "file": "s1111/segmentations/rib_right_2.nii.gz",
+     "inputSha256": "db02b2e462b2217669dc6a8b7737a8d08d2cfd62b889ecdcbecde8e3891d0a41",
+     "voxels": 3376,
+     "volumeMl": 11.394,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 4136,
+     "triangles": 8276,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-2.glb",
+     "bytes": 29324,
+     "sha256": "7168be9e8d8668d2eb3c55973dd58d81a18b70a8c976ff9a4a8903e469abe2fb"
+    },
+    {
+     "key": "ct-atlas-rib-right-3",
+     "title": "Right rib 3",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_3"
+     ],
+     "file": "s1111/segmentations/rib_right_3.nii.gz",
+     "inputSha256": "b71ac620fd77c6dec15acb118479d0f6a0f3b62a7f972379f1e8746c98498283",
+     "voxels": 5093,
+     "volumeMl": 17.188875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5756,
+     "triangles": 11516,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-3.glb",
+     "bytes": 37484,
+     "sha256": "2c3c12ff4e014b39b75668e0728f63e7fcc3b53b23c7b0503c6591d88dd2735b"
+    },
+    {
+     "key": "ct-atlas-rib-right-4",
+     "title": "Right rib 4",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_4"
+     ],
+     "file": "s1111/segmentations/rib_right_4.nii.gz",
+     "inputSha256": "631be34999d66ce655fcec47fe66cfd7ba7fbc0e973b4823edd669e2a0433613",
+     "voxels": 6023,
+     "volumeMl": 20.327625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6266,
+     "triangles": 12524,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-4.glb",
+     "bytes": 42552,
+     "sha256": "8329afdd1ce082d538d24f1db2b46756e9059f905fe1931ebc73ed2eca9ea872"
+    },
+    {
+     "key": "ct-atlas-rib-right-5",
+     "title": "Right rib 5",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_5"
+     ],
+     "file": "s1111/segmentations/rib_right_5.nii.gz",
+     "inputSha256": "008d3d229fc682ea7bfdf7da8f1a02d5646dc3c47ba24fb21eff85e8cf2db67c",
+     "voxels": 6550,
+     "volumeMl": 22.10625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6564,
+     "triangles": 13124,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-5.glb",
+     "bytes": 43352,
+     "sha256": "fa3224a431e13ebe4b737671d734ef5aff72b8cf70ef2695ca9e631fa3feca85"
+    },
+    {
+     "key": "ct-atlas-rib-right-6",
+     "title": "Right rib 6",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_6"
+     ],
+     "file": "s1111/segmentations/rib_right_6.nii.gz",
+     "inputSha256": "540804eb2123cb864ae58c1dcc7aba8ecbe9b4daae77c50c487f001d0d4fe976",
+     "voxels": 7293,
+     "volumeMl": 24.613875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6788,
+     "triangles": 13572,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-6.glb",
+     "bytes": 47704,
+     "sha256": "c04c1bdc2981e5c2b9031770a8749f08eefd786ec456305761c54e45a573b680"
+    },
+    {
+     "key": "ct-atlas-rib-right-7",
+     "title": "Right rib 7",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_7"
+     ],
+     "file": "s1111/segmentations/rib_right_7.nii.gz",
+     "inputSha256": "8d193da0a69a191413c186b953bbd4d8d593311e3f0c6cac7db4d39769951ca6",
+     "voxels": 7423,
+     "volumeMl": 25.052625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6652,
+     "triangles": 13308,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-7.glb",
+     "bytes": 43580,
+     "sha256": "93190b87fba1fccbc81d0221fc159e3f42cc80a503b84e947ffe8d3dfcd88685"
+    },
+    {
+     "key": "ct-atlas-rib-right-8",
+     "title": "Right rib 8",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_8"
+     ],
+     "file": "s1111/segmentations/rib_right_8.nii.gz",
+     "inputSha256": "94fd172b8c4d010ec5b8fd95878c4ce5f5f96a74e2ebeecf9dc8cf057870ca13",
+     "voxels": 6425,
+     "volumeMl": 21.684375,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 6192,
+     "triangles": 12380,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-8.glb",
+     "bytes": 40832,
+     "sha256": "2dfa371f71568277401e25c81901c24145c49aad136c49b0dbc16da9efdf3491"
+    },
+    {
+     "key": "ct-atlas-rib-right-9",
+     "title": "Right rib 9",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_9"
+     ],
+     "file": "s1111/segmentations/rib_right_9.nii.gz",
+     "inputSha256": "dba00813a0c862741c2ba557d0821288538112487a800ba345bc15bb1ccdba9f",
+     "voxels": 5720,
+     "volumeMl": 19.305,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5737,
+     "triangles": 11474,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-9.glb",
+     "bytes": 35552,
+     "sha256": "3574cbd9fc77c3bb0f4c6422c45e56977bc68d68b0e5d430b03459ff2a97b49b"
+    },
+    {
+     "key": "ct-atlas-rib-right-10",
+     "title": "Right rib 10",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_10"
+     ],
+     "file": "s1111/segmentations/rib_right_10.nii.gz",
+     "inputSha256": "a8e791b018e90a018cbd52309f1e53a659065fd3213a9af7ca180e6d5088ccbc",
+     "voxels": 4413,
+     "volumeMl": 14.893875,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 5067,
+     "triangles": 10134,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-10.glb",
+     "bytes": 33260,
+     "sha256": "1b7c5a9e95d955ed669e2062776f1ada416e1e9feda0db344f30a07a044fbd7a"
+    },
+    {
+     "key": "ct-atlas-rib-right-11",
+     "title": "Right rib 11",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_11"
+     ],
+     "file": "s1111/segmentations/rib_right_11.nii.gz",
+     "inputSha256": "7b5de65737377c51aaacfc5cb61d6e1c8970db4464a32b1dd00b59583031b813",
+     "voxels": 2575,
+     "volumeMl": 8.690625,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 3223,
+     "triangles": 6446,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-11.glb",
+     "bytes": 23672,
+     "sha256": "1e491eb5c9e669533a4ce6dbb284a5d011874135a65e829e211c313b7b862261"
+    },
+    {
+     "key": "ct-atlas-rib-right-12",
+     "title": "Right rib 12",
+     "group": "Ribs and sternum",
+     "labels": [
+      "rib_right_12"
+     ],
+     "file": "s1111/segmentations/rib_right_12.nii.gz",
+     "inputSha256": "e017b2324d0b2834425da35782992631440a28e122ed494b2285a2813f67ad1c",
+     "voxels": 1554,
+     "volumeMl": 5.24475,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 2173,
+     "triangles": 4346,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/rib-right-12.glb",
+     "bytes": 17092,
+     "sha256": "adbb7cc417ddb501909ea6d2cdb795897eb296b9a248902cfe21e8510e4d8122"
+    },
+    {
+     "key": "ct-atlas-sternum",
+     "title": "Sternum",
+     "group": "Ribs and sternum",
+     "labels": [
+      "sternum"
+     ],
+     "file": "s1111/segmentations/sternum.nii.gz",
+     "inputSha256": "9c6521de9aa13dd76ede4bb65229e32948f6d8767f8d1b82902dcd6f662a3999",
+     "voxels": 27536,
+     "volumeMl": 92.934,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 12292,
+     "triangles": 24580,
+     "dracoMethod": "EDGEBREAKER",
+     "asset": "ct-atlas/sternum.glb",
+     "bytes": 74556,
+     "sha256": "4cef7a6228b1259cc5c78b51128a46c6bb62be356d997129539d31dca010d61b"
+    },
+    {
+     "key": "ct-atlas-costal-cartilages",
+     "title": "Costal cartilages",
+     "group": "Ribs and sternum",
+     "labels": [
+      "costal_cartilages"
+     ],
+     "file": "s1111/segmentations/costal_cartilages.nii.gz",
+     "inputSha256": "c7f22447b69b608fd204f7948deea5097a85d203215c6574646a3bbe34d8ff27",
+     "voxels": 46474,
+     "volumeMl": 156.84975,
+     "touchesEdge": false,
+     "edgeFaces": [],
+     "vertices": 39226,
+     "triangles": 78572,
+     "dracoMethod": "SEQUENTIAL",
+     "asset": "ct-atlas/costal-cartilages.glb",
+     "bytes": 627364,
+     "sha256": "321f6f9b184f66b7c3d39e785d9af64365bd009c16197d411ba0e1a2b509539a"
+    }
+   ],
+   "sections": {
+    "parts": [
+     {
+      "key": "ct-atlas-spleen",
+      "origin": [
+       199,
+       61,
+       147
+      ],
+      "size": [
+       75,
+       83,
+       57
+      ],
+      "runs": 4563,
+      "voxels": 125462,
+      "ctSha256": "43b9b1d47875ab2caace702b0e7441e4324d86c16bbb6c7f8f364f0ca865c5e6",
+      "sha256": "c4f580000732b539915b0d88cb0c428d64b7f6cb47e3d0d3fb9fab84783911a1",
+      "geometrySha256": "9846b939589a9e012347eb2f19a7d66db6643635eb869aec462750c72c913fd5"
+     },
+     {
+      "key": "ct-atlas-kidney-right",
+      "origin": [
+       164,
+       75,
+       62
+      ],
+      "size": [
+       67,
+       45,
+       38
+      ],
+      "runs": 2350,
+      "voxels": 39439,
+      "ctSha256": "2fe18d91e570956c641f726b9f4d1a7ad714e397abab9bcaacaa19c396116c8f",
+      "sha256": "3e9306f0e62ab36d975f49bbf8e647545abbfac3eb579501004460d0b85b51ae",
+      "geometrySha256": "7bb254178a06b6ac799b9f39584855cd615f74e0de8e9c7e9aacad59603340f1"
+     },
+     {
+      "key": "ct-atlas-kidney-left",
+      "origin": [
+       150,
+       74,
+       144
+      ],
+      "size": [
+       70,
+       52,
+       35
+      ],
+      "runs": 2833,
+      "voxels": 42449,
+      "ctSha256": "47fa89be61a61521ebf2be31cc1093bdc78b374d74455b2ac6748a53360f2ef6",
+      "sha256": "30346ae10e272bf667fa860006966a627b0bc72a8061e0ee6d21ab5972bc9c58",
+      "geometrySha256": "8c2e4f3cc6b050b29660396fb869fbcce8597c0ecefedebd0c155ed5ba4b74b6"
+     },
+     {
+      "key": "ct-atlas-gallbladder",
+      "origin": [
+       205,
+       130,
+       37
+      ],
+      "size": [
+       27,
+       38,
+       36
+      ],
+      "runs": 577,
+      "voxels": 8532,
+      "ctSha256": "c799cccc1f3b4ebf45bcd86f62bdc36c550239920f1b60a9879d4f540bf098a9",
+      "sha256": "9b80e862eb56f17af8b112b25afca1eff06ab95711671ef930bf41ba56d45d6a",
+      "geometrySha256": "36d2768744cf0d7260e43b9679b536c9abcfc0e2ece0afcd92f973f52c62c2ec"
+     },
+     {
+      "key": "ct-atlas-liver",
+      "origin": [
+       171,
+       57,
+       27
+      ],
+      "size": [
+       131,
+       140,
+       125
+      ],
+      "runs": 11300,
+      "voxels": 465300,
+      "ctSha256": "99865fee437431cf77727cdfcabf4523390e0c94496cacc9108e5d9a04655a56",
+      "sha256": "40643aa2a7db8698063cc10ca9ab337b6f5fc8591dc406f88f5c0de867f1a409",
+      "geometrySha256": "5d24d861a722f9d0522d9e5cd2cf4f2f4bc85278e2734458cc3d31ba8c83b8f6"
+     },
+     {
+      "key": "ct-atlas-stomach",
+      "origin": [
+       214,
+       105,
+       85
+      ],
+      "size": [
+       55,
+       89,
+       85
+      ],
+      "runs": 3068,
+      "voxels": 73657,
+      "ctSha256": "8b8888487f05c89cf13b9f3f90cbcf1174c38387efc24dc71770a2484409a6fd",
+      "sha256": "169cb4523bb1eab4a42b575f7f9f5c8a00c33a4a2abc67599423978fc30f53a9",
+      "geometrySha256": "102dd3f8feffb2814a296970d3baae161348762bcae5a3b509bfc9653df3e6ef"
+     },
+     {
+      "key": "ct-atlas-pancreas",
+      "origin": [
+       193,
+       116,
+       87
+      ],
+      "size": [
+       45,
+       40,
+       84
+      ],
+      "runs": 1313,
+      "voxels": 18435,
+      "ctSha256": "05c637c487d3a1c65e17dd7e42f72307d72f5da9a8a0978ecb330ca1538b6534",
+      "sha256": "36d7a0781aeba2b1f2e5465ab633e2170344ca514327ddd4cf2b6e9ce3aeba1a",
+      "geometrySha256": "6d6dca0adaaf5b46fab3a0c7673005a24eca20c7c96604e39f2b9055d309a5ff"
+     },
+     {
+      "key": "ct-atlas-adrenal-gland-right",
+      "origin": [
+       224,
+       89,
+       90
+      ],
+      "size": [
+       24,
+       25,
+       17
+      ],
+      "runs": 306,
+      "voxels": 1710,
+      "ctSha256": "952f4ee26c96913396ebfc09e525cf7001c9d875c6ab01fc1802013cc280dc4d",
+      "sha256": "558be058c81c2f1ba8e9fc0746440b1f1eda3bce971750586212147776d1f5cc",
+      "geometrySha256": "7cb30c3c11245389e08a39ff1a222f3f9a51adeda6c9e5ab68c3b3a332cc3e45"
+     },
+     {
+      "key": "ct-atlas-adrenal-gland-left",
+      "origin": [
+       213,
+       97,
+       139
+      ],
+      "size": [
+       28,
+       28,
+       16
+      ],
+      "runs": 372,
+      "voxels": 1831,
+      "ctSha256": "3cdafb9d025339cf3452a6648397518b5ab80143bebb5f4b784956f46521eeb5",
+      "sha256": "56c88db7c95e29c57e03c264a92ac5e942e6cda641a15e8e2b7574c7161b12b8",
+      "geometrySha256": "ffb0a5295e81da0a6ccd63d3a41a5d2946da28fae8bcee85f9d3cce5db57b6ca"
+     },
+     {
+      "key": "ct-atlas-lung-upper-lobe-left",
+      "origin": [
+       263,
+       61,
+       120
+      ],
+      "size": [
+       142,
+       121,
+       82
+      ],
+      "runs": 9514,
+      "voxels": 316985,
+      "ctSha256": "5bdfbff7361be07dce98e1b40ad369b6a8c443b7ce5965d057b8450028a4e790",
+      "sha256": "43fe579ac9ae3cef1e7cdbe1a384af70194d2af15cda5a07516851bdcd066d95",
+      "geometrySha256": "5131da11f7ea287b348cb6cfd6d803d599af493154b6e415966f7bf46bbc70e4"
+     },
+     {
+      "key": "ct-atlas-lung-lower-lobe-left",
+      "origin": [
+       253,
+       52,
+       133
+      ],
+      "size": [
+       116,
+       106,
+       77
+      ],
+      "runs": 7385,
+      "voxels": 240079,
+      "ctSha256": "1a3d80ef57ec425465fa7ae10d026e6f86fd730cef4a9f33cae336e7644d3f1f",
+      "sha256": "7c2aaff6c32053eb8187d1b0fbe48cb192a4694c8b679e530352a68a362334ba",
+      "geometrySha256": "4dfb9cfe58c166cdfb05632bde308121f4cb8451e8d4664012d426e812a31663"
+     },
+     {
+      "key": "ct-atlas-lung-upper-lobe-right",
+      "origin": [
+       316,
+       63,
+       43
+      ],
+      "size": [
+       90,
+       115,
+       84
+      ],
+      "runs": 6310,
+      "voxels": 265694,
+      "ctSha256": "6f6530e702896fbe58b39154346720da7f770f088792d4b162b2f1ae5d781e0b",
+      "sha256": "cf000460190c059029c1e1800421adf73ba6cd90c6c3abadd508d6dd846fe2c3",
+      "geometrySha256": "88ca7330bb059842ea6bcba0acb82a3ec995100ce7bd76c44d249dcaa67cfa0f"
+     },
+     {
+      "key": "ct-atlas-lung-middle-lobe-right",
+      "origin": [
+       270,
+       80,
+       31
+      ],
+      "size": [
+       65,
+       101,
+       93
+      ],
+      "runs": 3360,
+      "voxels": 116748,
+      "ctSha256": "d60ee03ef3c6b26ba6c5a540ee49222c74713d0590e79ead38217758695d51d9",
+      "sha256": "17446801202552091cd44652d43d6e605183f0ca24888b86b8994c68c48a81ba",
+      "geometrySha256": "34d6b18c1e74e91e1e9a5c73421e1091ce28a35a882e78c2e070e6cc7ca2d293"
+     },
+     {
+      "key": "ct-atlas-lung-lower-lobe-right",
+      "origin": [
+       259,
+       50,
+       28
+      ],
+      "size": [
+       102,
+       92,
+       95
+      ],
+      "runs": 6718,
+      "voxels": 222476,
+      "ctSha256": "64bbf34b97ac76c70a30f4ad6916a02109cfe71bfd2e83e0cc60b091aba6bbcb",
+      "sha256": "61e6f2b60d1fe3e6c41b292334fecd7b7f80c748e5e4a1f5b5031d3ae41cda96",
+      "geometrySha256": "5c177883b427ba2d96063142320b9b37cd5b590ee20dccfba3380b09399c2e1c"
+     },
+     {
+      "key": "ct-atlas-esophagus",
+      "origin": [
+       258,
+       93,
+       118
+      ],
+      "size": [
+       145,
+       36,
+       19
+      ],
+      "runs": 1621,
+      "voxels": 13431,
+      "ctSha256": "4b2ce5cd3a4a4bb90630bc56b4324155abc7f89da5adb201483d5c112f3d4cee",
+      "sha256": "34c53259fef6dc139442019f5c45f9332953b0c5c841e92a2d7b0abda53aa956",
+      "geometrySha256": "d8f169027b7ad17944cae3d6e5618d1cfb74f92f60027e8238063c20296b4671"
+     },
+     {
+      "key": "ct-atlas-trachea",
+      "origin": [
+       329,
+       100,
+       97
+      ],
+      "size": [
+       69,
+       44,
+       51
+      ],
+      "runs": 1157,
+      "voxels": 10060,
+      "ctSha256": "339912d686bed14b087fc4f8c319cfa5646ded0e8352c60456a34bf8f396776c",
+      "sha256": "bf4dee2dda8bbfd57202f823d0c7b2dc39d1ab93917c211991229ae871707e42",
+      "geometrySha256": "c74521b2ec492cdb0c8f962299530f20764d19ff51230ed2688a6a5f866721c4"
+     },
+     {
+      "key": "ct-atlas-thyroid-gland",
+      "origin": [
+       382,
+       127,
+       108
+      ],
+      "size": [
+       22,
+       18,
+       30
+      ],
+      "runs": 486,
+      "voxels": 2959,
+      "ctSha256": "6adfd34acd432b562302ccf7a357aafc5e3e1b1ae19ffd69dea9d46fd98c5126",
+      "sha256": "dd9fa3b5d6196f47110a3a4d26d4fc0fc28f7359165242c93bfddac67539dcce",
+      "geometrySha256": "8876c823aafee7bdcbdb42d5ad4937a3654d778fd9f2671a6b50d23cf48116a9"
+     },
+     {
+      "key": "ct-atlas-small-bowel",
+      "origin": [
+       69,
+       78,
+       41
+      ],
+      "size": [
+       145,
+       116,
+       152
+      ],
+      "runs": 16522,
+      "voxels": 287065,
+      "ctSha256": "91bbfe42948d83427adb2aafad0103d1425c079e5f68b5a880548238244f13c6",
+      "sha256": "e4438376ff2eb4afbf1c1f4f25a7b0851666441da3f0146f059a58f6b6d562d4",
+      "geometrySha256": "02cfa9bec10737ed63dd93a7abf0c62bd8e9ded065720e0621863fcf9f2db314"
+     },
+     {
+      "key": "ct-atlas-duodenum",
+      "origin": [
+       174,
+       120,
+       75
+      ],
+      "size": [
+       52,
+       36,
+       59
+      ],
+      "runs": 1106,
+      "voxels": 13644,
+      "ctSha256": "882aec3bfca9c31239fe229cb2e48cba3b36ab431114f133fd68eb843ae1a272",
+      "sha256": "759ffcb82a1093ce877e6fa4110db0dcc05f93cdd3b86ae6fbd1cb28350a64b3",
+      "geometrySha256": "e34f67de7e5da0b762dd51c8edf2465346ec3e0a0b06dfa55154b9bc948ee805"
+     },
+     {
+      "key": "ct-atlas-colon",
+      "origin": [
+       31,
+       62,
+       41
+      ],
+      "size": [
+       208,
+       134,
+       141
+      ],
+      "runs": 10568,
+      "voxels": 209780,
+      "ctSha256": "d6d4b1577c160072cc3791dcad12c9a8fe656f2dd4276ec4aedbf3361686323c",
+      "sha256": "8951e6278c13a488143acec29fb00b149e8d7701ec857ebed69358c96227c722",
+      "geometrySha256": "9cca62a7f8dcd3eafe45afe1691e66d62cfaf66796df5f4d5ca3cbe1b0ed6409"
+     },
+     {
+      "key": "ct-atlas-urinary-bladder",
+      "origin": [
+       45,
+       85,
+       83
+      ],
+      "size": [
+       35,
+       56,
+       55
+      ],
+      "runs": 1286,
+      "voxels": 44732,
+      "ctSha256": "23965c2fc1837b1931f7ded94acf71b7459be866ad66edcd524571454846f3e7",
+      "sha256": "1be7a855a801ed933e576515451f7eb847ffb85e435e036d6dcd3407d7b0d229",
+      "geometrySha256": "cf3a7aed67b41c81df3b21ac5af2decf37b66080841177b69c12c9a4ca5d7107"
+     },
+     {
+      "key": "ct-atlas-prostate",
+      "origin": [
+       33,
+       90,
+       98
+      ],
+      "size": [
+       18,
+       22,
+       25
+      ],
+      "runs": 321,
+      "voxels": 5088,
+      "ctSha256": "525113996c97fcb0f61c6dfcbc5c7652c9e9233ee78cc45ee33cb307a77873dc",
+      "sha256": "def4fe8b89f6dc87a5df643e45be97e08fec0d6844f0931a1d04043e6133ba4b",
+      "geometrySha256": "fa462752abdac55a0a05b73c1edd305299cf2f508a675f8943822cb423c4dc12"
+     },
+     {
+      "key": "ct-atlas-sacrum",
+      "origin": [
+       44,
+       36,
+       74
+      ],
+      "size": [
+       99,
+       60,
+       84
+      ],
+      "runs": 4255,
+      "voxels": 57084,
+      "ctSha256": "a5c4a8db93321c32ca32303873536ada1605feceb94af5d2ea6e7b0cc505b93b",
+      "sha256": "539c438d8ecc6cf1b8169d977295afa6d8a6f4589502d06a69b03e8c5072e68b",
+      "geometrySha256": "9c1a3f9af39f4bc0daf051316c5009e0d2bfa1fa85cfb071e54f2660b0d67ff8"
+     },
+     {
+      "key": "ct-atlas-vertebrae-s1",
+      "origin": [
+       108,
+       55,
+       95
+      ],
+      "size": [
+       34,
+       47,
+       43
+      ],
+      "runs": 1097,
+      "voxels": 16646,
+      "ctSha256": "27c86e742769bba8376d47f0bffb08e2c8d849a6d6bdb725a3321dddc16ab854",
+      "sha256": "889f6b91a6ed6f49df45e8ab9bcfddb71507ee9461e9c6e3a2ae19a69aa49fb4",
+      "geometrySha256": "fc142feebe9937a063079f615d2ee3a77280962e8db7a189d600960b186e98f1"
+     },
+     {
+      "key": "ct-atlas-vertebrae-l5",
+      "origin": [
+       118,
+       55,
+       82
+      ],
+      "size": [
+       39,
+       61,
+       71
+      ],
+      "runs": 1686,
+      "voxels": 24835,
+      "ctSha256": "73d04e563df35ad66aa291ac1d7cd9da677cea39a762a67d466515b0a9c9d993",
+      "sha256": "8bd962c826c611a91035fb7e5ec4c07711d7e65d218e28e3c9e970ade54561b6",
+      "geometrySha256": "039244c0dda4b170cca257be91bed7631a67feb357b4900aaf9fe81dcfade025"
+     },
+     {
+      "key": "ct-atlas-vertebrae-l4",
+      "origin": [
+       142,
+       55,
+       85
+      ],
+      "size": [
+       34,
+       66,
+       68
+      ],
+      "runs": 2012,
+      "voxels": 24395,
+      "ctSha256": "75aaac7e07548265f690e6928b35ee129cb7fd7a2e09762bf109e07a2ed43add",
+      "sha256": "50b3b235721dac45cfeb10050009ab5b9f00d5ee67b69bcb3e73f16b147b7b3f",
+      "geometrySha256": "86bc091098f961e6103b0b0000c55dadbab67e340dd4eaf52d76a758df9043e5"
+     },
+     {
+      "key": "ct-atlas-vertebrae-l3",
+      "origin": [
+       158,
+       56,
+       85
+      ],
+      "size": [
+       37,
+       66,
+       67
+      ],
+      "runs": 2000,
+      "voxels": 21418,
+      "ctSha256": "93d643ef0ea3755b4e27d5ecb65a626ca152497b4b306052023501997975e369",
+      "sha256": "df88d5abe72eb22c3634cd58e968c26bd8ea71391a147789406869c2b5f4ff9c",
+      "geometrySha256": "e536953123f258d05c1c6aa044530501517063cb3c767d861b0a9d94a8230912"
+     },
+     {
+      "key": "ct-atlas-vertebrae-l2",
+      "origin": [
+       179,
+       54,
+       91
+      ],
+      "size": [
+       37,
+       64,
+       61
+      ],
+      "runs": 1722,
+      "voxels": 18974,
+      "ctSha256": "c3a70c0470e284cf89f4e52a245103d648da8d1603211ca2f4aa97f87cf38fac",
+      "sha256": "e8c419c4227b32884361a2b020ac9a48b06d1cee9897425a8eecc1c227573388",
+      "geometrySha256": "83a766cf29480e895ae74110eb48b378d70a21d095bce6bc31917386882de45d"
+     },
+     {
+      "key": "ct-atlas-vertebrae-l1",
+      "origin": [
+       200,
+       50,
+       94
+      ],
+      "size": [
+       37,
+       59,
+       53
+      ],
+      "runs": 1514,
+      "voxels": 16480,
+      "ctSha256": "fe8e5f7e835a3e105180c46e8bb250d7343347ef291a3c3e42f9173ac5d1d808",
+      "sha256": "c087d7d6e4663b65800888a7da397ce325ad5c0c87183025627d28f80a72068d",
+      "geometrySha256": "c2f680883c7cdaa77eb4ccefcafe71984b624cc869a4ca8600b5973c9eb9d9c6"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t12",
+      "origin": [
+       224,
+       47,
+       105
+      ],
+      "size": [
+       31,
+       53,
+       36
+      ],
+      "runs": 1235,
+      "voxels": 13437,
+      "ctSha256": "b451fefe2b5328fd010ffec542f69eab1d68c299d4183c45cf38e479dc9a1bcb",
+      "sha256": "10f0c2722f7dfdd264e7d89473fe7b32e1251a3a9b515ba22bcbb1c5d1c9e720",
+      "geometrySha256": "18282b9d2319f0371238cf029b10d9d9bd5fc14ae8b4d1080791710cd1b4fe0c"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t11",
+      "origin": [
+       246,
+       44,
+       103
+      ],
+      "size": [
+       28,
+       50,
+       38
+      ],
+      "runs": 1106,
+      "voxels": 12959,
+      "ctSha256": "9855f748a660f48fedd7a844a3ce9a83bd1822a9d2e30072be21453853f0bfa4",
+      "sha256": "18bd5570a234501dcf577061ca1acac5af0d9733ba90973f1c9add44c58e2eea",
+      "geometrySha256": "64bd146a9820e529a174a1598403f546cc728f21c2ed70fa68149f4d730cc622"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t10",
+      "origin": [
+       260,
+       42,
+       103
+      ],
+      "size": [
+       34,
+       48,
+       39
+      ],
+      "runs": 1138,
+      "voxels": 12184,
+      "ctSha256": "d12b7ebebddf4856d3005b8d8627a151f27d5a9a4035b335731a91b58976fd9a",
+      "sha256": "f028009b8aac4e90a990c70ba5d88b90e8fe9dc989f4a007fd8a8ad7ead6faab",
+      "geometrySha256": "01e78deb874c4a66c53e5a28620e56b70a7dbbb923c8f5127bc66180d766d743"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t9",
+      "origin": [
+       272,
+       39,
+       101
+      ],
+      "size": [
+       39,
+       49,
+       42
+      ],
+      "runs": 1038,
+      "voxels": 11122,
+      "ctSha256": "08f59f2cdb2a5741657dc472d1f61127a8de1d6e90535210b0f8931327ab28b0",
+      "sha256": "156325110ca33230cfc4907b379914160b326bca4b1f37f7cd90171ecc5ee6d6",
+      "geometrySha256": "1aac0400906e02df5a838d88a35e3a4f7c69b3b0edb2e48cf3dbbf4e73b2d2cb"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t8",
+      "origin": [
+       289,
+       38,
+       99
+      ],
+      "size": [
+       38,
+       49,
+       45
+      ],
+      "runs": 989,
+      "voxels": 10125,
+      "ctSha256": "dadb56ec1195004e601ddc8f45e8b836e44075f3605e243c5b250072898b7bc4",
+      "sha256": "4d2c92c34e6075ba8ce5d3e61ef988db75d39d2abacd30ba66a45e0e750c75e1",
+      "geometrySha256": "3e0fa51dfe8f38569bf85d139376a80a63dab37efe6c7af5a8c73c132c1f7901"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t7",
+      "origin": [
+       304,
+       36,
+       98
+      ],
+      "size": [
+       40,
+       49,
+       46
+      ],
+      "runs": 986,
+      "voxels": 9571,
+      "ctSha256": "322e0b4cc2d6394e124288d2d4b474c6c0c1e6c45de57152e284b9a45816d23c",
+      "sha256": "945d53b4f91054e7ed0a199257a2d36bf5f973668fbf6046f863606a2426c8e3",
+      "geometrySha256": "4e4ce7a81c05abee79df8f51bbf83835339c31fef67ccb900f892d8aaad867fc"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t6",
+      "origin": [
+       320,
+       37,
+       98
+      ],
+      "size": [
+       41,
+       47,
+       47
+      ],
+      "runs": 911,
+      "voxels": 8687,
+      "ctSha256": "a998dac5bbca7f0a0a3404b7afdcbabedda3f861167e0907b9d6f196b9d186fc",
+      "sha256": "982638161afcd6e8bc1a8334dea9eccc7e4852199fb6375003908c8e48edb514",
+      "geometrySha256": "05d0655d9061835fc0997c2e2ded56800cb514afa33faa093494b76c1c539409"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t5",
+      "origin": [
+       339,
+       36,
+       99
+      ],
+      "size": [
+       38,
+       51,
+       46
+      ],
+      "runs": 911,
+      "voxels": 7973,
+      "ctSha256": "d09b7992c69fefbdc4c7fd2022bb12187b3c627b95e820b6ef0e597b5c0f7b13",
+      "sha256": "bb617ce7ebe807c0a82a219a0e2555cbae28a3d357d95f9d358dda77c76d8902",
+      "geometrySha256": "d403d541ec9a0b9f35c6677c67341d59496896cdfc38d186a50d8b776d8f6e41"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t4",
+      "origin": [
+       361,
+       38,
+       99
+      ],
+      "size": [
+       29,
+       51,
+       46
+      ],
+      "runs": 828,
+      "voxels": 6644,
+      "ctSha256": "9fb50c737608fbdcadac40df45775fda0019b65fa0cb0e66a8c2cd5a63982adf",
+      "sha256": "0e89efb224de24d5633e3aa7c9e4a11b9716159b6949798397744c135f9737a7",
+      "geometrySha256": "0c2684dbf418a2fa180bf5f56eed965c43e1d6b2541029668061ce47100822f3"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t3",
+      "origin": [
+       374,
+       47,
+       98
+      ],
+      "size": [
+       30,
+       50,
+       48
+      ],
+      "runs": 872,
+      "voxels": 7142,
+      "ctSha256": "527b46bc2cfc7b811e9256888d7a7513ea152d331cbf5b536154a1464c98643f",
+      "sha256": "866a9558381c693d5fbc6f8221adc541cb0403f08e0d8dada7f47433b6656273",
+      "geometrySha256": "a601c4fffee0587ab0784f129e08252c2fb9450f27544326482baa4087904ca4"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t2",
+      "origin": [
+       385,
+       65,
+       97
+      ],
+      "size": [
+       28,
+       42,
+       52
+      ],
+      "runs": 718,
+      "voxels": 7170,
+      "ctSha256": "ac771b8f7e06c5a835b70aaf40c30176ad41a2354d7ee46813a68859810bb454",
+      "sha256": "21e70e3a471fd781368fa4362cb8b6288d113a969d592ba45290adab4fbd21eb",
+      "geometrySha256": "838c79ae42c481031783d11f9635cfef6ad84727094af0a95fb0a47972aa797d"
+     },
+     {
+      "key": "ct-atlas-vertebrae-t1",
+      "origin": [
+       396,
+       71,
+       97
+      ],
+      "size": [
+       23,
+       46,
+       52
+      ],
+      "runs": 671,
+      "voxels": 6906,
+      "ctSha256": "4e98890a882841ebf384d1f3cdcb4fccf6763c4a42a745dba7eefba4c3531dad",
+      "sha256": "46b6f7ea3f41b6a37ce38bfdb6fa61b2070ef53fe30a3ffff6e1c437a35da0bf",
+      "geometrySha256": "fe0d3e233584e15686a4ccaceb1fcebff75972bdd38b7287a73c469b5760480f"
+     },
+     {
+      "key": "ct-atlas-vertebrae-c7",
+      "origin": [
+       403,
+       110,
+       98
+      ],
+      "size": [
+       16,
+       15,
+       50
+      ],
+      "runs": 205,
+      "voxels": 2601,
+      "ctSha256": "e15d72bfb55231071c43ec4954c059e9fa28155374a6e2b9d27b1706aa8c0e09",
+      "sha256": "a51156d814164cecc485c72f5e965aa9b3927efa907992eba0087a1a8ffe6a87",
+      "geometrySha256": "9fc43f69b9e0312007ad5d87ba83b80c963dcd087cbb792858074f9e30ab0991"
+     },
+     {
+      "key": "ct-atlas-vertebrae-c6",
+      "origin": [
+       412,
+       121,
+       113
+      ],
+      "size": [
+       7,
+       10,
+       23
+      ],
+      "runs": 45,
+      "voxels": 432,
+      "ctSha256": "59c6df639069996917660f00094ff03daa25b5d19774ecb7fb2a24b0dcc0ce51",
+      "sha256": "1ce1df642c3e356be54271fc6da8521e3efc5ca77aa92881f77c1a73e000f90a",
+      "geometrySha256": "a39ee67d05334c09b0110d4ecf877de4f022be4ac123a81dbca41d27f3f41c42"
+     },
+     {
+      "key": "ct-atlas-vertebrae-c5",
+      "origin": [
+       418,
+       130,
+       126
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "runs": 1,
+      "voxels": 1,
+      "ctSha256": "cbecda1c7d37d4c0aa5466243bb4a0018c31bf06d74fa7338290dd3068db4fed",
+      "sha256": "950fcde3eb02eacf830d2c0482353bb4badceec18a0a514fce651a061c364bed",
+      "geometrySha256": "db20ebbddd68e2eef6b277826aa145dc40483af123952ef528b01dec220bdff6"
+     },
+     {
+      "key": "ct-atlas-heart",
+      "origin": [
+       272,
+       96,
+       89
+      ],
+      "size": [
+       76,
+       83,
+       82
+      ],
+      "runs": 5109,
+      "voxels": 152382,
+      "ctSha256": "7f9c7ae33e9825079cf8d0a8dbcafbe8d17d793672b5d1362e5ac4f723d5e21b",
+      "sha256": "93c5650b58e53c6a5113a00724405605c875a3e4f44ced9aec224109672126dd",
+      "geometrySha256": "0734a6a2518ee32246b13a50f7b4b0eac2b95cac85011372e20a20aa2e029b81"
+     },
+     {
+      "key": "ct-atlas-aorta",
+      "origin": [
+       151,
+       75,
+       104
+      ],
+      "size": [
+       221,
+       76,
+       46
+      ],
+      "runs": 5417,
+      "voxels": 80691,
+      "ctSha256": "d2b37a0d7fd98418cc220ad51308fd19f8f78c95be634cedfa97bd010f4f601e",
+      "sha256": "a9c6a8ed14c7a1526090f8e683960e3679a2585e62e0623b0f0dd7fcb14e503c",
+      "geometrySha256": "b1aca6451283846ca67c526da73f5c1388a0ce9736979e5884816dbc224e5462"
+     },
+     {
+      "key": "ct-atlas-pulmonary-vein",
+      "origin": [
+       300,
+       96,
+       86
+      ],
+      "size": [
+       34,
+       32,
+       73
+      ],
+      "runs": 648,
+      "voxels": 5897,
+      "ctSha256": "d9110e352f234f4d0de3ccf404f53ba8e92b40616a3678929373f0ed5909e2ed",
+      "sha256": "b7257d55a6585ea6625db1b16ae7342c7bea50798e41d57b7f91b70c0d11fc9f",
+      "geometrySha256": "7c079c763a6a9cd90a226c8e9d8b447d688166576cdd9a53c28e1f2482771bb6"
+     },
+     {
+      "key": "ct-atlas-brachiocephalic-trunk",
+      "origin": [
+       365,
+       127,
+       106
+      ],
+      "size": [
+       17,
+       13,
+       20
+      ],
+      "runs": 167,
+      "voxels": 1325,
+      "ctSha256": "cda0dccbb6bfc6eceee18d911b57b6b754c4ff19bf76310044f51870e8e5e75c",
+      "sha256": "3a88ced472ecdd51bc87672c6ee058faf592e7c403ab7aed5b1558f6d3096121",
+      "geometrySha256": "ce9d3c53c47334c984a8e153088ae10b35e30d16ee4b3b198afd8d2acf46e67a"
+     },
+     {
+      "key": "ct-atlas-subclavian-artery-right",
+      "origin": [
+       377,
+       115,
+       63
+      ],
+      "size": [
+       29,
+       18,
+       50
+      ],
+      "runs": 360,
+      "voxels": 3015,
+      "ctSha256": "38b2c0d810b1c7ce99e50f965359064f5f02c878a6724467d604b1623b76ccac",
+      "sha256": "690c140226f75a6c8f0bcd88b5b21301a52d3eaa0edc618f6228d9bc3304a784",
+      "geometrySha256": "7568058e2514919bde0e0fb6a15a95249d8ddc3f4b572cd77b12d2dea28d147c"
+     },
+     {
+      "key": "ct-atlas-subclavian-artery-left",
+      "origin": [
+       368,
+       111,
+       128
+      ],
+      "size": [
+       39,
+       23,
+       57
+      ],
+      "runs": 465,
+      "voxels": 3094,
+      "ctSha256": "12f15ef59f1c8e2ff486cb739909b3e3753babc8e97dcf6022044f4afac27e8e",
+      "sha256": "8614cffadaa54325709ff5cab204616b9d2b8aa90f426f09801a02cd64dbb538",
+      "geometrySha256": "d3025eebf8d9d3e444353bf646fbccddd0fa4f327192fe1fb7fa841e733d0e7f"
+     },
+     {
+      "key": "ct-atlas-common-carotid-artery-right",
+      "origin": [
+       381,
+       124,
+       105
+      ],
+      "size": [
+       38,
+       13,
+       10
+      ],
+      "runs": 216,
+      "voxels": 949,
+      "ctSha256": "d5a948f45fae569224bd90e95a249c3ac7017a21748d0da4daa4b955191e6577",
+      "sha256": "8f9aa7b0edfe22f35b3449a35754a9cb983d6d367010fe8f3a173d3603ec64b7",
+      "geometrySha256": "d48c6717cfb9af454ba141a1651909f5fc77631f943b475926076381b89983cb"
+     },
+     {
+      "key": "ct-atlas-common-carotid-artery-left",
+      "origin": [
+       365,
+       118,
+       124
+      ],
+      "size": [
+       54,
+       17,
+       16
+      ],
+      "runs": 349,
+      "voxels": 1751,
+      "ctSha256": "9487745565a49002fe58f6539281b8238822e63f43b04519f7a9ec623dc27814",
+      "sha256": "e3b37887d04081f8e4e7236a7342d8a0add09f50a08875ae5a671fd10c0c5cb3",
+      "geometrySha256": "9f07aa0d8084e44f5e7e8e3894514f24844b163f2899cc704ca70971adfe45d9"
+     },
+     {
+      "key": "ct-atlas-brachiocephalic-vein-left",
+      "origin": [
+       355,
+       127,
+       107
+      ],
+      "size": [
+       35,
+       20,
+       41
+      ],
+      "runs": 375,
+      "voxels": 4113,
+      "ctSha256": "2d0d0d91e1425517920ca2794e47705bb8d473fce57cedfdf9c95b6fe9af088a",
+      "sha256": "b20a479def00d26fe6a07f8a27e61dca6bc5b8b526400677b119f8db3716b1ca",
+      "geometrySha256": "9000f68fb45f82da8f665c7b6111bf4fa3b2b2bbe671a7de1db5a5121797fd0b"
+     },
+     {
+      "key": "ct-atlas-brachiocephalic-vein-right",
+      "origin": [
+       361,
+       127,
+       95
+      ],
+      "size": [
+       29,
+       13,
+       16
+      ],
+      "runs": 311,
+      "voxels": 2300,
+      "ctSha256": "67cec4d83b254595f03242d2717648816080a161c23d69035f57ed7a1dd53912",
+      "sha256": "f44ebc1f3732076067686f757deb48c8e7c29bc81b88f9391291125dec25159c",
+      "geometrySha256": "21afaab39cb8898f5f5ecfef9010eed52c83ba4226c513d983f11332d42da9da"
+     },
+     {
+      "key": "ct-atlas-atrial-appendage-left",
+      "origin": [
+       312,
+       116,
+       133
+      ],
+      "size": [
+       16,
+       19,
+       18
+      ],
+      "runs": 213,
+      "voxels": 1653,
+      "ctSha256": "d8c571b7c39667ea66ceb8b1a4a0bfcf80509b38328a58c3ad9addbd7e1a99e2",
+      "sha256": "7fd0fa65d886b6cb3b60d2a1a23dc420d1a9939573681f7c3a4cfbdce875766c",
+      "geometrySha256": "6cb2bb7fcc18e74fceb0d6d03b8a1a5bb90b8987ddd11df973349d627ef611f9"
+     },
+     {
+      "key": "ct-atlas-superior-vena-cava",
+      "origin": [
+       315,
+       118,
+       96
+      ],
+      "size": [
+       47,
+       24,
+       16
+      ],
+      "runs": 698,
+      "voxels": 6606,
+      "ctSha256": "80b0878938ab6465c186a231521946c8278c4926b6cafee1da9e83126d136a24",
+      "sha256": "f2b9b177e9e95cf1407afae04774df68a31c5bbed6fb97932c80b987237f71ae",
+      "geometrySha256": "6efb8c160d955ebfd9fd7d5674ba9ac3821062d9487873a1ea7d20642c4604ca"
+     },
+     {
+      "key": "ct-atlas-inferior-vena-cava",
+      "origin": [
+       153,
+       109,
+       94
+      ],
+      "size": [
+       142,
+       31,
+       26
+      ],
+      "runs": 1802,
+      "voxels": 19177,
+      "ctSha256": "f1e63f843e79fe4917ab55fafff9483d78432aeab4b8d9242ed933bd3a874930",
+      "sha256": "01e35da14fcff4b86e3982b5ec5d6832acb0e8b3b3f0c619fbc20e71128e6207",
+      "geometrySha256": "97204fab93423cc95ede65e857b57c02e82327d618738ac3659db63f7f97a6f5"
+     },
+     {
+      "key": "ct-atlas-portal-vein-and-splenic-vein",
+      "origin": [
+       216,
+       110,
+       78
+      ],
+      "size": [
+       34,
+       49,
+       94
+      ],
+      "runs": 747,
+      "voxels": 6734,
+      "ctSha256": "82b90e830991651955ba480c2cc192c3ed0fd8b43770ed352528391184db581f",
+      "sha256": "18bb1faa007f678316f4e4b43d38b796e7d632156af860cbe9ba7c4c73a570de",
+      "geometrySha256": "1b64360d5324c4d9c2f0b05a0b18ea30fc64ab3c5159fe1c4f039ef1242f7433"
+     },
+     {
+      "key": "ct-atlas-iliac-artery-left",
+      "origin": [
+       42,
+       102,
+       122
+      ],
+      "size": [
+       113,
+       34,
+       43
+      ],
+      "runs": 864,
+      "voxels": 5123,
+      "ctSha256": "983eeb9f583d0f73c2a8829768b41659ed3f4ac238dfb46748ab29f6bc61f731",
+      "sha256": "59dad2475d637645fb8f0c0d482a1fd8ce71edb9d30bc668d554fa0f9e8a9373",
+      "geometrySha256": "c2b2ffa330c7e3f1bc84a91faf51e3ca665ffe543ae151e5a1f76dd5b54e0077"
+     },
+     {
+      "key": "ct-atlas-iliac-artery-right",
+      "origin": [
+       39,
+       109,
+       58
+      ],
+      "size": [
+       116,
+       29,
+       65
+      ],
+      "runs": 780,
+      "voxels": 4514,
+      "ctSha256": "65a08bbf5a8ffaf2590e84f9f1488ace4d803eebc0aacc1cf7d544732c1f7160",
+      "sha256": "af8b965bf53f17e560a45977f4e157063f3164a76463ef10874f61ed9ac626b2",
+      "geometrySha256": "200ac4b4ae9b622f02e5bbe84217c6e2cecd062dc1d69d38dfb4ebc37ad69ce2"
+     },
+     {
+      "key": "ct-atlas-iliac-vena-left",
+      "origin": [
+       44,
+       91,
+       111
+      ],
+      "size": [
+       106,
+       45,
+       47
+      ],
+      "runs": 1048,
+      "voxels": 7628,
+      "ctSha256": "b5ff4810dd78cb82d0f7767b56f7139fa24700944d12ac4d12a26e691a0e4803",
+      "sha256": "67b748eba036373dd857c422acfb16e036c55fbfdbb50a041dadbe35c6e9277f",
+      "geometrySha256": "921859e5d692851d7ef3fe6a18e3625b7ab70da73a8dfef7fbf4e89f5c359349"
+     },
+     {
+      "key": "ct-atlas-iliac-vena-right",
+      "origin": [
+       48,
+       99,
+       64
+      ],
+      "size": [
+       103,
+       39,
+       49
+      ],
+      "runs": 914,
+      "voxels": 5766,
+      "ctSha256": "16d354aa8e412f566c70aabe11695a2f27bd5a9517189f8b2ba3a7213a1456a2",
+      "sha256": "29de3108cce2d198873d12f5f97396481d78fe08e8ae51478fb429ec19e69ea0",
+      "geometrySha256": "d45beb057a58bc069efc3bc6c700f74e03bcd2d7c466a04035ddd72f49abb005"
+     },
+     {
+      "key": "ct-atlas-humerus-left",
+      "origin": [
+       387,
+       96,
+       190
+      ],
+      "size": [
+       32,
+       49,
+       41
+      ],
+      "runs": 1115,
+      "voxels": 25194,
+      "ctSha256": "f3676c504b1e201bff67004874789717aa7e61048dd7af4c657e91f303b448c6",
+      "sha256": "b2192a4a74f367fae72843c59be9aad5a9095d0f5c55b8de4ebda4ef0993b7ea",
+      "geometrySha256": "e242b81e4dc5921bc536770c8cdea778238f52ad9c1eaa4c6971e42d3661db0e"
+     },
+     {
+      "key": "ct-atlas-humerus-right",
+      "origin": [
+       389,
+       102,
+       20
+      ],
+      "size": [
+       30,
+       44,
+       35
+      ],
+      "runs": 983,
+      "voxels": 21624,
+      "ctSha256": "741f08fb1d43b67b2c56ff69f95ba036925894db2982d5b673f3eecf668d6e93",
+      "sha256": "f30c93f0474bd5e5d33f96376fc1950900e265d1ea31076d1e0626520dbb2e2c",
+      "geometrySha256": "b80054e8badeab2587741ba176396d025b237f2690e9c656eab4ec706f44ab5e"
+     },
+     {
+      "key": "ct-atlas-scapula-left",
+      "origin": [
+       301,
+       46,
+       166
+      ],
+      "size": [
+       118,
+       75,
+       53
+      ],
+      "runs": 5076,
+      "voxels": 30714,
+      "ctSha256": "0001e2e6a4b502e9c8e299d39e5780cdbc7018d748abe4d41b1c0687b5c32b8b",
+      "sha256": "4b33f7bd0094c0dd7032af97b0f55229286de79da122538197be90c3fdbca9a1",
+      "geometrySha256": "baf2503c6e8221fbf0b77fff335734988c41046b78aed5022566ffb5f512702f"
+     },
+     {
+      "key": "ct-atlas-scapula-right",
+      "origin": [
+       303,
+       49,
+       23
+      ],
+      "size": [
+       116,
+       77,
+       54
+      ],
+      "runs": 5054,
+      "voxels": 29359,
+      "ctSha256": "0f70481175532ce8fd630ed299cd8c66a1c3847245ac5abac24f8b1d124ef4bd",
+      "sha256": "fdff63f44891e1dda4906bf60418ceec84588d2f4eb81c4634a2b2a3acf39df2",
+      "geometrySha256": "c01e0b385bbfc56e46d67ed6b451905289f41007814ac9fa891d62ffb32ebdae"
+     },
+     {
+      "key": "ct-atlas-clavicula-left",
+      "origin": [
+       379,
+       89,
+       134
+      ],
+      "size": [
+       40,
+       64,
+       62
+      ],
+      "runs": 803,
+      "voxels": 8561,
+      "ctSha256": "9c9d7a8e8cd529a2c9f20f088e76cad8e9c1ceb3c46b818d1135f77116a63c6b",
+      "sha256": "beee3ade51bd99479d8137575881e7028e7b9ba24787857113d48004c87e710f",
+      "geometrySha256": "932d9f37497eaacacaa024f848584c1c2d171758e841845fecc98feafe8b5940"
+     },
+     {
+      "key": "ct-atlas-clavicula-right",
+      "origin": [
+       381,
+       92,
+       51
+      ],
+      "size": [
+       38,
+       63,
+       58
+      ],
+      "runs": 763,
+      "voxels": 8186,
+      "ctSha256": "93440f4af1fa5122ecefd4c6f5c640c82ce08981cd04167b40f2289ee8600e0d",
+      "sha256": "c4b469e6ab1c8cf61ce39fe1a736e207036fec8ff3115243803614106e39ef83",
+      "geometrySha256": "f1648627ccbbd1a146976ccf4d72c3e323e3218a7d2ae9273aa13a66aa23d459"
+     },
+     {
+      "key": "ct-atlas-femur-left",
+      "origin": [
+       0,
+       74,
+       152
+      ],
+      "size": [
+       77,
+       47,
+       59
+      ],
+      "runs": 2505,
+      "voxels": 61292,
+      "ctSha256": "4efdb2b2b5161eec0007b5a38210bf990b9c48210f4fe22ef0634671947dac65",
+      "sha256": "e9b8745b0916745c943cf2eb81d5ac28863b9d182c3e0fa75fe094221fc5cb8e",
+      "geometrySha256": "ef9f9172ba91f59207614349e602ab4480266a165440dba9df7c036e86ee899e"
+     },
+     {
+      "key": "ct-atlas-femur-right",
+      "origin": [
+       0,
+       74,
+       14
+      ],
+      "size": [
+       80,
+       45,
+       56
+      ],
+      "runs": 2510,
+      "voxels": 61248,
+      "ctSha256": "1630450cc265a9edf645d14efd2d41c71d9919a8b05fe72203cae949347acff9",
+      "sha256": "6fc956ba274bf5e075fbad356735bba6e545ecfa721a43e1360452dd900b62b1",
+      "geometrySha256": "ed710e3ae6016c960ac4c0bd8a06eba7c0acb305d4493648041a90bd8cd3d5d6"
+     },
+     {
+      "key": "ct-atlas-hip-left",
+      "origin": [
+       11,
+       38,
+       111
+      ],
+      "size": [
+       145,
+       105,
+       98
+      ],
+      "runs": 8910,
+      "voxels": 113828,
+      "ctSha256": "20f9714c19ffbaa679cf5afc62c84fa3ee47dcd851df23b66194ce4c3e7cb31c",
+      "sha256": "144bd9ac59ee1440fee462677ada308358907c89c78f09da0dbd3732e343f67b",
+      "geometrySha256": "4c16df52768f989caff781df9bd6182a377c4ecb7756f473ae3b6341c4a3481f"
+     },
+     {
+      "key": "ct-atlas-hip-right",
+      "origin": [
+       13,
+       41,
+       21
+      ],
+      "size": [
+       148,
+       103,
+       90
+      ],
+      "runs": 8758,
+      "voxels": 114482,
+      "ctSha256": "92a96afecd7a2237305bad1b834592bc378a911bfd23bc4b2a4bc7f9bb7d5ffd",
+      "sha256": "423d77fb02f6390d216d40fccc68b22e59d8489a742429dcdd771e83a83eb5fd",
+      "geometrySha256": "f0c08fc9013d5aff7c832b5084b175729165a13261150801154952f048784e20"
+     },
+     {
+      "key": "ct-atlas-spinal-cord",
+      "origin": [
+       108,
+       53,
+       109
+      ],
+      "size": [
+       311,
+       58,
+       21
+      ],
+      "runs": 3200,
+      "voxels": 27917,
+      "ctSha256": "cd7392cb7c99078dc9666a90162c30a1236faa823ef12aef4ad23f97cc8ce848",
+      "sha256": "06bd1e134cccc7b3070ddb5fbb0832d03e7a499e196f1d090c9025af3bfcea8d",
+      "geometrySha256": "25e1dc9df64c473c190d24a503a5b4b7a9d459323ad9da4e226920be38b2fd39"
+     },
+     {
+      "key": "ct-atlas-gluteus-maximus-left",
+      "origin": [
+       0,
+       42,
+       121
+      ],
+      "size": [
+       121,
+       34,
+       83
+      ],
+      "runs": 3203,
+      "voxels": 91361,
+      "ctSha256": "a95cb0bf61cac480ffd0cbaba3db4cc7470e5372b26c9b4a52c92bfccf705d5e",
+      "sha256": "743db6a98f6a3e5debb004ca4007363e009752310c7ea08561428b07d0e2545f",
+      "geometrySha256": "b7129f976ec950106110ab66c3e11010b66e70c36c322043f35c328374561f39"
+     },
+     {
+      "key": "ct-atlas-gluteus-maximus-right",
+      "origin": [
+       0,
+       42,
+       16
+      ],
+      "size": [
+       128,
+       40,
+       85
+      ],
+      "runs": 3645,
+      "voxels": 86910,
+      "ctSha256": "5cb5a9494f8a981297ff4d2e8687fe4f96eef3ff12ab034e9451e059ad365dcd",
+      "sha256": "8edce7e2c3e92957b9006fdbaef0f679e3e39ec46021e41fb14fb2975827d114",
+      "geometrySha256": "5ff7c173caa431d8840d9f2141d0a9738e040bc212de858b36555a5bafc21566"
+     },
+     {
+      "key": "ct-atlas-gluteus-medius-left",
+      "origin": [
+       63,
+       54,
+       161
+      ],
+      "size": [
+       83,
+       67,
+       51
+      ],
+      "runs": 3674,
+      "voxels": 55078,
+      "ctSha256": "9060b99af8c09c40c3860eb27f29705bc01c3d844629a37a37610ee3bda40e72",
+      "sha256": "f32289b624343dd6b924f92c938eabaf5d32438c4bb9211ffa6cc7c8e189572f",
+      "geometrySha256": "1c53ad67c9075bf1329c7ad3b6031297e0dc1b4a2e8d03bc74fbac3fb17a870b"
+     },
+     {
+      "key": "ct-atlas-gluteus-medius-right",
+      "origin": [
+       59,
+       56,
+       11
+      ],
+      "size": [
+       94,
+       62,
+       62
+      ],
+      "runs": 3638,
+      "voxels": 51333,
+      "ctSha256": "1545b47de520255b50405f798e8265036817b8f1891884d2e519d3c89ca06542",
+      "sha256": "3fe897098eb72203fd9fb96c5e6d0549cb25b9f42911aa7cd2b467196a494efb",
+      "geometrySha256": "b8b783a1f61e2c4c7066350d4f58febf03be5169d6b795d8b36a8e64826efe94"
+     },
+     {
+      "key": "ct-atlas-gluteus-minimus-left",
+      "origin": [
+       62,
+       79,
+       172
+      ],
+      "size": [
+       56,
+       44,
+       28
+      ],
+      "runs": 1930,
+      "voxels": 15436,
+      "ctSha256": "360b03aa5ca84af961ccb0363899c779d07a0e304c9b4c5e70ada423a699d26a",
+      "sha256": "26d5bb44584545b54ef9459393e5dac04824fb0b0cadaac8d3a901a1c2334e0b",
+      "geometrySha256": "cb6295eaf94ea357692fd9dcd60fb1514625d75d4756af1f806145303989eafc"
+     },
+     {
+      "key": "ct-atlas-gluteus-minimus-right",
+      "origin": [
+       61,
+       79,
+       22
+      ],
+      "size": [
+       68,
+       44,
+       35
+      ],
+      "runs": 2391,
+      "voxels": 17427,
+      "ctSha256": "798ffbf84de9031fc31609ec7a08fa45ba192ec7f40fe2cec9f356edc2056595",
+      "sha256": "ca8cfe47265da478fd7a92d179776d12909a4af60740f2f6e0907ae5e9609d19",
+      "geometrySha256": "11dabf51d83f943159e0314988911e288e222d3773973d5ef7c2f44ac7d1fe8e"
+     },
+     {
+      "key": "ct-atlas-autochthon-left",
+      "origin": [
+       102,
+       37,
+       117
+      ],
+      "size": [
+       317,
+       59,
+       49
+      ],
+      "runs": 5246,
+      "voxels": 112709,
+      "ctSha256": "30d399f4a7651e17d26dad835d3af4e46f285f5a9e79cfd19272fd93e51b7e32",
+      "sha256": "e619d3802ad119c0d79bff92cf9a05eda1b142083790d6ab79c2e5ebb5c855eb",
+      "geometrySha256": "ac81bed9270817369e4e8ba6fd0baedb24901d83113070f8fed362267a59e783"
+     },
+     {
+      "key": "ct-atlas-autochthon-right",
+      "origin": [
+       97,
+       37,
+       73
+      ],
+      "size": [
+       322,
+       61,
+       48
+      ],
+      "runs": 5740,
+      "voxels": 125191,
+      "ctSha256": "1a1f6ff595f6f6ea433de0d0aaac43716d44d11b1b037ec6c8df1926473ea49e",
+      "sha256": "8b26185d294ab33e05c379c3c454834efd5b002012cb6a5caf28af71220bf462",
+      "geometrySha256": "257544c620816d072287a5c7a85fedb707936b2dc8ae967166f8540c2cabb202"
+     },
+     {
+      "key": "ct-atlas-iliopsoas-left",
+      "origin": [
+       17,
+       78,
+       139
+      ],
+      "size": [
+       201,
+       57,
+       54
+      ],
+      "runs": 4829,
+      "voxels": 49971,
+      "ctSha256": "f9c1d428c43123c36c55114f150e28801626193dc29a917c1207b5fd015cac65",
+      "sha256": "be9a1afa3acfed86305985e7b006a23cf45f2cbeafcfe47518a42ccc0e8c912a",
+      "geometrySha256": "989a0fb4fdab1630566f30e80c3da66b38b79a28a2017e9d54fa01eb8c2bcc62"
+     },
+     {
+      "key": "ct-atlas-iliopsoas-right",
+      "origin": [
+       21,
+       81,
+       38
+      ],
+      "size": [
+       187,
+       55,
+       66
+      ],
+      "runs": 4181,
+      "voxels": 49847,
+      "ctSha256": "61055361b6e5bd54eab6003a9155311e820196a6425c92d969135f2bb60dd48a",
+      "sha256": "a8bf28f20634aff3ebf7e6426a333a6dc9c1791fa02b8a1f38a83e9a280ad631",
+      "geometrySha256": "47537c781704eaa1bd2f5bb6dfb38eecda798f11562f6e4889e15ca448204f28"
+     },
+     {
+      "key": "ct-atlas-rib-left-1",
+      "origin": [
+       369,
+       98,
+       147
+      ],
+      "size": [
+       50,
+       60,
+       25
+      ],
+      "runs": 579,
+      "voxels": 3420,
+      "ctSha256": "4c1df005f55389c3c9e5b4c50765e93beb2cb971b31694058e360ac12c9fb36b",
+      "sha256": "8db69e9ae759f546fc35bfb54ef983117d36b41c35b50363da0fd4f8662600db",
+      "geometrySha256": "3ab8b191b22fbcb8fc192c30b07426747f9c28aa12314f46483fa15510844ed2"
+     },
+     {
+      "key": "ct-atlas-rib-left-2",
+      "origin": [
+       354,
+       84,
+       147
+      ],
+      "size": [
+       56,
+       86,
+       38
+      ],
+      "runs": 736,
+      "voxels": 3590,
+      "ctSha256": "8a5e30bc479efad24ec97a240240125dca0b7337bf4e574a96ef4b29b2837d7d",
+      "sha256": "befef54f6dc80b32491bbc6f9503fee59b1db349e7e3b7f7d42e35af6f26f625",
+      "geometrySha256": "89881c6ef3152ffba0bf5cf7a75bae94044e1b39eafd7b4d57653d853e70df5d"
+     },
+     {
+      "key": "ct-atlas-rib-left-3",
+      "origin": [
+       335,
+       68,
+       145
+      ],
+      "size": [
+       65,
+       110,
+       48
+      ],
+      "runs": 1130,
+      "voxels": 5344,
+      "ctSha256": "be6e55c23b6a50c2baa0b212f7e983e42f6d647c0e9921a2245c5b86ba5ab6a7",
+      "sha256": "b27082a39e36907d99dd3b542479f65bab3ca14c03907991babb7746fd252524",
+      "geometrySha256": "cba0a7beb301946a80c98cba539b0022ea40d23e01b93d4650d622ef3a933d4d"
+     },
+     {
+      "key": "ct-atlas-rib-left-4",
+      "origin": [
+       312,
+       56,
+       146
+      ],
+      "size": [
+       75,
+       128,
+       52
+      ],
+      "runs": 1362,
+      "voxels": 6125,
+      "ctSha256": "b31591385bfa616367b605d75b99708aaea29b3eb8e60ccba95c638b321e0143",
+      "sha256": "31a29456ee803a4b33a56ca43584770e2c1c297584a6d36e3fb96bd2d6b3630d",
+      "geometrySha256": "c1c0a6bcde3ccfc0ede2c14aed4246be402cc9a9372fe78901969a0927dc88f1"
+     },
+     {
+      "key": "ct-atlas-rib-left-5",
+      "origin": [
+       293,
+       48,
+       146
+      ],
+      "size": [
+       79,
+       132,
+       56
+      ],
+      "runs": 1423,
+      "voxels": 6465,
+      "ctSha256": "8aaef47d32e1815a77c348312078895e26bb11337bf6d0ff17f593feff470da1",
+      "sha256": "c6758015c7afc6aed82b632200320a149761056d753160ca48e7793084d8c293",
+      "geometrySha256": "3f211c8fbb8d1e180c266d4fa160213e6590317b768a3d8a0698a55c9c2f9546"
+     },
+     {
+      "key": "ct-atlas-rib-left-6",
+      "origin": [
+       274,
+       44,
+       147
+      ],
+      "size": [
+       82,
+       136,
+       60
+      ],
+      "runs": 1452,
+      "voxels": 7231,
+      "ctSha256": "60c0ae9162729797a938d67b124b3f95faea41c3db16941368a7180028d6c9a9",
+      "sha256": "7f51830843cf7715aca52d9e5b1878edb8e72aff6d17253898b8e79aab6e3e78",
+      "geometrySha256": "04ba83b769d62aec79a0734b1760e54d62605653eec561659287f20cd2503de2"
+     },
+     {
+      "key": "ct-atlas-rib-left-7",
+      "origin": [
+       252,
+       43,
+       146
+      ],
+      "size": [
+       89,
+       127,
+       65
+      ],
+      "runs": 1509,
+      "voxels": 7710,
+      "ctSha256": "d49ed2f362be35149e443805f97717a0fef651c6d70655a1e9a46e2a6b30829f",
+      "sha256": "284976432056516b46dbb67701cf283112ccf61cd12ed5af7f61a13ed45d28ee",
+      "geometrySha256": "e2295b37270c095bef52e65f6a59a60d3846ef56b6ad74a8c39db85a7aff002c"
+     },
+     {
+      "key": "ct-atlas-rib-left-8",
+      "origin": [
+       231,
+       42,
+       145
+      ],
+      "size": [
+       94,
+       114,
+       72
+      ],
+      "runs": 1284,
+      "voxels": 6051,
+      "ctSha256": "d5271a6cf7b01c3c0ae5765b9911e0d45f402b719ad99c18696683a25c9beade",
+      "sha256": "379eb5f9c65f116c949998b21352eca4569c3b94366e5d9cd4b6e8614b3e6cd8",
+      "geometrySha256": "88aae64bebcab48b7e43ee2ef36b32a04ca96e426835bacd54be39ee681583f3"
+     },
+     {
+      "key": "ct-atlas-rib-left-9",
+      "origin": [
+       213,
+       42,
+       144
+      ],
+      "size": [
+       94,
+       101,
+       75
+      ],
+      "runs": 1184,
+      "voxels": 5458,
+      "ctSha256": "74396b00313640e0fd8ee9975b16ab2bdd5861ec4ec3cf95fa5d33b53d79184f",
+      "sha256": "853f6a08106730f5f5cecc2e33e9240e85e9a34c67439cae034918870773c822",
+      "geometrySha256": "5af451aab5d758c5f2e7ee6bf242264bb33761d7eb049271b76083f41f943be0"
+     },
+     {
+      "key": "ct-atlas-rib-left-10",
+      "origin": [
+       194,
+       46,
+       143
+      ],
+      "size": [
+       96,
+       87,
+       75
+      ],
+      "runs": 1035,
+      "voxels": 4955,
+      "ctSha256": "57237670c080f9e0f76163866b6e04aca54aa438384417755f0e4c8048687542",
+      "sha256": "55d62ec0ab8bd0e610132e1f009d8d5b022eb636f3d709a1911e7fdcd8334af9",
+      "geometrySha256": "dc2cee0c095c6758abfe1c421b1f2cb13279545a6fd8df0722b9500eb7b31443"
+     },
+     {
+      "key": "ct-atlas-rib-left-11",
+      "origin": [
+       184,
+       50,
+       143
+      ],
+      "size": [
+       84,
+       50,
+       68
+      ],
+      "runs": 623,
+      "voxels": 2854,
+      "ctSha256": "1f976962d0b6ba5ea9ce063a843632de143c26207a097b638ed75b7d084cca08",
+      "sha256": "a39bec24b5dce39dc62fb322b881cab24c9172ebbd3a7dd9a28191736002abb9",
+      "geometrySha256": "d82953bdbbd8db67382f235e24a7e8fbdef519597860b9dee0a1bd5c7a5511e0"
+     },
+     {
+      "key": "ct-atlas-rib-left-12",
+      "origin": [
+       182,
+       56,
+       141
+      ],
+      "size": [
+       61,
+       15,
+       45
+      ],
+      "runs": 294,
+      "voxels": 1395,
+      "ctSha256": "477d1787a6ca2bb5ef0003f1a163b51c3481eb7a70632a7d17423d322dc083ef",
+      "sha256": "bc00e47e6616c2a74569b991683046a2e5bd50a190448812e342cac98271c71f",
+      "geometrySha256": "b1750ade67e7f047dec8fab0fb92885a23e57cd05e33d02ab4ee4083ca0b8461"
+     },
+     {
+      "key": "ct-atlas-rib-right-1",
+      "origin": [
+       373,
+       98,
+       71
+      ],
+      "size": [
+       44,
+       60,
+       29
+      ],
+      "runs": 531,
+      "voxels": 3564,
+      "ctSha256": "881af4a242fb9baf7cd8acfcc2ea9147b6952e9d1f796aff505c40aa18b2491f",
+      "sha256": "ee158ff657b308b69d0e0de268b2c50cbbcd29a374a9b6adb7b3093eba010357",
+      "geometrySha256": "beb6c0511eae2b309c2441602b9a307fd4041acbb5055783a392fed778d8342d"
+     },
+     {
+      "key": "ct-atlas-rib-right-2",
+      "origin": [
+       363,
+       85,
+       58
+      ],
+      "size": [
+       47,
+       81,
+       45
+      ],
+      "runs": 673,
+      "voxels": 3376,
+      "ctSha256": "7a2eed8bf5cdf34036fb641efd840747f996efa9bb399f28dc069f0c8dd1ea24",
+      "sha256": "0ca17fba0da5ff5fc74f124c07b0d3607fba2d4a62bb96fe9be59af04a1a8ef4",
+      "geometrySha256": "7168be9e8d8668d2eb3c55973dd58d81a18b70a8c976ff9a4a8903e469abe2fb"
+     },
+     {
+      "key": "ct-atlas-rib-right-3",
+      "origin": [
+       340,
+       69,
+       48
+      ],
+      "size": [
+       59,
+       107,
+       55
+      ],
+      "runs": 1124,
+      "voxels": 5093,
+      "ctSha256": "30ed2ef3ab63fa8b5205a80670ffd8795872a810f99d924cc7cc9b5338db6a26",
+      "sha256": "7a7baeec0d3aebcccf1dcf72220212b354645e0888e1f2db2642027ff7827b72",
+      "geometrySha256": "2c3c12ff4e014b39b75668e0728f63e7fcc3b53b23c7b0503c6591d88dd2735b"
+     },
+     {
+      "key": "ct-atlas-rib-right-4",
+      "origin": [
+       319,
+       57,
+       41
+      ],
+      "size": [
+       68,
+       121,
+       59
+      ],
+      "runs": 1322,
+      "voxels": 6023,
+      "ctSha256": "ede98401dfe941341737bfbff338159ae2cdf7257169a4ad741c63deb61f5038",
+      "sha256": "c7705cb6f7ce663e5154db7377e52f4e8fbac8e5ad1bd2ae7a1f23e597f5985b",
+      "geometrySha256": "8329afdd1ce082d538d24f1db2b46756e9059f905fe1931ebc73ed2eca9ea872"
+     },
+     {
+      "key": "ct-atlas-rib-right-5",
+      "origin": [
+       299,
+       50,
+       35
+      ],
+      "size": [
+       74,
+       130,
+       64
+      ],
+      "runs": 1402,
+      "voxels": 6550,
+      "ctSha256": "e73d4073ecee76412be93509944f713c0a01bd717de8f5aeb8dbb56a5200ccb3",
+      "sha256": "1f168508396fc941e9461f1e56105608cc64412ec974269d7f1b8ab3389f3ca5",
+      "geometrySha256": "fa3224a431e13ebe4b737671d734ef5aff72b8cf70ef2695ca9e631fa3feca85"
+     },
+     {
+      "key": "ct-atlas-rib-right-6",
+      "origin": [
+       279,
+       46,
+       28
+      ],
+      "size": [
+       78,
+       133,
+       68
+      ],
+      "runs": 1408,
+      "voxels": 7293,
+      "ctSha256": "557066d7bdd228bc0f1d6a4da07a705beaf07733fe1c2be24a2d1970c69b32ff",
+      "sha256": "af01f846f79c315b5bc7ecd8ef4d2713fdd88aacd7dac95b5627359ae3a2233c",
+      "geometrySha256": "c04c1bdc2981e5c2b9031770a8749f08eefd786ec456305761c54e45a573b680"
+     },
+     {
+      "key": "ct-atlas-rib-right-7",
+      "origin": [
+       264,
+       43,
+       21
+      ],
+      "size": [
+       76,
+       123,
+       74
+      ],
+      "runs": 1383,
+      "voxels": 7423,
+      "ctSha256": "cc71001d7820612f3e874fb8726d41422eea451486b132e90c0fb311394510b7",
+      "sha256": "a1f35cad17dda6f8e878d82dbcbcc7855dca32b7023ba2c25c0ac0fc1bc6a9d7",
+      "geometrySha256": "93190b87fba1fccbc81d0221fc159e3f42cc80a503b84e947ffe8d3dfcd88685"
+     },
+     {
+      "key": "ct-atlas-rib-right-8",
+      "origin": [
+       239,
+       42,
+       16
+      ],
+      "size": [
+       84,
+       111,
+       84
+      ],
+      "runs": 1270,
+      "voxels": 6425,
+      "ctSha256": "19209a40ea85d6afc2c06f03a44ad2f0d3cc92078175b756f9a6427433ce041e",
+      "sha256": "5815f6ab93fd02aea9dd213efeb77c17b4f114d9e296f4cb6b5c62bcc23a2ec3",
+      "geometrySha256": "2dfa371f71568277401e25c81901c24145c49aad136c49b0dbc16da9efdf3491"
+     },
+     {
+      "key": "ct-atlas-rib-right-9",
+      "origin": [
+       221,
+       42,
+       16
+      ],
+      "size": [
+       85,
+       106,
+       83
+      ],
+      "runs": 1124,
+      "voxels": 5720,
+      "ctSha256": "0192491ea477eb206ccbe15671ea178d26e3b86f9aa15ac18fb8b30f273754df",
+      "sha256": "8e0a8e649cb1b243ae249e3f91f6b5d99c30e6a531c6faff2bcee84cb85388f1",
+      "geometrySha256": "3574cbd9fc77c3bb0f4c6422c45e56977bc68d68b0e5d430b03459ff2a97b49b"
+     },
+     {
+      "key": "ct-atlas-rib-right-10",
+      "origin": [
+       203,
+       45,
+       15
+      ],
+      "size": [
+       85,
+       93,
+       85
+      ],
+      "runs": 948,
+      "voxels": 4413,
+      "ctSha256": "e1f57b558588263af27cb375819e14ab37daea3e20532e01882a13ed004ac044",
+      "sha256": "da1f50a48d862250194b4ff778ac7ed64024b317bb7a4da8d9030f573d2599cb",
+      "geometrySha256": "1b7c5a9e95d955ed669e2062776f1ada416e1e9feda0db344f30a07a044fbd7a"
+     },
+     {
+      "key": "ct-atlas-rib-right-11",
+      "origin": [
+       192,
+       49,
+       25
+      ],
+      "size": [
+       74,
+       45,
+       74
+      ],
+      "runs": 505,
+      "voxels": 2575,
+      "ctSha256": "231d6381f91fe81ca0b5c1874cfb257e7178cdf2890e6261fb1a9fb5b784b6e2",
+      "sha256": "271f98e6dd5021078a1b46010f7196d543e2a344447dc9b833bd5a8aab6c81b4",
+      "geometrySha256": "1e491eb5c9e669533a4ce6dbb284a5d011874135a65e829e211c313b7b862261"
+     },
+     {
+      "key": "ct-atlas-rib-right-12",
+      "origin": [
+       185,
+       57,
+       48
+      ],
+      "size": [
+       59,
+       16,
+       57
+      ],
+      "runs": 293,
+      "voxels": 1554,
+      "ctSha256": "daebc539686259c80a88eed0ca5a40883a902e08cb13091e2eba7535045372d2",
+      "sha256": "ca8ad7ea860b5193e70d7297d31a46fe01c3fe2b55a82b25b19758e8906ad1c0",
+      "geometrySha256": "adbb7cc417ddb501909ea6d2cdb795897eb296b9a248902cfe21e8510e4d8122"
+     },
+     {
+      "key": "ct-atlas-sternum",
+      "origin": [
+       270,
+       148,
+       97
+      ],
+      "size": [
+       115,
+       45,
+       46
+      ],
+      "runs": 1242,
+      "voxels": 27536,
+      "ctSha256": "a90dfff4f53513967da603c6c439dd2b8b76387cfc58f6fe96f62f4948f2e1b9",
+      "sha256": "b35efbe55cfd66acf93060397ee54ee609ced9bf41264494c7a558a2d3cd8404",
+      "geometrySha256": "4cef7a6228b1259cc5c78b51128a46c6bb62be356d997129539d31dca010d61b"
+     },
+     {
+      "key": "ct-atlas-costal-cartilages",
+      "origin": [
+       213,
+       137,
+       18
+      ],
+      "size": [
+       171,
+       57,
+       197
+      ],
+      "runs": 5561,
+      "voxels": 46474,
+      "ctSha256": "6440e829242f6a84753d151782069645f92f6f6d8c1a3e10a27c05c5b8a44e52",
+      "sha256": "b5d99ef148e4b5f37e9d44fbe3ecc912a81f05b977d074e9b09d806510d363bc",
+      "geometrySha256": "321f6f9b184f66b7c3d39e785d9af64365bd009c16197d411ba0e1a2b509539a"
+     }
+    ],
+    "file": "ct-atlas/sections.gz",
+    "bytes": 3276701,
+    "sha256": "51c96f49f4aa9578748febbd002646cd0c3f23af063bd2ae2204a6784f9cc76d",
+    "rawBytes": 5981405,
+    "rawSha256": "118daa743dd53835f3c36a55f65b4d42601d334435952bde1cac26341badd6d7"
+   },
+   "image": {
+    "shape": [
+     406,
+     231,
+     231
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "stride": [
+     1,
+     1,
+     1
+    ],
+    "file": "ct-atlas/context.gz",
+    "bytes": 11690714,
+    "sha256": "547170bd1d2a0aeea1dba427e0772f36225b8697f2cbc789859aa99b53fda498",
+    "rawBytes": 21664566,
+    "rawSha256": "5e7bc8eec1312e7fa11a30a5f1b4aa491a67e03c9a554c0bba231e98e172a08d"
+   }
+  }
+ ]
+}

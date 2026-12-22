@@ -1,0 +1,6528 @@
+{
+ "source": {
+  "id": "sio",
+  "name": "Höhne et al. · Segmented Internal Organs of the Visible Human Male",
+  "level": [
+   "organ"
+  ],
+  "url": "https://doi.org/10.5281/zenodo.15882019",
+  "version": "v1",
+  "license": "CC BY 4.0",
+  "license_verified": true,
+  "used_in_atlas": "bundled"
+ },
+ "input": {
+  "url": "https://zenodo.org/records/15882019/files/VOXEL-MAN_segmented-internal-organs.zip",
+  "sha256": "b45f2f965b7ed6577b3ab78dd74eb0cab3d44a52c6e8c97dd80981747c56120b",
+  "bytes": 395086431,
+  "byteRange": null
+ },
+ "shape": [
+  774,
+  330,
+  573
+ ],
+ "firstSlice": 1256,
+ "gridMm": 1,
+ "axes": [
+  "slice",
+  "row",
+  "column"
+ ],
+ "displayMm": [
+  "column - 286",
+  "387 - slice",
+  "row - 165"
+ ],
+ "images": {
+  "rgb": "VOXEL-MAN_segmented-internal-organs/rgb/rgb{1256..2029}.tif",
+  "labels": "VOXEL-MAN_segmented-internal-organs/labels/labels{1256..2029}.tif",
+  "ct": "VOXEL-MAN_segmented-internal-organs/CT/frozenCT{1256..2029}.tif"
+ },
+ "method": "Registered 24-bit cryosection RGB retained losslessly for every voxel in each SIO label set. Excludes markers and unclassified voxels. Boundary colours approximate surface appearance. These are reduced, frozen tissue sections from one donor.",
+ "format": "sio-rgb-1",
+ "models": {
+  "sio-aorta": {
+   "ct": {
+    "file": "textures/sio-aorta-ct.gz",
+    "bytes": 59745,
+    "sha256": "532ddace3dee8cf0a8906aeef85e80bcc77f5ec6ce427df8658d800dc2077e0a",
+    "rawBytes": 87674
+   },
+   "file": "textures/sio-aorta.gz",
+   "bytes": 193556,
+   "sha256": "f6d6076fc984beccfc51302d7cfaf097a0f55fd6fcadedbf7a187f085a48f9fd",
+   "rawBytes": 311274,
+   "geometrySha256": "b0c4fbbc5079ccd4a12f5e143cc74fd333b2c67f50afa42af778cf0c0abf54f1",
+   "parts": [
+    {
+     "key": "sio-514",
+     "labels": [
+      514
+     ],
+     "runs": 3258,
+     "voxels": 30793,
+     "origin": [
+      242,
+      109,
+      290
+     ],
+     "size": [
+      224,
+      63,
+      27
+     ],
+     "rgbSha256": "eafdb5e2cde8faf06418603a88b0efc4574a6e5fdda2196a740dc5eed6628c6c",
+     "ctSha256": "ede735cb7efbdabdf55bdd86674439bf58234c2f81c1a26327e6155b95772661"
+    },
+    {
+     "key": "sio-512",
+     "labels": [
+      512
+     ],
+     "runs": 933,
+     "voxels": 11971,
+     "origin": [
+      92,
+      116,
+      281
+     ],
+     "size": [
+      23,
+      58,
+      39
+     ],
+     "rgbSha256": "ebedd00c981ca1eca09c7e0c23a2a1031478232b2e3908162f8bcb9e6a7ae403",
+     "ctSha256": "bbeb1ceefcece9f90d52491d48bce5301d4139df4e1ac8cb2d8bcff98a2d3d42"
+    },
+    {
+     "key": "sio-511",
+     "labels": [
+      511
+     ],
+     "runs": 1351,
+     "voxels": 17542,
+     "origin": [
+      111,
+      153,
+      277
+     ],
+     "size": [
+      66,
+      29,
+      43
+     ],
+     "rgbSha256": "15789f4413b09a934cbb5d056f9b7adff73a4ada9974599d23db8860c99fa91b",
+     "ctSha256": "df1385940c7f558a6aed51024fb9adc80726784a675928b5dce30817aa135e27"
+    },
+    {
+     "key": "sio-513",
+     "labels": [
+      513
+     ],
+     "runs": 2500,
+     "voxels": 27368,
+     "origin": [
+      114,
+      101,
+      295
+     ],
+     "size": [
+      153,
+      40,
+      24
+     ],
+     "rgbSha256": "bbeedfe2cbe9bcff47fb1b997c351bc74fb67f5e7f69bfcc1f840a8b889f9968",
+     "ctSha256": "db7b82235483d726ec243e96396e42b6e89e4c8abf15d80ff5ffee98e4f73b38"
+    }
+   ]
+  },
+  "sio-ampulla": {
+   "ct": {
+    "file": "textures/sio-ampulla-ct.gz",
+    "bytes": 10636,
+    "sha256": "a9d74b040f7fe77da95bc082092405d98b79b35146018d4e4bb39d965746e870",
+    "rawBytes": 16704
+   },
+   "file": "textures/sio-ampulla.gz",
+   "bytes": 37443,
+   "sha256": "7ca15b7f22bcd144581c3fcf1aa2b44ecb0ce709ee61e7875d501d3fe59c6112",
+   "rawBytes": 57246,
+   "geometrySha256": "c3f4d2d707d151e3178f87f87f00979a84f07c0dd1f27c8a2691808f5ef21221",
+   "parts": [
+    {
+     "key": "sio-1598",
+     "labels": [
+      1598,
+      1599,
+      2601
+     ],
+     "runs": 1189,
+     "voxels": 16704,
+     "origin": [
+      290,
+      176,
+      268
+     ],
+     "size": [
+      32,
+      54,
+      50
+     ],
+     "rgbSha256": "5c437a83e43cb62346a64310bdb592bf7b16a75a871aa08382994060adcdea63",
+     "ctSha256": "ab0de4fedc426f4e2c0854d20c0a0981bc6f38f8fcee6bbf8f1cde7d5aa17a3b"
+    }
+   ]
+  },
+  "sio-colon": {
+   "ct": {
+    "file": "textures/sio-colon-ct.gz",
+    "bytes": 682954,
+    "sha256": "e3457b99dd1014171db3260045ea8eb82b6d1ac38a466b7000ea55805b04eb6f",
+    "rawBytes": 1498624
+   },
+   "file": "textures/sio-colon.gz",
+   "bytes": 2716521,
+   "sha256": "82241042f6f9331ecc04285df04cbdfd589425fe46631d1169f27822e096f809",
+   "rawBytes": 4834560,
+   "geometrySha256": "0337ff43820b3ef7b5dc8f0ef87a0aad6ecb7999709d055c93f3fde26dcf59a6",
+   "parts": [
+    {
+     "key": "sio-1545",
+     "labels": [
+      1545,
+      1546,
+      1547,
+      1548,
+      1549,
+      1551
+     ],
+     "runs": 8701,
+     "voxels": 294728,
+     "origin": [
+      393,
+      147,
+      175
+     ],
+     "size": [
+      85,
+      103,
+      95
+     ],
+     "rgbSha256": "f6141604223aaf3f1d64cb67a89f74a115c049f29b7f3401bd3c030a8f856905",
+     "ctSha256": "7f0578b2ad4dd10c1c4f089958727ae58f08924614b8d613a75273c48f005c80"
+    },
+    {
+     "key": "sio-1538",
+     "labels": [
+      1538,
+      1539,
+      1540,
+      1541,
+      1543,
+      1574
+     ],
+     "runs": 10121,
+     "voxels": 221096,
+     "origin": [
+      358,
+      131,
+      321
+     ],
+     "size": [
+      231,
+      97,
+      108
+     ],
+     "rgbSha256": "00cc32cab3d5d1c426fedf0f903d5062919a7d0d26e2ad0403583c18d9ee6840",
+     "ctSha256": "54081dda729a1f02e97dfd252701770f358961bdf07af019e1269183697f71c7"
+    },
+    {
+     "key": "sio-1503",
+     "labels": [
+      1503,
+      1505,
+      1507,
+      1509,
+      1511
+     ],
+     "runs": 7584,
+     "voxels": 161840,
+     "origin": [
+      256,
+      110,
+      358
+     ],
+     "size": [
+      103,
+      117,
+      79
+     ],
+     "rgbSha256": "3b1dae756bc551fbe4bd4afecda6a77476eef0b911c8ff4244c173a2bb445ceb",
+     "ctSha256": "089ba563e15c585c1b8b3c460a44bc4b1b15adb26acfd7769617ab5a21cbadff"
+    },
+    {
+     "key": "sio-1518",
+     "labels": [
+      1518,
+      1519,
+      1521,
+      1522,
+      1523
+     ],
+     "runs": 10870,
+     "voxels": 371739,
+     "origin": [
+      289,
+      142,
+      175
+     ],
+     "size": [
+      111,
+      116,
+      98
+     ],
+     "rgbSha256": "ddb22d78cc7b4c4786d80917ed89d42a77a36ec04940f63d6aad70a6a87bd0d7",
+     "ctSha256": "025a77fdefa8ba22a57e2df19c3d7f085f23e67a2349b34f1053e2f8a6b6a739"
+    },
+    {
+     "key": "sio-1566",
+     "labels": [
+      1566,
+      1567,
+      1568,
+      1569,
+      1570,
+      1572,
+      1584,
+      1587
+     ],
+     "runs": 12458,
+     "voxels": 176094,
+     "origin": [
+      549,
+      70,
+      256
+     ],
+     "size": [
+      75,
+      156,
+      111
+     ],
+     "rgbSha256": "5db6041d7bfb715eda303f9d2e2dedb531e6ea52dbef1bff136d2fdf1a3b5cf1",
+     "ctSha256": "7206307d93a38c6286544ea6fb6af552abea197dcac3ec3b307680d0d7ee59c7"
+    },
+    {
+     "key": "sio-1526",
+     "labels": [
+      1526,
+      1527,
+      1528,
+      1529,
+      1530
+     ],
+     "runs": 6714,
+     "voxels": 273127,
+     "origin": [
+      303,
+      204,
+      191
+     ],
+     "size": [
+      105,
+      68,
+      207
+     ],
+     "rgbSha256": "fc24c7aee08f1505b02121e976b7ef7429a5ea9deb286949386c94e01fb75250",
+     "ctSha256": "efffffb402fa3b586fae8c5904df9f981e0b0a1aa01711aae9c3da7df4cac22b"
+    }
+   ]
+  },
+  "sio-azygos-vein": {
+   "ct": {
+    "file": "textures/sio-azygos-vein-ct.gz",
+    "bytes": 7083,
+    "sha256": "92b24d34c6fd5a64379c5e359fef90cf7c15056980baedce83e1c7dc8fd57f67",
+    "rawBytes": 9242
+   },
+   "file": "textures/sio-azygos-vein.gz",
+   "bytes": 18571,
+   "sha256": "13a29b6f96217a80831c2323b433651d92681f34dee1bf9bcaf7915614caaf78",
+   "rawBytes": 36774,
+   "geometrySha256": "1cf214cb4f2c95835b3722c8fb011243c68868eb8fb06b1c272e6b3efd587f50",
+   "parts": [
+    {
+     "key": "sio-532",
+     "labels": [
+      532
+     ],
+     "runs": 1508,
+     "voxels": 9242,
+     "origin": [
+      107,
+      99,
+      260
+     ],
+     "size": [
+      166,
+      46,
+      38
+     ],
+     "rgbSha256": "a59da070b0e35501c20c6e3b5d3bc4f73ccc5a85f47805425f517f49a8341c50",
+     "ctSha256": "13c646bb67650be9c6af34e9f00b8792ed555121772d0bbfebaf8a315aa4f32e"
+    }
+   ]
+  },
+  "sio-stomach": {
+   "ct": {
+    "file": "textures/sio-stomach-ct.gz",
+    "bytes": 320336,
+    "sha256": "b0416b4b010a401109ee2f554e593ef61995906281d5d60cba72d89d68d5d46d",
+    "rawBytes": 465165
+   },
+   "file": "textures/sio-stomach.gz",
+   "bytes": 817906,
+   "sha256": "0ae10c0ec90f7d0bdd25ff6bcc539f6c95121c171bed8a1dfe01ffae5292cb47",
+   "rawBytes": 1496715,
+   "geometrySha256": "93385e0ba74af5bc539ac293ed22ef4389937c329f250383a693cec2c2c0d183",
+   "parts": [
+    {
+     "key": "sio-2512",
+     "labels": [
+      2512,
+      2513,
+      2514,
+      2519,
+      2524,
+      2526,
+      2559,
+      2571,
+      2573
+     ],
+     "runs": 5356,
+     "voxels": 169632,
+     "origin": [
+      233,
+      114,
+      291
+     ],
+     "size": [
+      96,
+      146,
+      91
+     ],
+     "rgbSha256": "ca49d0c676d2b9b953e2b3b4c18b1e6abd250f02870565a0c15e53ee022c70c9",
+     "ctSha256": "36e7b4d34781a2b9d6281f2989ac23b26ed7b04e84dd3c93b125e5ce2389520b"
+    },
+    {
+     "key": "sio-2528",
+     "labels": [
+      2528,
+      2529,
+      2530,
+      2535,
+      2538,
+      2555
+     ],
+     "runs": 1084,
+     "voxels": 8158,
+     "origin": [
+      244,
+      122,
+      312
+     ],
+     "size": [
+      35,
+      39,
+      26
+     ],
+     "rgbSha256": "ba0086c16af42a673e01864f4de3e32a258663093bb8ac9b242f2fb836601ddd",
+     "ctSha256": "317a166e68a0b3a059fcdcf823246c27ebcb8d7e3af7b343a8f62a0088efbd87"
+    },
+    {
+     "key": "sio-2503",
+     "labels": [
+      2503,
+      2505,
+      2506,
+      2507,
+      2509,
+      2537,
+      2554
+     ],
+     "runs": 4865,
+     "voxels": 216770,
+     "origin": [
+      221,
+      82,
+      318
+     ],
+     "size": [
+      68,
+      95,
+      76
+     ],
+     "rgbSha256": "5d5700794cc3d0c1de8232dbf34b781c8cae39a00d71e5643776579ef6aede0e",
+     "ctSha256": "247c721feb9c55a9f77018afe4f0c77b29e8bad39a68e56d389a652b7e749071"
+    },
+    {
+     "key": "sio-2515",
+     "labels": [
+      2515,
+      2516,
+      2517,
+      2520,
+      2536,
+      2540,
+      2560,
+      2575,
+      2577
+     ],
+     "runs": 2914,
+     "voxels": 40106,
+     "origin": [
+      236,
+      165,
+      296
+     ],
+     "size": [
+      89,
+      96,
+      92
+     ],
+     "rgbSha256": "1b3f3dd30bcfbcf02c398a7ced1eda25b009cd3fe790b3fb1fbf485390c4b1ec",
+     "ctSha256": "41a305d7e5ccd8696054a88930c5d2c468d18917396b18426a653ffaee927bcf"
+    },
+    {
+     "key": "sio-2543",
+     "labels": [
+      2543,
+      2544,
+      2545,
+      2546,
+      2552,
+      2558,
+      2572,
+      2574,
+      2578
+     ],
+     "runs": 1655,
+     "voxels": 19132,
+     "origin": [
+      249,
+      149,
+      305
+     ],
+     "size": [
+      46,
+      77,
+      42
+     ],
+     "rgbSha256": "4389b2eb23a8705ef340606370ed572bca5621f8aa639c4fd6f61ad15d6cb63e",
+     "ctSha256": "bcd1d435ee3585794c445e0ed57121bfab4a872ac2b4301151fd4f8b99865771"
+    },
+    {
+     "key": "sio-2521",
+     "labels": [
+      2521,
+      2522,
+      2523,
+      2531,
+      2533,
+      2547,
+      2549,
+      2556,
+      2566,
+      2580
+     ],
+     "runs": 996,
+     "voxels": 11367,
+     "origin": [
+      240,
+      123,
+      291
+     ],
+     "size": [
+      41,
+      35,
+      36
+     ],
+     "rgbSha256": "01b61f76d3454c5c92841e280117cf608b12c94f88af0a350240f8f2a30a9241",
+     "ctSha256": "23a3c811fdf11788bc124d500e2d1d1b534e76d5a94aec5bb8ad84a2199678b5"
+    }
+   ]
+  },
+  "sio-bones-of-the-left-hand": {
+   "ct": {
+    "file": "textures/sio-bones-of-the-left-hand-ct.gz",
+    "bytes": 68916,
+    "sha256": "ee8722bc9bb44b07f131cfdd41f8fc75c9a61f61bbb9fa113f209a3ffdb9580d",
+    "rawBytes": 84355
+   },
+   "file": "textures/sio-bones-of-the-left-hand.gz",
+   "bytes": 191363,
+   "sha256": "c1f7fa8fd1055ba10419abc9b17bbe3694c840cccc8e643dd0e1e7c598b4e263",
+   "rawBytes": 312393,
+   "geometrySha256": "96367edb2068fd7a54662466d40f1777fa2c9a4a83eda6ef34813b40e563c311",
+   "parts": [
+    {
+     "key": "sio-6571",
+     "labels": [
+      6571
+     ],
+     "runs": 9888,
+     "voxels": 84355,
+     "origin": [
+      510,
+      227,
+      328
+     ],
+     "size": [
+      146,
+      84,
+      144
+     ],
+     "rgbSha256": "803586e2891824f38d39a01443556531d0433326770340e7ff426ac2b61a5173",
+     "ctSha256": "85ff4232d84f61b7603ab5e19d71cc84ac9f18319eafe668b67485598619a85c"
+    }
+   ]
+  },
+  "sio-bones-of-the-right-hand": {
+   "ct": {
+    "file": "textures/sio-bones-of-the-right-hand-ct.gz",
+    "bytes": 71136,
+    "sha256": "2dd3467692b34e46862f1011d8c66b5c09130c9eb168f629c1181c47f12f8dee",
+    "rawBytes": 86874
+   },
+   "file": "textures/sio-bones-of-the-right-hand.gz",
+   "bytes": 196538,
+   "sha256": "c089a0cc2a38360ccaa3482971a8585efadcd23f4a00381b02422821719569c8",
+   "rawBytes": 316218,
+   "geometrySha256": "0c1e3c49e930ed36c46d66740690e2afe0bbe3fd1fbd81a09a8dcaeeee305043",
+   "parts": [
+    {
+     "key": "sio-6570",
+     "labels": [
+      6570
+     ],
+     "runs": 9266,
+     "voxels": 86874,
+     "origin": [
+      514,
+      241,
+      146
+     ],
+     "size": [
+      123,
+      81,
+      159
+     ],
+     "rgbSha256": "c61619cb000cc4c523f97a2ec85a8c889a80daf5e6b781fe2dee046f513cc55a",
+     "ctSha256": "3ec8166c5a5b0852755ce62034d625364aa9691404792a4d19c5f7de6235d329"
+    }
+   ]
+  },
+  "sio-brachiocephalic-vein": {
+   "ct": {
+    "file": "textures/sio-brachiocephalic-vein-ct.gz",
+    "bytes": 8366,
+    "sha256": "5d5ff321ce78090d349008100f2661ecdd66e82ae1bdd5e09ad4f8ac62cc3f4e",
+    "rawBytes": 12344
+   },
+   "file": "textures/sio-brachiocephalic-vein.gz",
+   "bytes": 19569,
+   "sha256": "cead21bda7e2522d524730677510efdbcfec068073c5fc3aef1631fb1640634b",
+   "rawBytes": 43362,
+   "geometrySha256": "d0e72ddd8f76730bee4b3e76960937f5f842429f8d27f2d43458c32dc80a7f0b",
+   "parts": [
+    {
+     "key": "sio-509",
+     "labels": [
+      509
+     ],
+     "runs": 1055,
+     "voxels": 12344,
+     "origin": [
+      18,
+      149,
+      235
+     ],
+     "size": [
+      79,
+      29,
+      35
+     ],
+     "rgbSha256": "c90647b1a41ea49293fb0dd6c4f1ee37619c66f2cdcb4f3f9b2dc2cb1d70f1c1",
+     "ctSha256": "3ec0e96018263c0b3750b972c66f0045907288050e9a7281c464380e66fbb127"
+    }
+   ]
+  },
+  "sio-bronchi": {
+   "ct": {
+    "file": "textures/sio-bronchi-ct.gz",
+    "bytes": 10092,
+    "sha256": "c986f8052569cd0c4297b89f94b49f927c0ea0ed66adefdc8467f790b2be056f",
+    "rawBytes": 12974
+   },
+   "file": "textures/sio-bronchi.gz",
+   "bytes": 27232,
+   "sha256": "6d313f43d725fe63138a8a951d779a20e4cabd343c1050d5961b235f38c32261",
+   "rawBytes": 50814,
+   "geometrySha256": "36ebe252502dedb58d4f1fea4666e6eade89b889239571b0377886660fe31b06",
+   "parts": [
+    {
+     "key": "sio-2006",
+     "labels": [
+      2006,
+      2009,
+      2022
+     ],
+     "runs": 1982,
+     "voxels": 12974,
+     "origin": [
+      100,
+      91,
+      221
+     ],
+     "size": [
+      98,
+      63,
+      144
+     ],
+     "rgbSha256": "1053e7cc3172552fb967ad2ce2f8f1b74c804ca39f33b74741a99abc8dbe448d",
+     "ctSha256": "939d0648767d44693141e5a81f87ccc2a6c0aca04d29ad0748f408b1956ceb56"
+    }
+   ]
+  },
+  "sio-caecum": {
+   "ct": {
+    "file": "textures/sio-caecum-ct.gz",
+    "bytes": 42142,
+    "sha256": "57748c02d9fcfcb09083554b03359687c4727c8acf8d5c943ab9a991f9604a33",
+    "rawBytes": 136969
+   },
+   "file": "textures/sio-caecum.gz",
+   "bytes": 231489,
+   "sha256": "a3ead4062b2d45beae78a3bb004a9f9ac4e6568886e499075e983d85b0a912ce",
+   "rawBytes": 438423,
+   "geometrySha256": "545adf4cb2865ac67e0bde95787a970e99d5e3921c6f80d7e293c5d98fbebba7",
+   "parts": [
+    {
+     "key": "sio-1555",
+     "labels": [
+      1555,
+      1556,
+      1557,
+      1558,
+      1559,
+      1560
+     ],
+     "runs": 4586,
+     "voxels": 136969,
+     "origin": [
+      477,
+      165,
+      196
+     ],
+     "size": [
+      65,
+      81,
+      69
+     ],
+     "rgbSha256": "4ef135908425f7f0c24d3e3484a7442cb114b2fca85a9ce1b1aac799f195a348",
+     "ctSha256": "4ce05c6b0a644f017d52e1f35443acc4d0569642903822ed6971de6db109d39f"
+    }
+   ]
+  },
+  "sio-cervical-vertebra-c5": {
+   "ct": {
+    "file": "textures/sio-cervical-vertebra-c5-ct.gz",
+    "bytes": 89,
+    "sha256": "da5a76c1f0915dc12d2a823206b80d7051556b84734e510f74595cb11975c286",
+    "rawBytes": 66
+   },
+   "file": "textures/sio-cervical-vertebra-c5.gz",
+   "bytes": 291,
+   "sha256": "5d1537f0e63ad3ad98301f3bfebd544a5ab7559b827be7efdcd5779a6e0ec804",
+   "rawBytes": 378,
+   "geometrySha256": "fa95a4cdb7d1fecd48e607efb4ccc7470c5b01b5683702597ca5c58c3983816f",
+   "parts": [
+    {
+     "key": "sio-6511",
+     "labels": [
+      6511
+     ],
+     "runs": 30,
+     "voxels": 66,
+     "origin": [
+      0,
+      121,
+      256
+     ],
+     "size": [
+      6,
+      26,
+      28
+     ],
+     "rgbSha256": "6e98a30c998c64af7f0df712cd54e56736c2849b61145df16907d3f94002e881",
+     "ctSha256": "0534496bf3b7c34a9b1c59843248426af418fdae3baa66cdda0a768bf9cde626"
+    }
+   ]
+  },
+  "sio-cervical-vertebra-c6": {
+   "ct": {
+    "file": "textures/sio-cervical-vertebra-c6-ct.gz",
+    "bytes": 6243,
+    "sha256": "86d6d09e22d671f9eb2726c6c9b42be1ba75af206d4305513f5d3cf061986c11",
+    "rawBytes": 7680
+   },
+   "file": "textures/sio-cervical-vertebra-c6.gz",
+   "bytes": 17995,
+   "sha256": "09194fa8351a9f0562b4065766afc602caf4d0fae3fc889ea44bafc27ee51bfc",
+   "rawBytes": 27078,
+   "geometrySha256": "7cfbf8f62c2bf84e822a789a2c9b23f2f0dc9a167477782eeed1cd31dd33f4b1",
+   "parts": [
+    {
+     "key": "sio-6512",
+     "labels": [
+      6512
+     ],
+     "runs": 673,
+     "voxels": 7680,
+     "origin": [
+      0,
+      100,
+      254
+     ],
+     "size": [
+      14,
+      60,
+      68
+     ],
+     "rgbSha256": "a141c08aef5d3b47276af97fbee20c568d0a8270b4bdc3c3f1294b02560875cf",
+     "ctSha256": "913b03f358a9e7b85189b42a48b9448dddfe811aa6fd80fd58bc0b31b96f2af2"
+    }
+   ]
+  },
+  "sio-cervical-vertebra-c7": {
+   "ct": {
+    "file": "textures/sio-cervical-vertebra-c7-ct.gz",
+    "bytes": 15291,
+    "sha256": "d08c7e63e3db8122e3802831df1f908cce294333c0153df66ec0ff5afd910586",
+    "rawBytes": 18738
+   },
+   "file": "textures/sio-cervical-vertebra-c7.gz",
+   "bytes": 43458,
+   "sha256": "f864126397cf4a0edab32c997e3297029b4ed13fd85bc0ad09ac3c371a01dea4",
+   "rawBytes": 66006,
+   "geometrySha256": "67278d7ed68e87560c238013a470521057ad8a1ae33a058ccec3ae0b79bc8f85",
+   "parts": [
+    {
+     "key": "sio-6513",
+     "labels": [
+      6513
+     ],
+     "runs": 1632,
+     "voxels": 18738,
+     "origin": [
+      1,
+      86,
+      248
+     ],
+     "size": [
+      33,
+      68,
+      76
+     ],
+     "rgbSha256": "1b5ed59dc25ea6a9fee120e12516f51e6228965dee8eb0f8be4ed0d0321b21af",
+     "ctSha256": "f6488ccfbb2c1eca6b143143ec00574094e47336643bcc3a024185bccd4ed3ee"
+    }
+   ]
+  },
+  "sio-coccyx": {
+   "ct": {
+    "file": "textures/sio-coccyx-ct.gz",
+    "bytes": 3913,
+    "sha256": "17c8e43a4eb95f45933fdc707cb3940b80f2f65192c5a3d2f28246a49505aa51",
+    "rawBytes": 4706
+   },
+   "file": "textures/sio-coccyx.gz",
+   "bytes": 11863,
+   "sha256": "b7812e19f6c754a58be30f69a413b67d7da8e6b1c8297039578258a01eda58e6",
+   "rawBytes": 18594,
+   "geometrySha256": "9dd07b859187f080b281d527bc4337e9fd755d7f06735c0a7fd1ab56d79fccae",
+   "parts": [
+    {
+     "key": "sio-6561",
+     "labels": [
+      6561
+     ],
+     "runs": 746,
+     "voxels": 4706,
+     "origin": [
+      602,
+      29,
+      276
+     ],
+     "size": [
+      47,
+      28,
+      36
+     ],
+     "rgbSha256": "93921fdfac2e65144e7b5b87f99b9f1d7f63cf1eb00ec5b2c87f816353824d71",
+     "ctSha256": "414020c10fa8bbe7baf92e5a31c7f3096a2a03d08b75c74cd471280864b67f49"
+    }
+   ]
+  },
+  "sio-corpus-cavernosum-penis": {
+   "ct": {
+    "file": "textures/sio-corpus-cavernosum-penis-ct.gz",
+    "bytes": 24473,
+    "sha256": "d45227eb49dc4dc1bbe76930d1dda48718556dd7fd19ff04ac4b489fad02fc7a",
+    "rawBytes": 37641
+   },
+   "file": "textures/sio-corpus-cavernosum-penis.gz",
+   "bytes": 72174,
+   "sha256": "224908bf9b72110790e8087bf211de9f54a8b6993a56e3c74400269cc51614e4",
+   "rawBytes": 135273,
+   "geometrySha256": "3c3091ec0dc4187c09fc574c806e0f986dc834ddfc8a240b9adf7e6daa7dae28",
+   "parts": [
+    {
+     "key": "sio-7503",
+     "labels": [
+      7503
+     ],
+     "runs": 3725,
+     "voxels": 37641,
+     "origin": [
+      670,
+      169,
+      287
+     ],
+     "size": [
+      82,
+      84,
+      49
+     ],
+     "rgbSha256": "9e82c936a95e1b2ca674b8dbbf4c36c9ef96f528412bb3544a93929a6185bc2e",
+     "ctSha256": "9c2aedc1a8ac72756def17624114ece01dc8fc2c301e49606b964aae2bcb8d90"
+    }
+   ]
+  },
+  "sio-corpus-spongiosum-penis": {
+   "ct": {
+    "file": "textures/sio-corpus-spongiosum-penis-ct.gz",
+    "bytes": 3253,
+    "sha256": "8a9a98bdd7e602f3382911706f46eb3fa4ed46398fd3075b891dd05463d78763",
+    "rawBytes": 5109
+   },
+   "file": "textures/sio-corpus-spongiosum-penis.gz",
+   "bytes": 12269,
+   "sha256": "7c44202cd7929b783aab1980934c4bf40a19f0afdebc0ebce3615b8926f126d8",
+   "rawBytes": 24699,
+   "geometrySha256": "46187e80f4b1bf38bb95f4265a81f44e2aefcf695675aba8c4c0d8084872bd5a",
+   "parts": [
+    {
+     "key": "sio-7504",
+     "labels": [
+      7504
+     ],
+     "runs": 1562,
+     "voxels": 5109,
+     "origin": [
+      693,
+      175,
+      284
+     ],
+     "size": [
+      68,
+      65,
+      50
+     ],
+     "rgbSha256": "26ddd89a505e7b347b11a01b1031168435651bf9e93c6315f6010c04323a980a",
+     "ctSha256": "5ab7ca74ec091954b9b79ef9171952b3e7c3472ccd19b75833c7638f8ec7ceb4"
+    }
+   ]
+  },
+  "sio-cystic-duct": {
+   "ct": {
+    "file": "textures/sio-cystic-duct-ct.gz",
+    "bytes": 116,
+    "sha256": "f691f37ea3132862accfeb5b30d712d85852b9188bf4093a229b224accb3c141",
+    "rawBytes": 117
+   },
+   "file": "textures/sio-cystic-duct.gz",
+   "bytes": 426,
+   "sha256": "5b69cffefff93923289603f33831b8c1d291b4bef7e2a318761ea45d447078da",
+   "rawBytes": 681,
+   "geometrySha256": "a163d12b73c5818185e4069fb8f30ceb0ce73508f32a7fd1b5666e1ba1fd3d2f",
+   "parts": [
+    {
+     "key": "sio-1001",
+     "labels": [
+      1001
+     ],
+     "runs": 55,
+     "voxels": 117,
+     "origin": [
+      291,
+      162,
+      234
+     ],
+     "size": [
+      11,
+      10,
+      22
+     ],
+     "rgbSha256": "506134cf32be6412b26c5b44a9ebe65b1a76c165fbd735f26ba515179848bd0d",
+     "ctSha256": "95acb88aa4a44d9d351e081179f6912697947e59886ecc167690e59ef7d3a094"
+    }
+   ]
+  },
+  "sio-diaphragm": {
+   "ct": {
+    "file": "textures/sio-diaphragm-ct.gz",
+    "bytes": 257900,
+    "sha256": "02bbed757fff1123ea692a7c37ae58ce09f46412047d07525a52f08fd18a01ab",
+    "rawBytes": 330713
+   },
+   "file": "textures/sio-diaphragm.gz",
+   "bytes": 768745,
+   "sha256": "e1585e1148316f9a9c644fc70392e82a9957ceae2914a402c6fce14eb6665d12",
+   "rawBytes": 1487799,
+   "geometrySha256": "e960b8c73050dee67ef9bed27dee8ca589b12cbfb52c441f69b5a3a2908ee86c",
+   "parts": [
+    {
+     "key": "sio-545",
+     "labels": [
+      545
+     ],
+     "runs": 82610,
+     "voxels": 330713,
+     "origin": [
+      199,
+      52,
+      152
+     ],
+     "size": [
+      186,
+      216,
+      290
+     ],
+     "rgbSha256": "d4cae54467efb74d780dba09560bc09a6065daf093bdf12530d9df99d9b8d381",
+     "ctSha256": "8912ea4195b7e8be2ed738509a4ed8023fdfcc9c8c308c71bb01553027d423b3"
+    }
+   ]
+  },
+  "sio-duodenum-retroperitoneal-part": {
+   "ct": {
+    "file": "textures/sio-duodenum-retroperitoneal-part-ct.gz",
+    "bytes": 75436,
+    "sha256": "5ec9b72d9177348c2431c4b9bad20e5236d21c19d98c8489bf97d2bbfae03d26",
+    "rawBytes": 101526
+   },
+   "file": "textures/sio-duodenum-retroperitoneal-part.gz",
+   "bytes": 216018,
+   "sha256": "cfcd655ad028b86d794efc1c9cb58491afce3634592b11e77cdf916ab7a8f032",
+   "rawBytes": 352686,
+   "geometrySha256": "a46a2cdb5bbeb678fa31c2aef0540a0b8f1d007a5bc0062ad6790dd499109b78",
+   "parts": [
+    {
+     "key": "sio-1591",
+     "labels": [
+      1591,
+      1592,
+      1593,
+      1594,
+      1595,
+      1596,
+      1597
+     ],
+     "runs": 8018,
+     "voxels": 101526,
+     "origin": [
+      291,
+      139,
+      241
+     ],
+     "size": [
+      120,
+      57,
+      100
+     ],
+     "rgbSha256": "c63e196c6416258190fb418f35de3506259d9f154257272caeec70430054a25b",
+     "ctSha256": "9fdff39f6354adb0486817dbfb50e780ea8b32385f1a82eb67da8df1bb607c05"
+    }
+   ]
+  },
+  "sio-gallbladder": {
+   "ct": {
+    "file": "textures/sio-gallbladder-ct.gz",
+    "bytes": 15722,
+    "sha256": "2bf409ea9203de4c9cddd23c8559db734c914555a54909bea38e32009ddd19f6",
+    "rawBytes": 21182
+   },
+   "file": "textures/sio-gallbladder.gz",
+   "bytes": 42358,
+   "sha256": "36701edbde6b20c66b11b186bfeb3ca51954b56a5340f34d267b7d390abc173b",
+   "rawBytes": 72834,
+   "geometrySha256": "342d8ab3119ae97d5cbde68f9d75009ef3021f37e9ca272def2463d05c4f85e8",
+   "parts": [
+    {
+     "key": "sio-1002",
+     "labels": [
+      1002
+     ],
+     "runs": 1548,
+     "voxels": 21182,
+     "origin": [
+      287,
+      166,
+      193
+     ],
+     "size": [
+      38,
+      74,
+      48
+     ],
+     "rgbSha256": "8ac2bd4ab17f7fc0e1c52a110d6029c4ba3313a009c8fc3cc228a963831279ff",
+     "ctSha256": "95443d6fcb3fdbcc9f00fdf1480b2a5170491bd6a7c04252eaf84ea9e25cc03f"
+    }
+   ]
+  },
+  "sio-grey-matter": {
+   "ct": {
+    "file": "textures/sio-grey-matter-ct.gz",
+    "bytes": 140,
+    "sha256": "56ce91abdce1a42870ce65d88ddb5cddd8b2cf59a3b270b3b6aa35d57328bcd7",
+    "rawBytes": 171
+   },
+   "file": "textures/sio-grey-matter.gz",
+   "bytes": 622,
+   "sha256": "feadbcbf99c496396379349b32e147b9e0f562fb2908c6eb1191a72a12b2e8f9",
+   "rawBytes": 1269,
+   "geometrySha256": "f3483b847621a19c786ccf3bb7de65bdac9fb1bbabed1f5f6f6a3b572f8939a3",
+   "parts": [
+    {
+     "key": "sio-4598",
+     "labels": [
+      4598
+     ],
+     "runs": 126,
+     "voxels": 171,
+     "origin": [
+      0,
+      84,
+      283
+     ],
+     "size": [
+      105,
+      54,
+      10
+     ],
+     "rgbSha256": "19dca8252989a4910792b41b2759f060c10ba91b332f7ea7eec5cb905875e3e4",
+     "ctSha256": "c13715ee9ea76c13b109a42176725813bef01866d2a76a9e8d8716d14971f389"
+    }
+   ]
+  },
+  "sio-hepatic-veins": {
+   "ct": {
+    "file": "textures/sio-hepatic-veins-ct.gz",
+    "bytes": 14853,
+    "sha256": "f34a2abfd23b8791f8674c049f2b973b673ebb3282ab731b0655092d9f5c486d",
+    "rawBytes": 18433
+   },
+   "file": "textures/sio-hepatic-veins.gz",
+   "bytes": 33199,
+   "sha256": "e58f4b50939a6e6147180573e3ed22613d9388cceefc1266b6c4528fb80c7185",
+   "rawBytes": 81687,
+   "geometrySha256": "eb4b46370833e1a0a9ee0d6e2462e774e76596c0a5b6703769894d51ddd71561",
+   "parts": [
+    {
+     "key": "sio-4020",
+     "labels": [
+      4020,
+      4030
+     ],
+     "runs": 4398,
+     "voxels": 18433,
+     "origin": [
+      221,
+      63,
+      168
+     ],
+     "size": [
+      142,
+      163,
+      147
+     ],
+     "rgbSha256": "e9d9204922b53d569ee3e3037f55f6ab6757c52dea93437f8d82e0ee42a79813",
+     "ctSha256": "4d6a8edc4568573e599e1d9be53aa65a1049fc6b338b33e506b359c1e9bf4c54"
+    }
+   ]
+  },
+  "sio-inferior-mesenteric-vein": {
+   "ct": {
+    "file": "textures/sio-inferior-mesenteric-vein-ct.gz",
+    "bytes": 850,
+    "sha256": "d76720a71672a38352f07af9e7433cc2577b5fa8d2c6bdbe997a1ace1822c276",
+    "rawBytes": 1272
+   },
+   "file": "textures/sio-inferior-mesenteric-vein.gz",
+   "bytes": 3962,
+   "sha256": "07834a9fe64b4554a9c0ba43ed8f2b9ac0083e96ed7130c77920dfa01db1b610",
+   "rawBytes": 7104,
+   "geometrySha256": "a5f9c154e8b99ae4475c248ef88dd6fdef43878172dda2ae4798ec7f39bc9dfb",
+   "parts": [
+    {
+     "key": "sio-4024",
+     "labels": [
+      4024
+     ],
+     "runs": 548,
+     "voxels": 1272,
+     "origin": [
+      329,
+      151,
+      318
+     ],
+     "size": [
+      122,
+      21,
+      44
+     ],
+     "rgbSha256": "2e8c9751652ef3af7866e35e1165d33a3b7c14ec99f1c76ef1f533c516fb6e08",
+     "ctSha256": "f333ae8ae7bd33a3ec61ccdff5da92d239e1c07c4569d29682f533e1c35562ab"
+    }
+   ]
+  },
+  "sio-inferior-vena-cava": {
+   "ct": {
+    "file": "textures/sio-inferior-vena-cava-ct.gz",
+    "bytes": 50161,
+    "sha256": "20e97c1132bcea7c1cd419f61e3006170ca2d0fc164dfe495c946a4d5c8013ef",
+    "rawBytes": 70152
+   },
+   "file": "textures/sio-inferior-vena-cava.gz",
+   "bytes": 92661,
+   "sha256": "189d64dd065a1f434a2552ae643e5a58100edd26d57be040e4a18757cdada4c1",
+   "rawBytes": 244914,
+   "geometrySha256": "9a4f78e2c57e9d64247bcf15628f496f93716f59f5ff0e4e230426b576872af6",
+   "parts": [
+    {
+     "key": "sio-4018",
+     "labels": [
+      4018,
+      4019,
+      4025,
+      4028,
+      4029,
+      11013
+     ],
+     "runs": 5743,
+     "voxels": 70152,
+     "origin": [
+      195,
+      86,
+      255
+     ],
+     "size": [
+      382,
+      83,
+      93
+     ],
+     "rgbSha256": "5c52ea5552fdcd89d3f9c6cb7b7822c0c0371983e460e4823a1e8cdccc0e373d",
+     "ctSha256": "c62cc7d7a5af811dcadd507bc185eef2c3ef36c400dc6e48979ff7e956b0703b"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-c6-c7": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-c6-c7-ct.gz",
+    "bytes": 838,
+    "sha256": "14c6f6d2d917573927465abd51100b64c717466f435ad2a2d2ba42a7e62a9109",
+    "rawBytes": 1229
+   },
+   "file": "textures/sio-intervertebral-disc-c6-c7.gz",
+   "bytes": 2630,
+   "sha256": "9618bef618a7713270771946eadae549110142005666befc7e1bc99c4b098af5",
+   "rawBytes": 4287,
+   "geometrySha256": "50ee64b65e18ad734a740d1d38d49ddc2787bbfae31268237f5b0c812b28e6a5",
+   "parts": [
+    {
+     "key": "sio-7015",
+     "labels": [
+      7015
+     ],
+     "runs": 100,
+     "voxels": 1229,
+     "origin": [
+      8,
+      138,
+      275
+     ],
+     "size": [
+      10,
+      18,
+      27
+     ],
+     "rgbSha256": "2619d77ccd58088862def0f924706e3638bf4b6f016c63c4ea2e322c0c5a8ef9",
+     "ctSha256": "e45c96e056a80103c8e8df74ff5f76cd859ad2d32b26e5ae6fc7f551a3382610"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-c7-t1": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-c7-t1-ct.gz",
+    "bytes": 878,
+    "sha256": "afd080740993da06f6a23d19769e9069bff93a0eb2dea4f73c186b6793f788fc",
+    "rawBytes": 1167
+   },
+   "file": "textures/sio-intervertebral-disc-c7-t1.gz",
+   "bytes": 2572,
+   "sha256": "d042ce1cf549808ebd1e0bf1be1f228cc1ddd25719b014b3a4fa03aca00bf279",
+   "rawBytes": 4191,
+   "geometrySha256": "5f9a3c083789352510cee853a6015ea6eae34cd47ef8fe3b3895e8c00c2c5abb",
+   "parts": [
+    {
+     "key": "sio-7016",
+     "labels": [
+      7016
+     ],
+     "runs": 115,
+     "voxels": 1167,
+     "origin": [
+      25,
+      129,
+      274
+     ],
+     "size": [
+      10,
+      18,
+      28
+     ],
+     "rgbSha256": "b12144a93a6c715eeb4dcc3c218bb76bb4c1a19c55a9c341131c68b6ad72377c",
+     "ctSha256": "f914b64ec75edb64a6b7e30a48aa800115159c8d55d19663723f004c692c4d3b"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-l1-l2": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-l1-l2-ct.gz",
+    "bytes": 8760,
+    "sha256": "73982daf0732b619ad595d1f89a04c2aba7027ae60765d954e0b6a6f3e7ccb02",
+    "rawBytes": 11515
+   },
+   "file": "textures/sio-intervertebral-disc-l1-l2.gz",
+   "bytes": 21939,
+   "sha256": "a2171d0c6a239bb83dd263b0dd81402e152b6eec6d6eaafaed378489cdeb392a",
+   "rawBytes": 39099,
+   "geometrySha256": "19a622c46f438dd61fd4407f557569a467aca1ad56bc78ed374d8fbf5e019498",
+   "parts": [
+    {
+     "key": "sio-7029",
+     "labels": [
+      7029
+     ],
+     "runs": 759,
+     "voxels": 11515,
+     "origin": [
+      352,
+      96,
+      273
+     ],
+     "size": [
+      16,
+      42,
+      49
+     ],
+     "rgbSha256": "121c993b37c70d59473381a05bd0d9103dd69b86c3762e2d1aa86ba59800342a",
+     "ctSha256": "2974f08931513f0872b7f08fa913ca90abce23698b0ea8d019473a8d8625d038"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-l2-l3": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-l2-l3-ct.gz",
+    "bytes": 7832,
+    "sha256": "ea4a7c40f8009cd08f30e2978d5e395ea9660c413bfd1e6c8608d997c7d6f12e",
+    "rawBytes": 10508
+   },
+   "file": "textures/sio-intervertebral-disc-l2-l3.gz",
+   "bytes": 21332,
+   "sha256": "cabe7609c90fe74d90ceb709476dea6df7d745e43e34d62dff7709469f3e4234",
+   "rawBytes": 36798,
+   "geometrySha256": "3e329a97bbe3e5abec9de4ac641abf1d9c081e86fdf7dfd2c61dc8090b762f3f",
+   "parts": [
+    {
+     "key": "sio-7030",
+     "labels": [
+      7030
+     ],
+     "runs": 879,
+     "voxels": 10508,
+     "origin": [
+      386,
+      105,
+      274
+     ],
+     "size": [
+      19,
+      46,
+      52
+     ],
+     "rgbSha256": "68bf288b0ece44f21f974cd7ee1f1f625d7ee8e68280612721ac132191ca9f83",
+     "ctSha256": "5470b069d08973e768716be6d8847ab8382c685748ca051d2dd2e394f7e87eb1"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-l3-l4": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-l3-l4-ct.gz",
+    "bytes": 11225,
+    "sha256": "cd7dad39961fb55ab7a080acc8201bc0679fc634cb1ec73326751616c6e464a4",
+    "rawBytes": 15740
+   },
+   "file": "textures/sio-intervertebral-disc-l3-l4.gz",
+   "bytes": 27869,
+   "sha256": "e61a403c5823d89ef48a488de08223bb0f64aa18f4690d017433e6a551ab9df0",
+   "rawBytes": 52278,
+   "geometrySha256": "89b0049ae8de96fcf3340e32e33190e978e53ef6219ce2e728d0875ab5c46ec6",
+   "parts": [
+    {
+     "key": "sio-7031",
+     "labels": [
+      7031
+     ],
+     "runs": 843,
+     "voxels": 15740,
+     "origin": [
+      427,
+      113,
+      275
+     ],
+     "size": [
+      15,
+      44,
+      54
+     ],
+     "rgbSha256": "737933f5dfa5478a03eccdebf0dd410496063cacca365db412355e361ce30172",
+     "ctSha256": "56f127b8cf993835bd8bf9df9d864a0e061f42e4079b5654af357785954df2f3"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-l4-l5": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-l4-l5-ct.gz",
+    "bytes": 12186,
+    "sha256": "31c5bae129f3f4e5e87dd84f830a4106590e308e4ab5eb03aeb933c95c1585cf",
+    "rawBytes": 17315
+   },
+   "file": "textures/sio-intervertebral-disc-l4-l5.gz",
+   "bytes": 30384,
+   "sha256": "4e741ef74f7f7459fb2f6d544666982bad9d83261efcdb8e4a12dc60457fbfc9",
+   "rawBytes": 56889,
+   "geometrySha256": "e997d01c35fd7412bb2f7fac4d548047cf5d89d452a355a5b4040dd323bed1a7",
+   "parts": [
+    {
+     "key": "sio-7032",
+     "labels": [
+      7032
+     ],
+     "runs": 824,
+     "voxels": 17315,
+     "origin": [
+      467,
+      119,
+      275
+     ],
+     "size": [
+      16,
+      41,
+      55
+     ],
+     "rgbSha256": "61db2567753ba343938a3699a90952d71877d76bbad8f2629fa96d4e56c8b221",
+     "ctSha256": "e08092053a57b7854d95143af8b42fb58c1b71a3b7eafdbe5b3bed079ed93ae5"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-l5-s1": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-l5-s1-ct.gz",
+    "bytes": 9153,
+    "sha256": "a55d9dcf0aaa8bc0e80f6198364d095763cf3fed64705a8ae45b3c715d554044",
+    "rawBytes": 12456
+   },
+   "file": "textures/sio-intervertebral-disc-l5-s1.gz",
+   "bytes": 23541,
+   "sha256": "b78bf428f881096858a17f2500e0a566a36bf25413933a3b76579dbb85998b51",
+   "rawBytes": 41934,
+   "geometrySha256": "6ac019a289c30de6770a0d521653cba6e82fec2915bacb3f602c344637f532c0",
+   "parts": [
+    {
+     "key": "sio-7033",
+     "labels": [
+      7033
+     ],
+     "runs": 761,
+     "voxels": 12456,
+     "origin": [
+      504,
+      115,
+      275
+     ],
+     "size": [
+      28,
+      38,
+      54
+     ],
+     "rgbSha256": "3244a098807586a7fea90807b1467c4f88175268489f0861779d867b18d3823b",
+     "ctSha256": "7e6470a5a9712d53debf373568464d2c5e8e2ca9e446524fe3d266f14aa16474"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-s1-s2": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-s1-s2-ct.gz",
+    "bytes": 572,
+    "sha256": "64afcf31f203a52d48eab4a7230f52b169e3182a3262c46193a70b8316e069fa",
+    "rawBytes": 712
+   },
+   "file": "textures/sio-intervertebral-disc-s1-s2.gz",
+   "bytes": 1731,
+   "sha256": "9a253ff654f7710950988c6a08fb35f7c0d68dc161619e427672510c06737bf9",
+   "rawBytes": 2790,
+   "geometrySha256": "f0522ed4d305a9220c8ca51a256e21f055f53f51570b5ff2b0b7934efdbf954f",
+   "parts": [
+    {
+     "key": "sio-7034",
+     "labels": [
+      7034
+     ],
+     "runs": 109,
+     "voxels": 712,
+     "origin": [
+      529,
+      97,
+      286
+     ],
+     "size": [
+      13,
+      11,
+      22
+     ],
+     "rgbSha256": "fbcaa593215bbe278b7b7807035067d4a5cb987adac3ca2f51787bb5f91e719a",
+     "ctSha256": "ae02863358dab34b1fd41636d5b9b4584d26f908730131b83d40dd0c7da58071"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t1-t2": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t1-t2-ct.gz",
+    "bytes": 1000,
+    "sha256": "14eddf59c0bff8e723fba608124c4af596ee04aeb31b469ef8aacb07629291ff",
+    "rawBytes": 1254
+   },
+   "file": "textures/sio-intervertebral-disc-t1-t2.gz",
+   "bytes": 2724,
+   "sha256": "b96b96e392256acc734be93ece2ec5a6f5582fca8205e6ff4d8434dfb274d4f7",
+   "rawBytes": 4446,
+   "geometrySha256": "0db006d08d6f40b8959399ddab3f2ed89e68815f6f57abbd67380fd9b48bb98a",
+   "parts": [
+    {
+     "key": "sio-7017",
+     "labels": [
+      7017
+     ],
+     "runs": 114,
+     "voxels": 1254,
+     "origin": [
+      44,
+      118,
+      271
+     ],
+     "size": [
+      10,
+      19,
+      30
+     ],
+     "rgbSha256": "c775dcdfc664547aafc58815a33c55d734fe5c396e9906900d61964285a344d8",
+     "ctSha256": "a2363ed97c1e666b96ee9c16bfc8db30d339919fd9f4654c29a8b33c7ba0cdb3"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t10-t11": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t10-t11-ct.gz",
+    "bytes": 4538,
+    "sha256": "24e104d61abf38c126567edff0021e973d5704b4094a824d395b868c37751c54",
+    "rawBytes": 4863
+   },
+   "file": "textures/sio-intervertebral-disc-t10-t11.gz",
+   "bytes": 9904,
+   "sha256": "43e37b2ec46e83733f71cf938f1ee021e1fe7b6222601ab9e1c49fa0f40845d3",
+   "rawBytes": 16845,
+   "geometrySha256": "7d9f40ad425d70400e507ecc41b5685c8ff0fed981d1f1f0ff88b34441ec7287",
+   "parts": [
+    {
+     "key": "sio-7026",
+     "labels": [
+      7026
+     ],
+     "runs": 376,
+     "voxels": 4863,
+     "origin": [
+      256,
+      77,
+      274
+     ],
+     "size": [
+      9,
+      37,
+      41
+     ],
+     "rgbSha256": "328685790d1713f95d8611ea1fceb96cdcc97853d7d88e01af384883e3c19170",
+     "ctSha256": "65d20c8fecceee9810799f3742cd7602e1eba2f62878041bc370ad4548da0948"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t11-t12": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t11-t12-ct.gz",
+    "bytes": 5981,
+    "sha256": "1f15d89ed99bb4e783a1ff146686c7241d2bc875b98f8570623a0d319dcac6a6",
+    "rawBytes": 6970
+   },
+   "file": "textures/sio-intervertebral-disc-t11-t12.gz",
+   "bytes": 14203,
+   "sha256": "4857fbf05b1fdc2f4515bba72e2bd2302c568f5ec457f041630d8546f485e3d7",
+   "rawBytes": 24192,
+   "geometrySha256": "e31c92cefa760ab164d3e1994d6aab113a3ee0d660a7b89d0e70a1b435607fc1",
+   "parts": [
+    {
+     "key": "sio-7027",
+     "labels": [
+      7027
+     ],
+     "runs": 547,
+     "voxels": 6970,
+     "origin": [
+      284,
+      80,
+      271
+     ],
+     "size": [
+      14,
+      40,
+      47
+     ],
+     "rgbSha256": "e13628014a70cc33bb147040fa1006551d8bb083529667fa57a602a05458cec3",
+     "ctSha256": "34779a62194b02c098ee283dcbc5b401bfd1c6431c12213ba541202dbb33dc51"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t12-l1": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t12-l1-ct.gz",
+    "bytes": 6641,
+    "sha256": "4e25125055822b4ab76cd887a59ef94bd20bd4d73f7f89f6e7a3e7fda465a66d",
+    "rawBytes": 8489
+   },
+   "file": "textures/sio-intervertebral-disc-t12-l1.gz",
+   "bytes": 16609,
+   "sha256": "85a2413dcb5fd9cb24ae6846f7e7b94ac2a244f20af980b5564ae52c4def2373",
+   "rawBytes": 29343,
+   "geometrySha256": "cc2d7ac4e772729d337cf82ea64bcafc9344618dfb18b83127ee9ad544411aab",
+   "parts": [
+    {
+     "key": "sio-7028",
+     "labels": [
+      7028
+     ],
+     "runs": 646,
+     "voxels": 8489,
+     "origin": [
+      317,
+      88,
+      270
+     ],
+     "size": [
+      14,
+      40,
+      50
+     ],
+     "rgbSha256": "5c77989998d86cf981acd5f4942743be21673746b305a433090132d591ea9548",
+     "ctSha256": "8dea384fe6c56de29b7803ea3cb8c1c81c47edff07d68f39c6ae2d9988041d8c"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t2-t3": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t2-t3-ct.gz",
+    "bytes": 1059,
+    "sha256": "8c3d89c8d654074c569e9d4da8afd5a641f7b288f4860388f95e1e94147c314e",
+    "rawBytes": 1340
+   },
+   "file": "textures/sio-intervertebral-disc-t2-t3.gz",
+   "bytes": 2953,
+   "sha256": "78eb5780c99652507bbd342480ea509165cf94eade3ffcbcf06d315a2b21126e",
+   "rawBytes": 4848,
+   "geometrySha256": "8ec31001b521775c4591bd084c91f242e9dc77d8c5b86b81269f510f6031e769",
+   "parts": [
+    {
+     "key": "sio-7018",
+     "labels": [
+      7018
+     ],
+     "runs": 138,
+     "voxels": 1340,
+     "origin": [
+      64,
+      106,
+      270
+     ],
+     "size": [
+      10,
+      22,
+      30
+     ],
+     "rgbSha256": "20b0d7b3e5866f1ddab500341defbccd44faacdca528039142595837185fc9c5",
+     "ctSha256": "c05be82d041dc6ea7d59307ce0992d3f74f94c0be0aa964c634a6da8a493860f"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t3-t4": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t3-t4-ct.gz",
+    "bytes": 1057,
+    "sha256": "270e48acaac89980befe5d78bc5bab7535621bbf5c7a27b575577fa179a5d29e",
+    "rawBytes": 1369
+   },
+   "file": "textures/sio-intervertebral-disc-t3-t4.gz",
+   "bytes": 2933,
+   "sha256": "56196e71eb1e388f773f78584320df1783fdbfce3f68fd4d59790b2925b1b55d",
+   "rawBytes": 4899,
+   "geometrySha256": "8b22e68617aa61e50aadfa419a0e34cb529546ecc5212d1077e12dbce906cfca",
+   "parts": [
+    {
+     "key": "sio-7019",
+     "labels": [
+      7019
+     ],
+     "runs": 132,
+     "voxels": 1369,
+     "origin": [
+      86,
+      95,
+      270
+     ],
+     "size": [
+      9,
+      24,
+      28
+     ],
+     "rgbSha256": "f2fed309e1fe2f730c3860b193070b23ca6fc4b59ae726b1865afdec02b2d2d5",
+     "ctSha256": "c6b2b5e4c2b237402ea37e61bd69e55cdd81ff7c52f9c70f58d2205e78e40a9a"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t4-t5": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t4-t5-ct.gz",
+    "bytes": 1218,
+    "sha256": "516f020b0d76b9907dbf25a40b651ba14162ad5c76f1953fdda101d5f4c4dfff",
+    "rawBytes": 1536
+   },
+   "file": "textures/sio-intervertebral-disc-t4-t5.gz",
+   "bytes": 3312,
+   "sha256": "a6bab70072777aeefbd2ce0aa6d0de56e6bb4eb9574ad631c1be1ec426ef08d4",
+   "rawBytes": 5430,
+   "geometrySha256": "578dcf65119cc9503db9ae9ff2ff01712129783aa460bdd5c267bf86ce60a70d",
+   "parts": [
+    {
+     "key": "sio-7020",
+     "labels": [
+      7020
+     ],
+     "runs": 137,
+     "voxels": 1536,
+     "origin": [
+      108,
+      87,
+      271
+     ],
+     "size": [
+      9,
+      26,
+      28
+     ],
+     "rgbSha256": "ad9b7c70ed829cb0fffa73c4df0f24f932e5c2414fd1c20aa26f4d72161cb352",
+     "ctSha256": "2a2001532b77fd11b156520a717302ec2c824353397b7eaa98340aa3fe6f89e2"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t5-t6": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t5-t6-ct.gz",
+    "bytes": 1365,
+    "sha256": "15e3355a65165f2b2de389b6eb3abc8e773e86ea08e763f61666a6d3dd7cbfc9",
+    "rawBytes": 1685
+   },
+   "file": "textures/sio-intervertebral-disc-t5-t6.gz",
+   "bytes": 3845,
+   "sha256": "7c2e3c4717b1c12a19fbe038c0cee3afd8a4b4e77418623595621f0e15cdff5d",
+   "rawBytes": 6231,
+   "geometrySha256": "3504d7a5c78cc2a75fda45efe1a42973bb2430b39e684006bd8f238ab27558a9",
+   "parts": [
+    {
+     "key": "sio-7021",
+     "labels": [
+      7021
+     ],
+     "runs": 196,
+     "voxels": 1685,
+     "origin": [
+      131,
+      79,
+      270
+     ],
+     "size": [
+      8,
+      28,
+      30
+     ],
+     "rgbSha256": "b7cfc559d1432c3a1269dc4e2e7f07829f4ba2e8a3f8af49b07550372d74140c",
+     "ctSha256": "9c5a265672fbcf63b48cddf70ad9f8a0e06721c5f2723366e634177db89fee3b"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t6-t7": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t6-t7-ct.gz",
+    "bytes": 1419,
+    "sha256": "8271e2804efb5365f654753f8a220b8fac5441cd45d15dfba500b03cac67639a",
+    "rawBytes": 1760
+   },
+   "file": "textures/sio-intervertebral-disc-t6-t7.gz",
+   "bytes": 4058,
+   "sha256": "d8cf5879b975a471576c67a9c77c542ff21c0e0c602de61c0a2cc9ad4020c076",
+   "rawBytes": 6756,
+   "geometrySha256": "7b1023c1565e2036693e52d01a3f125aa346d90cd3b2b106f3d97f62f00ffe1f",
+   "parts": [
+    {
+     "key": "sio-7022",
+     "labels": [
+      7022
+     ],
+     "runs": 246,
+     "voxels": 1760,
+     "origin": [
+      156,
+      73,
+      270
+     ],
+     "size": [
+      8,
+      31,
+      32
+     ],
+     "rgbSha256": "29e86fa00ac20199c3391295df2fe185dfa79681a624d4d36a42f90bf8f86f73",
+     "ctSha256": "427bc17a2bcf9a942a06e31673fc1e4c8a6732313f51a5c5e84119883f7b15d3"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t7-t8": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t7-t8-ct.gz",
+    "bytes": 1186,
+    "sha256": "d8ec8e8029664bc38e5d27a9a58610c52611c9d46f0dd4950bd8d35e1eb2529f",
+    "rawBytes": 1443
+   },
+   "file": "textures/sio-intervertebral-disc-t7-t8.gz",
+   "bytes": 3410,
+   "sha256": "c187ab1790a13bac9ce8155b3180e5bfd8e0a5eb7c0026538c62c00ad3466be8",
+   "rawBytes": 5781,
+   "geometrySha256": "c39833ce16b19c1fe3a9795e969832e9faa117053078488802b80ffb9bfed2c5",
+   "parts": [
+    {
+     "key": "sio-7023",
+     "labels": [
+      7023
+     ],
+     "runs": 242,
+     "voxels": 1443,
+     "origin": [
+      181,
+      70,
+      272
+     ],
+     "size": [
+      7,
+      34,
+      34
+     ],
+     "rgbSha256": "f06cc575a2f0b88e2503fcf989dbed7018100bae9b59c0a86574325d9edc4e85",
+     "ctSha256": "62170b21a77defedb8f81d5178aa107366146c493f40b8ee6ad332184ffce9f3"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t8-t9": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t8-t9-ct.gz",
+    "bytes": 2406,
+    "sha256": "c7fde134b6db81f2fa268e5c07c11bcaea6ef14af4a6c225b188c344e35057e6",
+    "rawBytes": 2932
+   },
+   "file": "textures/sio-intervertebral-disc-t8-t9.gz",
+   "bytes": 6363,
+   "sha256": "2229303819f53729f6effeeb64e5e696e217fa5aee6d7f4d133f508b83b38856",
+   "rawBytes": 10788,
+   "geometrySha256": "499465f89fe5efe053617ac3a4590533fbca638cc287cf1bf8abcdc376655bb2",
+   "parts": [
+    {
+     "key": "sio-7024",
+     "labels": [
+      7024
+     ],
+     "runs": 332,
+     "voxels": 2932,
+     "origin": [
+      205,
+      71,
+      273
+     ],
+     "size": [
+      10,
+      35,
+      36
+     ],
+     "rgbSha256": "a9f68d050cc737b6b85e6bb3d69b18625405f8149cc5adc82ae2e96500d2782c",
+     "ctSha256": "5c51d43afb2f1ef58a304a43cd85a7c787cefe81273b12b47e1ccc21c5cd718d"
+    }
+   ]
+  },
+  "sio-intervertebral-disc-t9-t10": {
+   "ct": {
+    "file": "textures/sio-intervertebral-disc-t9-t10-ct.gz",
+    "bytes": 2380,
+    "sha256": "2c659f51f6f7d6e81e7c1c45e0472661d8448baa7fd24051c353c87359bc4cdd",
+    "rawBytes": 2729
+   },
+   "file": "textures/sio-intervertebral-disc-t9-t10.gz",
+   "bytes": 5980,
+   "sha256": "47f33377a6a8906eeb9af221970a7247f61db425b6b811a194e525014385ef0f",
+   "rawBytes": 10053,
+   "geometrySha256": "08e8c3cc16229ce6a5f0e775214cfba7c19355ba0f68434d33981a889e5f926d",
+   "parts": [
+    {
+     "key": "sio-7025",
+     "labels": [
+      7025
+     ],
+     "runs": 311,
+     "voxels": 2729,
+     "origin": [
+      230,
+      75,
+      274
+     ],
+     "size": [
+      9,
+      35,
+      38
+     ],
+     "rgbSha256": "7e0605591fbd321980eec7c957cc899c08ed1b8f1e2294a08bb84284896ae950",
+     "ctSha256": "836da394840d3ed1fea45ea65d6e78b6eb621b9af8ea770648856dc5bf607abf"
+    }
+   ]
+  },
+  "sio-ischiocavernosus": {
+   "ct": {
+    "file": "textures/sio-ischiocavernosus-ct.gz",
+    "bytes": 16959,
+    "sha256": "f916be8148de931e225a1e8e8ce137fade66e9ddd1f363505a0fbf6474ece3c5",
+    "rawBytes": 24074
+   },
+   "file": "textures/sio-ischiocavernosus.gz",
+   "bytes": 57927,
+   "sha256": "a98a9be1802876203c7143eea7292fdd8f9adcc39dcb07ef7321c4fa5c1933e8",
+   "rawBytes": 102864,
+   "geometrySha256": "7197542c361696baedd3078b34e3eb1e19bef4b3f0e3d3efd85b24762342dc7a",
+   "parts": [
+    {
+     "key": "sio-7513",
+     "labels": [
+      7513
+     ],
+     "runs": 5107,
+     "voxels": 24074,
+     "origin": [
+      670,
+      88,
+      248
+     ],
+     "size": [
+      37,
+      131,
+      91
+     ],
+     "rgbSha256": "d3d5b52229574e4e650ee91d4521aad2f77c8b30879a351f72b78fad5980b0c0",
+     "ctSha256": "54fd7933db2c3f56368e2a5b251db9126c4ceb8315c00f9dd5de28e07e00976e"
+    }
+   ]
+  },
+  "sio-larynx": {
+   "ct": {
+    "file": "textures/sio-larynx-ct.gz",
+    "bytes": 5126,
+    "sha256": "4bf88c34c11faea55195cfbad76982abca799f911890bba8fc0d31ce4ac88157",
+    "rawBytes": 6228
+   },
+   "file": "textures/sio-larynx.gz",
+   "bytes": 18251,
+   "sha256": "d5dcf4b29fdd85e3493aef662847cf3efa17c41b8be2ca0bd2a4adc87b67405b",
+   "rawBytes": 27510,
+   "geometrySha256": "f2726368fc28806b4dc02224f4b049daf7454e65b18d257eb03c5563c32b4fee",
+   "parts": [
+    {
+     "key": "sio-5161",
+     "labels": [
+      5161
+     ],
+     "runs": 1471,
+     "voxels": 6228,
+     "origin": [
+      0,
+      166,
+      263
+     ],
+     "size": [
+      28,
+      37,
+      52
+     ],
+     "rgbSha256": "1d4e6e2020f5157f30008e4cd78c95bdc57799ee25064bba53f26e834da10ce1",
+     "ctSha256": "55ebfda378abe79e7ead634bdbf8fc82ab1ff2d265e25f0ba54808d1931863a6"
+    }
+   ]
+  },
+  "sio-heart-and-pericardium": {
+   "ct": {
+    "file": "textures/sio-heart-and-pericardium-ct.gz",
+    "bytes": 466284,
+    "sha256": "e81824d8610bacb9ed75498f1ed9eb9cd4c2fc6a798ec62af2d1245ef19c0930",
+    "rawBytes": 683039
+   },
+   "file": "textures/sio-heart-and-pericardium.gz",
+   "bytes": 1280881,
+   "sha256": "700bccb98700a18188f461253a9143346fc175e8ce745529aef557adb043025c",
+   "rawBytes": 2447331,
+   "geometrySha256": "20d11bfcc29d16f64a8bdb4465d428e5e719b9149eee6ad42240ea59b6212f7c",
+   "parts": [
+    {
+     "key": "sio-11016",
+     "labels": [
+      11016
+     ],
+     "runs": 536,
+     "voxels": 7292,
+     "origin": [
+      150,
+      126,
+      268
+     ],
+     "size": [
+      48,
+      40,
+      66
+     ],
+     "rgbSha256": "bccbdf534cc73bd9485e0108c28d9180fbee8514d5600051a1605fec4ee83d7a",
+     "ctSha256": "59c9eeef5d3bc14d067eb3b31a5d728e721299f3d13e91de541462352d1e8d48"
+    },
+    {
+     "key": "sio-11017",
+     "labels": [
+      11017
+     ],
+     "runs": 1069,
+     "voxels": 7135,
+     "origin": [
+      169,
+      153,
+      303
+     ],
+     "size": [
+      46,
+      58,
+      54
+     ],
+     "rgbSha256": "b36584fb19e21c809fe74a659be3c4666247fc3e8651a4d9900ae3625af9062f",
+     "ctSha256": "d17e4abe38c82e1e4dd39a859cb24e8632dbdc309481020fa6e050a37dd11871"
+    },
+    {
+     "key": "sio-11007",
+     "labels": [
+      11007
+     ],
+     "runs": 29935,
+     "voxels": 358030,
+     "origin": [
+      112,
+      117,
+      249
+     ],
+     "size": [
+      131,
+      121,
+      128
+     ],
+     "rgbSha256": "3335b0d9ebcf445786a8728c0ac4f183352c61dfd207d808171b4efb375c5204",
+     "ctSha256": "d67a13e6e741035655d1acf4a57ecbb65c84cd1ec00027b84c623e255b6c6861"
+    },
+    {
+     "key": "sio-11009",
+     "labels": [
+      11009
+     ],
+     "runs": 24826,
+     "voxels": 150108,
+     "origin": [
+      80,
+      123,
+      237
+     ],
+     "size": [
+      169,
+      125,
+      147
+     ],
+     "rgbSha256": "d30a8b07268a0ddbf91a5422c42f7308f5a7b05e1f63e507b993177af3453086",
+     "ctSha256": "7f313af464c0c72a8df69f5c921c6afc96c50b00d6406e2fd39b753fd4dca2dd"
+    },
+    {
+     "key": "sio-11012",
+     "labels": [
+      11012
+     ],
+     "runs": 4668,
+     "voxels": 102539,
+     "origin": [
+      137,
+      142,
+      251
+     ],
+     "size": [
+      90,
+      67,
+      60
+     ],
+     "rgbSha256": "e3a4febd9fa7d9fa91f4a55097243ba03ebf87dc69198b5e7494212d4853cca4",
+     "ctSha256": "3a9816d2bef0f03b6b4f67c7985b77742ebd66b3224fe09b4484b522f63cb895"
+    },
+    {
+     "key": "sio-11014",
+     "labels": [
+      11014
+     ],
+     "runs": 5335,
+     "voxels": 57935,
+     "origin": [
+      172,
+      172,
+      274
+     ],
+     "size": [
+      69,
+      59,
+      77
+     ],
+     "rgbSha256": "2d07f720142b2dada2bddc57781ba997e1878f8d91174a3621b55ff0be48c9b5",
+     "ctSha256": "b7df6dea0d879707dde988baac860941248ab5395715e4783dd9dbc939143473"
+    }
+   ]
+  },
+  "sio-left-clavicle": {
+   "ct": {
+    "file": "textures/sio-left-clavicle-ct.gz",
+    "bytes": 23146,
+    "sha256": "692960fd789eefa10e5a36e12aab0e8cd78978e50f080150d1a965a38723d376",
+    "rawBytes": 31360
+   },
+   "file": "textures/sio-left-clavicle.gz",
+   "bytes": 71481,
+   "sha256": "c8c7c3749bc3b04edeb386f4021e1a5b4088ef4824cd4e2630749fb4207dddca",
+   "rawBytes": 109422,
+   "geometrySha256": "b02c8504cc0719034bf42a78d82e20414efeed04ada207b5f797a6b473693b4b",
+   "parts": [
+    {
+     "key": "sio-6502",
+     "labels": [
+      6502
+     ],
+     "runs": 2557,
+     "voxels": 31360,
+     "origin": [
+      0,
+      119,
+      308
+     ],
+     "size": [
+      89,
+      84,
+      150
+     ],
+     "rgbSha256": "bb07233290fae704cd7ba6cbc9d05cefe037af0d67880264e04b762784f1af33",
+     "ctSha256": "737d542fac59a72956193deb2930bbab205f7133619004839d8d66019d05ea9d"
+    }
+   ]
+  },
+  "sio-left-clavicular-cartilage": {
+   "ct": {
+    "file": "textures/sio-left-clavicular-cartilage-ct.gz",
+    "bytes": 854,
+    "sha256": "ee5a30a970743f52348d2fcde12b64fee5279bf852bafdedbfb412c03c6332cb",
+    "rawBytes": 1137
+   },
+   "file": "textures/sio-left-clavicular-cartilage.gz",
+   "bytes": 3129,
+   "sha256": "44baf82e01122dd3037f59421158ba280fc92966bc9efc7d887bf4aae9518c9b",
+   "rawBytes": 5691,
+   "geometrySha256": "2d7043eaae7276d5a7f97c3f45e79e4c1a5df6c996635f517352b554a4e43b92",
+   "parts": [
+    {
+     "key": "sio-7036",
+     "labels": [
+      7036
+     ],
+     "runs": 380,
+     "voxels": 1137,
+     "origin": [
+      69,
+      174,
+      301
+     ],
+     "size": [
+      21,
+      29,
+      18
+     ],
+     "rgbSha256": "2572ceda4d99b48ae516c21967ef6687412c1bcab25a2212b307ff05d0ac8a22",
+     "ctSha256": "67ea727c0049cef407c5255de68c10e8b1a5dbb941e403d274a5788a95fb9e1a"
+    }
+   ]
+  },
+  "sio-left-costal-cartilage-1": {
+   "ct": {
+    "file": "textures/sio-left-costal-cartilage-1-ct.gz",
+    "bytes": 4233,
+    "sha256": "eed6c326aa7a4da8d10f600ccfe7f09dafdbecd4b79558a91437018c5d6e31a4",
+    "rawBytes": 5560
+   },
+   "file": "textures/sio-left-costal-cartilage-1.gz",
+   "bytes": 9944,
+   "sha256": "efcdc7449c6a42c6dbf33db2189af4413ce67c639305a920c1f2da915a37e07b",
+   "rawBytes": 20946,
+   "geometrySha256": "8f901db8ef4be6ca2ef6f776c6e440143f81daf82d71ad8c76e45b49411598ff",
+   "parts": [
+    {
+     "key": "sio-7037",
+     "labels": [
+      7037
+     ],
+     "runs": 711,
+     "voxels": 5560,
+     "origin": [
+      74,
+      170,
+      324
+     ],
+     "size": [
+      38,
+      33,
+      34
+     ],
+     "rgbSha256": "ef8559220508c389f8535241fc737d4dc4a7c3a3fb9b8e5f099d1df287a94e1a",
+     "ctSha256": "c820993aa24479a03c8641e79b90b0ae4dfdd34145c24398e62980ac6cc37ae4"
+    }
+   ]
+  },
+  "sio-left-costal-cartilage-2": {
+   "ct": {
+    "file": "textures/sio-left-costal-cartilage-2-ct.gz",
+    "bytes": 3392,
+    "sha256": "c5ae7bf0997f15e1057adb8d846d29e6b456b60db19af17940cb09cdd2dcc1d8",
+    "rawBytes": 4553
+   },
+   "file": "textures/sio-left-costal-cartilage-2.gz",
+   "bytes": 9828,
+   "sha256": "b76bca113843cc43da9e33a88d7e206ddf1313d5c554ddad2ad073cdd614bff2",
+   "rawBytes": 15981,
+   "geometrySha256": "84b1f83367c1964d4cf4c248d9717c4df115b4e61adf9c7e3b24c3b9fdc32b94",
+   "parts": [
+    {
+     "key": "sio-7038",
+     "labels": [
+      7038
+     ],
+     "runs": 387,
+     "voxels": 4553,
+     "origin": [
+      122,
+      210,
+      310
+     ],
+     "size": [
+      23,
+      15,
+      48
+     ],
+     "rgbSha256": "ecb4a2aa2e9cdeef6c9c5c2ba896786ee56c863ae2a1d0437db4c4243e6d39f3",
+     "ctSha256": "70afa77ef5c3fe811246be426b95ad1808effa828cffac48d29b0f150f3a2e8c"
+    }
+   ]
+  },
+  "sio-left-costal-cartilage-3": {
+   "ct": {
+    "file": "textures/sio-left-costal-cartilage-3-ct.gz",
+    "bytes": 4531,
+    "sha256": "9a8803131ee96eeb1af7348ef3c959293e989c4d757f756544e8702311725183",
+    "rawBytes": 6245
+   },
+   "file": "textures/sio-left-costal-cartilage-3.gz",
+   "bytes": 12247,
+   "sha256": "0a25bdbdc28607da7d8f4704aaf8702ba4bfe2e4942ce2cf5d290d28f1ce6002",
+   "rawBytes": 21159,
+   "geometrySha256": "e4e5c5b388fe674a105c8ce2a46ca10f5c4437e47d2c393a3835a5b1b7d681c3",
+   "parts": [
+    {
+     "key": "sio-7039",
+     "labels": [
+      7039
+     ],
+     "runs": 404,
+     "voxels": 6245,
+     "origin": [
+      156,
+      222,
+      305
+     ],
+     "size": [
+      25,
+      17,
+      61
+     ],
+     "rgbSha256": "7f3696a850cc2acd5996d75fba28395888adc426efdefabae014063a7f5683df",
+     "ctSha256": "aa6613d52574b8b45957fea22bbeb068b977bba1b7eb42adcbdce92119a5c177"
+    }
+   ]
+  },
+  "sio-left-costal-cartilage-4": {
+   "ct": {
+    "file": "textures/sio-left-costal-cartilage-4-ct.gz",
+    "bytes": 4962,
+    "sha256": "c9efc26922312b89588b2af24537462bc403cb49637680a5a082502ecb4aeafc",
+    "rawBytes": 7015
+   },
+   "file": "textures/sio-left-costal-cartilage-4.gz",
+   "bytes": 14654,
+   "sha256": "f31ea8708da97eb44c0a34fd3f7d6770ad386555c9a1289383d6bba4978363b8",
+   "rawBytes": 23907,
+   "geometrySha256": "352f45cfaa0b0cfd79f7f40892ed8ce52038b8c63dbdd0ad4f2b7b47f659986f",
+   "parts": [
+    {
+     "key": "sio-7040",
+     "labels": [
+      7040
+     ],
+     "runs": 477,
+     "voxels": 7015,
+     "origin": [
+      192,
+      234,
+      314
+     ],
+     "size": [
+      21,
+      16,
+      64
+     ],
+     "rgbSha256": "25c9090a585106869da78f3f85c079d6bc13ddd347dafe16d219d6c450b1576c",
+     "ctSha256": "be2623f7d124f46d90f3075e297a3b950048deed543d0fcb3c3af94be9b5da6f"
+    }
+   ]
+  },
+  "sio-left-costal-cartilage-5": {
+   "ct": {
+    "file": "textures/sio-left-costal-cartilage-5-ct.gz",
+    "bytes": 8037,
+    "sha256": "72b86fa5270fdcaa737d318d6119b928414154211defdd9f6259c31eee97bf1c",
+    "rawBytes": 10222
+   },
+   "file": "textures/sio-left-costal-cartilage-5.gz",
+   "bytes": 21977,
+   "sha256": "9e6c23e8ecdec34fc6e9005e6c012cd3095845d7fa56751cd8c42a6eef7f63f3",
+   "rawBytes": 37734,
+   "geometrySha256": "679055630fd59e102609d28acd6d128b290d1ff40991d93eb59668b65e71bc62",
+   "parts": [
+    {
+     "key": "sio-7041",
+     "labels": [
+      7041
+     ],
+     "runs": 1178,
+     "voxels": 10222,
+     "origin": [
+      214,
+      210,
+      317
+     ],
+     "size": [
+      34,
+      47,
+      73
+     ],
+     "rgbSha256": "cb6ffefdcbeb5bcae52ee2fe0ae9b8a40ed1b83aa8a8380e037e313c6941e20a",
+     "ctSha256": "b7ecb8716ecfc97eb3ef474e474bae07f1d72ce1611625b4d277223f6800eef6"
+    }
+   ]
+  },
+  "sio-left-costal-cartilage-6-9": {
+   "ct": {
+    "file": "textures/sio-left-costal-cartilage-6-9-ct.gz",
+    "bytes": 32504,
+    "sha256": "c3e0b2cf9e201541d80137afe2a25a744938b749f933c0665bf6b7321ebe2b87",
+    "rawBytes": 43451
+   },
+   "file": "textures/sio-left-costal-cartilage-6-9.gz",
+   "bytes": 90307,
+   "sha256": "aafd603b1091c26b4e7d559c8a042e77256f033ea24398b0b521a18dc1b2696b",
+   "rawBytes": 162909,
+   "geometrySha256": "84701bbc80a65804fe804e1817cee08b7d44b783aee3cf1d0355775ef5d7ab24",
+   "parts": [
+    {
+     "key": "sio-7042",
+     "labels": [
+      7042
+     ],
+     "runs": 5426,
+     "voxels": 43451,
+     "origin": [
+      229,
+      185,
+      299
+     ],
+     "size": [
+      138,
+      79,
+      137
+     ],
+     "rgbSha256": "277e1a339f5c5b5c5ed9c24afc6f57cc6d4e29e925992d86475b98b95ab4cee5",
+     "ctSha256": "b7323363c19767e0abe9f3c0dc8930ef78eca03592d096d5af49ffe741f92ddd"
+    }
+   ]
+  },
+  "sio-left-external-oblique": {
+   "ct": {
+    "file": "textures/sio-left-external-oblique-ct.gz",
+    "bytes": 198828,
+    "sha256": "7f55c0aed7a5850b987ae20cffa99e62c9a2adb2bdef65e41e86d47f883fbf8d",
+    "rawBytes": 295855
+   },
+   "file": "textures/sio-left-external-oblique.gz",
+   "bytes": 576763,
+   "sha256": "c860a45983b816441febeb4f45e419b9132deae25e12c6894750a0d5a366ef32",
+   "rawBytes": 1128987,
+   "geometrySha256": "7130f0a21fdef4c73376d4b965e6b52683dc265c167776bd6c0ebd09881abc98",
+   "parts": [
+    {
+     "key": "sio-10508",
+     "labels": [
+      10508
+     ],
+     "runs": 40237,
+     "voxels": 295855,
+     "origin": [
+      250,
+      77,
+      392
+     ],
+     "size": [
+      292,
+      184,
+      63
+     ],
+     "rgbSha256": "ee4c5a45168ae53948ff04e1de4d897c79c778eaaedb85964d6c3d3946764908",
+     "ctSha256": "e28b8b20641171e7ccea2132cc7a8e2e433ac567e2a2529bf443a0fb42338bef"
+    }
+   ]
+  },
+  "sio-left-femur": {
+   "ct": {
+    "file": "textures/sio-left-femur-ct.gz",
+    "bytes": 146630,
+    "sha256": "89d49560150b5efa931c7e0a8e517a56f1c3df5ce21977b7dfedfafba948210d",
+    "rawBytes": 205206
+   },
+   "file": "textures/sio-left-femur.gz",
+   "bytes": 437605,
+   "sha256": "5bd24c85d2d98bdc03d0f60d4bb070741fcafbdd788cd6ef5d5c87744d95d0d1",
+   "rawBytes": 704586,
+   "geometrySha256": "716411079187096e1ca03084ae32f8ccfbd46fda67903c4b8932ee8abd9fa47a",
+   "parts": [
+    {
+     "key": "sio-6565",
+     "labels": [
+      6565
+     ],
+     "runs": 14828,
+     "voxels": 205206,
+     "origin": [
+      600,
+      94,
+      360
+     ],
+     "size": [
+      174,
+      69,
+      94
+     ],
+     "rgbSha256": "1416ff647f5651c02525bf5026a7cf2493e7c21d7ad19a4b94cdc1d4c4b60b2a",
+     "ctSha256": "5ba4287abe817fe78f6bcb0ace0cceca0569b35867ddce5ac78dc5df3dd8205b"
+    }
+   ]
+  },
+  "sio-left-hip-bone": {
+   "ct": {
+    "file": "textures/sio-left-hip-bone-ct.gz",
+    "bytes": 268225,
+    "sha256": "e6a9d9dc857402ed339f56bf9b6a33f30a4610298c843515f8b416bc3300b607",
+    "rawBytes": 337059
+   },
+   "file": "textures/sio-left-hip-bone.gz",
+   "bytes": 780219,
+   "sha256": "0a0019f6bf2b68972aa6922c3d4c346d96ff416aeeb86bc7f5aa280642e36831",
+   "rawBytes": 1224981,
+   "geometrySha256": "25e99569e72017346a4d50b5b8b75892d3c7429ace78060d835f5558e573e0f7",
+   "parts": [
+    {
+     "key": "sio-6563",
+     "labels": [
+      6563
+     ],
+     "runs": 35634,
+     "voxels": 337059,
+     "origin": [
+      475,
+      48,
+      297
+     ],
+     "size": [
+      220,
+      144,
+      141
+     ],
+     "rgbSha256": "f921db9c62b1576c9b92b6aac24df227271aea09e8a8549ab847d9f9b89f444d",
+     "ctSha256": "1a5865f5136d043b29cf504a4061a8c1d4ed2f87652badedeac0257cb0d69ae3"
+    }
+   ]
+  },
+  "sio-left-humerus": {
+   "ct": {
+    "file": "textures/sio-left-humerus-ct.gz",
+    "bytes": 65541,
+    "sha256": "110dddfd6d4fc10f8d466771593fd0aef243ef146be8b42fa74632fe096b90b9",
+    "rawBytes": 86822
+   },
+   "file": "textures/sio-left-humerus.gz",
+   "bytes": 199962,
+   "sha256": "8de674eb9fdcc38418121d8f143ff5015cfef47041386bf328d054ceb214deeb",
+   "rawBytes": 324822,
+   "geometrySha256": "0ae832afa216a16bdee9fd95a820d7164a1dedfb25c35472e1d3fd6071fd1ecb",
+   "parts": [
+    {
+     "key": "sio-6547",
+     "labels": [
+      6547
+     ],
+     "runs": 10726,
+     "voxels": 86822,
+     "origin": [
+      25,
+      92,
+      445
+     ],
+     "size": [
+      186,
+      74,
+      59
+     ],
+     "rgbSha256": "c844cc5433e77db4413d989aa8c2ddcd8498846024d10214d5aa70f51e2ecfa0",
+     "ctSha256": "d374387171fc5f119903daf989ef3c5b78141389d485c8b7ccc87001e296ef24"
+    }
+   ]
+  },
+  "sio-left-iliacus": {
+   "ct": {
+    "file": "textures/sio-left-iliacus-ct.gz",
+    "bytes": 230471,
+    "sha256": "c57cbcb1404474d96ae0c4633100b574ca5ec76bc678aec152fa475b14afc502",
+    "rawBytes": 336184
+   },
+   "file": "textures/sio-left-iliacus.gz",
+   "bytes": 543310,
+   "sha256": "a42274e749592cc4404edf76f3c889dcc3e3b0a3e8382d3d86cb29bae844564b",
+   "rawBytes": 1095684,
+   "geometrySha256": "a676796fcda4f719ef0500b1fa2cfbb40f386465b71e8b6a3ca5ab471cfe25b2",
+   "parts": [
+    {
+     "key": "sio-10517",
+     "labels": [
+      10517
+     ],
+     "runs": 14522,
+     "voxels": 336184,
+     "origin": [
+      473,
+      88,
+      339
+     ],
+     "size": [
+      245,
+      120,
+      88
+     ],
+     "rgbSha256": "4929156aedab82eed64bb2389152b37e96c4d33434c39122ee370d429d50eea3",
+     "ctSha256": "a372e5c1729ba3e71a5318139a393c761a598e5c04a2122dc75032d8a00c6227"
+    }
+   ]
+  },
+  "sio-left-internal-oblique": {
+   "ct": {
+    "file": "textures/sio-left-internal-oblique-ct.gz",
+    "bytes": 130099,
+    "sha256": "436ed6c2c582d8b67db4ed65bbc29e4c7a29579694cb9a359e6a3cc918d110bf",
+    "rawBytes": 194274
+   },
+   "file": "textures/sio-left-internal-oblique.gz",
+   "bytes": 364029,
+   "sha256": "eabcc25a61ea1ed552c74e02119f68ae1a2a9fb83e4e375fe61d5bf383aa2c46",
+   "rawBytes": 711354,
+   "geometrySha256": "20ab91d89983e242ee705fb818aa6e59ef2cb4590d75463a036e3dcff91885a3",
+   "parts": [
+    {
+     "key": "sio-10511",
+     "labels": [
+      10511
+     ],
+     "runs": 21422,
+     "voxels": 194274,
+     "origin": [
+      379,
+      77,
+      350
+     ],
+     "size": [
+      227,
+      163,
+      89
+     ],
+     "rgbSha256": "3645cc2e44d9c41f20e7aa892e445265d87f02c57a2b99c0b4513b15a5eae112",
+     "ctSha256": "0bb1809fe3ae82cc99a0a51a8312a80895ca4cf4f7892cf54fdd0ccfc3c11c09"
+    }
+   ]
+  },
+  "sio-left-jugular-vein": {
+   "ct": {
+    "file": "textures/sio-left-jugular-vein-ct.gz",
+    "bytes": 2783,
+    "sha256": "bbc254f170a7d0e2d83e8c4977ee51b7f58138b70509ce00a2a12b49ee8b97a7",
+    "rawBytes": 4093
+   },
+   "file": "textures/sio-left-jugular-vein.gz",
+   "bytes": 8319,
+   "sha256": "8d5fd626aeb8d27fdde137c14572e8ea880f251980c0e20e1ecda6edba386a9c",
+   "rawBytes": 16929,
+   "geometrySha256": "dd9aedc4b4b9cacafc373af4b9112629f893bf65e21e820f71dd6eb0e54d413b",
+   "parts": [
+    {
+     "key": "sio-508",
+     "labels": [
+      508
+     ],
+     "runs": 775,
+     "voxels": 4093,
+     "origin": [
+      5,
+      149,
+      311
+     ],
+     "size": [
+      59,
+      28,
+      26
+     ],
+     "rgbSha256": "a6c9d5043fd4ca9f9e7ddb26f4e41f0d7157009c624da068568f0fd75972d4be",
+     "ctSha256": "a04f7ed00eb43aaab5c8ffbfb7e3694d4db1247b995c9790ba77c8bae11b7200"
+    }
+   ]
+  },
+  "sio-left-kidney": {
+   "ct": {
+    "file": "textures/sio-left-kidney-ct.gz",
+    "bytes": 137720,
+    "sha256": "2d68e2028b042931e3b4d9e4fd5d0b6973c93cfe629c0f6aab6658b4764aaf9c",
+    "rawBytes": 182568
+   },
+   "file": "textures/sio-left-kidney.gz",
+   "bytes": 374423,
+   "sha256": "660322e0edce3e247099c87744318b0f1ed1bcf3bc8814491dc29ccb440bc677",
+   "rawBytes": 660834,
+   "geometrySha256": "3aa84794563158be1fbb382632ebece77444b18d67e4340444181c782e4ba5fd",
+   "parts": [
+    {
+     "key": "sio-1531",
+     "labels": [
+      1531
+     ],
+     "runs": 14415,
+     "voxels": 168252,
+     "origin": [
+      306,
+      70,
+      327
+     ],
+     "size": [
+      105,
+      85,
+      79
+     ],
+     "rgbSha256": "66d22dace497bc4d68ecced85e011a5df42b3ecec90ef33d382df802c048fea4",
+     "ctSha256": "e9fc0f197deaa72c8981f3d6f946050da1b8efc1fa967aaeddd196ba6944ab05"
+    },
+    {
+     "key": "sio-1532",
+     "labels": [
+      1532
+     ],
+     "runs": 4440,
+     "voxels": 14316,
+     "origin": [
+      314,
+      79,
+      334
+     ],
+     "size": [
+      88,
+      70,
+      60
+     ],
+     "rgbSha256": "9cca699c5a2d43be9d88f1cecf5ddf94c6fd81bd05d8045dc087cec75f6f3800",
+     "ctSha256": "a7f4ed55fa4fb216a97dcb757164d4438298dfee45bf1f49c16e0a724537ba76"
+    }
+   ]
+  },
+  "sio-lungs": {
+   "ct": {
+    "file": "textures/sio-lungs-ct.gz",
+    "bytes": 1415702,
+    "sha256": "05c8a187dba027615db841d6d0e82d5f168440e5e8728a9dedd61ac2cfc42d14",
+    "rawBytes": 3425691
+   },
+   "file": "textures/sio-lungs.gz",
+   "bytes": 6008033,
+   "sha256": "1d174152e86cc1c5b19deadf032f31d251620c0eee0291f6a33e770cea546c4f",
+   "rawBytes": 11064309,
+   "geometrySha256": "7981d6392293757fd911b881c5947758e29c86c37c9301432f4684595b31d1b7",
+   "parts": [
+    {
+     "key": "sio-2012",
+     "labels": [
+      2012,
+      2014
+     ],
+     "runs": 62415,
+     "voxels": 1699497,
+     "origin": [
+      43,
+      43,
+      296
+     ],
+     "size": [
+      233,
+      198,
+      131
+     ],
+     "rgbSha256": "2eba07288ba3da26b9ca060759874b0ce118d06c4eeccd14caea2a860acc93de",
+     "ctSha256": "558d4028829b85e3ca778021183abb7e740ccddd5fb32a100ef061476c2efc3c"
+    },
+    {
+     "key": "sio-2011",
+     "labels": [
+      2011,
+      2013
+     ],
+     "runs": 68791,
+     "voxels": 1726194,
+     "origin": [
+      41,
+      46,
+      163
+     ],
+     "size": [
+      246,
+      193,
+      129
+     ],
+     "rgbSha256": "d594d42bf330e73999a4cb8e0a7ccfb9a1d127197497986e41706a5fa4d28673",
+     "ctSha256": "0c00ee46e15f27e397b14dae440ec575d2a942840202659127aaa35fcaf4b83a"
+    }
+   ]
+  },
+  "sio-left-obturator-internus": {
+   "ct": {
+    "file": "textures/sio-left-obturator-internus-ct.gz",
+    "bytes": 67560,
+    "sha256": "75df7480ae6b613581752bb8b79a78e227f1bf5d4824315217ae7670e9062b6a",
+    "rawBytes": 96521
+   },
+   "file": "textures/sio-left-obturator-internus.gz",
+   "bytes": 171416,
+   "sha256": "b18abef682ff727dc5dc21b4514ecd23e46f25d7118f9cb7f66e45f1ea184166",
+   "rawBytes": 325719,
+   "geometrySha256": "e3acaba13b268ae0d02e2d1c46bd811f48b867dde6437c16075a4b420bd6618e",
+   "parts": [
+    {
+     "key": "sio-7512",
+     "labels": [
+      7512
+     ],
+     "runs": 6026,
+     "voxels": 96521,
+     "origin": [
+      606,
+      66,
+      304
+     ],
+     "size": [
+      76,
+      104,
+      56
+     ],
+     "rgbSha256": "c0b1dc4bd6b0745d29b6aba9d7280126d5169824e6f3e76edcf4fce7ca979048",
+     "ctSha256": "32a6e71511823389aa2563eff61e7ff5f47f9d6ad40b20ecadd70122ef1d6e31"
+    }
+   ]
+  },
+  "sio-left-psoas": {
+   "ct": {
+    "file": "textures/sio-left-psoas-ct.gz",
+    "bytes": 358225,
+    "sha256": "291826b3bfa1cbfb1ae445b0b9a23276936ebd2a0306d4bd9dbb9687ead59cb7",
+    "rawBytes": 519569
+   },
+   "file": "textures/sio-left-psoas.gz",
+   "bytes": 836138,
+   "sha256": "ad13b21979e2d1a7a0b0debe4c5e21a3a4e1325e25c7f4cfb4f07b0257c9a5d7",
+   "rawBytes": 1702137,
+   "geometrySha256": "d1f1440832fe6abc6cbaa72e9a1ae6e0c7d7a71bb31dcc705655268e9f29ba7d",
+   "parts": [
+    {
+     "key": "sio-10514",
+     "labels": [
+      10514
+     ],
+     "runs": 23905,
+     "voxels": 519569,
+     "origin": [
+      322,
+      66,
+      315
+     ],
+     "size": [
+      314,
+      125,
+      92
+     ],
+     "rgbSha256": "20764c43bad0b881feff0e111a2711c220d31cd9db6250fb44eb0ac827791c06",
+     "ctSha256": "f2bb610165514fef9ecdd33d5809fef4344212e9d0c4be366651045602749157"
+    }
+   ]
+  },
+  "sio-left-radius": {
+   "ct": {
+    "file": "textures/sio-left-radius-ct.gz",
+    "bytes": 22689,
+    "sha256": "bc01bf278bc80897b41a6988251ec1849e3445e5fdc4f8c5d3648de481584367",
+    "rawBytes": 31233
+   },
+   "file": "textures/sio-left-radius.gz",
+   "bytes": 72324,
+   "sha256": "9a088102a436912e00f2d3329cc839b6853fac158eac11b6f826a63d74b4d5fd",
+   "rawBytes": 117639,
+   "geometrySha256": "6a052ed8936a5e2f21faf178dbf729d4e7da664d8edb869598faad0d507364dd",
+   "parts": [
+    {
+     "key": "sio-6568",
+     "labels": [
+      6568
+     ],
+     "runs": 3990,
+     "voxels": 31233,
+     "origin": [
+      400,
+      150,
+      439
+     ],
+     "size": [
+      123,
+      111,
+      65
+     ],
+     "rgbSha256": "4d3df29d2dbfc6a1df2b8349332544bc50bc61e6bb93aaacd63dc4c83d26e2ee",
+     "ctSha256": "45084978611bf8691463c3ff94cf55005dfb4184fc831d094147b7b354ebe3ca"
+    }
+   ]
+  },
+  "sio-left-rectus-abdominis": {
+   "ct": {
+    "file": "textures/sio-left-rectus-abdominis-ct.gz",
+    "bytes": 173303,
+    "sha256": "d15fd89d1e2f87644e4dfe0c64445606ffe7147cb328f636f1d90924f07302fc",
+    "rawBytes": 270168
+   },
+   "file": "textures/sio-left-rectus-abdominis.gz",
+   "bytes": 479883,
+   "sha256": "9e6d36734887947e56413d516142b5f4fc10e7f098622df1db22a6e7a33f0409",
+   "rawBytes": 885522,
+   "geometrySha256": "b373bb389cce01a3a23ec637981da97fa5ebbdc93cad553f9644b24ecce7e640",
+   "parts": [
+    {
+     "key": "sio-10002",
+     "labels": [
+      10002
+     ],
+     "runs": 12503,
+     "voxels": 270168,
+     "origin": [
+      280,
+      195,
+      292
+     ],
+     "size": [
+      368,
+      90,
+      105
+     ],
+     "rgbSha256": "e8444e627850bc906556710916d8635295916456cfcd905c5ba2557d1bbd3666",
+     "ctSha256": "5a520931e76536f581e3776ceabdd0f91953c567453feffeac77d8ba05826a5c"
+    }
+   ]
+  },
+  "sio-left-renal-vein": {
+   "ct": {
+    "file": "textures/sio-left-renal-vein-ct.gz",
+    "bytes": 6048,
+    "sha256": "bfdda82296cadfe97e4e5e814de11d1c52a1a8bf34eaf1f1e6f676bbc421276c",
+    "rawBytes": 8089
+   },
+   "file": "textures/sio-left-renal-vein.gz",
+   "bytes": 15426,
+   "sha256": "b249ab66ecee717879ab86536dc94fc4488ef5a1b29feb1c33845a3bf388590f",
+   "rawBytes": 34773,
+   "geometrySha256": "fd8615d53b4ac9e3926f84965b3548bc875ae233ba6bbbef62d3457cd8a20a71",
+   "parts": [
+    {
+     "key": "sio-4016",
+     "labels": [
+      4016
+     ],
+     "runs": 1751,
+     "voxels": 8089,
+     "origin": [
+      316,
+      82,
+      289
+     ],
+     "size": [
+      77,
+      81,
+      102
+     ],
+     "rgbSha256": "b0131fb7be4534882da6598afa21ca742d6ad607f91e504684d6a7eb94018708",
+     "ctSha256": "b9c5039ea4b1270532fcc2716bc24e71abfacd8f4fb2ba3c798a762b83088123"
+    }
+   ]
+  },
+  "sio-left-rib-1": {
+   "ct": {
+    "file": "textures/sio-left-rib-1-ct.gz",
+    "bytes": 10038,
+    "sha256": "875a6113d4776cadae5a1c6a9f3fdeaf0e795b4c189fa88d2b2f045d8a105339",
+    "rawBytes": 12185
+   },
+   "file": "textures/sio-left-rib-1.gz",
+   "bytes": 30314,
+   "sha256": "3b92749e2bcbd9f2b7006879d896a42b54e3632f1bcc1a4e539d4ed15d6a5bbf",
+   "rawBytes": 45393,
+   "geometrySha256": "c1717bb6397f20460fa2e491aa1645496871e878dc0b46eb224f816c9ca562d2",
+   "parts": [
+    {
+     "key": "sio-6526",
+     "labels": [
+      6526
+     ],
+     "runs": 1473,
+     "voxels": 12185,
+     "origin": [
+      24,
+      115,
+      301
+     ],
+     "size": [
+      77,
+      88,
+      65
+     ],
+     "rgbSha256": "86d85b5dd2a6fdea30d887deffa45188d62c4261d05aa6b7adda9cc288b08a2d",
+     "ctSha256": "f888c669bd601342f4b67fd57371db7255f923e590db1a0300b6df4989b6b444"
+    }
+   ]
+  },
+  "sio-left-rib-10": {
+   "ct": {
+    "file": "textures/sio-left-rib-10-ct.gz",
+    "bytes": 18744,
+    "sha256": "f772aea4ae17a4e261406cb5a1e2222b3e0caf0b8112233630c7ec8451fcdfc1",
+    "rawBytes": 22385
+   },
+   "file": "textures/sio-left-rib-10.gz",
+   "bytes": 54999,
+   "sha256": "c0b20695ca06ff064466038ce89a059b29254cbb08cf085ae7f7585a5c300f02",
+   "rawBytes": 87441,
+   "geometrySha256": "528f87c5bf614b1de107506703fa5c76adee64e05ad81ac628ae62c2edfe9d05",
+   "parts": [
+    {
+     "key": "sio-6544",
+     "labels": [
+      6544
+     ],
+     "runs": 3381,
+     "voxels": 22385,
+     "origin": [
+      226,
+      42,
+      308
+     ],
+     "size": [
+      155,
+      123,
+      137
+     ],
+     "rgbSha256": "354193c5f073ede662cce4d256c1641888acb0ffa8aff27b4208d24cc1a60bac",
+     "ctSha256": "5f00e4b7b03886e69a63b03ffcb5df6069d62091061d4c22fa1c521ae989a8a7"
+    }
+   ]
+  },
+  "sio-left-rib-11": {
+   "ct": {
+    "file": "textures/sio-left-rib-11-ct.gz",
+    "bytes": 11358,
+    "sha256": "b1730dccc5fe64e1a86ad19e13ab4c2fc56bb9c57e468415e313ba4df0492898",
+    "rawBytes": 13543
+   },
+   "file": "textures/sio-left-rib-11.gz",
+   "bytes": 33031,
+   "sha256": "c7367534a8cd6646ad8656a4b4a29fccaec86356cbe55ed0d48e06e2c5052a9f",
+   "rawBytes": 52257,
+   "geometrySha256": "c43b94e47a1e00f0645c69d6805cbeaea2930f895fba51ef19719034528a50ed",
+   "parts": [
+    {
+     "key": "sio-6551",
+     "labels": [
+      6551
+     ],
+     "runs": 1938,
+     "voxels": 13543,
+     "origin": [
+      267,
+      48,
+      315
+     ],
+     "size": [
+      129,
+      82,
+      119
+     ],
+     "rgbSha256": "e3e075d5560fe461cac1bb2c3146104b5017dadda4ac92d99cdd8a5a7604e0f1",
+     "ctSha256": "effc14d7be5936fcef06e5a27811aa8758a100540b7900638167cc26e197206f"
+    }
+   ]
+  },
+  "sio-left-rib-12": {
+   "ct": {
+    "file": "textures/sio-left-rib-12-ct.gz",
+    "bytes": 4646,
+    "sha256": "73411ffddfac767105a16352553268adc210c6e07312ab82aa04733e70233dfb",
+    "rawBytes": 5418
+   },
+   "file": "textures/sio-left-rib-12.gz",
+   "bytes": 13673,
+   "sha256": "d14d5e14f7246fbcb9779f3517f0677560f225e82a9213643ec6ddfcd6b2e960",
+   "rawBytes": 20892,
+   "geometrySha256": "e09dbb0308cf0faf3e4adf7b5574376ffa6396707ab6a23ca7356467dbfd8dcc",
+   "parts": [
+    {
+     "key": "sio-6552",
+     "labels": [
+      6552
+     ],
+     "runs": 773,
+     "voxels": 5418,
+     "origin": [
+      300,
+      61,
+      314
+     ],
+     "size": [
+      86,
+      29,
+      80
+     ],
+     "rgbSha256": "f6076785077817a1b0c0f4e98fa8cd99b03fed0249ac951970425775561148a7",
+     "ctSha256": "0205f85d754bce7e62fc2de1889eac6d11d3313a5caae794e443a1376a0921f2"
+    }
+   ]
+  },
+  "sio-left-rib-2": {
+   "ct": {
+    "file": "textures/sio-left-rib-2-ct.gz",
+    "bytes": 10776,
+    "sha256": "35f22736d2cb9797256aca66155bb73e78e9484ecae388eef14a547dd013484b",
+    "rawBytes": 12810
+   },
+   "file": "textures/sio-left-rib-2.gz",
+   "bytes": 31429,
+   "sha256": "37c749170f1fcfe7ab074a95a148982db0b4b162347df5ba1c54489a8502a2f9",
+   "rawBytes": 49458,
+   "geometrySha256": "27998c2739170d4934c7f01fa81f5fb071ee578d41ce0e968ecc52c695a9271d",
+   "parts": [
+    {
+     "key": "sio-6528",
+     "labels": [
+      6528
+     ],
+     "runs": 1838,
+     "voxels": 12810,
+     "origin": [
+      35,
+      100,
+      302
+     ],
+     "size": [
+      90,
+      114,
+      93
+     ],
+     "rgbSha256": "7afded5762b05af695cfdfc31283f6eef1192cb739bbb4152287679d3f000e04",
+     "ctSha256": "3ab5ad4b1eb80098518e8e3d4c3273671bdf01f3a45abcd5bd0f618c456939ad"
+    }
+   ]
+  },
+  "sio-left-rib-3": {
+   "ct": {
+    "file": "textures/sio-left-rib-3-ct.gz",
+    "bytes": 14570,
+    "sha256": "68470520f04ac07d4e3128183488e8a043c956586112799716f6936365fc06a9",
+    "rawBytes": 17163
+   },
+   "file": "textures/sio-left-rib-3.gz",
+   "bytes": 43115,
+   "sha256": "69e153241e13201ac2e1d90f5ef829eec8e7075ca8665e055600c307c6fccc08",
+   "rawBytes": 71169,
+   "geometrySha256": "db6973e0e8bc8c8875d2aee6f2e15f87a17b1485ffbc815138ea4bd97aaac865",
+   "parts": [
+    {
+     "key": "sio-6530",
+     "labels": [
+      6530
+     ],
+     "runs": 3280,
+     "voxels": 17163,
+     "origin": [
+      51,
+      80,
+      290
+     ],
+     "size": [
+      121,
+      155,
+      123
+     ],
+     "rgbSha256": "055b340882988fb333798113c9825df9777162870cb10689388beee7e6b7ab7e",
+     "ctSha256": "0f200f92a032d22e095ac1e4a30a8870023af5763771b2be428116461d0b4791"
+    }
+   ]
+  },
+  "sio-left-rib-4": {
+   "ct": {
+    "file": "textures/sio-left-rib-4-ct.gz",
+    "bytes": 18294,
+    "sha256": "fc706c21c5318159a057802355117ab3df5089aa8973b538219d9efdbb145c07",
+    "rawBytes": 21503
+   },
+   "file": "textures/sio-left-rib-4.gz",
+   "bytes": 54678,
+   "sha256": "83c531ca8dd8d1e4ad4a5cc5c7ca9aee08044b1c866425803b10df128cc61c5b",
+   "rawBytes": 89745,
+   "geometrySha256": "15a50e881bba1b80e92fc36a24b547a4798d31f91de28db752efa047c2288e35",
+   "parts": [
+    {
+     "key": "sio-6532",
+     "labels": [
+      6532
+     ],
+     "runs": 4206,
+     "voxels": 21503,
+     "origin": [
+      72,
+      67,
+      295
+     ],
+     "size": [
+      140,
+      178,
+      126
+     ],
+     "rgbSha256": "3d320ede09c6cb04275dbdbc235a48dd0e82e73594b65f13342b5bc080808d1d",
+     "ctSha256": "10c2a534ef7f542fbe9272eaf0cb71dd47369d6e5145a59aed969c822b2befd1"
+    }
+   ]
+  },
+  "sio-left-rib-5": {
+   "ct": {
+    "file": "textures/sio-left-rib-5-ct.gz",
+    "bytes": 21960,
+    "sha256": "3a7ee2db2f8b7ee3ed4b5f2a1d76b9467f70688063edb6d542dd1f1358d61dad",
+    "rawBytes": 25802
+   },
+   "file": "textures/sio-left-rib-5.gz",
+   "bytes": 64787,
+   "sha256": "78e8a26b73bbfed6f2f9aac68f162c243c1b3f25abee3686361ee36c84bf6039",
+   "rawBytes": 108726,
+   "geometrySha256": "f3280146f0d59c359f86e860602ece1eea7000a66a5d5c14a1f4d0fe410c67a7",
+   "parts": [
+    {
+     "key": "sio-6534",
+     "labels": [
+      6534
+     ],
+     "runs": 5220,
+     "voxels": 25802,
+     "origin": [
+      98,
+      56,
+      294
+     ],
+     "size": [
+      148,
+      192,
+      134
+     ],
+     "rgbSha256": "c821adc47808f830eb85006e9f0d9056b6343b5f6a5cd620aa324bd95bb6cd98",
+     "ctSha256": "1e4a88f491d4a535f31b3e966d34c761f9d410601ff1fab1b4c62cee2e6d96f4"
+    }
+   ]
+  },
+  "sio-left-rib-6": {
+   "ct": {
+    "file": "textures/sio-left-rib-6-ct.gz",
+    "bytes": 24669,
+    "sha256": "ec297b8da32694a1089f2b0886bb89c99cead52989d2dd09681b45e80b24e68c",
+    "rawBytes": 29412
+   },
+   "file": "textures/sio-left-rib-6.gz",
+   "bytes": 72879,
+   "sha256": "31a128b94312a7e631e2461678184c7dd23b84c06f6355c6bf6198399d646204",
+   "rawBytes": 121716,
+   "geometrySha256": "e1b4683aeaa4a8b5c32785f5d9e3cb87b79485174567e032b8e2d23ac99993c0",
+   "parts": [
+    {
+     "key": "sio-6536",
+     "labels": [
+      6536
+     ],
+     "runs": 5580,
+     "voxels": 29412,
+     "origin": [
+      121,
+      49,
+      298
+     ],
+     "size": [
+      154,
+      195,
+      135
+     ],
+     "rgbSha256": "8d69654987d79dad53cb5e21c2d56ebbf48c1c92211f1341b10e2c28e0964e43",
+     "ctSha256": "fd0dc0371091f2186699efa46f350adb79d9a958435d8469b9cfa5acad2c86f3"
+    }
+   ]
+  },
+  "sio-left-rib-7": {
+   "ct": {
+    "file": "textures/sio-left-rib-7-ct.gz",
+    "bytes": 26381,
+    "sha256": "ed6bb4c49b0aefa5a4e5bba556af39afefcd7e81c58c429d06f977caeaba0bb9",
+    "rawBytes": 31593
+   },
+   "file": "textures/sio-left-rib-7.gz",
+   "bytes": 77246,
+   "sha256": "297e6f50fa77a3f96174e5834c3f44b26763f3b4734024392c6bc00101602148",
+   "rawBytes": 128637,
+   "geometrySha256": "00209d2b368a43570cc1d15b11fa387b2dc7ebaddd119b62b097a772179cb4cd",
+   "parts": [
+    {
+     "key": "sio-6538",
+     "labels": [
+      6538
+     ],
+     "runs": 5643,
+     "voxels": 31593,
+     "origin": [
+      147,
+      45,
+      297
+     ],
+     "size": [
+      163,
+      189,
+      143
+     ],
+     "rgbSha256": "1754819129da1335d3473334b1f901ec4bbb48dc173046ea4b6a05e864329375",
+     "ctSha256": "9f3b68622a5a43fa0e6b639e720c2bbb50d95429427552552d77137299085050"
+    }
+   ]
+  },
+  "sio-left-rib-8": {
+   "ct": {
+    "file": "textures/sio-left-rib-8-ct.gz",
+    "bytes": 23685,
+    "sha256": "71ded7c0c99c86de643709fef77024388c3cf69b5a5fe2f11c11d2aafc3573d5",
+    "rawBytes": 28179
+   },
+   "file": "textures/sio-left-rib-8.gz",
+   "bytes": 69637,
+   "sha256": "0e49b382ea3a78485017c68aa4ec62f2a29cd5b8cf102b329df76d9011f155ea",
+   "rawBytes": 112635,
+   "geometrySha256": "e4e94ecb9370efad1d00cf219f784b3a621f4b36c8a2a4dc518fee9e1ca59ecd",
+   "parts": [
+    {
+     "key": "sio-6540",
+     "labels": [
+      6540
+     ],
+     "runs": 4683,
+     "voxels": 28179,
+     "origin": [
+      173,
+      41,
+      301
+     ],
+     "size": [
+      165,
+      178,
+      143
+     ],
+     "rgbSha256": "c38daba0e56fc49a89287e56728999d48a78b4376958cc9deccfd4796c35876b",
+     "ctSha256": "7b2652833faa0b4a40e050dac20fcacce1acc23bd0fa3d7f598808e86796326e"
+    }
+   ]
+  },
+  "sio-left-rib-9": {
+   "ct": {
+    "file": "textures/sio-left-rib-9-ct.gz",
+    "bytes": 22577,
+    "sha256": "721ef981b1edc76daa431ae8fd2ce854fc53b0892b874b98ea41a4dafdd8d925",
+    "rawBytes": 27111
+   },
+   "file": "textures/sio-left-rib-9.gz",
+   "bytes": 67097,
+   "sha256": "a9a14e4f2310e68ed79efacaaa1a607e205196ed24e537d5beb25bd3f2235277",
+   "rawBytes": 108633,
+   "geometrySha256": "94479d18110f8476b1863d944f40d23d364e57113145126d8280f18bef935e40",
+   "parts": [
+    {
+     "key": "sio-6542",
+     "labels": [
+      6542
+     ],
+     "runs": 4550,
+     "voxels": 27111,
+     "origin": [
+      195,
+      40,
+      300
+     ],
+     "size": [
+      159,
+      159,
+      147
+     ],
+     "rgbSha256": "f594ef65cfddbf267cea1422f28a8275a460385cda48e2243d6ac26b66d76040",
+     "ctSha256": "fd683bd6e059c26285dbf4a3210a6f649b675e25bfab50dc0f1506d64a42b39d"
+    }
+   ]
+  },
+  "sio-left-scapula": {
+   "ct": {
+    "file": "textures/sio-left-scapula-ct.gz",
+    "bytes": 89215,
+    "sha256": "ecac3057af9cd5c631f14cd00a23c829b2203ca695ad5f48b8d107c6fb868f2b",
+    "rawBytes": 111722
+   },
+   "file": "textures/sio-left-scapula.gz",
+   "bytes": 258657,
+   "sha256": "a7c0d99b3a12a843878c39cf5bfd5652e4b1ba3d1c2eabdbc30e4206b5df08a0",
+   "rawBytes": 407340,
+   "geometrySha256": "83c1f53e52559c9c5b0235a946467ba3c9fd3181be2070819245db3e96ac3833",
+   "parts": [
+    {
+     "key": "sio-6548",
+     "labels": [
+      6548
+     ],
+     "runs": 12029,
+     "voxels": 111722,
+     "origin": [
+      7,
+      29,
+      356
+     ],
+     "size": [
+      168,
+      131,
+      128
+     ],
+     "rgbSha256": "002c714fe8f8acb8f221b8da99d73508dc6696ccb5f7bb5571d34b54f05fd1ce",
+     "ctSha256": "d461f0c0c0a753572af09c7c5680a0abb6977bf6c98d54edced5c9c158f1deab"
+    }
+   ]
+  },
+  "sio-left-subclavian-vein": {
+   "ct": {
+    "file": "textures/sio-left-subclavian-vein-ct.gz",
+    "bytes": 5603,
+    "sha256": "308b08179d0c5dea43cb6a9db42d629f1f043f2aa5bf9e4b8733fdf76c35b242",
+    "rawBytes": 8629
+   },
+   "file": "textures/sio-left-subclavian-vein.gz",
+   "bytes": 14082,
+   "sha256": "c27ef26373b8722e6e14185d685358a956969a5beb5969d2b0ebba9a4313a7ac",
+   "rawBytes": 29385,
+   "geometrySha256": "3eb93edce51a49ba05fd9659be5f8855de16a5836b2dc9c14ea786bf78207257",
+   "parts": [
+    {
+     "key": "sio-506",
+     "labels": [
+      506
+     ],
+     "runs": 583,
+     "voxels": 8629,
+     "origin": [
+      45,
+      153,
+      333
+     ],
+     "size": [
+      41,
+      22,
+      73
+     ],
+     "rgbSha256": "3322f721d6a6a1cec7aeea4d292dce4836182a2667e58591d54832fe0ad57d9e",
+     "ctSha256": "64ad6809c185c91f2c67b8d94ad3347929dbb9e14db4e5b8db5e23911da4d8a3"
+    }
+   ]
+  },
+  "sio-left-transversus-abdominis": {
+   "ct": {
+    "file": "textures/sio-left-transversus-abdominis-ct.gz",
+    "bytes": 81663,
+    "sha256": "d2f09ebc6321c7c21bdbff863f3a593be9fd1dafcdc5a192498a0f315b9dc973",
+    "rawBytes": 115588
+   },
+   "file": "textures/sio-left-transversus-abdominis.gz",
+   "bytes": 230707,
+   "sha256": "f4bc8a8f0e20bcf4c99535621650522a88b479b4508ce54fa1a4602f2ecfe613",
+   "rawBytes": 465402,
+   "geometrySha256": "76862c1cfc429cc1a497f5fd130372bc70f0e9e904f1c53c10fc2e47f372bfdf",
+   "parts": [
+    {
+     "key": "sio-10510",
+     "labels": [
+      10510
+     ],
+     "runs": 19773,
+     "voxels": 115588,
+     "origin": [
+      293,
+      94,
+      330
+     ],
+     "size": [
+      282,
+      178,
+      103
+     ],
+     "rgbSha256": "19f8cf8895be9a1e365bed7e00ca33d2b2a0fc4f2314c95c7295088cfdf36dfe",
+     "ctSha256": "140d8258ff9b229c0f22546f3be71815782c639920e4eed19d8a2d161ac83199"
+    }
+   ]
+  },
+  "sio-left-ulna": {
+   "ct": {
+    "file": "textures/sio-left-ulna-ct.gz",
+    "bytes": 10314,
+    "sha256": "f7144a92027f98ace5b1026c32872d11fa6d7129bb33754b5e6c87e50c8bb13d",
+    "rawBytes": 13836
+   },
+   "file": "textures/sio-left-ulna.gz",
+   "bytes": 33478,
+   "sha256": "7a274c1261232f36397c473d46ff0aa07be91d2dc66ca770144e5d4d3a0b9a14",
+   "rawBytes": 53286,
+   "geometrySha256": "a3f089f5d0722c8cfb32008f25b15688a27aba19f889946658c24d12b2aa05d3",
+   "parts": [
+    {
+     "key": "sio-6569",
+     "labels": [
+      6569
+     ],
+     "runs": 1963,
+     "voxels": 13836,
+     "origin": [
+      458,
+      165,
+      464
+     ],
+     "size": [
+      77,
+      78,
+      40
+     ],
+     "rgbSha256": "ea706af3c2ab08c9edea6b7d8eb4bf39eb34750915f27691ad470f4191f385ae",
+     "ctSha256": "6616c91afc6aa6ea85c3a1c6eaa222eab1b160d16b3fe3430c8e73023653aa34"
+    }
+   ]
+  },
+  "sio-liver": {
+   "ct": {
+    "file": "textures/sio-liver-ct.gz",
+    "bytes": 1358087,
+    "sha256": "3a820753325a954f94ac67321836a7ab43c1cf9b2d6ddab7fb417ed34ef719b6",
+    "rawBytes": 1792152
+   },
+   "file": "textures/sio-liver.gz",
+   "bytes": 2910207,
+   "sha256": "97beb25718eb1cacb2733a4b758edfbf61d5664c9cbea5736013f9f582cce1f2",
+   "rawBytes": 5605836,
+   "geometrySha256": "e7924733c4784c68cdc7b6d47ce850ae40b8ae49a7f50cee76393b725f529a84",
+   "parts": [
+    {
+     "key": "sio-3001",
+     "labels": [
+      3001,
+      3002,
+      3003,
+      3005,
+      3006,
+      3007,
+      3008,
+      3009,
+      3010,
+      3011,
+      3012,
+      3013
+     ],
+     "runs": 38230,
+     "voxels": 1792152,
+     "origin": [
+      201,
+      57,
+      155
+     ],
+     "size": [
+      180,
+      198,
+      202
+     ],
+     "rgbSha256": "a586ea20380bd981d22a16e51922d53cc6c048a4f208d364e5cd3d0761ac7658",
+     "ctSha256": "89949097e838716e4d20e1fed01314df3f2d94bc40c35afa38ed2195677de0cc"
+    }
+   ]
+  },
+  "sio-lumbar-vertebra-l1": {
+   "ct": {
+    "file": "textures/sio-lumbar-vertebra-l1-ct.gz",
+    "bytes": 50947,
+    "sha256": "3ddfa6feaacd7f57d020e80fe6056ad205b4346e2f9da625eade8cebe5ef8a14",
+    "rawBytes": 63272
+   },
+   "file": "textures/sio-lumbar-vertebra-l1.gz",
+   "bytes": 142708,
+   "sha256": "260315cafb92c2cd3e1123ba5424cc413d69d50b6cbb76a48e573619167cda20",
+   "rawBytes": 224358,
+   "geometrySha256": "cde0c409283b0dca279b63e2b24682bb457e52378f5347f2b87bdb579d779f42",
+   "parts": [
+    {
+     "key": "sio-6555",
+     "labels": [
+      6555
+     ],
+     "runs": 5757,
+     "voxels": 63272,
+     "origin": [
+      323,
+      48,
+      258
+     ],
+     "size": [
+      61,
+      89,
+      79
+     ],
+     "rgbSha256": "5d1f62adfbeefb8f9975e06816bc01863d34828b038aca5812a07ebaf201a2ee",
+     "ctSha256": "f83a252c0051cbbb487d2e584700fb732fae40da8df5bd417bd817ad113073fe"
+    }
+   ]
+  },
+  "sio-lumbar-vertebra-l2": {
+   "ct": {
+    "file": "textures/sio-lumbar-vertebra-l2-ct.gz",
+    "bytes": 54188,
+    "sha256": "ed9eeee57a10bcfa68c4dafd1bfb2cdc17dfc5e94fbeda44894f74ed351d85c5",
+    "rawBytes": 67437
+   },
+   "file": "textures/sio-lumbar-vertebra-l2.gz",
+   "bytes": 153003,
+   "sha256": "3921ec4dc59d4082876c3ab81dd730ed2a56661250347442058dc7cd63bd28f2",
+   "rawBytes": 238401,
+   "geometrySha256": "9ecb856f768c297659445df4b657baca7c049c7d52e1f5662f678a19feb9aa37",
+   "parts": [
+    {
+     "key": "sio-6556",
+     "labels": [
+      6556
+     ],
+     "runs": 6015,
+     "voxels": 67437,
+     "origin": [
+      358,
+      53,
+      252
+     ],
+     "size": [
+      62,
+      94,
+      92
+     ],
+     "rgbSha256": "8e793fbe912f552ab6083779fe6b43369b905662b5c621d9900ce4fa2f751841",
+     "ctSha256": "6016fd34d5cb439c95f157c490afe4a0a6a3207bb3e08cd5e6aa162c42eb9c4e"
+    }
+   ]
+  },
+  "sio-lumbar-vertebra-l3": {
+   "ct": {
+    "file": "textures/sio-lumbar-vertebra-l3-ct.gz",
+    "bytes": 59128,
+    "sha256": "7b6068db513d286580b08c50178d97689b4fff0c71e0466e0d05ffafc6ef5a85",
+    "rawBytes": 74193
+   },
+   "file": "textures/sio-lumbar-vertebra-l3.gz",
+   "bytes": 165910,
+   "sha256": "f108e7714a3d3b9334d70839ae41ce12dc3b29e03d9bb3e1f066ec1abadaa287",
+   "rawBytes": 262059,
+   "geometrySha256": "410dd4999e4443016f3d1c4ca0bf8e2bc4ed77331c10ebaf61261093e56f5a08",
+   "parts": [
+    {
+     "key": "sio-6557",
+     "labels": [
+      6557
+     ],
+     "runs": 6580,
+     "voxels": 74193,
+     "origin": [
+      396,
+      60,
+      251
+     ],
+     "size": [
+      60,
+      96,
+      101
+     ],
+     "rgbSha256": "61cbc55daa6d5f31064dbdf131cf768368881c6f43435a25cd7b076524be83ce",
+     "ctSha256": "9ecf212f6d66cd541878297e2d31ad980876cedc1409fc47a68af77ebb0e97d6"
+    }
+   ]
+  },
+  "sio-lumbar-vertebra-l4": {
+   "ct": {
+    "file": "textures/sio-lumbar-vertebra-l4-ct.gz",
+    "bytes": 58593,
+    "sha256": "38a759ae9f9413ffc6879f89b1999193162932be9f2e47e7bf316d4ad01adb85",
+    "rawBytes": 74333
+   },
+   "file": "textures/sio-lumbar-vertebra-l4.gz",
+   "bytes": 167329,
+   "sha256": "40f7bafb769c213b0ec2978c8e5d698ac471cef5d8dcad80b48eef25502f4fa6",
+   "rawBytes": 264321,
+   "geometrySha256": "c656c6288a4d5d9e873ebf3c99667bc82d2566339865bfc8e2da184b6e11add0",
+   "parts": [
+    {
+     "key": "sio-6558",
+     "labels": [
+      6558
+     ],
+     "runs": 6887,
+     "voxels": 74333,
+     "origin": [
+      434,
+      67,
+      251
+     ],
+     "size": [
+      54,
+      94,
+      100
+     ],
+     "rgbSha256": "5d1b437302b86bbf943b28c6ba060b615c9de0bcb41b77f5f93d67d86a7d902d",
+     "ctSha256": "c1cd0cd975fb0c5e752b267769a543060bfff8af76edd37a9144f15276cd81bf"
+    }
+   ]
+  },
+  "sio-lumbar-vertebra-l5": {
+   "ct": {
+    "file": "textures/sio-lumbar-vertebra-l5-ct.gz",
+    "bytes": 56027,
+    "sha256": "86a3d6108b012c42e544d72687ca75216ebe33be45c8dc990dd345d3bc9570cf",
+    "rawBytes": 70940
+   },
+   "file": "textures/sio-lumbar-vertebra-l5.gz",
+   "bytes": 160272,
+   "sha256": "1ddadf00214258609273f6988a6d59b3b8eca7a7fe9bb6ef378cb1a13f3c261d",
+   "rawBytes": 250542,
+   "geometrySha256": "310e627725e663b7829cc699f242d5ec93937ff624d69eb300a220bc83029ade",
+   "parts": [
+    {
+     "key": "sio-6559",
+     "labels": [
+      6559
+     ],
+     "runs": 6287,
+     "voxels": 70940,
+     "origin": [
+      470,
+      69,
+      250
+     ],
+     "size": [
+      47,
+      91,
+      99
+     ],
+     "rgbSha256": "4a43708c4d36f17e2460bd3efb46455e6230d4a790fa264742b09cd6336f6aad",
+     "ctSha256": "162e289680c918512bbf8237e8a4d2b984c318fa20d00a1446f9557f59a0b9d8"
+    }
+   ]
+  },
+  "sio-muscles-of-the-left-arm": {
+   "ct": {
+    "file": "textures/sio-muscles-of-the-left-arm-ct.gz",
+    "bytes": 1456826,
+    "sha256": "c8bb79317ad3b1f6839c999ca63a1b4055a7267482e55d0c764bb59d11f379f6",
+    "rawBytes": 2165539
+   },
+   "file": "textures/sio-muscles-of-the-left-arm.gz",
+   "bytes": 3737007,
+   "sha256": "3eca9f6a15b0061501f4b8610a2b7bee9ed6b1da1a527c696a92025562d00db8",
+   "rawBytes": 7181019,
+   "geometrySha256": "94a3e1a79bef2ffc36c764cab8b12884f182759136c28e84e1331b2e90518871",
+   "parts": [
+    {
+     "key": "sio-7007",
+     "labels": [
+      7007
+     ],
+     "runs": 114067,
+     "voxels": 2165539,
+     "origin": [
+      149,
+      40,
+      380
+     ],
+     "size": [
+      451,
+      269,
+      191
+     ],
+     "rgbSha256": "0ce915829a6734c77c358974e684ad98b4f118c01f39d9ea717139634c584626",
+     "ctSha256": "9e242508d1aec921ba36863abe4e5b1a632cc65321518d5121b668df5640a9f3"
+    }
+   ]
+  },
+  "sio-muscles-of-the-right-arm": {
+   "ct": {
+    "file": "textures/sio-muscles-of-the-right-arm-ct.gz",
+    "bytes": 1630127,
+    "sha256": "814495965a960a3250f18062197abbc6503a626af2753748fa9358138f412f41",
+    "rawBytes": 2346005
+   },
+   "file": "textures/sio-muscles-of-the-right-arm.gz",
+   "bytes": 3869887,
+   "sha256": "3a0150c2d04bf27cf61ac181cc3849a9a826b2055ebdda6ca8972cf0ef858640",
+   "rawBytes": 7630353,
+   "geometrySha256": "3bd1a8fef08cdcfe8bc5c7488b53fe0b95222c21f0a31c2c6272f67e0c8e52dd",
+   "parts": [
+    {
+     "key": "sio-7010",
+     "labels": [
+      7010
+     ],
+     "runs": 98723,
+     "voxels": 2346005,
+     "origin": [
+      160,
+      49,
+      6
+     ],
+     "size": [
+      457,
+      271,
+      296
+     ],
+     "rgbSha256": "9be8d537ed7e7cbbce7ab27a4ea24e79619f8347a6a50d7b2534a22f7602f524",
+     "ctSha256": "d63cdd3a8d29a31d0ba17e8cb1fcadb24d07eb997215d2ff60a0f2f0161d5ae4"
+    }
+   ]
+  },
+  "sio-pancreas": {
+   "ct": {
+    "file": "textures/sio-pancreas-ct.gz",
+    "bytes": 46177,
+    "sha256": "9eddfce7ac07d8d7104d9a0f777b3b6b37be103d4caa4e1202f91af5f2e9fc1a",
+    "rawBytes": 68745
+   },
+   "file": "textures/sio-pancreas.gz",
+   "bytes": 147736,
+   "sha256": "29f3a3ec8975fbf4ca58044ad0a5b69b484be127f83f762c1674bddb164f190a",
+   "rawBytes": 249927,
+   "geometrySha256": "b6c38020b8b2ad8c2874e5a2cfb6845d1c2dcd5fefc38e6978586380858fb640",
+   "parts": [
+    {
+     "key": "sio-1003",
+     "labels": [
+      1003
+     ],
+     "runs": 7282,
+     "voxels": 68745,
+     "origin": [
+      281,
+      110,
+      260
+     ],
+     "size": [
+      91,
+      89,
+      114
+     ],
+     "rgbSha256": "b12fc0ac542f3090a101a3acf8886b908d22825ae30b8c77340e1cd898e1a953",
+     "ctSha256": "152ea4872d220d6a39be2f56b31d2c7456de87aa3a2984d9d35bad4a709f7a12"
+    }
+   ]
+  },
+  "sio-pelvic-diaphragm": {
+   "ct": {
+    "file": "textures/sio-pelvic-diaphragm-ct.gz",
+    "bytes": 61847,
+    "sha256": "1883b29f86267a01b2dca76863da29232c22bb2a2fb7349d9c24d567f6f9c89c",
+    "rawBytes": 88185
+   },
+   "file": "textures/sio-pelvic-diaphragm.gz",
+   "bytes": 200407,
+   "sha256": "92ac3922becd2eaa60450ef341314c729ac7138dd090c8b3c119dffd4c14d01f",
+   "rawBytes": 351735,
+   "geometrySha256": "66832d8685b5891066d39ed6742164735ba5a34a1f27401d8f4ca2878566808e",
+   "parts": [
+    {
+     "key": "sio-7510",
+     "labels": [
+      7510
+     ],
+     "runs": 14530,
+     "voxels": 88185,
+     "origin": [
+      621,
+      46,
+      262
+     ],
+     "size": [
+      106,
+      123,
+      78
+     ],
+     "rgbSha256": "cdceb2c4f5a20a5ebbc94f5dc44eeed11521601b22651487ff0cc04cd72df2d0",
+     "ctSha256": "8c3f382bc90921c5ba9c8b841871297259ed564796e318ba3bda130141ecd247"
+    }
+   ]
+  },
+  "sio-penis": {
+   "ct": {
+    "file": "textures/sio-penis-ct.gz",
+    "bytes": 51472,
+    "sha256": "a85abfb424ae8a201039f4f0575ade905807b4344937c2834b802f90bb883066",
+    "rawBytes": 77276
+   },
+   "file": "textures/sio-penis.gz",
+   "bytes": 187892,
+   "sha256": "9acc95bc758c66fefd0c24918b02c70d5c3d994bc55b81aa23a61e163e3ec551",
+   "rawBytes": 327564,
+   "geometrySha256": "b8ddc696fe8b7b209cfa2d167baa791d137e6ecb078ec4e4b49eb8281978c635",
+   "parts": [
+    {
+     "key": "sio-7505",
+     "labels": [
+      7505
+     ],
+     "runs": 15956,
+     "voxels": 77276,
+     "origin": [
+      661,
+      120,
+      270
+     ],
+     "size": [
+      100,
+      138,
+      77
+     ],
+     "rgbSha256": "ce5424c9d02ae18bb70fca46b1ac82db2dcfcf91c38ec7f318a4af7fdb937db8",
+     "ctSha256": "c24a5c815a16462329e74099bde7c004d1f39ea9d898712eee84c7bc5c44f6e2"
+    }
+   ]
+  },
+  "sio-portal-vein": {
+   "ct": {
+    "file": "textures/sio-portal-vein-ct.gz",
+    "bytes": 16714,
+    "sha256": "74366fc8aba3208c59adb98c98b192ab10573af42aa284a2a42d102b81a1e0d1",
+    "rawBytes": 21684
+   },
+   "file": "textures/sio-portal-vein.gz",
+   "bytes": 36940,
+   "sha256": "c8cf7538d354ba1de98cc72e9f4a1d1f0285e4b5b0ff41208c0d6fa57b493014",
+   "rawBytes": 92214,
+   "geometrySha256": "4138ce224a4192ffbbd94ce3306eb8b405cf24ab25b5779d715f64fe634a92bf",
+   "parts": [
+    {
+     "key": "sio-4014",
+     "labels": [
+      4014,
+      4027
+     ],
+     "runs": 4527,
+     "voxels": 21684,
+     "origin": [
+      250,
+      66,
+      170
+     ],
+     "size": [
+      107,
+      147,
+      150
+     ],
+     "rgbSha256": "83623566bc4675d4890a1444239012e7e14034158f20e7fbe6c984eec8c468e2",
+     "ctSha256": "cc279d98d1dd88533650ce96d7febf0c514b70fd9d6d1826c46e18d81aaef5e1"
+    }
+   ]
+  },
+  "sio-prostate": {
+   "ct": {
+    "file": "textures/sio-prostate-ct.gz",
+    "bytes": 12495,
+    "sha256": "c293a306e3b9c363c1b12e6c3a03ac3471b1de31054c49233b47aeed81c79281",
+    "rawBytes": 18058
+   },
+   "file": "textures/sio-prostate.gz",
+   "bytes": 39379,
+   "sha256": "90876f8e351b815b986b414805f3a165480b73699ed0c274ecfec335351c961a",
+   "rawBytes": 64398,
+   "geometrySha256": "dd9a277276bfccf24411ce6c39ae26bac08f778a41f56ee3872c046280b2611d",
+   "parts": [
+    {
+     "key": "sio-7506",
+     "labels": [
+      7506
+     ],
+     "runs": 1704,
+     "voxels": 18058,
+     "origin": [
+      624,
+      107,
+      276
+     ],
+     "size": [
+      44,
+      37,
+      36
+     ],
+     "rgbSha256": "7d882a7ff31fe4db30f197e0bd2ce0fb422548fb768408cb35de74bbd9f6c666",
+     "ctSha256": "58b1751b3488661406bf4ece7b3dbb24b47a660f9f2515c61230b47cab1566f5"
+    }
+   ]
+  },
+  "sio-pulmonary-arteries": {
+   "ct": {
+    "file": "textures/sio-pulmonary-arteries-ct.gz",
+    "bytes": 47917,
+    "sha256": "9ae3f5f5ac628fa5e1ebc992aeff503b34787509df618a8d34a3f7797d8784a8",
+    "rawBytes": 60285
+   },
+   "file": "textures/sio-pulmonary-arteries.gz",
+   "bytes": 112099,
+   "sha256": "d9d1cd2944d7936e92f66a0e91f923ef86536aa2c424191162217dea6f847662",
+   "rawBytes": 253347,
+   "geometrySha256": "7e17e8cb265ed12d361423c4c8a8b9fc9ff686d37e63ba071f43f43c7f23356b",
+   "parts": [
+    {
+     "key": "sio-2007",
+     "labels": [
+      2007,
+      2017,
+      2032
+     ],
+     "runs": 12082,
+     "voxels": 60285,
+     "origin": [
+      58,
+      64,
+      183
+     ],
+     "size": [
+      183,
+      152,
+      219
+     ],
+     "rgbSha256": "1841d0088c86eef42850fca43661611431cfa282195889a9ec4028b1132e09dd",
+     "ctSha256": "9b267525b02360d5160f160fee55947cd378304d954bb6d48f2959f6a222bb2b"
+    }
+   ]
+  },
+  "sio-pulmonary-trunk": {
+   "ct": {
+    "file": "textures/sio-pulmonary-trunk-ct.gz",
+    "bytes": 12885,
+    "sha256": "8777c415e393c7ee94cde6de86d69891c64baaa81396c9bd05066be40465fdb5",
+    "rawBytes": 19185
+   },
+   "file": "textures/sio-pulmonary-trunk.gz",
+   "bytes": 26018,
+   "sha256": "127837561801b49de200e2e845b9d38145c96cc7575fa83b4ef6d113045c275d",
+   "rawBytes": 70041,
+   "geometrySha256": "d87801d8b2c47de325fa4176b2c07f77b64146cd1eb43c16e7fce19682d769fe",
+   "parts": [
+    {
+     "key": "sio-11015",
+     "labels": [
+      11015
+     ],
+     "runs": 2081,
+     "voxels": 19185,
+     "origin": [
+      129,
+      158,
+      297
+     ],
+     "size": [
+      73,
+      64,
+      37
+     ],
+     "rgbSha256": "1fd618cbbd34964cc32e4ee3a3fe8c238065f09816f787014073d0cf0efe1586",
+     "ctSha256": "affd5cd6460c126df34d9354a77077340212edbb75d0fc87279da6f904e2ca29"
+    }
+   ]
+  },
+  "sio-pulmonary-veins": {
+   "ct": {
+    "file": "textures/sio-pulmonary-veins-ct.gz",
+    "bytes": 54027,
+    "sha256": "1502e6990d69c170f8442582067d9dd322f4453f9cdc4e3ed4d54d2a3a79b7df",
+    "rawBytes": 67427
+   },
+   "file": "textures/sio-pulmonary-veins.gz",
+   "bytes": 118383,
+   "sha256": "0291eb980883f0fdbc03a9be10cfd02aff474f67c72d08f02d92b0d313eb79da",
+   "rawBytes": 280725,
+   "geometrySha256": "d39a937dc42d4d97acbcb77faf77862d3219eaccdf2a60c52b539f2cd6270d4e",
+   "parts": [
+    {
+     "key": "sio-2021",
+     "labels": [
+      2021,
+      2030
+     ],
+     "runs": 13074,
+     "voxels": 67427,
+     "origin": [
+      68,
+      61,
+      172
+     ],
+     "size": [
+      181,
+      106,
+      227
+     ],
+     "rgbSha256": "94fee0e9ea67ea292823ad6219f1fef0115d6955fd29ceae5120e6c98874c2e6",
+     "ctSha256": "58eb6cdfcbd0294eb4e7fb2cd340f5a061ea083673db614b3f20a18e034e37c7"
+    }
+   ]
+  },
+  "sio-rectum": {
+   "ct": {
+    "file": "textures/sio-rectum-ct.gz",
+    "bytes": 6044,
+    "sha256": "7d253d26d82d1f79a3d6eee23f0611d88512b32b5c77f794a4880286daea97ea",
+    "rawBytes": 8465
+   },
+   "file": "textures/sio-rectum.gz",
+   "bytes": 22634,
+   "sha256": "20b653a36bd639d94ce7aea1e5bf3242e5127220cbb43f073fd78f5ea55a40e3",
+   "rawBytes": 37833,
+   "geometrySha256": "3a73ed8c05a6ff31f1edd97dc525d411c3f6fa2922464aac6ec920e706bb986d",
+   "parts": [
+    {
+     "key": "sio-1579",
+     "labels": [
+      1579,
+      1582,
+      1585
+     ],
+     "runs": 2073,
+     "voxels": 8465,
+     "origin": [
+      594,
+      69,
+      272
+     ],
+     "size": [
+      31,
+      35,
+      44
+     ],
+     "rgbSha256": "e1fe869daa61ae7ebb242b465e3aa030a5285c2466e343c579e22866ea1929e4",
+     "ctSha256": "6bf3b02d5136b1d31021bc5146977fb7473640dbf39167782785bd116a61711a"
+    }
+   ]
+  },
+  "sio-rectus-sheath": {
+   "ct": {
+    "file": "textures/sio-rectus-sheath-ct.gz",
+    "bytes": 61557,
+    "sha256": "29183d7a4fb2d558940d707d595188fa35ad9f884bce2047a9cfd1739387010b",
+    "rawBytes": 95313
+   },
+   "file": "textures/sio-rectus-sheath.gz",
+   "bytes": 239170,
+   "sha256": "52a0008b8f50efcf0d2e772a6a5dc434549ca401a09f0066d418cdde621f171f",
+   "rawBytes": 473565,
+   "geometrySha256": "87cfc01d7b9fb47213dacd260b228e20ac5f68504eda4f45bfeae8f7e6eeff0f",
+   "parts": [
+    {
+     "key": "sio-10003",
+     "labels": [
+      10003
+     ],
+     "runs": 31271,
+     "voxels": 95313,
+     "origin": [
+      250,
+      181,
+      191
+     ],
+     "size": [
+      399,
+      120,
+      246
+     ],
+     "rgbSha256": "77a83c98b90c4cca4b5f276c6d3bf62d62377020f5cb894eb4fc6c869d059b64",
+     "ctSha256": "2593df2f02be7a7821a87166b272698917d4f59b3abdb744a9a13ca2dd937453"
+    }
+   ]
+  },
+  "sio-right-clavicle": {
+   "ct": {
+    "file": "textures/sio-right-clavicle-ct.gz",
+    "bytes": 24094,
+    "sha256": "e942c0f08b0f2e0f1c2dc01c51e430e72bfe04c300bbfa326c36ed2867a9e965",
+    "rawBytes": 32248
+   },
+   "file": "textures/sio-right-clavicle.gz",
+   "bytes": 73475,
+   "sha256": "303269e5c4d018280c7654156159acfa3a5b052ebac89465aa4e716715418779",
+   "rawBytes": 110538,
+   "geometrySha256": "30f14327bf75d90840e575d29d084fadbc635991cec0fcb785739ce30b9b9853",
+   "parts": [
+    {
+     "key": "sio-6503",
+     "labels": [
+      6503
+     ],
+     "runs": 2299,
+     "voxels": 32248,
+     "origin": [
+      15,
+      129,
+      123
+     ],
+     "size": [
+      77,
+      71,
+      150
+     ],
+     "rgbSha256": "10b79b55a321b55b175d7dda3ede69a3241d8ca46b2c13f39a38375fb0c83e92",
+     "ctSha256": "dc635b91c386a0315bf62fb62eb56528a7d17ad1a41c484e2fe65d6da1913930"
+    }
+   ]
+  },
+  "sio-right-clavicular-cartilage": {
+   "ct": {
+    "file": "textures/sio-right-clavicular-cartilage-ct.gz",
+    "bytes": 898,
+    "sha256": "e4613cce151c3e799ac91873f778198b3a5749a764477c299ebd0465321a2aff",
+    "rawBytes": 1167
+   },
+   "file": "textures/sio-right-clavicular-cartilage.gz",
+   "bytes": 3156,
+   "sha256": "e81176304aaf293786a010479c609de433eb517083afa2ebde29e94b5b11af43",
+   "rawBytes": 5907,
+   "geometrySha256": "c501b28bbd9f07479f38df775a4d8595648eeac2629b72dd765a107183db3d91",
+   "parts": [
+    {
+     "key": "sio-7044",
+     "labels": [
+      7044
+     ],
+     "runs": 401,
+     "voxels": 1167,
+     "origin": [
+      72,
+      173,
+      263
+     ],
+     "size": [
+      22,
+      27,
+      20
+     ],
+     "rgbSha256": "1df18c181b91cd8dda24fdac8efb1409faaeb20a51320fe3bbb7654530dae67a",
+     "ctSha256": "6e73a235f943d3266e212f72905f86c407beb08c57a4a02fb5038f41dafe9979"
+    }
+   ]
+  },
+  "sio-right-costal-cartilage-1": {
+   "ct": {
+    "file": "textures/sio-right-costal-cartilage-1-ct.gz",
+    "bytes": 4182,
+    "sha256": "719d646b845cb334afe2cde3259e599a64e043ba8ffed1fab18d2eb88f3f5141",
+    "rawBytes": 5586
+   },
+   "file": "textures/sio-right-costal-cartilage-1.gz",
+   "bytes": 10404,
+   "sha256": "eb27537584b57e5111a31f9859ffe5a3c6611bc38570cd335d544c8f8274b3d0",
+   "rawBytes": 20790,
+   "geometrySha256": "1ed9a4170c97daa0e3a4c97af211bf7e8f7756578e8d0440f3792bde14b9bb0a",
+   "parts": [
+    {
+     "key": "sio-7045",
+     "labels": [
+      7045
+     ],
+     "runs": 672,
+     "voxels": 5586,
+     "origin": [
+      78,
+      170,
+      226
+     ],
+     "size": [
+      34,
+      32,
+      35
+     ],
+     "rgbSha256": "c0d00b0840f7336f2ca81fb6d246a92107933ec6418ce9ad472b2e5a45ef11c2",
+     "ctSha256": "fa54bf8f42b390adbe6195dece46b1adc2ed9f8f923e3e1e0704e12429b0c515"
+    }
+   ]
+  },
+  "sio-right-costal-cartilage-2": {
+   "ct": {
+    "file": "textures/sio-right-costal-cartilage-2-ct.gz",
+    "bytes": 2891,
+    "sha256": "6ce29bd248016302373b67463af1952a27c9126786fb5d22361546936a018a09",
+    "rawBytes": 3879
+   },
+   "file": "textures/sio-right-costal-cartilage-2.gz",
+   "bytes": 8114,
+   "sha256": "852757a616ab8c668b2369d4f445085ce23017cd0b40fda0f7f2ab5c45e7ddd6",
+   "rawBytes": 13539,
+   "geometrySha256": "15123c79883baf5e8fd5db79a29191814938e725bc6f76ff8c37b61a033b35da",
+   "parts": [
+    {
+     "key": "sio-7046",
+     "labels": [
+      7046
+     ],
+     "runs": 317,
+     "voxels": 3879,
+     "origin": [
+      123,
+      208,
+      239
+     ],
+     "size": [
+      22,
+      16,
+      43
+     ],
+     "rgbSha256": "4fbc27a452b2d1266fe7a7f5f5e2e5fa1a5c993c982b8591c2b10b5ec0391e73",
+     "ctSha256": "de4bce7fe5590708e468625c047bdecf205924295a4b09355dd84bc8827b1b73"
+    }
+   ]
+  },
+  "sio-right-costal-cartilage-3": {
+   "ct": {
+    "file": "textures/sio-right-costal-cartilage-3-ct.gz",
+    "bytes": 4827,
+    "sha256": "5777e3236ff7425a6bf9cf26808ae7373a96b17b4d0bf02266054963c8be21b6",
+    "rawBytes": 6724
+   },
+   "file": "textures/sio-right-costal-cartilage-3.gz",
+   "bytes": 13723,
+   "sha256": "bccc69f8fd13c02e19826e304a04bfea6a8728110061c2bf11c2f3dabb4523d9",
+   "rawBytes": 22674,
+   "geometrySha256": "373efb304d1f4f60d6ec4befe444be78dd02c28daf48dedbc76a1c371bb57b03",
+   "parts": [
+    {
+     "key": "sio-7047",
+     "labels": [
+      7047
+     ],
+     "runs": 417,
+     "voxels": 6724,
+     "origin": [
+      160,
+      219,
+      222
+     ],
+     "size": [
+      19,
+      18,
+      61
+     ],
+     "rgbSha256": "e2eb1d290a286790c2d71b41c4c4d89492d522c5d30ca8d046c074ec07c4047b",
+     "ctSha256": "b9ffb3bca7716c796a909c1397115d220c64250a55e52f96472a9b791906e2a9"
+    }
+   ]
+  },
+  "sio-right-costal-cartilage-4": {
+   "ct": {
+    "file": "textures/sio-right-costal-cartilage-4-ct.gz",
+    "bytes": 5788,
+    "sha256": "c5ed657af75aee8546802adcc92be05917beb4084296465f446b41a251790cd7",
+    "rawBytes": 7998
+   },
+   "file": "textures/sio-right-costal-cartilage-4.gz",
+   "bytes": 17386,
+   "sha256": "df596d2c04c4696bb98dae8051f603f085500cbc658067126ed761d257f2493c",
+   "rawBytes": 27660,
+   "geometrySha256": "824e2ebccac0cf3bbb703c6d593e1db2d860e8e7bbdc73ea2e18fd02d583e76d",
+   "parts": [
+    {
+     "key": "sio-7048",
+     "labels": [
+      7048
+     ],
+     "runs": 611,
+     "voxels": 7998,
+     "origin": [
+      195,
+      231,
+      215
+     ],
+     "size": [
+      25,
+      16,
+      65
+     ],
+     "rgbSha256": "edf7643c2461a0ff6469f5e7870abae983b988a7b678eabadd41545e5ed34882",
+     "ctSha256": "29ad232f665a43f5a992188234d40e83a810eb83c3f994ef0ae928c181d58e51"
+    }
+   ]
+  },
+  "sio-right-costal-cartilage-5": {
+   "ct": {
+    "file": "textures/sio-right-costal-cartilage-5-ct.gz",
+    "bytes": 5701,
+    "sha256": "fae22dd67808d3c5cf6cd51eeb3561c759f2424ffc666d5a41c221ea6b3ad93e",
+    "rawBytes": 7343
+   },
+   "file": "textures/sio-right-costal-cartilage-5.gz",
+   "bytes": 16209,
+   "sha256": "3ed78bb40162196883e31ed40919fbca78781b23ed9642e9393a1fbe931ce15b",
+   "rawBytes": 25989,
+   "geometrySha256": "0322c02471e92251f8dd9bccba9787389a9c48b88797de3d50f33e27564c45dd",
+   "parts": [
+    {
+     "key": "sio-7049",
+     "labels": [
+      7049
+     ],
+     "runs": 660,
+     "voxels": 7343,
+     "origin": [
+      217,
+      236,
+      209
+     ],
+     "size": [
+      38,
+      19,
+      70
+     ],
+     "rgbSha256": "82ae5bdb298c6f6e39f8b2641913d3b97655ec692c6a99c14f396ecd9db76cdb",
+     "ctSha256": "525869b724e2845b53c27ac81b1af0695c9b40c528d7ed27ef121db73f18c703"
+    }
+   ]
+  },
+  "sio-right-costal-cartilage-6-9": {
+   "ct": {
+    "file": "textures/sio-right-costal-cartilage-6-9-ct.gz",
+    "bytes": 31939,
+    "sha256": "439e2cac02af070bb800f296f4e99d8de0804be058f4fc6951e212ed7a7396fc",
+    "rawBytes": 43879
+   },
+   "file": "textures/sio-right-costal-cartilage-6-9.gz",
+   "bytes": 94313,
+   "sha256": "a82dc76e65637a0014d860a16d7fbfc38740ff11c8987a866d5acd9ae24546bd",
+   "rawBytes": 166869,
+   "geometrySha256": "04ffe1403913e8c1e6e3a45f49d3c6df558c48ace12befcf542a4473a5839a32",
+   "parts": [
+    {
+     "key": "sio-7050",
+     "labels": [
+      7050
+     ],
+     "runs": 5872,
+     "voxels": 43879,
+     "origin": [
+      232,
+      190,
+      166
+     ],
+     "size": [
+      135,
+      76,
+      129
+     ],
+     "rgbSha256": "3a819fe0ee8e642e231117f6b9d3c0ca2f399679cf7b7a3d0ba5dbe7bc8b550e",
+     "ctSha256": "c5311917c1ef4b0b26904e04bd1a79dea4923cca45f0aa82b01e5b0e8b127d65"
+    }
+   ]
+  },
+  "sio-right-external-oblique": {
+   "ct": {
+    "file": "textures/sio-right-external-oblique-ct.gz",
+    "bytes": 206782,
+    "sha256": "4994877cb2087d6173b9d03e453be33d9ed07344b1d21605b2aeaf400a90ba0b",
+    "rawBytes": 316528
+   },
+   "file": "textures/sio-right-external-oblique.gz",
+   "bytes": 612948,
+   "sha256": "b4dc460a9221dbf701872f199fb0a48b9103e16f3e5b3b46c8f55baa8032c9a3",
+   "rawBytes": 1177326,
+   "geometrySha256": "fff69c01450bfebf4e2b7a91b2050705d0a8088a7156360e266d68ff039ad2e4",
+   "parts": [
+    {
+     "key": "sio-10503",
+     "labels": [
+      10503
+     ],
+     "runs": 37957,
+     "voxels": 316528,
+     "origin": [
+      252,
+      85,
+      140
+     ],
+     "size": [
+      281,
+      179,
+      75
+     ],
+     "rgbSha256": "799bb7e328445d277cdeac54c1c540785584f3a02f1c2c2141774e57291236c0",
+     "ctSha256": "319c435a844d2f533a173c74c41a6650b3b5258375a1e0b296547b46fcd36886"
+    }
+   ]
+  },
+  "sio-right-femur": {
+   "ct": {
+    "file": "textures/sio-right-femur-ct.gz",
+    "bytes": 141273,
+    "sha256": "2591e32b9fcfec90e8635e477b21992cae95774a370f2882c3557aea04ba5749",
+    "rawBytes": 197352
+   },
+   "file": "textures/sio-right-femur.gz",
+   "bytes": 432445,
+   "sha256": "fbb0b6d0f18325872454ca2f63bb7d7edb319d27fcf80a979dbedce66a63b346",
+   "rawBytes": 683520,
+   "geometrySha256": "2d16dfd7a1d80a5a981fb282700f88d07b369c4a2cb8d5dc1a3bf6267bab1b8c",
+   "parts": [
+    {
+     "key": "sio-6564",
+     "labels": [
+      6564
+     ],
+     "runs": 15244,
+     "voxels": 197352,
+     "origin": [
+      600,
+      104,
+      136
+     ],
+     "size": [
+      174,
+      66,
+      96
+     ],
+     "rgbSha256": "13037d4387cc89febcc5f0ba67dc2b616c20d1fa7684c219c0e0a043f57999c4",
+     "ctSha256": "23797b46104d8cbcca160fb562139d205311ad1310cd6b055950118594d56ac3"
+    }
+   ]
+  },
+  "sio-right-hip-bone": {
+   "ct": {
+    "file": "textures/sio-right-hip-bone-ct.gz",
+    "bytes": 269274,
+    "sha256": "ee33c9f0743e4abc25d709c1d291146ed2a2f47659eca94939befdbe2d6f7843",
+    "rawBytes": 339449
+   },
+   "file": "textures/sio-right-hip-bone.gz",
+   "bytes": 794236,
+   "sha256": "fa9bcc7130031fd59d19f6268a02d3fd16dd12c21f92ab47d84c7258ee5ef90d",
+   "rawBytes": 1229061,
+   "geometrySha256": "6aceb75fd7cc81d9bee977f234e8808ee73195198801df0e57c8d223cc2c6377",
+   "parts": [
+    {
+     "key": "sio-6562",
+     "labels": [
+      6562
+     ],
+     "runs": 35119,
+     "voxels": 339449,
+     "origin": [
+      476,
+      54,
+      157
+     ],
+     "size": [
+      217,
+      148,
+      141
+     ],
+     "rgbSha256": "e6b100218265a89224be270b603294e368ec23137bf29845471b4e609c226069",
+     "ctSha256": "a01aaa7f13f7dc3fbc7280b8337e87a39d0e9fab0cb3cdaf5ebd5b3b7efac535"
+    }
+   ]
+  },
+  "sio-right-humerus": {
+   "ct": {
+    "file": "textures/sio-right-humerus-ct.gz",
+    "bytes": 76578,
+    "sha256": "c0ee40d58b1e8f3ecc9457f8cfb524471ca29979ad2426f6c7b29d5c4302c4b8",
+    "rawBytes": 103245
+   },
+   "file": "textures/sio-right-humerus.gz",
+   "bytes": 240591,
+   "sha256": "e223f3b8f2c5f40239b1c3ef20a5050a969c79efbca112c327c8a33cb36cad74",
+   "rawBytes": 379431,
+   "geometrySha256": "f04348d01a4235d781ad6b0138d8821c5c88bd3f74f84af170b1dbba89f1219b",
+   "parts": [
+    {
+     "key": "sio-6546",
+     "labels": [
+      6546
+     ],
+     "runs": 11616,
+     "voxels": 103245,
+     "origin": [
+      39,
+      95,
+      64
+     ],
+     "size": [
+      199,
+      78,
+      65
+     ],
+     "rgbSha256": "1ced7f9731125c99cf240d139a1bbc34e2f52aea158d7784bd0f4fa21cd275da",
+     "ctSha256": "3576d408bbc8b6939df7390369ecde7c434c0a56da92130263fd6b78afe20fd2"
+    }
+   ]
+  },
+  "sio-right-iliacus": {
+   "ct": {
+    "file": "textures/sio-right-iliacus-ct.gz",
+    "bytes": 200458,
+    "sha256": "d39b722f9090d2f4b8460c1bf838fd0d97ccf72f5738d453e46bec621f363c1d",
+    "rawBytes": 293896
+   },
+   "file": "textures/sio-right-iliacus.gz",
+   "bytes": 459123,
+   "sha256": "fda9b6fad37c4fb2e25070eb3eb49b7c4126e10868ebc7010bc1bc8c4c93b447",
+   "rawBytes": 967122,
+   "geometrySha256": "611981c9ca8f1b60ddd95349ce7ad8a276683c82b9b895d2907acb9e77dfc102",
+   "parts": [
+    {
+     "key": "sio-10519",
+     "labels": [
+      10519
+     ],
+     "runs": 14239,
+     "voxels": 293896,
+     "origin": [
+      478,
+      95,
+      174
+     ],
+     "size": [
+      240,
+      121,
+      84
+     ],
+     "rgbSha256": "a07749e65a6c6111107460fce7413a64d3a5359990ec7ea7a3e741615fd5ea61",
+     "ctSha256": "08ff5af110421f2c8ece1e6677af2c9e734d8b31b0d34ade765ecb0294694553"
+    }
+   ]
+  },
+  "sio-right-internal-oblique": {
+   "ct": {
+    "file": "textures/sio-right-internal-oblique-ct.gz",
+    "bytes": 105764,
+    "sha256": "7fa03df82b93d23bb364590da4002c4b829aeb19df22e2ea49dec8c541461c9f",
+    "rawBytes": 161019
+   },
+   "file": "textures/sio-right-internal-oblique.gz",
+   "bytes": 311140,
+   "sha256": "626aaf38c14ea131ecd0e487401a08a24987bfe4079117f920bf6094cfceb805",
+   "rawBytes": 582123,
+   "geometrySha256": "5a984d3a89d7c73f50ec4206ee09b27abe60afff589d30c6bb5fb9384ee0f181",
+   "parts": [
+    {
+     "key": "sio-10504",
+     "labels": [
+      10504
+     ],
+     "runs": 16511,
+     "voxels": 161019,
+     "origin": [
+      388,
+      81,
+      160
+     ],
+     "size": [
+      219,
+      153,
+      87
+     ],
+     "rgbSha256": "c9d6a0aa94dee8f154663964aba95645527468e54c34a27afb4a80b35958c3f7",
+     "ctSha256": "b1232956ff5773d974e4dde56fe1e6a9b2500079be694117c86be0c14946ec59"
+    }
+   ]
+  },
+  "sio-right-jugular-vein": {
+   "ct": {
+    "file": "textures/sio-right-jugular-vein-ct.gz",
+    "bytes": 3994,
+    "sha256": "5d23e9f13cac23f23914b7fa6dda733f2cb35c0284f2a629bbe4ad755a966696",
+    "rawBytes": 6426
+   },
+   "file": "textures/sio-right-jugular-vein.gz",
+   "bytes": 10152,
+   "sha256": "de7cd653cf9c0bde541e4c9f9c2cfcd6df669897e340671996c6d4ac8d4b0391",
+   "rawBytes": 23412,
+   "geometrySha256": "0524661e32ff9b73474c551d1c9d73e13b1427ce986a109a8a983bf7aa272ce5",
+   "parts": [
+    {
+     "key": "sio-505",
+     "labels": [
+      505
+     ],
+     "runs": 689,
+     "voxels": 6426,
+     "origin": [
+      5,
+      151,
+      215
+     ],
+     "size": [
+      44,
+      29,
+      39
+     ],
+     "rgbSha256": "462fd9c32cf70dd9a3d588eed2ec1df002c99b81347ec636395ac00754d37c1d",
+     "ctSha256": "934d5927328200b51f73c21623d7a3573e3d374f5e89e686cc5a689c580e8648"
+    }
+   ]
+  },
+  "sio-right-kidney": {
+   "ct": {
+    "file": "textures/sio-right-kidney-ct.gz",
+    "bytes": 102743,
+    "sha256": "e91a2286f43a0ec7b4ee7e39f690ed34b1d0a97e603f91116cfcb8dff52a8305",
+    "rawBytes": 141198
+   },
+   "file": "textures/sio-right-kidney.gz",
+   "bytes": 282724,
+   "sha256": "d9dfcba7b79abf03706e46c6f843ac8df858652909a74297e3910b0a158a8e2b",
+   "rawBytes": 520038,
+   "geometrySha256": "1611afea7d71ad4e80890281552d68813d00b5f8d1ae1063ef3ab4255fe08930",
+   "parts": [
+    {
+     "key": "sio-1534",
+     "labels": [
+      1534
+     ],
+     "runs": 12642,
+     "voxels": 130680,
+     "origin": [
+      320,
+      88,
+      195
+     ],
+     "size": [
+      112,
+      78,
+      67
+     ],
+     "rgbSha256": "834e2d5a006d37405319526d6a26e6fffd84ebabdb348512b3e160c6fd080406",
+     "ctSha256": "c58874ac201eec12b09c77652420eb8aed679b62ae3e7c9e26479c800a8dd016"
+    },
+    {
+     "key": "sio-1536",
+     "labels": [
+      1536
+     ],
+     "runs": 3432,
+     "voxels": 10518,
+     "origin": [
+      328,
+      98,
+      206
+     ],
+     "size": [
+      96,
+      63,
+      47
+     ],
+     "rgbSha256": "9596834e7c86995912b805635db5b7c782fa681128735e8b07642eb90585a27a",
+     "ctSha256": "735cde265b49728321741d9a415755913323a4b041be015fc5ed129be1941c1f"
+    }
+   ]
+  },
+  "sio-right-obturator-internus": {
+   "ct": {
+    "file": "textures/sio-right-obturator-internus-ct.gz",
+    "bytes": 58223,
+    "sha256": "b7d13c187f7eb6a2004f9aa3fb40171819564219caa32c02d08d1f3ce2c7b0a5",
+    "rawBytes": 82996
+   },
+   "file": "textures/sio-right-obturator-internus.gz",
+   "bytes": 143683,
+   "sha256": "b3f53623e07f912fbc4117479c4d1d1c93689d1453c3e9bbe942640d12f43754",
+   "rawBytes": 282450,
+   "geometrySha256": "cac1991eeb4c80652868b15aa479b14550d1206151d561139e8049dbde766136",
+   "parts": [
+    {
+     "key": "sio-7511",
+     "labels": [
+      7511
+     ],
+     "runs": 5577,
+     "voxels": 82996,
+     "origin": [
+      606,
+      73,
+      241
+     ],
+     "size": [
+      73,
+      96,
+      44
+     ],
+     "rgbSha256": "34e635d8bbef0364f07331482364a0f21c739daf2599ffe71c5908b3afb6f0bd",
+     "ctSha256": "4f6b4fb15f2b2d57d155bee99a9959f8faa205ece623cbff2177ffe82ed7243c"
+    }
+   ]
+  },
+  "sio-right-psoas": {
+   "ct": {
+    "file": "textures/sio-right-psoas-ct.gz",
+    "bytes": 352197,
+    "sha256": "a757f062f92779394fd967c57875d01899fb9b2af427316bd4101fd6c5efa16d",
+    "rawBytes": 515580
+   },
+   "file": "textures/sio-right-psoas.gz",
+   "bytes": 845053,
+   "sha256": "7e182da0e2568c2ac24dad3501964b8729ec56678e40f5a9d473c4482122ce57",
+   "rawBytes": 1699560,
+   "geometrySha256": "b7ab9b2ec4133e0df9fbbe8c616b3403a07aab0f59fc46d761d40b8e9b32910b",
+   "parts": [
+    {
+     "key": "sio-10518",
+     "labels": [
+      10518
+     ],
+     "runs": 25470,
+     "voxels": 515580,
+     "origin": [
+      302,
+      67,
+      194
+     ],
+     "size": [
+      355,
+      126,
+      89
+     ],
+     "rgbSha256": "6a17f030d27cc7c1f5582032ca01e49c50f9e6b0d1a52b3c44da18e253421563",
+     "ctSha256": "5d608e408be5e5868cd725c5c1347e0dba973e0ee5d004af2885542e2433a865"
+    }
+   ]
+  },
+  "sio-right-radius": {
+   "ct": {
+    "file": "textures/sio-right-radius-ct.gz",
+    "bytes": 27554,
+    "sha256": "c639856fc15e6584cb73ea05420aed0315e3c0d65038c0e798f884f143726da9",
+    "rawBytes": 39123
+   },
+   "file": "textures/sio-right-radius.gz",
+   "bytes": 88399,
+   "sha256": "8385d84bf365896d752a4e3762242b75a05f19581de1f25b74f26bb5e7889a00",
+   "rawBytes": 146403,
+   "geometrySha256": "a8c13d22b0d37bbe3c813cf38a58b2584b6e7e0fb3514874ed894ec592e35466",
+   "parts": [
+    {
+     "key": "sio-6566",
+     "labels": [
+      6566
+     ],
+     "runs": 4839,
+     "voxels": 39123,
+     "origin": [
+      394,
+      141,
+      64
+     ],
+     "size": [
+      138,
+      132,
+      111
+     ],
+     "rgbSha256": "0d9a90a492b420a6e7770d18fc3f240c29a88b7ab9c97f5a61ced4a0936851fd",
+     "ctSha256": "ab68a1971126841d3692b66ab39e3976f05786dc258903ea2102c633509c8f84"
+    }
+   ]
+  },
+  "sio-right-rectus-abdominis": {
+   "ct": {
+    "file": "textures/sio-right-rectus-abdominis-ct.gz",
+    "bytes": 167354,
+    "sha256": "a39cf995ed60739d8bd911049979c48e7c3881860f280e2dd2a8a0d134bf70c4",
+    "rawBytes": 263992
+   },
+   "file": "textures/sio-right-rectus-abdominis.gz",
+   "bytes": 467047,
+   "sha256": "913ae46ce72db6429065cee22602360398da74367481f976a4caaabcd5e7974a",
+   "rawBytes": 863922,
+   "geometrySha256": "b21f78281297ed6811fa1c72fefe39c74111d530caeea0f65ca42be36311f9c5",
+   "parts": [
+    {
+     "key": "sio-10001",
+     "labels": [
+      10001
+     ],
+     "runs": 11991,
+     "voxels": 263992,
+     "origin": [
+      283,
+      199,
+      209
+     ],
+     "size": [
+      362,
+      87,
+      94
+     ],
+     "rgbSha256": "05334e5f78304670369bc3cdd4cbe09dcde2b7db46419447c8e01453bf63ce05",
+     "ctSha256": "cc12428cf06cf5a92c5e00ca86ec0e3835f98bb9a288dc95d35a9a1be1ff8efd"
+    }
+   ]
+  },
+  "sio-right-renal-vein": {
+   "ct": {
+    "file": "textures/sio-right-renal-vein-ct.gz",
+    "bytes": 2182,
+    "sha256": "4c631858e8fab551f9786c250aed807b822caf5f4c6bce0a6b0dfb05382c408d",
+    "rawBytes": 2938
+   },
+   "file": "textures/sio-right-renal-vein.gz",
+   "bytes": 7019,
+   "sha256": "04e202a187509d762f5b63ecf66f6180cb1759e703e922d6801b7499f17f13c0",
+   "rawBytes": 15042,
+   "geometrySha256": "bc288e3562545a913cea91d8b21bfe3b08f4e5f938cf7f9d7fe1cd6e600d6bfa",
+   "parts": [
+    {
+     "key": "sio-4017",
+     "labels": [
+      4017
+     ],
+     "runs": 1038,
+     "voxels": 2938,
+     "origin": [
+      332,
+      100,
+      213
+     ],
+     "size": [
+      86,
+      51,
+      45
+     ],
+     "rgbSha256": "9e6b81efb2557ed0529bd70bed0da3cbaab459cac4bccf0d8baa6c9daefd3968",
+     "ctSha256": "fd9423490052e3eabcb1b7dec0c79f995b109c6392f2805df139d5fd5ee9d9f5"
+    }
+   ]
+  },
+  "sio-right-rib-1": {
+   "ct": {
+    "file": "textures/sio-right-rib-1-ct.gz",
+    "bytes": 10553,
+    "sha256": "c6b9abc7cb5ed5601b9e106116ec0cbe04211754c0cdf871700eda6398bbd1bc",
+    "rawBytes": 12811
+   },
+   "file": "textures/sio-right-rib-1.gz",
+   "bytes": 31593,
+   "sha256": "7a7a1d7d5f67640eed0fc36260b676f99f0b487487bd37c6bc014ff20b005258",
+   "rawBytes": 48015,
+   "geometrySha256": "8eac5f592d85f00751fa2721bd08c3a5f9c7613cbae17c216936359f71a6fb95",
+   "parts": [
+    {
+     "key": "sio-6525",
+     "labels": [
+      6525
+     ],
+     "runs": 1597,
+     "voxels": 12811,
+     "origin": [
+      25,
+      117,
+      211
+     ],
+     "size": [
+      78,
+      85,
+      60
+     ],
+     "rgbSha256": "b44749745cab9e28e604d8877abf85daf6c7d7ec00682b48dac4c1910818b88d",
+     "ctSha256": "cebc7f38c8a16def2d02ee492ca2185bb10c17b5d089087c69ccf9f5a6e5ad8f"
+    }
+   ]
+  },
+  "sio-right-rib-10": {
+   "ct": {
+    "file": "textures/sio-right-rib-10-ct.gz",
+    "bytes": 18865,
+    "sha256": "767e0fc26d670adb53e04ce935bef2d453c81877b4c652756d4cb1de5066c99f",
+    "rawBytes": 22388
+   },
+   "file": "textures/sio-right-rib-10.gz",
+   "bytes": 54821,
+   "sha256": "cb4d7dcd0c262ae6edb6694e393c219dd2eb98caff03c4acd2a4d6c07ea85473",
+   "rawBytes": 87816,
+   "geometrySha256": "9752b1a468cdbaf70de067a5e8c358fdd545bc375c178942b7b1295fef0b264d",
+   "parts": [
+    {
+     "key": "sio-6543",
+     "labels": [
+      6543
+     ],
+     "runs": 3442,
+     "voxels": 22388,
+     "origin": [
+      231,
+      41,
+      149
+     ],
+     "size": [
+      155,
+      127,
+      130
+     ],
+     "rgbSha256": "93b2c727f2b31ca830bd996c408d3b20879da6160a31f1702cd50d0c0db7fa1c",
+     "ctSha256": "e5c2a07cb3a7e3501d845d2e59c93227232ffac348d1803e29beaa23f7771ec4"
+    }
+   ]
+  },
+  "sio-right-rib-11": {
+   "ct": {
+    "file": "textures/sio-right-rib-11-ct.gz",
+    "bytes": 12375,
+    "sha256": "d0700262c70019e0891bb1ed7d40109dbc79ba7e8c2f6a0dfedbdce0827a2f86",
+    "rawBytes": 14762
+   },
+   "file": "textures/sio-right-rib-11.gz",
+   "bytes": 35844,
+   "sha256": "24feffd3c8de98580f263d9bc9c7e682fdce6ed49887e976d4c914cc40d2b56a",
+   "rawBytes": 57912,
+   "geometrySha256": "999b39251e297736f930f3ed884b5b115bc83a63cc254d856086b0e23e94546f",
+   "parts": [
+    {
+     "key": "sio-6550",
+     "labels": [
+      6550
+     ],
+     "runs": 2271,
+     "voxels": 14762,
+     "origin": [
+      267,
+      46,
+      160
+     ],
+     "size": [
+      140,
+      88,
+      117
+     ],
+     "rgbSha256": "91c04a01580d45e89a2e6e8c8b088c4ec874dcd3206db13e0d1ed3273d0b8bef",
+     "ctSha256": "878ad8669f1b85c2f55087e911de556e07581c25281cf7c17ca539bade70bff6"
+    }
+   ]
+  },
+  "sio-right-rib-12": {
+   "ct": {
+    "file": "textures/sio-right-rib-12-ct.gz",
+    "bytes": 6079,
+    "sha256": "d26c88a9f8c646ffd954657f87eff136122d5e66916f3847a31be8a17a5349b3",
+    "rawBytes": 7108
+   },
+   "file": "textures/sio-right-rib-12.gz",
+   "bytes": 17727,
+   "sha256": "6fc757cdebc210620ad02546a2a47d37a77ba20dcfa8de87d983ecd4d62177a0",
+   "rawBytes": 27870,
+   "geometrySha256": "6475fae77a2d6fa6f709086186ff8fb136c72b141ce938ffc7d8b7858a944be0",
+   "parts": [
+    {
+     "key": "sio-6553",
+     "labels": [
+      6553
+     ],
+     "runs": 1091,
+     "voxels": 7108,
+     "origin": [
+      299,
+      60,
+      189
+     ],
+     "size": [
+      114,
+      32,
+      87
+     ],
+     "rgbSha256": "8c7abe340b43639e36be2c723633425608bd5a2e1200b380efdd0854850dac26",
+     "ctSha256": "1112c2c8934a36cef3bfde0c3268734828609306b46643d57b742c9dcee181b8"
+    }
+   ]
+  },
+  "sio-right-rib-2": {
+   "ct": {
+    "file": "textures/sio-right-rib-2-ct.gz",
+    "bytes": 11202,
+    "sha256": "14647223504a772b95a976197c0c20d4d32e4db2d62ce3d0e7cf24c3ba3899fa",
+    "rawBytes": 13133
+   },
+   "file": "textures/sio-right-rib-2.gz",
+   "bytes": 33670,
+   "sha256": "4808201af32f9059a27007eb3cd5fac1f496694c0a6c514882897981e624c785",
+   "rawBytes": 53595,
+   "geometrySha256": "f5ccb4ca3f83a18e4e8d779d510e11730512953981dbe77bc76454deb2a96289",
+   "parts": [
+    {
+     "key": "sio-6527",
+     "labels": [
+      6527
+     ],
+     "runs": 2366,
+     "voxels": 13133,
+     "origin": [
+      35,
+      97,
+      184
+     ],
+     "size": [
+      94,
+      118,
+      87
+     ],
+     "rgbSha256": "1ce3c0abd6e7664318e448fd1a852cf9643dd09c28d527c6f4086353ca51a214",
+     "ctSha256": "2d022c918e55e54a4203a5cd9246d6142681908f892046e5f0d94f7ac3075a20"
+    }
+   ]
+  },
+  "sio-right-rib-3": {
+   "ct": {
+    "file": "textures/sio-right-rib-3-ct.gz",
+    "bytes": 14164,
+    "sha256": "f54b50377680d88bde82ebab9bff7b383b328bd5f3045898d33e94d0fb0c075e",
+    "rawBytes": 16712
+   },
+   "file": "textures/sio-right-rib-3.gz",
+   "bytes": 43013,
+   "sha256": "bfa45eeb3a67866a8b55fb1a35ccf6af5551c349936fe05609b404bfa58ce115",
+   "rawBytes": 70206,
+   "geometrySha256": "22dd37ecc76e07d0533e819217d3d3d27cfd840f932957d2a3a1c4a4d72c69d5",
+   "parts": [
+    {
+     "key": "sio-6529",
+     "labels": [
+      6529
+     ],
+     "runs": 3345,
+     "voxels": 16712,
+     "origin": [
+      53,
+      75,
+      168
+     ],
+     "size": [
+      113,
+      148,
+      106
+     ],
+     "rgbSha256": "8c85f90f9276c20797b8ab8f2f60f4e1207c257d2ee3145b481e500d54c54c61",
+     "ctSha256": "66ad5c48be023f1ba52d8b7a77a9581b0e1d039dced011544f8b18c81375c0b6"
+    }
+   ]
+  },
+  "sio-right-rib-4": {
+   "ct": {
+    "file": "textures/sio-right-rib-4-ct.gz",
+    "bytes": 18878,
+    "sha256": "303d234e2d4888d5c536aa380549b6ce2d974884715b4ef4aed4679e1d91bd3f",
+    "rawBytes": 22251
+   },
+   "file": "textures/sio-right-rib-4.gz",
+   "bytes": 57603,
+   "sha256": "83fbd6ec46d368a174db4dd8a035b2c5e39c9c224ffe0198bd79465fb413e1a0",
+   "rawBytes": 93033,
+   "geometrySha256": "e22ff09ab379578c737bbfa173baa72b49b02be21cf6beb8e4f8a467e61f7f3e",
+   "parts": [
+    {
+     "key": "sio-6531",
+     "labels": [
+      6531
+     ],
+     "runs": 4380,
+     "voxels": 22251,
+     "origin": [
+      74,
+      62,
+      161
+     ],
+     "size": [
+      136,
+      172,
+      112
+     ],
+     "rgbSha256": "7c700735fb10414499a22d7e351bffd45acfdb51cac82e5256b789d2872c5898",
+     "ctSha256": "c767f8117b6cf8b90d939178f68a074c9b4439b24b8d862bf1593e1244235ead"
+    }
+   ]
+  },
+  "sio-right-rib-5": {
+   "ct": {
+    "file": "textures/sio-right-rib-5-ct.gz",
+    "bytes": 21728,
+    "sha256": "9cdf662580717904759245f06dc88de986724c79f43e074b351d8e1ecb4192e9",
+    "rawBytes": 25450
+   },
+   "file": "textures/sio-right-rib-5.gz",
+   "bytes": 65051,
+   "sha256": "d5275bae6ea984ac33092669fb0adc4890c2895162acd1593dfa6d953e136e07",
+   "rawBytes": 107340,
+   "geometrySha256": "4cdb90cc4efd302f0970fa82a99c5780fa90f9b5b36fed33a34f6fc1e3002847",
+   "parts": [
+    {
+     "key": "sio-6533",
+     "labels": [
+      6533
+     ],
+     "runs": 5165,
+     "voxels": 25450,
+     "origin": [
+      102,
+      54,
+      159
+     ],
+     "size": [
+      151,
+      193,
+      117
+     ],
+     "rgbSha256": "b0c0e27e22f8e89e6f145b5c14a1dbdabefb0177a4164f1b57ff7c8bf36206b2",
+     "ctSha256": "43899bcfceb50a8f8e8137b33c8e57c4599c4649b12ae96c79f00dbf0326f13f"
+    }
+   ]
+  },
+  "sio-right-rib-6": {
+   "ct": {
+    "file": "textures/sio-right-rib-6-ct.gz",
+    "bytes": 26668,
+    "sha256": "b89a73a866b40a204af1be193546ecf9c9febc8b14509a8129f3a91ee9443e6e",
+    "rawBytes": 31967
+   },
+   "file": "textures/sio-right-rib-6.gz",
+   "bytes": 80583,
+   "sha256": "c6562161d7763adb7a0d5fe0d986f1c7d1bc96f9f03b3605efc4732c11d70c19",
+   "rawBytes": 128313,
+   "geometrySha256": "ff87a4ec3002112ae164ffe2c0df28ea52dbb03640906a22c5c8498a0c8080ff",
+   "parts": [
+    {
+     "key": "sio-6535",
+     "labels": [
+      6535
+     ],
+     "runs": 5402,
+     "voxels": 31967,
+     "origin": [
+      124,
+      47,
+      153
+     ],
+     "size": [
+      159,
+      200,
+      122
+     ],
+     "rgbSha256": "f0718cd5869498e507fded2431e1cf4b31b64f8f00ce26ee72e90f7736819948",
+     "ctSha256": "dca8020b3860067201b4b4adb4247076f17a51b2f0232b8da0722eb39106ff45"
+    }
+   ]
+  },
+  "sio-right-rib-7": {
+   "ct": {
+    "file": "textures/sio-right-rib-7-ct.gz",
+    "bytes": 27536,
+    "sha256": "f603f582f07d6710ef7ec3bc4ff3ccaebc6d1f5e8af0b998d33451e99caf2ac6",
+    "rawBytes": 32897
+   },
+   "file": "textures/sio-right-rib-7.gz",
+   "bytes": 82533,
+   "sha256": "548ef908a85c16534e3db27981371c7362e7c23bb03fe55e1bf7d3c5760bc28a",
+   "rawBytes": 131979,
+   "geometrySha256": "78b3248dce74b01fbcf1c77ad968f3ee1f6ed450c11fa7405f6d6fa09e61fbe1",
+   "parts": [
+    {
+     "key": "sio-6537",
+     "labels": [
+      6537
+     ],
+     "runs": 5548,
+     "voxels": 32897,
+     "origin": [
+      150,
+      42,
+      154
+     ],
+     "size": [
+      168,
+      197,
+      122
+     ],
+     "rgbSha256": "a30f7f77e9d17e5e9b8c7483956b118bb6aadc4ce27ad5cdec5f9deb355578ff",
+     "ctSha256": "8b825a37da3926b177374c6e98a73507cf2ef89bddded0295c5994243c18753d"
+    }
+   ]
+  },
+  "sio-right-rib-8": {
+   "ct": {
+    "file": "textures/sio-right-rib-8-ct.gz",
+    "bytes": 25144,
+    "sha256": "a70d47f638e71b491af908ec738853da2a156a797cc4d7ff1a4aa34012435a80",
+    "rawBytes": 30139
+   },
+   "file": "textures/sio-right-rib-8.gz",
+   "bytes": 75137,
+   "sha256": "f06667e62c83809f7c633de134805ffa6186e6f74d00b74347ba5bc6d547e5e0",
+   "rawBytes": 119529,
+   "geometrySha256": "1f8540d28f8608314f4d47f2e944bf580929bf28421b98a98f8ce1c6acf7ead6",
+   "parts": [
+    {
+     "key": "sio-6539",
+     "labels": [
+      6539
+     ],
+     "runs": 4852,
+     "voxels": 30139,
+     "origin": [
+      175,
+      39,
+      148
+     ],
+     "size": [
+      171,
+      180,
+      130
+     ],
+     "rgbSha256": "9fda2d0c57686dc014a8de25f5b299ff8b329735b55e3fc3b0725d5efca880b0",
+     "ctSha256": "38722607f60b0679b2cbbf4f960735060210ea1d03a670684e0ae0790b0654ad"
+    }
+   ]
+  },
+  "sio-right-rib-9": {
+   "ct": {
+    "file": "textures/sio-right-rib-9-ct.gz",
+    "bytes": 21902,
+    "sha256": "e5c95d7db8897339dc5282cbfc901d9bdaebfa65fb33028adc14c2095e359fb7",
+    "rawBytes": 25973
+   },
+   "file": "textures/sio-right-rib-9.gz",
+   "bytes": 65204,
+   "sha256": "a358d5d53d3deb14155022a86fcfbf3ed6ecce718b93ea849146e57e602434d8",
+   "rawBytes": 104895,
+   "geometrySha256": "9bf225bf2ee9e989292a0cb73f18c34546c8f2b6ef3d62c8fe34ba4ddd8868bb",
+   "parts": [
+    {
+     "key": "sio-6541",
+     "labels": [
+      6541
+     ],
+     "runs": 4496,
+     "voxels": 25973,
+     "origin": [
+      203,
+      39,
+      148
+     ],
+     "size": [
+      157,
+      163,
+      130
+     ],
+     "rgbSha256": "446f3716e7ac515f7f2117ff0d720a9b1738cdadba87d2dc9dc1a248da627054",
+     "ctSha256": "0e3771ca9ca4ac9c58c534e30b835e59fe68a16bc130f7b9ee34074465c94e0b"
+    }
+   ]
+  },
+  "sio-right-scapula": {
+   "ct": {
+    "file": "textures/sio-right-scapula-ct.gz",
+    "bytes": 90407,
+    "sha256": "546cc6128162e3583804e24d167968688f2f3977b53536d32f8dea87649b68b5",
+    "rawBytes": 117238
+   },
+   "file": "textures/sio-right-scapula.gz",
+   "bytes": 281427,
+   "sha256": "551da4535562d47a2cefa74614559c21c578e722b8e120f383f49af4261640b5",
+   "rawBytes": 426492,
+   "geometrySha256": "b7b5296abddadef6ef8f2c9b39e0b510944e1324b5f80ab7eef2ce13c23437b5",
+   "parts": [
+    {
+     "key": "sio-6549",
+     "labels": [
+      6549
+     ],
+     "runs": 12463,
+     "voxels": 117238,
+     "origin": [
+      19,
+      30,
+      89
+     ],
+     "size": [
+      164,
+      136,
+      123
+     ],
+     "rgbSha256": "b5700b4a9d83f7eff448bd7ec986a17c454e6a846bb26d33b8fa12ace58c7261",
+     "ctSha256": "73cf4b36426f29f85b33cad58dbbc725ab55260ec86b5e377d99216b529beb02"
+    }
+   ]
+  },
+  "sio-right-subclavian-vein": {
+   "ct": {
+    "file": "textures/sio-right-subclavian-vein-ct.gz",
+    "bytes": 4237,
+    "sha256": "27c98d43bb429234e5e09ce0d3ed76331917393859e96aed75475038a39afc8a",
+    "rawBytes": 6405
+   },
+   "file": "textures/sio-right-subclavian-vein.gz",
+   "bytes": 10955,
+   "sha256": "7680165f79a80766644a1eef0906aa324f974758052b97c67c719add3ba4554f",
+   "rawBytes": 22227,
+   "geometrySha256": "b16742ec4d6d78d36c70feb8f7580c019bd48311fa1f6a32ea502a5e0f61426b",
+   "parts": [
+    {
+     "key": "sio-502",
+     "labels": [
+      502
+     ],
+     "runs": 502,
+     "voxels": 6405,
+     "origin": [
+      48,
+      156,
+      172
+     ],
+     "size": [
+      44,
+      16,
+      64
+     ],
+     "rgbSha256": "ef1a3c5f2634c1fb947fca4296c798e7b86448ebc259970744d549e2f7152e31",
+     "ctSha256": "ce218fb00fe29913313fbfb9552a4206d3ccd81bea037b9e4a1aca5c6589f959"
+    }
+   ]
+  },
+  "sio-right-transversus-abdominis": {
+   "ct": {
+    "file": "textures/sio-right-transversus-abdominis-ct.gz",
+    "bytes": 78705,
+    "sha256": "6465a17dae75aced8ab4cff25618d4583d4f020c10adc708fd3693e50c149900",
+    "rawBytes": 114167
+   },
+   "file": "textures/sio-right-transversus-abdominis.gz",
+   "bytes": 229292,
+   "sha256": "7a452051d3158a2616fd11d0486d1ee5d07a7dfe1f7963e37197249f55121aa9",
+   "rawBytes": 443193,
+   "geometrySha256": "033b8ea1ea3a6ca124704329c07d3d223992f45af3234987582c05c13cb7e55a",
+   "parts": [
+    {
+     "key": "sio-10505",
+     "labels": [
+      10505
+     ],
+     "runs": 16782,
+     "voxels": 114167,
+     "origin": [
+      282,
+      100,
+      164
+     ],
+     "size": [
+      301,
+      170,
+      123
+     ],
+     "rgbSha256": "00ab88c1caadfd985fcd3ff25760ec8fa23617e02138238a8e8e6529a93b393c",
+     "ctSha256": "1f5505181db3e088e87e1853fe4a9df52e5e741b1cf0c06dac30bf0a47379535"
+    }
+   ]
+  },
+  "sio-right-ulna": {
+   "ct": {
+    "file": "textures/sio-right-ulna-ct.gz",
+    "bytes": 17018,
+    "sha256": "2791f4a88d4fde1e9be21409886a031c94db6e5eaeaa6d4ec1b69344c81e19e5",
+    "rawBytes": 24800
+   },
+   "file": "textures/sio-right-ulna.gz",
+   "bytes": 58455,
+   "sha256": "24fa14ab320e84c8a4a81d3ad6f496ade1e6f9caa11d79fbe17322c03f984db5",
+   "rawBytes": 93882,
+   "geometrySha256": "3b4854b5b2efed50195b302113e10255e21a3dc61b4779b9f53c89b0da25583b",
+   "parts": [
+    {
+     "key": "sio-6567",
+     "labels": [
+      6567
+     ],
+     "runs": 3247,
+     "voxels": 24800,
+     "origin": [
+      431,
+      143,
+      64
+     ],
+     "size": [
+      116,
+      118,
+      84
+     ],
+     "rgbSha256": "c10f711f148d28f7f88cd7f537de4e1e041e2a01759f3571423d66132b1a7964",
+     "ctSha256": "87eff6cd8e665c5c80916f95f9f594c05997ecd009b5b47ec29c8673750cd8d7"
+    }
+   ]
+  },
+  "sio-sacrum": {
+   "ct": {
+    "file": "textures/sio-sacrum-ct.gz",
+    "bytes": 136825,
+    "sha256": "32dd2f6d92799dbbfacd7bf4205f29c1112fd59ba0a3bbf6774b7fdca4ccd584",
+    "rawBytes": 171643
+   },
+   "file": "textures/sio-sacrum.gz",
+   "bytes": 404266,
+   "sha256": "f08c1d37e0882d3ef2e1e298ebf2a8086295155064393340bea03103d7f87b86",
+   "rawBytes": 626769,
+   "geometrySha256": "616a2ef9c4598741a0c04ba63eea16e34a641dccfcca0500069d0b8ab67f2746",
+   "parts": [
+    {
+     "key": "sio-6560",
+     "labels": [
+      6560
+     ],
+     "runs": 18640,
+     "voxels": 171643,
+     "origin": [
+      492,
+      26,
+      236
+     ],
+     "size": [
+      125,
+      119,
+      122
+     ],
+     "rgbSha256": "ae0cc64ad6f9cc962e7cff40e08f061b481e34dd4bea8af2e66bffabfccff7ff",
+     "ctSha256": "d4d84f4140870e8fd0d8abacbe74a9ca5e1801823fdbcd65b586dbf41ec33c36"
+    }
+   ]
+  },
+  "sio-scrotum": {
+   "ct": {
+    "file": "textures/sio-scrotum-ct.gz",
+    "bytes": 49553,
+    "sha256": "723912db6ca813fca54aff5f0fb9a412f9cdaefb6b18048d19e97ffc63d4f7c0",
+    "rawBytes": 72127
+   },
+   "file": "textures/sio-scrotum.gz",
+   "bytes": 165725,
+   "sha256": "f6c79ba0ce85d5456e5cee91525acf13515ef89452296351d454f50d94e0b6ca",
+   "rawBytes": 272403,
+   "geometrySha256": "4665d814c9d3a0f0de984b1e1835c04198db75a055aeae3ce384c5d46fcf1f41",
+   "parts": [
+    {
+     "key": "sio-7509",
+     "labels": [
+      7509
+     ],
+     "runs": 9337,
+     "voxels": 72127,
+     "origin": [
+      675,
+      130,
+      262
+     ],
+     "size": [
+      98,
+      103,
+      70
+     ],
+     "rgbSha256": "48819b958446285b1248679cc57698ba1b85cb73bc5b5223d478f51d42dab765",
+     "ctSha256": "b0bcbf9fbde3bbde36583dbb122559a4532023900250a0c0dac02a7cb53b6d1c"
+    }
+   ]
+  },
+  "sio-seminal-gland": {
+   "ct": {
+    "file": "textures/sio-seminal-gland-ct.gz",
+    "bytes": 10662,
+    "sha256": "04fe37645a93be059d58078f7f4092ed1bc705e1ed905c326d92d6f1b4a07e17",
+    "rawBytes": 15079
+   },
+   "file": "textures/sio-seminal-gland.gz",
+   "bytes": 40482,
+   "sha256": "ca953673f3150544e95ed0e37df8a8a9953eb7ca37aa39b7fae2490f78d34e4c",
+   "rawBytes": 69249,
+   "geometrySha256": "fd299c160b3e65888c5be0081095e4cde692d8b26e21fab6bc2b7f4e3d266762",
+   "parts": [
+    {
+     "key": "sio-7507",
+     "labels": [
+      7507
+     ],
+     "runs": 4002,
+     "voxels": 15079,
+     "origin": [
+      606,
+      84,
+      259
+     ],
+     "size": [
+      43,
+      64,
+      73
+     ],
+     "rgbSha256": "76f252516d8f00fd15db61d7ce6ca6dae7b53698be3f1a2c7b1424d6c92a7425",
+     "ctSha256": "c19d26d41c67cd62cd235db83d47479a487cf7143cc6c3ceffe26464d2a01263"
+    }
+   ]
+  },
+  "sio-skin-of-the-left-arm": {
+   "ct": {
+    "file": "textures/sio-skin-of-the-left-arm-ct.gz",
+    "bytes": 143711,
+    "sha256": "1d6e22d0adb45f04d7ef39f758705ea99da12ec27e25f37b49b50bea1d739813",
+    "rawBytes": 247997
+   },
+   "file": "textures/sio-skin-of-the-left-arm.gz",
+   "bytes": 641709,
+   "sha256": "762c16d96880b0ff81a9394b0f6668b0272d8a34e678a76f8eba23ac2f236390",
+   "rawBytes": 1332081,
+   "geometrySha256": "6bffe1bdaf45cdf00338742d62475ce898270d393f9f13c4321e315ce2ffaec6",
+   "parts": [
+    {
+     "key": "sio-7006",
+     "labels": [
+      7006
+     ],
+     "runs": 98015,
+     "voxels": 247997,
+     "origin": [
+      148,
+      33,
+      322
+     ],
+     "size": [
+      512,
+      285,
+      251
+     ],
+     "rgbSha256": "c9257be18f9c21a0d9e17d61e185567c56d1851c3c9568f85e3ca1396a2f70ed",
+     "ctSha256": "a4d6aa24700ce732e5b45072b1a0f5e3cb14f9c659972c3633e5faad117f0569"
+    }
+   ]
+  },
+  "sio-skin-of-the-right-arm": {
+   "ct": {
+    "file": "textures/sio-skin-of-the-right-arm-ct.gz",
+    "bytes": 171427,
+    "sha256": "d536622d9182bd0418e47767ef95213301fe69309d9c816640116b0b501b5cbf",
+    "rawBytes": 283840
+   },
+   "file": "textures/sio-skin-of-the-right-arm.gz",
+   "bytes": 717426,
+   "sha256": "48542158582afd68ae3b6314e0d2430ea8975a28bff8511a5d912fe1b5268caa",
+   "rawBytes": 1456308,
+   "geometrySha256": "dcb255ae7184ca6bc89c39a0e1da0599890628fd8aabfd20fbee8e7130cd4815",
+   "parts": [
+    {
+     "key": "sio-7009",
+     "labels": [
+      7009
+     ],
+     "runs": 100798,
+     "voxels": 283840,
+     "origin": [
+      159,
+      41,
+      4
+     ],
+     "size": [
+      479,
+      287,
+      301
+     ],
+     "rgbSha256": "87c1394c56b225ca8190de8c25d7d4ae1882d26705f2fbaf1abc8f83c95d3241",
+     "ctSha256": "c6846af98a3e0c53f4145e5201a31d8926e93819825562c98de61746f1dc499a"
+    }
+   ]
+  },
+  "sio-small-intestine": {
+   "ct": {
+    "file": "textures/sio-small-intestine-ct.gz",
+    "bytes": 722600,
+    "sha256": "5a5880c9ca44d95e90f426837e57957c99aa27bfc47b018adb6341b9136811ad",
+    "rawBytes": 1036992
+   },
+   "file": "textures/sio-small-intestine.gz",
+   "bytes": 2134661,
+   "sha256": "52a28606f04eca1df0b0060a6131e953fa9fda62f4e3d4b4091c173a22dc4ae8",
+   "rawBytes": 3563286,
+   "geometrySha256": "04b457a59c0492ad0d6cd8bfed7dba521cfdd384ddd9574cac4fda8a37c1c6bf",
+   "parts": [
+    {
+     "key": "sio-1513",
+     "labels": [
+      1513,
+      1515,
+      1516,
+      1520,
+      1524,
+      1533,
+      1553,
+      1561,
+      1564
+     ],
+     "runs": 75385,
+     "voxels": 1036992,
+     "origin": [
+      270,
+      90,
+      192
+     ],
+     "size": [
+      341,
+      178,
+      231
+     ],
+     "rgbSha256": "b3c0d4051b875067a142caa5af1f20ce25785c6ac6c940c0b53a7e61ac37b634",
+     "ctSha256": "36b63accb8597f878b5c0e6d5cfcd25e1e35eb21659be43ac39d8223567a679c"
+    }
+   ]
+  },
+  "sio-spleen": {
+   "ct": {
+    "file": "textures/sio-spleen-ct.gz",
+    "bytes": 195927,
+    "sha256": "267f006689a7387e58f0f47fdae6289dab3a1ba5de2881415e386e206c23785a",
+    "rawBytes": 235573
+   },
+   "file": "textures/sio-spleen.gz",
+   "bytes": 334248,
+   "sha256": "4b0867f16107657397c2b86fc31384192dbeddbe98620cca06242cf869f84f80",
+   "rawBytes": 754461,
+   "geometrySha256": "767329f0896d23370eac78e246910b7eb324044f197287224bcd59ae3020f20a",
+   "parts": [
+    {
+     "key": "sio-3501",
+     "labels": [
+      3501
+     ],
+     "runs": 7957,
+     "voxels": 235573,
+     "origin": [
+      231,
+      58,
+      318
+     ],
+     "size": [
+      121,
+      90,
+      114
+     ],
+     "rgbSha256": "6acbf88f95d56269c77f9592cedc095d30b46ddb055682811989e81b9523b43e",
+     "ctSha256": "ff97dd6425ee7e615570065dd549b395820e772d1d18e5c15437db97787e4fef"
+    }
+   ]
+  },
+  "sio-splenic-vein": {
+   "ct": {
+    "file": "textures/sio-splenic-vein-ct.gz",
+    "bytes": 6621,
+    "sha256": "3eda780f6e4df95368c04dc8e7efec832b37ca033d0c621e4f954c1f2c57e9a2",
+    "rawBytes": 8078
+   },
+   "file": "textures/sio-splenic-vein.gz",
+   "bytes": 17028,
+   "sha256": "c7806441c23a12b6dde4f08e8080c80b4e2e5c2c5b3d2f2b399ed8f6d8ea746d",
+   "rawBytes": 36402,
+   "geometrySha256": "2c2dd01d5d510cea34504a0524bd48980c11d1f6d91357b539bf42fd9ab1bf7e",
+   "parts": [
+    {
+     "key": "sio-4015",
+     "labels": [
+      4015,
+      4022,
+      4026
+     ],
+     "runs": 2028,
+     "voxels": 8078,
+     "origin": [
+      232,
+      91,
+      299
+     ],
+     "size": [
+      104,
+      167,
+      114
+     ],
+     "rgbSha256": "b9c2dfb4727d2238358d6758a84ffb361f804f9097fbdc5fb36afb708768781b",
+     "ctSha256": "a4cb600109c5d341d0f7c2501449ded58c12b42ed344959c3246e2fb53a371c6"
+    }
+   ]
+  },
+  "sio-sternum": {
+   "ct": {
+    "file": "textures/sio-sternum-ct.gz",
+    "bytes": 51932,
+    "sha256": "906da180c397e883f17be72f071dfc391bce0a745b5c5ec0358b738cec39c71b",
+    "rawBytes": 62308
+   },
+   "file": "textures/sio-sternum.gz",
+   "bytes": 140302,
+   "sha256": "b239534eb9bb3e9e01f3ebda900c57e48616f2ba1a711a005f345cc7d44fac18",
+   "rawBytes": 223926,
+   "geometrySha256": "b9de989901392c90df251750f4bd64c027455253c456162c07d09286a711d94a",
+   "parts": [
+    {
+     "key": "sio-6504",
+     "labels": [
+      6504
+     ],
+     "runs": 6167,
+     "voxels": 62308,
+     "origin": [
+      77,
+      181,
+      253
+     ],
+     "size": [
+      211,
+      83,
+      76
+     ],
+     "rgbSha256": "549582913441243c1888efb22dae19f90c61bd96be5c948df18a6ffc0034d9c2",
+     "ctSha256": "c8cde69882c12fd1b1185dc576430414023bdd3798fa24d816a8d1433d72980b"
+    }
+   ]
+  },
+  "sio-superior-mesenteric-vein": {
+   "ct": {
+    "file": "textures/sio-superior-mesenteric-vein-ct.gz",
+    "bytes": 8006,
+    "sha256": "035517bd1ec97c6dda486a5e09d44f7318e5ce1d08c22a627bb33f8e5a9893c2",
+    "rawBytes": 11903
+   },
+   "file": "textures/sio-superior-mesenteric-vein.gz",
+   "bytes": 18806,
+   "sha256": "8508a86e6b3addf0273a54df04a40f7b7d599622dd1815c6eed9eae603ac8670",
+   "rawBytes": 49533,
+   "geometrySha256": "123d6e029d0400190e333afd3717adb254d1255dfb3c426290d9e83825f53f7f",
+   "parts": [
+    {
+     "key": "sio-4021",
+     "labels": [
+      4021,
+      4023
+     ],
+     "runs": 2304,
+     "voxels": 11903,
+     "origin": [
+      318,
+      168,
+      265
+     ],
+     "size": [
+      183,
+      66,
+      107
+     ],
+     "rgbSha256": "c166252f2eda202fd18eef48d2e8892dbdd40c8ede61dd0f326154dfaa5a0375",
+     "ctSha256": "6331b20b8977d5021d9fb11b3f0394d4f67d3a486b5f5a64bc520a2369f01e21"
+    }
+   ]
+  },
+  "sio-superior-vena-cava": {
+   "ct": {
+    "file": "textures/sio-superior-vena-cava-ct.gz",
+    "bytes": 19141,
+    "sha256": "0c7e110a39e5d4ef759694e35084ec55875f789645a91312833261df8388da72",
+    "rawBytes": 28655
+   },
+   "file": "textures/sio-superior-vena-cava.gz",
+   "bytes": 40293,
+   "sha256": "5518ac3780f2d9ecf882c38ba39828d238344c82c26d39157f3fac080686c4a5",
+   "rawBytes": 97959,
+   "geometrySha256": "aebff87bc0522f3b2b572d181f141348b8b771febd719cfbfc3e72346b9c8219",
+   "parts": [
+    {
+     "key": "sio-510",
+     "labels": [
+      510,
+      11011
+     ],
+     "runs": 1999,
+     "voxels": 28655,
+     "origin": [
+      64,
+      146,
+      254
+     ],
+     "size": [
+      99,
+      34,
+      79
+     ],
+     "rgbSha256": "7673c2034126dac2838c72f25e3eae5b5f87f925df9be6741b0e4de68e11f9f7",
+     "ctSha256": "349743ca83fb86ad02cfd5b99d95024ff9fff847bdd54e7f0a25318742d986a2"
+    }
+   ]
+  },
+  "sio-testis": {
+   "ct": {
+    "file": "textures/sio-testis-ct.gz",
+    "bytes": 9864,
+    "sha256": "e625e7111d6352111a1121d5bace29d47d6c7c46647819192dc241bdee0dd45c",
+    "rawBytes": 16865
+   },
+   "file": "textures/sio-testis.gz",
+   "bytes": 25615,
+   "sha256": "4ffe4ec8424c27963bfd12b02bb1c948c787c8a4b1747c9d37156a59c6025550",
+   "rawBytes": 56193,
+   "geometrySha256": "4b03d3634c37293bb0f51866b4ee484c6dbcd38822b85c31878661df5e642a2e",
+   "parts": [
+    {
+     "key": "sio-7502",
+     "labels": [
+      7502
+     ],
+     "runs": 933,
+     "voxels": 16865,
+     "origin": [
+      718,
+      194,
+      291
+     ],
+     "size": [
+      43,
+      27,
+      34
+     ],
+     "rgbSha256": "1bc400e46ea94bbc65e97d075c8d9951b93419d558b2f5da6e0c662e82023780",
+     "ctSha256": "5b343af65c98cf5b2a354ad098715b77e6b084b2a2e148175cc1ae7c2ac429e5"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t1": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t1-ct.gz",
+    "bytes": 20216,
+    "sha256": "56ee2e43a128dbea423013180069371936d0083e58e97ef3fd2491b08eefb292",
+    "rawBytes": 24660
+   },
+   "file": "textures/sio-thoracic-vertebra-t1.gz",
+   "bytes": 57157,
+   "sha256": "2a965aa8e3dc08ce5ae656a0b4776e831ec108851795a1246872e1c455d28ad5",
+   "rawBytes": 87198,
+   "geometrySha256": "3442e68f7bf1752d1db584c9617dbfe2dcda108eab5759be659913a2e5eb6d76",
+   "parts": [
+    {
+     "key": "sio-6514",
+     "labels": [
+      6514
+     ],
+     "runs": 2203,
+     "voxels": 24660,
+     "origin": [
+      18,
+      71,
+      243
+     ],
+     "size": [
+      34,
+      74,
+      84
+     ],
+     "rgbSha256": "06066f932017a96b4d67f2f77c17a7d04e301bd4fd09a447d281e85110348b65",
+     "ctSha256": "182b5836dfe72c6f1a5683e13c567fdb3f285972324687c2fb22428f9b1f088c"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t10": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t10-ct.gz",
+    "bytes": 29685,
+    "sha256": "bfa99458886103d905c8536a7af442da515adc64c360c12fc2dafc0293999ba0",
+    "rawBytes": 35315
+   },
+   "file": "textures/sio-thoracic-vertebra-t10.gz",
+   "bytes": 81259,
+   "sha256": "f8b1d819f88fe8e45b34a2927cf0852293baf691b5b6e715d50ba51ea8458f05",
+   "rawBytes": 126579,
+   "geometrySha256": "44c84e8ca9c3a7550f8ee30eb2789787d5db0be676be4876276555d6bd643eb0",
+   "parts": [
+    {
+     "key": "sio-6523",
+     "labels": [
+      6523
+     ],
+     "runs": 3439,
+     "voxels": 35315,
+     "origin": [
+      227,
+      37,
+      260
+     ],
+     "size": [
+      56,
+      78,
+      67
+     ],
+     "rgbSha256": "1f95ad4544e1acde7e47f85edc2219490d791e8521f89676a7cd5a51ec36fd43",
+     "ctSha256": "322fd21efad9511e2f2727e6ec6ace59fe7f7d99fb40dc5608497e2df4b07dd6"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t11": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t11-ct.gz",
+    "bytes": 36798,
+    "sha256": "f27c5ef8896d54269b49adbc6456048890dfc6a80e15d3db8af8f3f4824c5978",
+    "rawBytes": 44202
+   },
+   "file": "textures/sio-thoracic-vertebra-t11.gz",
+   "bytes": 100820,
+   "sha256": "72cc3256ef3bf66a706e9aefa8b3d523c48d46193d6188434f30ebf9b9ff6da4",
+   "rawBytes": 157584,
+   "geometrySha256": "8f20c67075b4c2e385b977261df96387aaca0e73b12ab42c976eb5e57455bf54",
+   "parts": [
+    {
+     "key": "sio-6524",
+     "labels": [
+      6524
+     ],
+     "runs": 4163,
+     "voxels": 44202,
+     "origin": [
+      249,
+      41,
+      263
+     ],
+     "size": [
+      57,
+      78,
+      66
+     ],
+     "rgbSha256": "1743c478fe4b175ee98b1b43f4c92ef900fb4e85678413073ad2e3680ad41d27",
+     "ctSha256": "673c0100aec6b97ac324389cde166257893d9cee65ae94a06c4f0b6e57343edf"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t12": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t12-ct.gz",
+    "bytes": 41314,
+    "sha256": "c06574f425f6905a0a7b176238f68368f2f3f3ab332c5d0e137ecda2ce487646",
+    "rawBytes": 49730
+   },
+   "file": "textures/sio-thoracic-vertebra-t12.gz",
+   "bytes": 112321,
+   "sha256": "b4ecd8448ddaf0d83ed4c0bbb644369fba1f6549e4700e81fa87f58b9f931217",
+   "rawBytes": 176520,
+   "geometrySha256": "11729a109011eeee3d82ea4733bf76e9fe846e246fda8375574af22deea696b7",
+   "parts": [
+    {
+     "key": "sio-6554",
+     "labels": [
+      6554
+     ],
+     "runs": 4555,
+     "voxels": 49730,
+     "origin": [
+      287,
+      44,
+      269
+     ],
+     "size": [
+      55,
+      82,
+      55
+     ],
+     "rgbSha256": "595f8d237a93db6719f56c8a8965885223227d047588a0070ec392b9caa2acbc",
+     "ctSha256": "b23cfc50cda6069b7c6c3afb8ad228f9b56226d12210463a380f552369262ff0"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t2": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t2-ct.gz",
+    "bytes": 19818,
+    "sha256": "c92bbc957cb9464e651a906f3a7fea8ad96838b32a226d7fe7809581a7526efc",
+    "rawBytes": 23594
+   },
+   "file": "textures/sio-thoracic-vertebra-t2.gz",
+   "bytes": 55659,
+   "sha256": "9a49f235cb6ef6ab5ee81fc654553b556f06f8422c2b4cf09181e0c89bfcd56d",
+   "rawBytes": 87150,
+   "geometrySha256": "e6346b48984fa08192939ab0404c122eb6819ccb2c057206e5b0dc45949da1c3",
+   "parts": [
+    {
+     "key": "sio-6515",
+     "labels": [
+      6515
+     ],
+     "runs": 2728,
+     "voxels": 23594,
+     "origin": [
+      31,
+      60,
+      247
+     ],
+     "size": [
+      42,
+      76,
+      78
+     ],
+     "rgbSha256": "b5aa082ae452166d35f043680ac618319d866302b7000754f524dacfc1d8362b",
+     "ctSha256": "05cdc859101950548e13b79490e9bb014bbac9f0899a149e7e9967471096f8f8"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t3": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t3-ct.gz",
+    "bytes": 21051,
+    "sha256": "5b52cf6c4daeba9b5e514c9732ece127de399a6f6af0644896819318eab01393",
+    "rawBytes": 24956
+   },
+   "file": "textures/sio-thoracic-vertebra-t3.gz",
+   "bytes": 58861,
+   "sha256": "667b7d0765b11ee5e9291a39f9b21f35e2d6420925b1ad479ec49ce920dbd44f",
+   "rawBytes": 92790,
+   "geometrySha256": "db45c2759f60f2a666d70fa2b5a97ca6e85655997b53a154db30077006c83816",
+   "parts": [
+    {
+     "key": "sio-6516",
+     "labels": [
+      6516
+     ],
+     "runs": 2987,
+     "voxels": 24956,
+     "origin": [
+      51,
+      48,
+      247
+     ],
+     "size": [
+      45,
+      79,
+      76
+     ],
+     "rgbSha256": "fb5398d5d7bf77897d7d205c6b17d93ebb6a16ce9fd3fcdad678946a9da2004b",
+     "ctSha256": "2c3893fd5d69a96e61593014270df4519699e293bc0ef66c17be6327df3c081b"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t4": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t4-ct.gz",
+    "bytes": 22217,
+    "sha256": "2fa29dcdce1c75523a0dcfffdbbcc9183dcdcba7d9d703523660f0244184a82d",
+    "rawBytes": 26353
+   },
+   "file": "textures/sio-thoracic-vertebra-t4.gz",
+   "bytes": 62686,
+   "sha256": "0c30d87d1b3b115ec1eb8c6c2a70b3d287af1aeb3ccb6b3cd3148570950e4893",
+   "rawBytes": 98577,
+   "geometrySha256": "268fa9469da3b3e97b1eabd6c6dbcdb726daf7f30dba7eb77aeab6917fb726ca",
+   "parts": [
+    {
+     "key": "sio-6517",
+     "labels": [
+      6517
+     ],
+     "runs": 3253,
+     "voxels": 26353,
+     "origin": [
+      73,
+      40,
+      251
+     ],
+     "size": [
+      67,
+      79,
+      74
+     ],
+     "rgbSha256": "c28611e42824e490962466f035aace21f6fe6b0aa7748a3b0227da974d49cdb6",
+     "ctSha256": "54c3b9f821cbe60f076d7cf6f569b353b88cacfc323b38467a8cb5225f00fdd0"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t5": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t5-ct.gz",
+    "bytes": 23140,
+    "sha256": "d7a40d9e640da32056459de4fdd95c1ac92beaf999a196dc19e9ebcfb4e10abb",
+    "rawBytes": 27451
+   },
+   "file": "textures/sio-thoracic-vertebra-t5.gz",
+   "bytes": 63728,
+   "sha256": "10cd1ceb842f55846f71f91042958cae23cfef873160a12b4fae4adda471ac59",
+   "rawBytes": 101223,
+   "geometrySha256": "91a6a26aa7264a07d0d86922ef92dbf21fbe54392c36f8957ff6f0b72cbaab33",
+   "parts": [
+    {
+     "key": "sio-6518",
+     "labels": [
+      6518
+     ],
+     "runs": 3145,
+     "voxels": 27451,
+     "origin": [
+      97,
+      36,
+      249
+     ],
+     "size": [
+      44,
+      76,
+      73
+     ],
+     "rgbSha256": "e41c5563bb074d23a125211eadc9589e1506f7fedc23d689aedcd982f574b9a3",
+     "ctSha256": "8551c8102ca1f9a3e7e1f60828c2bb0a1524b3b9d278a97b1d40fd92b09e1be5"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t6": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t6-ct.gz",
+    "bytes": 25606,
+    "sha256": "4fb24142d51b553b5a7a63ba055a3ae27a95f6d1b27aae07b96213329171187d",
+    "rawBytes": 30493
+   },
+   "file": "textures/sio-thoracic-vertebra-t6.gz",
+   "bytes": 71778,
+   "sha256": "65f073877c13fb345bfff3cdb7bf3a10ede8241f98b62af05f3d5ef1fec55a66",
+   "rawBytes": 113037,
+   "geometrySha256": "07395b879efc3dc9ccb803ee78aadc61a4c8a89dba55b93c542747950b643847",
+   "parts": [
+    {
+     "key": "sio-6519",
+     "labels": [
+      6519
+     ],
+     "runs": 3593,
+     "voxels": 30493,
+     "origin": [
+      122,
+      30,
+      249
+     ],
+     "size": [
+      59,
+      78,
+      74
+     ],
+     "rgbSha256": "3fffbc75140cea5c7e66bcb7a6b5c29b3b32371679dd0b5a4675e3a1812ff340",
+     "ctSha256": "80a9a13eab7b0bf8f3cf2d209db8fac1cb47e20e33c98754dab4e8fe8c9935d6"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t7": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t7-ct.gz",
+    "bytes": 27929,
+    "sha256": "d7fdae2c0fdc02014f3b90f0fe00f9a44f3a51d2ae2bf43274f153e568d6a853",
+    "rawBytes": 33391
+   },
+   "file": "textures/sio-thoracic-vertebra-t7.gz",
+   "bytes": 77660,
+   "sha256": "861c840551660f4d4ea7811ee328728a0842e3aa47014d6259c478a78184e265",
+   "rawBytes": 122769,
+   "geometrySha256": "5df5e59a3de3629b0a554453156fbaad674a89bff87a82c3fc00c90674a5bcf9",
+   "parts": [
+    {
+     "key": "sio-6520",
+     "labels": [
+      6520
+     ],
+     "runs": 3766,
+     "voxels": 33391,
+     "origin": [
+      146,
+      27,
+      252
+     ],
+     "size": [
+      67,
+      77,
+      79
+     ],
+     "rgbSha256": "6144763024f196861450a8001b8fd8e7e86ec80df6d744ed537f2c979f1e3c95",
+     "ctSha256": "648fa34ff80ff7a239730c889963e4d05405d30fa31c4df2991bf19b8bab67cc"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t8": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t8-ct.gz",
+    "bytes": 30081,
+    "sha256": "8f2f87fe4a64bc579d6a042ef4649142a64bf2c0e83c874e3ca12d31cba5a81f",
+    "rawBytes": 35958
+   },
+   "file": "textures/sio-thoracic-vertebra-t8.gz",
+   "bytes": 83784,
+   "sha256": "bd89256f2ec2b84ad29abf358922f7e38ee42d2d096705276c017fd1b7ee9f06",
+   "rawBytes": 131328,
+   "geometrySha256": "3b6628adba0deee5f1c3cc73860262ca9222bb5eb07c973559fa696434ead4ae",
+   "parts": [
+    {
+     "key": "sio-6521",
+     "labels": [
+      6521
+     ],
+     "runs": 3909,
+     "voxels": 35958,
+     "origin": [
+      166,
+      30,
+      254
+     ],
+     "size": [
+      71,
+      75,
+      72
+     ],
+     "rgbSha256": "0e81bbc48035b09223bcdb6c2319bc3c00c420db0fbb26c0fe3fca2f4f4026e5",
+     "ctSha256": "1810561fd3f5f08d2884b137ceeff9b716651a9bb95dc6e27097b33736c098d5"
+    }
+   ]
+  },
+  "sio-thoracic-vertebra-t9": {
+   "ct": {
+    "file": "textures/sio-thoracic-vertebra-t9-ct.gz",
+    "bytes": 31313,
+    "sha256": "db32f3644237afea5ae619ec5814a3ef444eb5f14953f8f6e0facfa8a9ed1121",
+    "rawBytes": 37443
+   },
+   "file": "textures/sio-thoracic-vertebra-t9.gz",
+   "bytes": 86923,
+   "sha256": "5e7e1d95795d8f27c96912388263f72837b8d0b19eed15c7927cb9582122df50",
+   "rawBytes": 134505,
+   "geometrySha256": "fbe1655523d3b53b7cb8f620d180ca37f42066a3dd99c5e461dcd6619a8f571d",
+   "parts": [
+    {
+     "key": "sio-6522",
+     "labels": [
+      6522
+     ],
+     "runs": 3696,
+     "voxels": 37443,
+     "origin": [
+      200,
+      35,
+      256
+     ],
+     "size": [
+      60,
+      73,
+      71
+     ],
+     "rgbSha256": "9a29e468df37c3957dc69f4d5ca439c4dbac50f986495430ac4926554bac5d04",
+     "ctSha256": "94bdfd84ec103e0b7f525d5c977ddd49d2b84906579047523e866e3cfdd0bf21"
+    }
+   ]
+  },
+  "sio-thyroid-gland": {
+   "ct": {
+    "file": "textures/sio-thyroid-gland-ct.gz",
+    "bytes": 15690,
+    "sha256": "5df4958e35825decac61d1873c54d527892362fa6006552e61fbf028b3d11295",
+    "rawBytes": 26502
+   },
+   "file": "textures/sio-thyroid-gland.gz",
+   "bytes": 53745,
+   "sha256": "894022be500db420343652645af896cb47cbde885cf4e17099d9d514594113fd",
+   "rawBytes": 95268,
+   "geometrySha256": "71b34ce8c43cf0cb1fbaefdd2dfefc7f8a9e76cf8f4ad9d001afc9828f0e9e4d",
+   "parts": [
+    {
+     "key": "sio-4595",
+     "labels": [
+      4595
+     ],
+     "runs": 2627,
+     "voxels": 26502,
+     "origin": [
+      0,
+      156,
+      255
+     ],
+     "size": [
+      57,
+      39,
+      68
+     ],
+     "rgbSha256": "232e1bea4a1eedd77a9e9e29348099493fb1977817d217b6b28d3507e0e7b31f",
+     "ctSha256": "564e176b4b095a2a8ebeb29c5679ccf258be31a0ad380b0acde337cb367a33be"
+    }
+   ]
+  },
+  "sio-trachea": {
+   "ct": {
+    "file": "textures/sio-trachea-ct.gz",
+    "bytes": 13512,
+    "sha256": "f48a5cd00ab6e453d90f413b4baa66b3470efe7fd449976c7deca1ab5658b039",
+    "rawBytes": 38750
+   },
+   "file": "textures/sio-trachea.gz",
+   "bytes": 78722,
+   "sha256": "7815b7f8435b43c4449400d9a0b2e4e65c0abbcddbe3a60b73ca650c4bd2fec1",
+   "rawBytes": 154194,
+   "geometrySha256": "5fbcda004cf91a02108281c8552de311a3a045dccea38ef58043f21110bf6bd2",
+   "parts": [
+    {
+     "key": "sio-2003",
+     "labels": [
+      2003,
+      5699
+     ],
+     "runs": 2143,
+     "voxels": 28703,
+     "origin": [
+      6,
+      133,
+      268
+     ],
+     "size": [
+      129,
+      61,
+      34
+     ],
+     "rgbSha256": "03ee160bfae5b042beaf20ee6d5d706fa564769eb6f1bdf8243f2165498c8c56",
+     "ctSha256": "1a66621b220d735659b7be71c9d356b03c1a4966d847bcb9273c6b0707d86b02"
+    },
+    {
+     "key": "sio-5700",
+     "labels": [
+      5700
+     ],
+     "runs": 4181,
+     "voxels": 10047,
+     "origin": [
+      2,
+      136,
+      273
+     ],
+     "size": [
+      103,
+      63,
+      33
+     ],
+     "rgbSha256": "20397458eb6d94e56b0d7266e57958dbddd18871a3b514508c4d6a18752255dc",
+     "ctSha256": "3ac60309d602106cba02ee73db0e5c9b70758749a6ada6ab85900d8f2e9596bc"
+    }
+   ]
+  },
+  "sio-urinary-bladder": {
+   "ct": {
+    "file": "textures/sio-urinary-bladder-ct.gz",
+    "bytes": 59832,
+    "sha256": "2b71c139598bd244f5751d4f6657d72e04bfbd174ebfa4175be7cd7f35f4dc3a",
+    "rawBytes": 84557
+   },
+   "file": "textures/sio-urinary-bladder.gz",
+   "bytes": 159630,
+   "sha256": "59652c9e87e8d83b415a6b62cd445b6a3f2ae242761b20bcb591777c420a5c29",
+   "rawBytes": 276951,
+   "geometrySha256": "61d5cf0a974463356c3453695c13034741a88c99e4483b85b3d2398fd9ae5f45",
+   "parts": [
+    {
+     "key": "sio-7508",
+     "labels": [
+      7508
+     ],
+     "runs": 3880,
+     "voxels": 84557,
+     "origin": [
+      606,
+      120,
+      254
+     ],
+     "size": [
+      46,
+      82,
+      69
+     ],
+     "rgbSha256": "8f66cebf7191fe709e42caad8516780da671a06a0a2c7897b7fa1e33e10d444e",
+     "ctSha256": "682b47ee5724352b404bbff2af8b290d24b71225f025d976ba86b0599b9ba3b5"
+    }
+   ]
+  },
+  "sio-visceral-fat": {
+   "ct": {
+    "file": "textures/sio-visceral-fat-ct.gz",
+    "bytes": 2588773,
+    "sha256": "29c49600dff2a32ee2dda312c74d522ffa4b882bcfe8cf50bce7f7c4a2a2a9a3",
+    "rawBytes": 3672649
+   },
+   "file": "textures/sio-visceral-fat.gz",
+   "bytes": 7667250,
+   "sha256": "127e900f4909c050f489118195d32129def11494c96c4c04f4a190820534aa13",
+   "rawBytes": 13083921,
+   "geometrySha256": "4bed368a83623a427f72d1ac0e55b220a7d446a518a02748efe2c70552956964",
+   "parts": [
+    {
+     "key": "sio-101",
+     "labels": [
+      101
+     ],
+     "runs": 344329,
+     "voxels": 3672649,
+     "origin": [
+      24,
+      20,
+      124
+     ],
+     "size": [
+      671,
+      268,
+      328
+     ],
+     "rgbSha256": "1fcf8a343479292ac0bb00faaf9f9769e7029e7473e04fbc865671883120f310",
+     "ctSha256": "6504798db25269032ed134891465686b08f6b8badc4387171e64beba43706884"
+    }
+   ]
+  },
+  "sio-white-matter": {
+   "ct": {
+    "file": "textures/sio-white-matter-ct.gz",
+    "bytes": 12836,
+    "sha256": "9ef9b11885bdf3c31b01908b298eddaeacc1e05a08945d7643e407ff82a9f2a4",
+    "rawBytes": 16464
+   },
+   "file": "textures/sio-white-matter.gz",
+   "bytes": 33290,
+   "sha256": "dd6436c392059b0ae76c5852d84960aa36e2fb3a0520d4a771692eb7988a62c7",
+   "rawBytes": 66930,
+   "geometrySha256": "d09c8e83d4f51dd6afc77b4b5ede53301601cdb4eaa89c1ecc404abb1cf3f3c0",
+   "parts": [
+    {
+     "key": "sio-7011",
+     "labels": [
+      7011
+     ],
+     "runs": 2923,
+     "voxels": 16464,
+     "origin": [
+      0,
+      62,
+      281
+     ],
+     "size": [
+      364,
+      77,
+      20
+     ],
+     "rgbSha256": "5b26b232b36c15b155eaa59292bf30f1b54578d5facbc578e8b2e97acc3b5706",
+     "ctSha256": "2fcd33b4b23b761c88367c750c8969b0766a8946b4073a572f6b50c9dd4a07d3"
+    }
+   ]
+  }
+ },
+ "ctMethod": "8-bit grayscale frozen CT, no HU calibration. Separate on-demand file in the same order as the masked RGB voxels, one unmodified byte per voxel."
+}

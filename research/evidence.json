@@ -1,0 +1,170 @@
+{
+  "checked": "2026-12-19",
+  "method": "Claim-level literature and source check by an AI assistant. No clinical or independent expert sign-off. Scope applies only to the statement shown.",
+  "levels": {
+    "measured": "Human measurement",
+    "corroborated": "Sources agree",
+    "reference": "Published reference",
+    "model": "Anatomical model",
+    "illustrative": "Illustration or simulation",
+    "draft": "Draft teaching material",
+    "unresolved": "Unresolved",
+    "contradicted": "Correction"
+  },
+  "claims": [
+    {
+      "id": "abductor-hallucis",
+      "status": "corroborated",
+      "title": "Medial plantar supply to abductor hallucis",
+      "finding": "HuBMAP, the ultrasound review and the university table agree on the named nerve. The muscle lies in the superficial plantar layer.",
+      "sources": [
+        "foot-review",
+        "ttuhsc-muscles"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 286,
+      "part": "Abductor hallucis.l"
+    },
+    {
+      "id": "flexor-hallucis",
+      "status": "corroborated",
+      "title": "Flexor hallucis brevis usually receives medial plantar supply",
+      "finding": "This deeper muscle has two heads. The university table also describes a possible lateral plantar contribution to the lateral belly. The general rule cannot settle an individual case.",
+      "sources": [
+        "foot-review",
+        "ttuhsc-muscles"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 298,
+      "part": "Lateral head of flexor hallucis brevis.l"
+    },
+    {
+      "id": "adductor-hallucis",
+      "status": "corroborated",
+      "title": "Lateral plantar supply to adductor hallucis",
+      "finding": "The university table specifies the deep branch. HuBMAP also lists the tibial trunk in a separate record. These levels of the branching tree do not demonstrate two independent motor inputs.",
+      "sources": [
+        "ttuhsc-muscles"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 300,
+      "part": "Oblique head of adductor hallucis.l"
+    },
+    {
+      "id": "plantar-interossei",
+      "status": "corroborated",
+      "title": "Lateral plantar supply to the plantar interossei",
+      "finding": "The university table specifies a deep branch. The atlas represents these muscles as a group.",
+      "sources": [
+        "ttuhsc-muscles"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 307,
+      "part": "Plantar interossei muscles.l"
+    },
+    {
+      "id": "little-toe",
+      "status": "corroborated",
+      "title": "A motor branch reaches abductor digiti minimi in the foot",
+      "finding": "Dissection of 145 feet describes the route near the heel and through the origin of quadratus plantae. The table names the parent nerve. The model cannot resolve every fine branch.",
+      "sources": [
+        "foot-adm",
+        "ttuhsc-muscles"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 290,
+      "part": "Abductor digiti minimi of foot.l"
+    },
+    {
+      "id": "dorsal-interosseous",
+      "status": "unresolved",
+      "title": "Does the deep fibular nerve directly supply the first dorsal interosseous of the foot?",
+      "finding": "HuBMAP lists a connection to the dorsal group. One electrophysiology study found a response in some participants. A subsequent letter proposed volume conduction. The row alone cannot establish direct motor input to each muscle.",
+      "sources": [
+        "foot-fdi",
+        "foot-fdi-response"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 304,
+      "part": "Dorsal interossei muscles of foot.l"
+    },
+    {
+      "id": "heel-pad",
+      "status": "measured",
+      "title": "The heel fat pad deforms during walking",
+      "finding": "Researchers combined moving X-ray images and force data in 16 barefoot adults. The observed response changed with loading. This finding does not calibrate a particular animation.",
+      "sources": [
+        "heel-load"
+      ],
+      "part": "Calcaneus.l"
+    },
+    {
+      "id": "foot-motion",
+      "status": "illustrative",
+      "title": "How the Humanoit foot moves",
+      "finding": "Its source uses changes in path length to drive visual cues and provides adjustable softness, recovery and spring settings. These values have no demonstrated conversion here to individual muscle forces.",
+      "sources": [
+        "foot-animation",
+        "foot-controls",
+        "heel-load"
+      ],
+      "part": "Calcaneal tendon.l"
+    },
+    {
+      "id": "foot-completeness",
+      "status": "unresolved",
+      "title": "Does the demo reproduce every tissue in a human foot?",
+      "finding": "The published package guide describes private standing and fitted studies. The public code and the studies checked here cannot establish coverage of every tissue or geometric error against an independent scan.",
+      "sources": [
+        "foot-package",
+        "foot-review"
+      ],
+      "part": "Talus.l"
+    },
+    {
+      "id": "force",
+      "status": "contradicted",
+      "title": "The inference that the demo measures tendon force fails",
+      "finding": "The implementation explicitly uses a relative change in muscle paths as an animation cue. Calculating physical force would require a separate validated method.",
+      "sources": [
+        "foot-animation"
+      ],
+      "part": "Calcaneal tendon.l"
+    },
+    {
+      "id": "gluteal",
+      "status": "contradicted",
+      "title": "Correction to a draft link for gluteus maximus",
+      "finding": "The original teaching graph pointed to the sciatic nerve for usual motor supply. HuBMAP and NCBI identify the inferior gluteal nerve. The incorrect edge has been removed.",
+      "sources": [
+        "gluteal-nerve",
+        "ttuhsc-muscles"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 247,
+      "view": "anatomy/gluteus-maximus"
+    },
+    {
+      "id": "biceps",
+      "status": "corroborated",
+      "title": "Musculocutaneous supply to biceps brachii",
+      "finding": "HuBMAP and the upper limb reference agree on the named nerve. This comparison does not validate root values, attachment markers or the entire teaching profile.",
+      "sources": [
+        "upper-table"
+      ],
+      "table": "peripheral-nervous-system-organ-crosswalk",
+      "row": 23,
+      "view": "anatomy/biceps-brachii"
+    },
+    {
+      "id": "single-marker",
+      "status": "contradicted",
+      "title": "A lone kidney marker cannot guarantee a cell identity",
+      "finding": "The kidney table warns that single markers may lack specificity. Its proposed markers should be evaluated together. No expression was measured in the drawing.",
+      "sources": [
+        "kidney-table"
+      ],
+      "view": "reference/kidney"
+    }
+  ]
+}

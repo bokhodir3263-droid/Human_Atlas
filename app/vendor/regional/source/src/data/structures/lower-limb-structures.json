@@ -1,0 +1,2000 @@
+[
+  {
+    "id": "femur",
+    "type": "bone",
+    "name": "Femur",
+    "latinName": "Femur",
+    "synonyms": [
+      "thigh bone"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Femur"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "deep-femoral-artery",
+        "note": "Femoral head supplied chiefly by retinacular branches of the medial circumflex femoral artery (from profunda femoris)",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle & lower limb: femur)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Head (fovea capitis), neck (neck-shaft angle ~125°), greater trochanter (gluteus medius/minimus insertion), lesser trochanter ([[iliopsoas|iliopsoas]] insertion), linea aspera, and medial/lateral condyles.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Intracapsular neck of femur fractures disrupt the retinacular vessels from the medial circumflex femoral artery, causing avascular necrosis of the femoral head; shaft fractures risk bleeding up to 1–1.5 L into the thigh compartments.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: hip joint)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "patella",
+    "type": "bone",
+    "name": "Patella",
+    "latinName": "Patella",
+    "synonyms": [
+      "kneecap"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Patella"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Largest sesamoid bone in the body, embedded in the tendon of [[quadriceps-femoris|quadriceps femoris]]; posterior articular surface has a larger lateral facet.",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: patella)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Lateral patellar tracking is resisted by the prominent lateral femoral condyle and the horizontal fibres of vastus medialis obliquus (VMO).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: knee)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tibia",
+    "type": "bone",
+    "name": "Tibia",
+    "latinName": "Tibia",
+    "synonyms": [
+      "shinbone"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Tibia"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Medial and lateral tibial plateaus, intercondylar eminence, tibial tuberosity (patellar ligament attachment), subcutaneous anteromedial shaft, soleal line, and medial malleolus.",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: tibia)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The subcutaneous anteromedial border makes tibial shaft fractures the most common open long-bone fractures and the leading cause of acute lower-leg compartment syndrome.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "fibula",
+    "type": "bone",
+    "name": "Fibula",
+    "latinName": "Fibula",
+    "region": "lower-limbs",
+    "meshes": [
+      "Fibula"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Head and neck (closely related to the [[common-fibular-nerve|common fibular nerve]]), slender non-weight-bearing shaft, and lateral malleolus (extends more distally and posteriorly than the medial malleolus).",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: fibula)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Fractures of the fibular neck or tight plaster casts over the neck compress the [[common-fibular-nerve|common fibular nerve]], causing foot drop and sensory loss over the dorsum of the foot.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "talus",
+    "type": "bone",
+    "name": "Talus",
+    "latinName": "Talus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Talus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Head, neck, and trochlear body (wider anteriorly, making the ankle mortise most stable in dorsiflexion); no muscles originate from or insert onto the talus.",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: foot osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Retrograde blood supply via the tarsal canal (artery of the tarsal canal from the [[posterior-tibial-artery|posterior tibial artery]]) makes displaced talar neck fractures prone to avascular necrosis of the talar body.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: ankle and foot)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "calcaneus",
+    "type": "bone",
+    "name": "Calcaneus",
+    "latinName": "Calcaneus",
+    "synonyms": [
+      "heel bone"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Calcaneus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Largest tarsal bone; posterior tuberosity receives the calcaneal (Achilles) tendon; medial sustentaculum tali supports the [[talus|talus]] and grooves the tendon of [[flexor-hallucis-longus|flexor hallucis longus]].",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: foot osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Axial falls onto the heels produce intra-articular calcaneal fractures with flattening of Bohler's angle and associated lumbar burst fractures in ~10% of cases.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gluteus-maximus",
+    "type": "muscle",
+    "name": "Gluteus maximus",
+    "latinName": "Musculus gluteus maximus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Gluteus maximus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Posterior gluteal line of ilium, posterior sacrum and coccyx, and sacrotuberous ligament.",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Superficial 75% into the iliotibial tract; deep 25% into the gluteal tuberosity of the [[femur|femur]].",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Powerful hip extensor (rising from sitting, climbing stairs) and lateral rotator of the hip; stabilises the extended knee via the iliotibial tract.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "branches",
+        "text": "Motor supply comes from the inferior gluteal nerve. This nerve has no separate mesh here.",
+        "source": "Texas Tech University Health Sciences Center El Paso, Muscles of the Lower Limb (gluteus maximus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gluteus-medius",
+    "type": "muscle",
+    "name": "Gluteus medius",
+    "latinName": "Musculus gluteus medius",
+    "region": "lower-limbs",
+    "meshes": [
+      "Gluteus medius muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "superior-gluteal-nerve",
+        "roots": [
+          "L4",
+          "L5",
+          "S1"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "External surface of ilium between anterior and posterior gluteal lines.",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lateral surface of the greater trochanter of the [[femur|femur]].",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Abducts and medially rotates the hip; keeps the pelvis level during single-leg stance (weakness produces a positive Trendelenburg sign with contralateral pelvic drop).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gluteus-minimus",
+    "type": "muscle",
+    "name": "Gluteus minimus",
+    "latinName": "Musculus gluteus minimus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Gluteus minimus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "superior-gluteal-nerve",
+        "roots": [
+          "L4",
+          "L5",
+          "S1"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "External ilium between anterior and inferior gluteal lines.",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Anterior surface of the greater trochanter of the [[femur|femur]].",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Abducts and medially rotates the hip alongside [[gluteus-medius|gluteus medius]], preventing contralateral pelvic drop during gait.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "piriformis",
+    "type": "muscle",
+    "name": "Piriformis",
+    "latinName": "Musculus piriformis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Piriformis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Anterior surface of sacrum (S2–S4); exits the pelvis via the greater sciatic foramen.",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: deep muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Superior border of the greater trochanter of the [[femur|femur]]; innervated by nerve to piriformis (S1–S2).",
+        "source": "Gray's Anatomy, 42nd ed. (Gluteal region: deep muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Key landmark of the gluteal region: the [[superior-gluteal-nerve|superior gluteal nerve]] and vessels emerge above piriformis, whereas the [[sciatic-nerve|sciatic nerve]], inferior gluteal, and [[pudendal-nerve|pudendal]] neurovascular bundles emerge below it.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "iliopsoas",
+    "type": "muscle",
+    "name": "Iliopsoas (iliacus & psoas major)",
+    "latinName": "Musculus iliopsoas",
+    "synonyms": [
+      "psoas major",
+      "iliacus"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Iliacus muscle",
+      "Psoas major"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "femoral-nerve",
+        "roots": [
+          "L2",
+          "L3"
+        ],
+        "extent": "main",
+        "note": "Iliacus is supplied by the femoral nerve (L2–L3); psoas major is supplied directly by anterior rami of L1–L3",
+        "source": "Gray's Anatomy, 42nd ed. (Posterior abdominal wall & thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Psoas major from T12–L5 vertebral bodies and transverse processes; iliacus from the iliac fossa.",
+        "source": "Gray's Anatomy, 42nd ed. (Posterior abdominal wall & thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lesser trochanter of the [[femur|femur]].",
+        "source": "Gray's Anatomy, 42nd ed. (Posterior abdominal wall & thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Chief flexor of the hip joint; forms the lateral floor of the femoral triangle.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: anterior thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sartorius",
+    "type": "muscle",
+    "name": "Sartorius",
+    "latinName": "Musculus sartorius",
+    "region": "lower-limbs",
+    "meshes": [
+      "Sartorius muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "femoral-nerve",
+        "roots": [
+          "L2",
+          "L3"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Anterior superior iliac spine (ASIS).",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Upper medial surface of the [[tibia|tibia]] as part of the pes anserinus (with [[gracilis|gracilis]] and [[semitendinosus|semitendinosus]]).",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Forms the lateral border of the femoral triangle and the roof of the adductor (Hunter's) canal.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: femoral triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "quadriceps-femoris",
+    "type": "muscle",
+    "name": "Quadriceps femoris",
+    "latinName": "Musculus quadriceps femoris",
+    "synonyms": [
+      "quads",
+      "rectus femoris",
+      "vastus lateralis",
+      "vastus medialis",
+      "vastus intermedius"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Rectus femoris muscle",
+      "Vastus lateralis muscle",
+      "Vastus medialis muscle",
+      "Vastus intermedius muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "femoral-nerve",
+        "roots": [
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "relation": "supplied_by",
+        "target": "deep-femoral-artery",
+        "note": "Via lateral circumflex femoral artery",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Rectus femoris from AIIS and acetabular rim; vasti from anterior/lateral/medial shaft of [[femur|femur]] and linea aspera.",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Via quadriceps tendon into the [[patella|patella]] and via the patellar ligament into the tibial tuberosity of the [[tibia|tibia]].",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Sole extensor of the knee joint (tests L3–L4 knee jerk reflex); rectus femoris also flexes the hip.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: anterior thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pectineus",
+    "type": "muscle",
+    "name": "Pectineus",
+    "latinName": "Musculus pectineus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Pectineus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "femoral-nerve",
+        "roots": [
+          "L2",
+          "L3"
+        ],
+        "extent": "main",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior & medial compartments)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "relation": "innervated_by",
+        "target": "obturator-nerve",
+        "roots": [
+          "L2",
+          "L3"
+        ],
+        "extent": "partial",
+        "note": "Dual innervation in ~20% of individuals (anterior division of obturator nerve)",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: femoral triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Pectineal line (pecten pubis) of the superior pubic ramus.",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Pectineal line of the [[femur|femur]] just below the lesser trochanter; forms the medial floor of the femoral triangle.",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "adductor-longus",
+    "type": "muscle",
+    "name": "Adductor longus",
+    "latinName": "Musculus adductor longus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Adductor longus"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "obturator-nerve",
+        "roots": [
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "extent": "full",
+        "note": "Anterior division of obturator nerve",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Anterior body of pubis below the pubic crest.",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Middle third of the linea aspera of the [[femur|femur]].",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Its medial border forms the medial boundary of the femoral triangle; the [[femoral-artery|femoral artery]] passes anterior to it while the [[deep-femoral-artery|deep femoral artery]] passes posterior to it.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: femoral triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "adductor-brevis",
+    "type": "muscle",
+    "name": "Adductor brevis",
+    "latinName": "Musculus adductor brevis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Adductor brevis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "obturator-nerve",
+        "roots": [
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Key landmark for the [[obturator-nerve|obturator nerve]]: the anterior division passes anterior to adductor brevis and the posterior division passes posterior to it.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: medial thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "adductor-magnus",
+    "type": "muscle",
+    "name": "Adductor magnus",
+    "latinName": "Musculus adductor magnus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Adductor magnus"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "obturator-nerve",
+        "roots": [
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "extent": "main",
+        "note": "Adductor part supplied by posterior division of obturator nerve",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "L4"
+        ],
+        "extent": "partial",
+        "note": "Hamstring (ischial) part supplied by tibial division of sciatic nerve",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Adductor part from inferior pubic ramus and ischial ramus; hamstring part from the ischial tuberosity.",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Linea aspera (adductor part) and adductor tubercle of the [[femur|femur]] (hamstring part), with the adductor hiatus between them transmitting the [[femoral-artery|femoral artery]] and [[femoral-vein|vein]] into the popliteal fossa.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: medial thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gracilis",
+    "type": "muscle",
+    "name": "Gracilis",
+    "latinName": "Musculus gracilis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Gracilis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "obturator-nerve",
+        "roots": [
+          "L2",
+          "L3"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: medial compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "insertion",
+        "text": "Pes anserinus on the upper medial [[tibia|tibia]] (between [[sartorius|sartorius]] and [[semitendinosus|semitendinosus]]). Commonly harvested as a free flap or ACL graft.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: medial thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "biceps-femoris",
+    "type": "muscle",
+    "name": "Biceps femoris",
+    "latinName": "Musculus biceps femoris",
+    "region": "lower-limbs",
+    "meshes": [
+      "Long head of biceps femoris",
+      "Short head of biceps femoris"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "L5",
+          "S1",
+          "S2"
+        ],
+        "extent": "main",
+        "note": "Long head supplied by tibial division of sciatic nerve",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "relation": "innervated_by",
+        "target": "common-fibular-nerve",
+        "roots": [
+          "L5",
+          "S1",
+          "S2"
+        ],
+        "extent": "partial",
+        "note": "Short head is the ONLY muscle in the thigh supplied by the common fibular division of the sciatic nerve",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Long head from ischial tuberosity; short head from lateral lip of linea aspera of the [[femur|femur]].",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Head of the [[fibula|fibula]]; forms the superolateral border of the popliteal fossa with the [[common-fibular-nerve|common fibular nerve]] hugging its medial border.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "semitendinosus",
+    "type": "muscle",
+    "name": "Semitendinosus",
+    "latinName": "Musculus semitendinosus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Semitendinosus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "L5",
+          "S1",
+          "S2"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "insertion",
+        "text": "Pes anserinus on the upper medial [[tibia|tibia]]; commonly harvested for ACL reconstruction.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "semimembranosus",
+    "type": "muscle",
+    "name": "Semimembranosus",
+    "latinName": "Musculus semimembranosus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Semimembranosus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "L5",
+          "S1",
+          "S2"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Thigh: posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "insertion",
+        "text": "Posterior medial tibial condyle and oblique popliteal ligament; forms the superomedial border of the popliteal fossa.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tibialis-anterior",
+    "type": "muscle",
+    "name": "Tibialis anterior",
+    "latinName": "Musculus tibialis anterior",
+    "region": "lower-limbs",
+    "meshes": [
+      "Tibialis anterior muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "deep-fibular-nerve",
+        "roots": [
+          "L4",
+          "L5"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "relation": "supplied_by",
+        "target": "anterior-tibial-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Lateral condyle and upper two-thirds of lateral shaft of [[tibia|tibia]] and interosseous membrane.",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Medial cuneiform and base of the first metatarsal.",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Primary dorsiflexor and invertor of the foot; paralysis causes foot drop (high-stepping gait).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: anterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extensor-hallucis-longus",
+    "type": "muscle",
+    "name": "Extensor hallucis longus",
+    "latinName": "Musculus extensor hallucis longus",
+    "synonyms": [
+      "EHL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Extensor hallucis longus"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "deep-fibular-nerve",
+        "roots": [
+          "L5"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Classic myotome test for the L5 nerve root; its tendon lies immediately medial to the [[dorsalis-pedis-artery|dorsalis pedis artery]] on the dorsum of the foot.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: dorsum of foot)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extensor-digitorum-longus",
+    "type": "muscle",
+    "name": "Extensor digitorum longus",
+    "latinName": "Musculus extensor digitorum longus",
+    "synonyms": [
+      "EDL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Extensor digitorum longus",
+      "Tendon of extensor digitorum longus"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "deep-fibular-nerve",
+        "roots": [
+          "L5",
+          "S1"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Extends the lateral four toes and assists ankle dorsiflexion.",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "fibularis-longus",
+    "type": "muscle",
+    "name": "Fibularis (peroneus) longus",
+    "latinName": "Musculus fibularis longus",
+    "synonyms": [
+      "peroneus longus"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Fibularis longus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "superficial-fibular-nerve",
+        "roots": [
+          "L5",
+          "S1"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: lateral compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "insertion",
+        "text": "Crosses the sole of the foot obliquely in the cuboid groove to insert into the medial cuneiform and base of the first metatarsal; everts the foot and supports the transverse arch.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: lateral leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "fibularis-brevis",
+    "type": "muscle",
+    "name": "Fibularis (peroneus) brevis",
+    "latinName": "Musculus fibularis brevis",
+    "synonyms": [
+      "peroneus brevis"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Fibularis brevis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "superficial-fibular-nerve",
+        "roots": [
+          "L5",
+          "S1"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: lateral compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Inserts into the tuberosity at the base of the fifth metatarsal — forced inversion can cause a pseudo-Jones avulsion fracture of the fifth metatarsal base.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: lateral leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gastrocnemius",
+    "type": "muscle",
+    "name": "Gastrocnemius",
+    "latinName": "Musculus gastrocnemius",
+    "region": "lower-limbs",
+    "meshes": [
+      "Medial head of gastrocnemius",
+      "Lateral head of gastrocnemius",
+      "Calcaneal tendon"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "S1",
+          "S2"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: superficial posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Powerful plantarflexor of the ankle (when knee is extended) and flexor of the knee; inserts with [[soleus|soleus]] via the calcaneal (Achilles) tendon into the [[calcaneus|calcaneus]].",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Achilles tendon rupture occurs typically 4–6 cm above its calcaneal insertion (watershed avascular zone) and gives a positive Simmonds–Thompson calf-squeeze test.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "soleus",
+    "type": "muscle",
+    "name": "Soleus",
+    "latinName": "Musculus soleus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Soleus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "S1",
+          "S2"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: superficial posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Principal postural plantarflexor and major musculovenous calf pump (valveless soleal venous sinuses are a frequent site of DVT).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "popliteus",
+    "type": "muscle",
+    "name": "Popliteus",
+    "latinName": "Musculus popliteus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Popliteus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "L4",
+          "L5",
+          "S1"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: deep posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Unlocks the extended knee by laterally rotating the [[femur|femur]] on the fixed [[tibia|tibia]] (or medially rotating the tibia when non-weight-bearing).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: knee)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tibialis-posterior",
+    "type": "muscle",
+    "name": "Tibialis posterior",
+    "latinName": "Musculus tibialis posterior",
+    "region": "lower-limbs",
+    "meshes": [
+      "Tibialis posterior muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "L4",
+          "L5"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: deep posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Most anterior structure passing behind the medial malleolus in the tarsal tunnel ('Tom, Dick And Very Nervous Harry'); chief dynamic support of the medial longitudinal arch.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: tarsal tunnel)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-hallucis-longus",
+    "type": "muscle",
+    "name": "Flexor hallucis longus",
+    "latinName": "Musculus flexor hallucis longus",
+    "synonyms": [
+      "FHL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Flexor hallucis longus"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "S2",
+          "S3"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: deep posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Flexes the great toe (crucial for push-off phase of gait); grooves the underside of the sustentaculum tali of the [[calcaneus|calcaneus]].",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: deep posterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-digitorum-longus",
+    "type": "muscle",
+    "name": "Flexor digitorum longus",
+    "latinName": "Musculus flexor digitorum longus",
+    "synonyms": [
+      "FDL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Flexor digitorum longus"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "roots": [
+          "S2",
+          "S3"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: deep posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Flexes the lateral four toes; passes immediately posterior to [[tibialis-posterior|tibialis posterior]] behind the medial malleolus.",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: deep posterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "femoral-nerve",
+    "type": "nerve",
+    "name": "Femoral nerve",
+    "latinName": "Nervus femoralis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Femoral nerve",
+      "Anterior cutaneous branches of femoral nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L2, L3, L4 (posterior divisions of the lumbar plexus).",
+        "source": "Gray's Anatomy, 42nd ed. (Lumbar plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Emerges lateral to psoas major and enters the femoral triangle lateral to the [[femoral-artery|femoral artery]] (outside the femoral sheath — 'NAVEL' lateral to medial).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: femoral triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Weak hip flexion, loss of knee extension ([[quadriceps-femoris|quadriceps]]), absent patellar reflex, and sensory loss over the anterior thigh and medial leg (via [[saphenous-nerve|saphenous nerve]]).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: femoral nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "saphenous-nerve",
+    "type": "nerve",
+    "name": "Saphenous nerve",
+    "latinName": "Nervus saphenus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Saphenous nerve",
+      "Infrapatellar branch of saphenous nerve",
+      "Medial crural cutaneous branches of saphenous nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Largest purely cutaneous branch of the [[femoral-nerve|femoral nerve]]; traverses the adductor canal and descends beside the [[great-saphenous-vein|great saphenous vein]] to the medial border of the foot.",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: cutaneous nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "At risk during varicose vein stripping of the [[great-saphenous-vein|great saphenous vein]] below the knee and during medial knee arthroscopy portals (infrapatellar branch).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "obturator-nerve",
+    "type": "nerve",
+    "name": "Obturator nerve",
+    "latinName": "Nervus obturatorius",
+    "region": "lower-limbs",
+    "meshes": [
+      "Obturator nerve",
+      "Anterior branch of obturator nerve",
+      "Posterior branch of obturator nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L2, L3, L4 (anterior divisions of the lumbar plexus).",
+        "source": "Gray's Anatomy, 42nd ed. (Lumbar plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Emerges medial to psoas major, traverses the obturator canal, and splits into anterior and posterior divisions straddling [[adductor-brevis|adductor brevis]].",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: medial thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Can be stimulated during transurethral resection of lateral bladder wall tumours (obturator jerk) or compressed by an obturator hernia (Howship–Romberg sign: pain along the medial thigh).",
+        "source": "Last's Anatomy, 12th ed. (Pelvis & lower limb)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lateral-femoral-cutaneous-nerve",
+    "type": "nerve",
+    "name": "Lateral femoral cutaneous nerve",
+    "latinName": "Nervus cutaneus femoris lateralis",
+    "synonyms": [
+      "LFCN",
+      "lateral cutaneous nerve of thigh"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Lateral femoral cutaneous nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L2, L3 (lumbar plexus); purely sensory to the anterolateral thigh.",
+        "source": "Gray's Anatomy, 42nd ed. (Lumbar plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Entrapment under or through the lateral inguinal ligament medial to the ASIS causes meralgia paraesthetica (burning paraesthesia over the anterolateral thigh without motor weakness).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-gluteal-nerve",
+    "type": "nerve",
+    "name": "Superior gluteal nerve",
+    "latinName": "Nervus gluteus superior",
+    "region": "lower-limbs",
+    "meshes": [
+      "Superior gluteal nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L4, L5, S1 (sacral plexus); exits the greater sciatic foramen superior to [[piriformis|piriformis]].",
+        "source": "Gray's Anatomy, 42nd ed. (Sacral plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Paralysis of [[gluteus-medius|gluteus medius]], [[gluteus-minimus|gluteus minimus]], and tensor fasciae latae causes a positive Trendelenburg sign and waddling gait. At risk >5 cm above the greater trochanter during lateral (Hardinge) hip approaches.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sciatic-nerve",
+    "type": "nerve",
+    "name": "Sciatic nerve",
+    "latinName": "Nervus ischiadicus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Sciatic nerve"
+    ],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "femur",
+        "note": "At risk in posterior hip dislocation and acetabular fractures",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L4, L5, S1, S2, S3 (sacral plexus); comprises the [[tibial-nerve|tibial]] and [[common-fibular-nerve|common fibular]] divisions bound in a single epineurial sheath.",
+        "source": "Gray's Anatomy, 42nd ed. (Sacral plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Exits the pelvis inferior to [[piriformis|piriformis]] midway between the ischial tuberosity and greater trochanter, dividing at the apex of the popliteal fossa into the [[tibial-nerve|tibial]] and [[common-fibular-nerve|common fibular]] nerves.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior thigh)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Complete lesion paralyses all hamstrings and all muscles below the knee (flail foot), with sensory loss below the knee EXCEPT the medial strip supplied by the [[saphenous-nerve|saphenous nerve]]. Intramuscular gluteal injections are given in the upper outer quadrant to avoid it.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tibial-nerve",
+    "type": "nerve",
+    "name": "Tibial nerve",
+    "latinName": "Nervus tibialis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Tibial nerve",
+      "Medial plantar nerve",
+      "Lateral plantar nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L4, L5, S1, S2, S3 (anterior divisions of sacral plexus).",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: tibial nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Most superficial major neurovascular structure in the popliteal fossa; descends in the deep posterior compartment with the [[posterior-tibial-artery|posterior tibial artery]] and passes behind the medial malleolus (tarsal tunnel) before dividing into medial and lateral plantar nerves.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Loss of plantarflexion (unable to stand on tiptoes), loss of ankle jerk (S1), weak inversion, and anaesthesia of the sole of the foot (high risk of neuropathic plantar ulceration).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: tibial nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "common-fibular-nerve",
+    "type": "nerve",
+    "name": "Common fibular (peroneal) nerve",
+    "latinName": "Nervus fibularis communis",
+    "synonyms": [
+      "common peroneal nerve",
+      "CPN"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Common fibular nerve"
+    ],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "fibula",
+        "note": "Winds subcutaneously around the neck of the fibula",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: common fibular nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L4, L5, S1, S2 (posterior divisions of sacral plexus).",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: common fibular nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Most frequently injured nerve in the lower limb: causes foot drop (loss of dorsiflexion via [[deep-fibular-nerve|deep fibular nerve]]), loss of eversion (via [[superficial-fibular-nerve|superficial fibular nerve]]), and sensory loss over the lateral leg and entire dorsum of the foot.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "deep-fibular-nerve",
+    "type": "nerve",
+    "name": "Deep fibular (peroneal) nerve",
+    "latinName": "Nervus fibularis profundus",
+    "synonyms": [
+      "deep peroneal nerve"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Deep fibular nerve",
+      "Muscular branches of deep fibular nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "skin_supplied",
+        "text": "Autonomous sensory zone: the first dorsal web space between the great toe and second toe.",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: anterior compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Anterior compartment syndrome compresses the deep fibular nerve, causing first web-space paraesthesia and weak dorsiflexion ([[tibialis-anterior|tibialis anterior]], [[extensor-hallucis-longus|EHL]]) while preserving eversion.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: anterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superficial-fibular-nerve",
+    "type": "nerve",
+    "name": "Superficial fibular (peroneal) nerve",
+    "latinName": "Nervus fibularis superficialis",
+    "synonyms": [
+      "superficial peroneal nerve"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Superficial fibular nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "skin_supplied",
+        "text": "Lower anterolateral leg and most of the dorsum of the foot EXCEPT the first web space ([[deep-fibular-nerve|deep fibular]]) and lateral border ([[sural-nerve|sural]]).",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: lateral compartment)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Loss of foot eversion ([[fibularis-longus|fibularis longus]] & [[fibularis-brevis|brevis]]) and dorsal foot sensory loss; dorsiflexion is spared.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: lateral leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sural-nerve",
+    "type": "nerve",
+    "name": "Sural nerve",
+    "latinName": "Nervus suralis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Sural nerve",
+      "Medial sural cutaneous nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Purely sensory nerve formed from tibial and common fibular communicating branches; runs alongside the [[small-saphenous-vein|small saphenous vein]] behind the lateral malleolus to supply the lateral border of the foot.",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: cutaneous nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Widely harvested for peripheral nerve cable grafts and at risk during lateral Achilles tendon or small saphenous vein surgery.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "femoral-artery",
+    "type": "artery",
+    "name": "Femoral artery",
+    "latinName": "Arteria femoralis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Femoral artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "external-iliac-artery",
+        "note": "Begins at the mid-inguinal point (halfway between ASIS and pubic symphysis) beneath the inguinal ligament",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: femoral artery)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Enters the lateral compartment of the femoral sheath in the femoral triangle (between [[femoral-nerve|femoral nerve]] laterally and [[femoral-vein|femoral vein]] medially), gives off the [[deep-femoral-artery|deep femoral artery]], and traverses the adductor canal to become the [[popliteal-artery|popliteal artery]] at the adductor hiatus.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: femoral triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Standard vascular access site for coronary/aortic angiography and REBOA; punctured just below the mid-inguinal point over the femoral head to allow effective compression.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "deep-femoral-artery",
+    "type": "artery",
+    "name": "Deep femoral artery (profunda femoris)",
+    "latinName": "Arteria profunda femoris",
+    "synonyms": [
+      "profunda femoris artery"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Deep femoral artery",
+      "Medial circumflex femoral artery",
+      "Lateral circumflex femoral artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "femoral-artery",
+        "note": "Arises posterolaterally ~3.5–4 cm below the inguinal ligament",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: profunda femoris)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "branches",
+        "text": "Medial circumflex femoral artery (chief blood supply to the femoral head), lateral circumflex femoral artery (supplies [[quadriceps-femoris|quadriceps]]), and 3–4 perforating arteries supplying the hamstrings and adductor compartments.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: thigh vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "popliteal-artery",
+    "type": "artery",
+    "name": "Popliteal artery",
+    "latinName": "Arteria poplitea",
+    "region": "lower-limbs",
+    "meshes": [
+      "Popliteal artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "femoral-artery",
+        "note": "Begins at the adductor hiatus in adductor magnus",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: popliteal artery)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Deepest structure in the popliteal fossa (lying directly on the knee capsule and [[popliteus|popliteus]]); terminates at the lower border of popliteus by dividing into the [[anterior-tibial-artery|anterior tibial]] and tibioperoneal trunk / [[posterior-tibial-artery|posterior tibial]] arteries.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Most common site of peripheral arterial aneurysm (~70% of all peripheral aneurysms, frequently bilateral and associated with AAA); also at high risk of intimal tear in knee dislocation.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "anterior-tibial-artery",
+    "type": "artery",
+    "name": "Anterior tibial artery",
+    "latinName": "Arteria tibialis anterior",
+    "region": "lower-limbs",
+    "meshes": [
+      "Anterior tibial artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "popliteal-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Passes forward above the interosseous membrane into the anterior compartment with the [[deep-fibular-nerve|deep fibular nerve]], becoming the [[dorsalis-pedis-artery|dorsalis pedis artery]] distal to the extensor retinaculum.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: anterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "posterior-tibial-artery",
+    "type": "artery",
+    "name": "Posterior tibial artery",
+    "latinName": "Arteria tibialis posterior",
+    "region": "lower-limbs",
+    "meshes": [
+      "Posterior tibial artery",
+      "Fibular artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "popliteal-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Leg: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Palpable pulse one-third of the way from the medial malleolus to the point of the heel (in the tarsal tunnel between FDL and the [[tibial-nerve|tibial nerve]]); gives off the fibular (peroneal) artery.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: posterior leg)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "dorsalis-pedis-artery",
+    "type": "artery",
+    "name": "Dorsalis pedis artery",
+    "latinName": "Arteria dorsalis pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsalis pedis artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "anterior-tibial-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Foot: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Palpated on the dorsum of the foot immediately lateral to the tendon of [[extensor-hallucis-longus|extensor hallucis longus]] over the navicular and cuneiforms (absent congenitally in ~5–10% of healthy individuals).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: dorsum of foot)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "great-saphenous-vein",
+    "type": "vein",
+    "name": "Great saphenous vein",
+    "latinName": "Vena saphena magna",
+    "synonyms": [
+      "long saphenous vein",
+      "GSV",
+      "LSV"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Great saphenous vein"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "femoral-vein",
+        "note": "Pierces the cribriform fascia at the saphenous opening (~3.5 cm inferior and lateral to the pubic tubercle)",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Constant landmark: ascends 2 cm anterior to the medial malleolus (accompanied by the [[saphenous-nerve|saphenous nerve]]), passes a hand's breadth behind the medial border of the [[patella|patella]], and enters the saphenofemoral junction.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Standard conduit for CABG and femoropopliteal bypass (must be reversed because of valves); also the classic site for emergency venous cutdown anterior to the medial malleolus.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "small-saphenous-vein",
+    "type": "vein",
+    "name": "Small saphenous vein",
+    "latinName": "Vena saphena parva",
+    "synonyms": [
+      "short saphenous vein",
+      "SSV"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Small saphenous vein"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "popliteal-vein",
+        "note": "Pierces deep popliteal fascia at the saphenopopliteal junction",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Ascends posterior to the lateral malleolus alongside the [[sural-nerve|sural nerve]] and runs midline up the posterior calf to drain into the [[popliteal-vein|popliteal vein]].",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: superficial veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "femoral-vein",
+    "type": "vein",
+    "name": "Femoral vein",
+    "latinName": "Vena femoralis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Femoral vein"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "external-iliac-vein",
+        "note": "Becomes external iliac vein deep to the inguinal ligament",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: deep veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies in the middle compartment of the femoral sheath immediately medial to the [[femoral-artery|femoral artery]] and lateral to the femoral canal ('NAVEL').",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: femoral triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "popliteal-vein",
+    "type": "vein",
+    "name": "Popliteal vein",
+    "latinName": "Vena poplitea",
+    "region": "lower-limbs",
+    "meshes": [
+      "Popliteal vein"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "femoral-vein",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: deep veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Lies between the deeper [[popliteal-artery|popliteal artery]] and the more superficial [[tibial-nerve|tibial nerve]] inside the popliteal fossa; receives the [[small-saphenous-vein|small saphenous vein]].",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "popliteal-nodes",
+    "type": "lymph",
+    "name": "Popliteal lymph nodes",
+    "latinName": "Nodi lymphoidei poplitei",
+    "region": "lower-limbs",
+    "meshes": [
+      "Deep popliteal nodes",
+      "Superficial popliteal nodes"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "inguinal-nodes",
+        "note": "Efferents ascend along the femoral vessels to the deep inguinal nodes",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: lymphatics)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Drain the lateral aspect of the foot and posterolateral calf (following the [[small-saphenous-vein|small saphenous vein]]) plus deep structures of the leg and knee joint.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: lymphatics)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

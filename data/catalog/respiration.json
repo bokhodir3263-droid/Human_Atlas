@@ -1,0 +1,548 @@
+{
+ "sources": {
+  "psi-lungs": {
+   "level": [
+    "organ"
+   ],
+   "license_verified": true,
+   "used_in_atlas": "bundled",
+   "id": "psi-lungs",
+   "name": "Duetschler et al. · 4DMRI moving lung meshes",
+   "url": "https://doi.org/10.5281/zenodo.5016294",
+   "version": "v1.0.0",
+   "license": "CC BY 4.0"
+  }
+ },
+ "upstream": {
+  "record": "https://doi.org/10.5281/zenodo.5016294",
+  "license": "CC BY 4.0",
+  "version": "v1.0.0",
+  "archive": "https://zenodo.org/records/5016294/files/4DMRI_moving_lung_meshes-v1.0.0.zip",
+  "archiveMd5": "cf8bd55aa528dbfa511ef6cb28f14bdb",
+  "ranges": [
+   {
+    "start": 682817414,
+    "end": 682819672,
+    "sha256": "d179d2a5edac1abab776c0c8e1a7e22c08c5001c171b4fc516a207dbddee15fc"
+   },
+   {
+    "start": 252019449,
+    "end": 252111903,
+    "sha256": "b0ad140323fe3dd3c54877f5d4664c5116547d6334688035890f15b38b64aacd"
+   },
+   {
+    "start": 603140054,
+    "end": 603171363,
+    "sha256": "f93b4fb3f960fe16dfb97d55a9c72cbb278d7a31d3fb4f710f89ba56140abcf1"
+   },
+   {
+    "start": 197791455,
+    "end": 197984626,
+    "sha256": "ef0617adbf2a826d603e1ea6e1195467680b96ef832451b82f0ae1e702d74468"
+   },
+   {
+    "start": 224122477,
+    "end": 224329105,
+    "sha256": "94e5a5dcb50dbb4d653911147e1dae0178450eb4a9a3bdf940e04624b99aae2a"
+   }
+  ],
+  "paper": "https://doi.org/10.1002/mp.15591",
+  "readmeSha256": "afc55a07e11276face08b81977782e27f8e45ee938a0a405d8c65d52e6004320"
+ },
+ "models": [
+  {
+   "id": "breath",
+   "title": "Lungs",
+   "source": "psi-lungs",
+   "subtitle": "4D MRI · Volunteer 4",
+   "method": "One volunteer at 2.25 frames/s. A segmented surface follows motion estimated from 4D MRI. Volumes approximate the enclosed shape. Airflow and gas exchange were not measured here.",
+   "timing": "The loop repeats states 13–23. Times are relative to state 13. Only states 13 and 18 have source phase labels. Other captions follow the direction of volume change.",
+   "transform": "VTK mm to GLB metres (x, z, −y) / 1000, fixed for all states. Left and Right become breath-left and breath-right. Surface triangles retained. Unreferenced interior grid points omitted.",
+   "measurement": "Volume is computed from the moving mesh. The manual reference masks on a 3.125 mm isotropic grid give different volumes. Maximum displacement compares corresponding surface vertices to state 13.",
+   "fps": 2.25,
+   "frameMs": 444.44444444444446,
+   "masks": [
+    {
+     "state": 13,
+     "parts": [
+      {
+       "side": "Left",
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/structures/lungs_left.mha",
+       "inputSha256": "a07138fa46ba88140eb7f7ae3fbb85aa1ee00939d5cd693001eebd92441b9f74",
+       "voxels": 42302,
+       "volumeMl": 1291
+      },
+      {
+       "side": "Right",
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/structures/lungs_right.mha",
+       "inputSha256": "90b68db95d82b7d7b436b099078ae1d29f867b0d8753e8b09c93f0de3d8ba97b",
+       "voxels": 47397,
+       "volumeMl": 1446
+      }
+     ]
+    },
+    {
+     "state": 18,
+     "parts": [
+      {
+       "side": "Left",
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndInhalation/MRI4/structures/lungs_left.mha",
+       "inputSha256": "e05810a5c7bffd0d9115e139f54aced78a2ed0b8d0d835f924acfd25daba0265",
+       "voxels": 52816,
+       "volumeMl": 1612
+      },
+      {
+       "side": "Right",
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndInhalation/MRI4/structures/lungs_right.mha",
+       "inputSha256": "928d8e132385d5ce378c31c149ba24d88bbe60201a840c41527b3727ed4c432a",
+       "voxels": 58820,
+       "volumeMl": 1795
+      }
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "phase": 0,
+     "state": 13,
+     "timeMs": 0,
+     "caption": "End exhalation",
+     "volumeMl": 2691,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1269,
+       "maxDisplacementMm": 0,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0013.vtk",
+       "inputSha256": "3238853b32d75a08c20bdf8916c29b09c076158f573a1da6b278039cafb9f72d"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1422,
+       "maxDisplacementMm": 0,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0013.vtk",
+       "inputSha256": "927eff3a3efcae35f18ea95f7818377c8891bbed8cd9730b45ce7c268f9fa629"
+      }
+     ],
+     "asset": "respiration/breath-0.glb",
+     "bytes": 24136,
+     "sha256": "5e7abaaced5fa2c85b1cb131ef844b4ebcd043884f997ba2e342f7ba17696de1"
+    },
+    {
+     "phase": 1,
+     "state": 14,
+     "timeMs": 444,
+     "caption": "Inhaling",
+     "volumeMl": 2730,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1284,
+       "maxDisplacementMm": 1.6,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0014.vtk",
+       "inputSha256": "abf9ef80ae5b731761dcc909111aee7390cfc273fb237e21812acebf9e63743c"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1446,
+       "maxDisplacementMm": 2.2,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0014.vtk",
+       "inputSha256": "598fc1db9f8594289bc390afa750c5c038fcc195b93578df5141956f0f90dc8e"
+      }
+     ],
+     "asset": "respiration/breath-1.glb",
+     "bytes": 24136,
+     "sha256": "a3d6b81341d32adcf964eccf05bbdc5077676befed53e74a2a117c14ae03bd03"
+    },
+    {
+     "phase": 2,
+     "state": 15,
+     "timeMs": 889,
+     "caption": "Inhaling",
+     "volumeMl": 2853,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1347,
+       "maxDisplacementMm": 7.7,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0015.vtk",
+       "inputSha256": "ce5b0d78ae9c78be611672622102cb60666c2f8273d8eb280159ce08f7d0020e"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1506,
+       "maxDisplacementMm": 5.9,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0015.vtk",
+       "inputSha256": "d4c7659ea8792240b8003af87cfd94e647badcc1c70ade699cc4062033f13dc6"
+      }
+     ],
+     "asset": "respiration/breath-2.glb",
+     "bytes": 24140,
+     "sha256": "7c475f652eb2de77c2c6eaedcebf952c49bfe82f187fba1af120b771040dedab"
+    },
+    {
+     "phase": 3,
+     "state": 16,
+     "timeMs": 1333,
+     "caption": "Inhaling",
+     "volumeMl": 3076,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1453,
+       "maxDisplacementMm": 15.5,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0016.vtk",
+       "inputSha256": "a49046801d17681bbf12fbe2f49280b21642e34fe7c771cf07becd43744b5a0e"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1623,
+       "maxDisplacementMm": 12.9,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0016.vtk",
+       "inputSha256": "199077559bb1790bbc87ac35a0463a0a9679b627ac0f5413204bc8f352aa8b4f"
+      }
+     ],
+     "asset": "respiration/breath-3.glb",
+     "bytes": 24136,
+     "sha256": "b44a6097903aa91b64387912478f726b65d5073ab41c2ff0944f4d005074ff0c"
+    },
+    {
+     "phase": 4,
+     "state": 17,
+     "timeMs": 1778,
+     "caption": "Inhaling",
+     "volumeMl": 3240,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1532,
+       "maxDisplacementMm": 24,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0017.vtk",
+       "inputSha256": "59d04254eef69a0f4cdb1de90863da1025ad4c4af589eb26d0e3b56a46be25af"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1709,
+       "maxDisplacementMm": 18.3,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0017.vtk",
+       "inputSha256": "b3c323f0cfb59b0a9db8457b70340d7da58afc170e99a87597e5c92ae918a9d3"
+      }
+     ],
+     "asset": "respiration/breath-4.glb",
+     "bytes": 24140,
+     "sha256": "e80e1c6f096986fe7da15ffaf033523b80462c0843eb212294cdc208a4807947"
+    },
+    {
+     "phase": 5,
+     "state": 18,
+     "timeMs": 2222,
+     "caption": "End inhalation",
+     "volumeMl": 3281,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1554,
+       "maxDisplacementMm": 25.5,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0018.vtk",
+       "inputSha256": "798daef483dc3ed8616587ba72e4ac3655a75c195b33f08fd2bfb9cc782797a4"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1727,
+       "maxDisplacementMm": 20.7,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0018.vtk",
+       "inputSha256": "bedff73fcd1a4724d8759368d462e6ae4e5b640b73d944e1b71d470177f44c0c"
+      }
+     ],
+     "asset": "respiration/breath-5.glb",
+     "bytes": 24136,
+     "sha256": "ccffded9fe11c2ec7a48dc2f8c9bf12523df1a6291ecb3b866ab0ae5fe1b084f"
+    },
+    {
+     "phase": 6,
+     "state": 19,
+     "timeMs": 2667,
+     "caption": "Exhaling",
+     "volumeMl": 3151,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1485,
+       "maxDisplacementMm": 17.2,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0019.vtk",
+       "inputSha256": "f702f5fbbf261404b053dc3167bab94ee0c085f0f45955ef6e822f66fdfda716"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1666,
+       "maxDisplacementMm": 14.6,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0019.vtk",
+       "inputSha256": "8ff8f747b1cc57a55c07c2b10451e7a24b44cc93100ff2c6e78a0ca3e14e05b9"
+      }
+     ],
+     "asset": "respiration/breath-6.glb",
+     "bytes": 24132,
+     "sha256": "4194f6e308c64097152932984de124ff86d414f911ada51527503a4becdbdde5"
+    },
+    {
+     "phase": 7,
+     "state": 20,
+     "timeMs": 3111,
+     "caption": "Exhaling",
+     "volumeMl": 2996,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1422,
+       "maxDisplacementMm": 10.9,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0020.vtk",
+       "inputSha256": "f17889c614d04d786377940af007d11eb8fcb062f86f9a515df0fe9522c46762"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1573,
+       "maxDisplacementMm": 9.6,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0020.vtk",
+       "inputSha256": "f5183a1b02dd5285168af3a4626cedbdb94e4aeeaa8981f87d45352df202c583"
+      }
+     ],
+     "asset": "respiration/breath-7.glb",
+     "bytes": 24136,
+     "sha256": "56d9e35753db3615e3db9a10edb4c4831e506995cdb75ea3213d01bd3a1adb22"
+    },
+    {
+     "phase": 8,
+     "state": 21,
+     "timeMs": 3556,
+     "caption": "Exhaling",
+     "volumeMl": 2868,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1360,
+       "maxDisplacementMm": 6.2,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0021.vtk",
+       "inputSha256": "6093817cadeb5c6cbf2ce7fd1ea71162016031ef13697e6051085127d26ab058"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1508,
+       "maxDisplacementMm": 8.6,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0021.vtk",
+       "inputSha256": "3a61a22b994797048a9f4127dc6053ed2a6ec5fe544797e54e69a28180c898ce"
+      }
+     ],
+     "asset": "respiration/breath-8.glb",
+     "bytes": 24136,
+     "sha256": "eb3962c23e91e2d8f5c36e647b4c1872d60c2c3f1d17ce49d3f04d227d7cd02d"
+    },
+    {
+     "phase": 9,
+     "state": 22,
+     "timeMs": 4000,
+     "caption": "Exhaling",
+     "volumeMl": 2781,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1318,
+       "maxDisplacementMm": 3.3,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0022.vtk",
+       "inputSha256": "6e93e642872b06234a982bf0d6038d5de348d4acaa5abca236a4af26d39a2812"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1463,
+       "maxDisplacementMm": 2.4,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0022.vtk",
+       "inputSha256": "7e79b56a86997d7ba9f48743ab91ed6d5c25b56291f41f3a63388f2b67be35de"
+      }
+     ],
+     "asset": "respiration/breath-9.glb",
+     "bytes": 24136,
+     "sha256": "0378d119443c5275d91b97c3ea8fe3adaf1f744a04da66a04a9280b8bf58557d"
+    },
+    {
+     "phase": 10,
+     "state": 23,
+     "timeMs": 4444,
+     "caption": "Exhaling",
+     "volumeMl": 2745,
+     "parts": [
+      {
+       "key": "breath-left",
+       "title": "Left lung",
+       "labels": [
+        "Left"
+       ],
+       "vertices": 464,
+       "triangles": 924,
+       "volumeMl": 1298,
+       "maxDisplacementMm": 1.9,
+       "omittedGridPoints": 369,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Left/state_0023.vtk",
+       "inputSha256": "23b4472af459dfbca2da4025c22953d8989656504cecb98713d7c9452130bd3c"
+      },
+      {
+       "key": "breath-right",
+       "title": "Right lung",
+       "labels": [
+        "Right"
+       ],
+       "vertices": 486,
+       "triangles": 968,
+       "volumeMl": 1446,
+       "maxDisplacementMm": 3.9,
+       "omittedGridPoints": 408,
+       "file": "4DMRI_moving_lung_meshes-v1.0.0/EndExhalation/MRI4/MovingMRmesh/Right/state_0023.vtk",
+       "inputSha256": "197c9d80548e8e6ee567422e4e5c23164bd80412f12f30b474f0c660e45d41cf"
+      }
+     ],
+     "asset": "respiration/breath-10.glb",
+     "bytes": 24136,
+     "sha256": "a65ebbd4bda6e5aebf99f64cec5f6b568158cec180eae51bd83852b021d34c7e"
+    }
+   ]
+  }
+ ]
+}

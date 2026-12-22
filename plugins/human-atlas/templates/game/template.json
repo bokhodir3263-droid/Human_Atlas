@@ -1,0 +1,41 @@
+{
+  "title": "Organ placement puzzle",
+  "assets": [
+    {
+      "ids": [
+        "organ:sio-heart-and-pericardium",
+        "organ:sio-lungs",
+        "organ:sio-liver",
+        "organ:sio-stomach",
+        "organ:sio-spleen",
+        "organ:sio-pancreas",
+        "organ:sio-left-kidney",
+        "organ:sio-right-kidney",
+        "organ:sio-urinary-bladder"
+      ],
+      "out": "organs",
+      "triangles": 90000
+    },
+    {
+      "ids": [
+        "organ:sio-set-ribs",
+        "organ:sio-lumbar-vertebra-l1",
+        "organ:sio-lumbar-vertebra-l2",
+        "organ:sio-lumbar-vertebra-l3",
+        "organ:sio-lumbar-vertebra-l4",
+        "organ:sio-lumbar-vertebra-l5",
+        "organ:sio-sacrum",
+        "organ:sio-left-hip-bone",
+        "organ:sio-right-hip-bone"
+      ],
+      "out": "skeleton",
+      "triangles": 90000
+    }
+  ],
+  "edit": {
+    "game.mjs": "Rules and score. No graphics, so it can be tested alone.",
+    "main.mjs": "3D view, dragging, keyboard and texts.",
+    "template ids": "Export other ids with atlas_export into assets/organs. Keep to one frame."
+  },
+  "limits": "One donor. Positions are those of a frozen body lying on its back. The game tests where organs sit in this person, not every person."
+}

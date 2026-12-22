@@ -1,0 +1,2542 @@
+{
+ "sources": {
+  "tcia-4d-lung": {
+   "level": [
+    "organ"
+   ],
+   "license_verified": true,
+   "used_in_atlas": "bundled",
+   "id": "tcia-4d-lung",
+   "name": "Hugo et al. · 4D-Lung",
+   "url": "https://doi.org/10.7937/K9/TCIA.2016.ELN8YGLE",
+   "version": "Version 2 · 2016-10-19",
+   "license": "CC BY 3.0"
+  }
+ },
+ "upstream": {
+  "record": "https://doi.org/10.7937/K9/TCIA.2016.ELN8YGLE",
+  "version": "Version 2 · 2016-10-19",
+  "license": "CC BY 3.0",
+  "collection": "4D-Lung",
+  "citation": "Hugo, G. D., Weiss, E., Sleeman, W. C., Balik, S., Keall, P. J., Lu, J., & Williamson, J. F. (2016). Data from 4D Lung Imaging of NSCLC Patients (Version 2) [Data set]. The Cancer Imaging Archive. https://doi.org/10.7937/K9/TCIA.2016.ELN8YGLE",
+  "study": "1.3.6.1.4.1.14519.5.2.1.6834.5010.465205689126985052184293614571",
+  "seriesUrl": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getImage?SeriesInstanceUID=",
+  "files": "pipeline/build-breath-images.json",
+  "inputSha256": "3977e36a7d527c6fa6cf9d7b924ed6f48c67e5a7b6d1bf97b56c2bbc82976437",
+  "ctSlicesPerPhase": 142,
+  "geometry": "DICOM LPS mm, columns, source rows and ascending slices",
+  "affineMm": [
+   [
+    0.9766,
+    0,
+    0,
+    -269.7
+   ],
+   [
+    0,
+    0.9766,
+    0,
+    -267.118
+   ],
+   [
+    0,
+    0,
+    3,
+    -262.5
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "models": [
+  {
+   "id": "ct-breath",
+   "title": "Chest",
+   "subtitle": "Respiratory 4D CT · Lung cancer",
+   "source": "tcia-4d-lung",
+   "method": "One lung cancer case. A radiation oncologist delineated treatment regions. The DICOM contours are marked semiautomatic. Grayscale comes from matching CT slices. The trachea is cropped and labels can overlap.",
+   "timing": "Ten respiratory phase bins. Playback uses an illustrative 400 ms per bin. The phases track breathing. Cardiac timing is unavailable.",
+   "measurement": "Each volume counts CT voxel centres inside the corresponding treatment contours. The total combines the two lung labels. These estimates cannot measure airflow.",
+   "transform": "DICOM patient millimetres (x, y, z) to viewer metres (x, z, −y) / 1000. Rows reversed when rasterizing so increasing row points anteriorly. One fixed origin for every phase.",
+   "surface": "Full-grid marching cubes on the union of CLOSED_PLANAR polygons for each region. Background padding closes scan-edge contours. Every triangle retained. Draco position quantization at 18 bits per mesh.",
+   "intensity": "Rescale slope 1, intercept −1000. Clip to [−1000, 500] and map linearly to 8-bit grayscale. Each vertex uses a nearest labelled voxel, converted from sRGB gray to linear RGB. No optical colors.",
+   "context": "The background shows a thoracic crop with every third row and column from slices 6–127. Some tracheal and esophageal contours extend above this crop.",
+   "frameMs": 400,
+   "grid": {
+    "shape": [
+     142,
+     512,
+     512
+    ],
+    "zero": {
+     "x": -269.7,
+     "y": -262.5,
+     "z": -231.9246
+    },
+    "step": {
+     "x": 0.9766,
+     "y": 3,
+     "z": 0.9766
+    }
+   },
+   "voxelMm3": 2.86124268,
+   "frames": [
+    {
+     "phase": 0,
+     "percent": 0,
+     "caption": "0% respiratory phase",
+     "volumeMl": 5052,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c00"
+       ],
+       "roiNumber": 42,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 108,
+       "voxels": 696184,
+       "repeatedPixels": 2022,
+       "touchesEdge": false,
+       "volumeMl": 1992,
+       "vertices": 95504,
+       "triangles": 190988
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c00"
+       ],
+       "roiNumber": 23,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 116,
+       "voxels": 1069420,
+       "repeatedPixels": 263,
+       "touchesEdge": false,
+       "volumeMl": 3059.9,
+       "vertices": 117143,
+       "triangles": 234274
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c00"
+       ],
+       "roiNumber": 195,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 33,
+       "voxels": 377500,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1080.1,
+       "vertices": 49572,
+       "triangles": 99140
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c00"
+       ],
+       "roiNumber": 2,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 75,
+       "voxels": 21165,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 60.6,
+       "vertices": 10874,
+       "triangles": 21744
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c00"
+       ],
+       "roiNumber": 92,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 86,
+       "voxels": 15269,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 43.7,
+       "vertices": 11472,
+       "triangles": 22940
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c00"
+       ],
+       "roiNumber": 168,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 27,
+       "voxels": 27785,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 79.5,
+       "vertices": 11830,
+       "triangles": 23656
+      }
+     ],
+     "overlappingVoxels": 7727,
+     "omittedLabels": [
+      "Carina_c00",
+      "Cord_c00",
+      "LN_c00",
+      "MarkerA_c00",
+      "MarkerB_c00",
+      "MarkerC_c00",
+      "Vertebra_c00"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.660205801121995704108596829193",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.1",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         45,
+         162,
+         284
+        ],
+        "size": [
+         81,
+         192,
+         138
+        ],
+        "runs": 12286,
+        "voxels": 696184,
+        "ctSha256": "07aa318be24ef75bc406b873273815c13e2bd7ec311041037a5928843e31235d"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         39,
+         157,
+         117
+        ],
+        "size": [
+         86,
+         204,
+         176
+        ],
+        "runs": 14393,
+        "voxels": 1069420,
+        "ctSha256": "055e641ff23a2a9a9ced2ab4d7ec65988eda7ed8761a21b109837854fb972ab6"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         48,
+         226,
+         227
+        ],
+        "size": [
+         33,
+         129,
+         158
+        ],
+        "runs": 3728,
+        "voxels": 377500,
+        "ctSha256": "acf4d5cb3cdac310ecae52d0cc520d73a65dbfa0089f592cad9ca847e0f2c6d0"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         77,
+         216,
+         225
+        ],
+        "size": [
+         65,
+         68,
+         113
+        ],
+        "runs": 1420,
+        "voxels": 21165,
+        "ctSha256": "695c0047b359e261e8887e7150af19ee431fa8fef184a72bd20ce3d312ced326"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         48,
+         213,
+         260
+        ],
+        "size": [
+         86,
+         58,
+         38
+        ],
+        "runs": 1209,
+        "voxels": 15269,
+        "ctSha256": "04e8b13488eaf01bf39745e2b97d89f7985e97ae32cd45622b618a3cbacd05c9"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         76,
+         215,
+         212
+        ],
+        "size": [
+         27,
+         55,
+         61
+        ],
+        "runs": 1197,
+        "voxels": 27785,
+        "ctSha256": "cc9110999e7071ca5700b24713d24c07bdfbf153aace45301b0f2d62611ec239"
+       }
+      ],
+      "file": "breath-images/ct-breath-0.gz",
+      "rawBytes": 2412721,
+      "bytes": 1642203,
+      "rawSha256": "765ef8dbd8a8c0d9d3f94bc20d000ac816861a9d1126426cba7ece83ff578255",
+      "sha256": "87afd587766c7b563176a043255a881e7f371b72913663b2b3394ff5a537b54f"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-0.gz",
+      "rawBytes": 1610400,
+      "bytes": 1181374,
+      "rawSha256": "a16b5ed9a2ca53bc20aec62fbd6f07b01ddccd55c0c6aad2e554a58875811513",
+      "sha256": "6cbce02bf1d727ba42f22c068e5bdac8937de597c2143cd1ba879280e72a05be"
+     },
+     "asset": "breath-images/ct-breath-0.glb",
+     "bytes": 1802500,
+     "sha256": "ca91903f7eb5e65a114456a47a299dff2c49f312da1173c2692f244a7c8cd0d0"
+    },
+    {
+     "phase": 1,
+     "percent": 10,
+     "caption": "10% respiratory phase",
+     "volumeMl": 4881,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c10"
+       ],
+       "roiNumber": 43,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 108,
+       "voxels": 671215,
+       "repeatedPixels": 1061,
+       "touchesEdge": false,
+       "volumeMl": 1920.5,
+       "vertices": 94469,
+       "triangles": 188922
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c10"
+       ],
+       "roiNumber": 24,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 107,
+       "voxels": 1034556,
+       "repeatedPixels": 645,
+       "touchesEdge": false,
+       "volumeMl": 2960.1,
+       "vertices": 116003,
+       "triangles": 231982
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c10"
+       ],
+       "roiNumber": 196,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 33,
+       "voxels": 369516,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1057.3,
+       "vertices": 49464,
+       "triangles": 98924
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c10"
+       ],
+       "roiNumber": 3,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 74,
+       "voxels": 20330,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 58.2,
+       "vertices": 10454,
+       "triangles": 20904
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c10"
+       ],
+       "roiNumber": 186,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 84,
+       "voxels": 15419,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 44.1,
+       "vertices": 11636,
+       "triangles": 23268
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c10"
+       ],
+       "roiNumber": 167,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 27,
+       "voxels": 25728,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 73.6,
+       "vertices": 12212,
+       "triangles": 24420
+      }
+     ],
+     "overlappingVoxels": 9089,
+     "omittedLabels": [
+      "Carina_c10",
+      "Cord_c10",
+      "LN_c10",
+      "MarkerA_c10",
+      "MarkerB_c10",
+      "MarkerC_c10"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.124579141450014659493072582400",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.2",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         47,
+         162,
+         284
+        ],
+        "size": [
+         79,
+         192,
+         137
+        ],
+        "runs": 12046,
+        "voxels": 671215,
+        "ctSha256": "24a529cf6c0d56f4088f7750143daf4550153452138b57f6fcd523c2ed449710"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         38,
+         157,
+         118
+        ],
+        "size": [
+         86,
+         204,
+         176
+        ],
+        "runs": 14200,
+        "voxels": 1034556,
+        "ctSha256": "fcf6aa67b9829b234efa30b0ff42dec4f6bd482b28f729b9e58b0cf86369131e"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         48,
+         226,
+         227
+        ],
+        "size": [
+         33,
+         129,
+         158
+        ],
+        "runs": 3671,
+        "voxels": 369516,
+        "ctSha256": "b8aec4e86d6b1ac5f828b1f3a4aadcfb10deadf63e5d9e8c1480c87db468f58c"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         78,
+         221,
+         225
+        ],
+        "size": [
+         64,
+         63,
+         113
+        ],
+        "runs": 1359,
+        "voxels": 20330,
+        "ctSha256": "e6c995657a73e38bed335a9ab85fa43df54c7707a79be21406b47b8bc085bed2"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         50,
+         213,
+         259
+        ],
+        "size": [
+         84,
+         57,
+         45
+        ],
+        "runs": 1198,
+        "voxels": 15419,
+        "ctSha256": "713cee57c74608e2f9bb85f59e1f984f53fe2861c2544786b273bddd9f76e23c"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         76,
+         215,
+         210
+        ],
+        "size": [
+         27,
+         54,
+         62
+        ],
+        "runs": 1227,
+        "voxels": 25728,
+        "ctSha256": "337a7cc91f673e36dcfe8b804bf51c512c567073b55281b2c7137eb66cf9afd5"
+       }
+      ],
+      "file": "breath-images/ct-breath-1.gz",
+      "rawBytes": 2338970,
+      "bytes": 1598331,
+      "rawSha256": "5faf9d3dab812c85b195b53aba4ea59f606da7e69932da1b56b7908dec8b395f",
+      "sha256": "363d122512929ffe1507c85d0cccc6799a486abc739ca6e665ef2682ed951d23"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-1.gz",
+      "rawBytes": 1610400,
+      "bytes": 1186171,
+      "rawSha256": "9f52f9ab562f1eafde738cbebba36e008179f70966f54a3948806b106318dd4a",
+      "sha256": "f3b3b9fd6deab9888430819aef0bdc6e79994a12ee41f77193e9957ec70bc316"
+     },
+     "asset": "breath-images/ct-breath-1.glb",
+     "bytes": 1778920,
+     "sha256": "7470946fef61eaa43ae17932763d7261ba1ef2794357959800412061d76674c1"
+    },
+    {
+     "phase": 2,
+     "percent": 20,
+     "caption": "20% respiratory phase",
+     "volumeMl": 4606,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c20"
+       ],
+       "roiNumber": 44,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 104,
+       "voxels": 631629,
+       "repeatedPixels": 1930,
+       "touchesEdge": false,
+       "volumeMl": 1807.2,
+       "vertices": 91451,
+       "triangles": 182886
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c20"
+       ],
+       "roiNumber": 25,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 118,
+       "voxels": 978154,
+       "repeatedPixels": 163,
+       "touchesEdge": false,
+       "volumeMl": 2798.7,
+       "vertices": 113946,
+       "triangles": 227836
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c20"
+       ],
+       "roiNumber": 197,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 33,
+       "voxels": 367499,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1051.5,
+       "vertices": 50212,
+       "triangles": 100420
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c20"
+       ],
+       "roiNumber": 4,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 73,
+       "voxels": 19334,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 55.3,
+       "vertices": 10252,
+       "triangles": 20500
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c20"
+       ],
+       "roiNumber": 187,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 83,
+       "voxels": 15125,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 43.3,
+       "vertices": 11174,
+       "triangles": 22344
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c20"
+       ],
+       "roiNumber": 169,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 28,
+       "voxels": 25444,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 72.8,
+       "vertices": 12218,
+       "triangles": 24428
+      }
+     ],
+     "overlappingVoxels": 8267,
+     "omittedLabels": [
+      "Carina_c20",
+      "Cord_c20",
+      "LN_c20",
+      "MarkerA_c20",
+      "MarkerB_c20",
+      "MarkerC_c20"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.238102828057750190064634581534",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.3",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         49,
+         164,
+         284
+        ],
+        "size": [
+         77,
+         189,
+         137
+        ],
+        "runs": 11741,
+        "voxels": 631629,
+        "ctSha256": "b406e8bc6682480cfa1c1e776ef81bc3f1b57f0318f9508213a406f026de2851"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         38,
+         158,
+         119
+        ],
+        "size": [
+         86,
+         203,
+         175
+        ],
+        "runs": 13808,
+        "voxels": 978154,
+        "ctSha256": "5db2f226cedf1523d93e467e3fb1275c8cbf88eaf015dd8909c376b062633f1b"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         48,
+         226,
+         230
+        ],
+        "size": [
+         33,
+         129,
+         155
+        ],
+        "runs": 3677,
+        "voxels": 367499,
+        "ctSha256": "24e6492d9098234c966b3d02f0848fc7e9adcfcfb3e0270eaf7f4246687dd812"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         78,
+         218,
+         226
+        ],
+        "size": [
+         64,
+         66,
+         113
+        ],
+        "runs": 1311,
+        "voxels": 19334,
+        "ctSha256": "2a364769c038b726d25635461c6433fe536707cf2bbd9b4769ec1294e7219b99"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         51,
+         215,
+         261
+        ],
+        "size": [
+         83,
+         49,
+         44
+        ],
+        "runs": 1177,
+        "voxels": 15125,
+        "ctSha256": "4008f8621b4c08168aee75130502f5fafdfc88a0c2abc7e094aef747d08dfa51"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         76,
+         215,
+         212
+        ],
+        "size": [
+         27,
+         55,
+         60
+        ],
+        "runs": 1232,
+        "voxels": 25444,
+        "ctSha256": "0aefb7584cff8c2e9cd709b1591723dcd0bb3d24643e6b2438dd9b383dbf6104"
+       }
+      ],
+      "file": "breath-images/ct-breath-2.gz",
+      "rawBytes": 2234861,
+      "bytes": 1524215,
+      "rawSha256": "bfa19b426ef23879cb13b75a9dc33b041824eabf7d3d6988c26f3305ca6aa5d2",
+      "sha256": "b498f4187873aa09dc2e58d45da50d9dc74cb9c4f35f9df7311b28917c4e1ec0"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-2.gz",
+      "rawBytes": 1610400,
+      "bytes": 1178137,
+      "rawSha256": "2a9a4d23630e1b8f5811763cd4b11c0e5ce303d45c77b8504be6a7c62818b03f",
+      "sha256": "b5c6ef02642e434626238af5ee67cc0e01f30a757761487f510a6c6be4919203"
+     },
+     "asset": "breath-images/ct-breath-2.glb",
+     "bytes": 1757104,
+     "sha256": "b58f350f0d0a47ea69640b4c43586dc9db2eeb8d9c263a1f1b1b637985018561"
+    },
+    {
+     "phase": 3,
+     "percent": 30,
+     "caption": "30% respiratory phase",
+     "volumeMl": 4424,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c30"
+       ],
+       "roiNumber": 45,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 103,
+       "voxels": 605058,
+       "repeatedPixels": 2077,
+       "touchesEdge": false,
+       "volumeMl": 1731.2,
+       "vertices": 90225,
+       "triangles": 180466
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c30"
+       ],
+       "roiNumber": 26,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 120,
+       "voxels": 940976,
+       "repeatedPixels": 190,
+       "touchesEdge": false,
+       "volumeMl": 2692.4,
+       "vertices": 112214,
+       "triangles": 224388
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c30"
+       ],
+       "roiNumber": 198,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 33,
+       "voxels": 369388,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1056.9,
+       "vertices": 50988,
+       "triangles": 101972
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c30"
+       ],
+       "roiNumber": 5,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 72,
+       "voxels": 18752,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 53.7,
+       "vertices": 10197,
+       "triangles": 20394
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c30"
+       ],
+       "roiNumber": 188,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 83,
+       "voxels": 15098,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 43.2,
+       "vertices": 11302,
+       "triangles": 22600
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c30"
+       ],
+       "roiNumber": 170,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 27,
+       "voxels": 26239,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 75.1,
+       "vertices": 12076,
+       "triangles": 24144
+      }
+     ],
+     "overlappingVoxels": 7268,
+     "omittedLabels": [
+      "Carina_c30",
+      "Cord_c30",
+      "LN_c30",
+      "MarkerA_c30",
+      "MarkerB_c30",
+      "MarkerC_c30"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.104367227242206784402589566113",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.4",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         51,
+         164,
+         284
+        ],
+        "size": [
+         75,
+         188,
+         135
+        ],
+        "runs": 11391,
+        "voxels": 605058,
+        "ctSha256": "034307701283fcaf9f3b17c80d2f25d3974b89eb10b08d244f6c803c241ecaa5"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         39,
+         157,
+         122
+        ],
+        "size": [
+         86,
+         204,
+         172
+        ],
+        "runs": 13370,
+        "voxels": 940976,
+        "ctSha256": "250f226c91b9d6320aee9bc3fdbcd752462dcd83fd7d57b28416076e640bc618"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         48,
+         226,
+         231
+        ],
+        "size": [
+         33,
+         129,
+         154
+        ],
+        "runs": 3665,
+        "voxels": 369388,
+        "ctSha256": "cf359907a09b383887dd542cec5284035238a1eff9f62068eef59d4c6c1e579e"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         78,
+         221,
+         226
+        ],
+        "size": [
+         64,
+         63,
+         111
+        ],
+        "runs": 1304,
+        "voxels": 18752,
+        "ctSha256": "da744333c748b0bf49ede71e843314b33b88ebaed4c6ee057900f625d979feed"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         51,
+         213,
+         260
+        ],
+        "size": [
+         83,
+         51,
+         45
+        ],
+        "runs": 1177,
+        "voxels": 15098,
+        "ctSha256": "1e030f8fea7e21cac393cfe8938d4b76996fef7a3ef9d537508d016b286c4fca"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         77,
+         215,
+         211
+        ],
+        "size": [
+         26,
+         55,
+         62
+        ],
+        "runs": 1195,
+        "voxels": 26239,
+        "ctSha256": "f0d11436375ff735a53076f815f250d414bf65c565c480982dfadcf015d57166"
+       }
+      ],
+      "file": "breath-images/ct-breath-3.gz",
+      "rawBytes": 2168123,
+      "bytes": 1510774,
+      "rawSha256": "194a322403da3e15e71c8e3bffeb7d9c0fcf47c887db3308e695d1748694caee",
+      "sha256": "b9033d36de8ab94b9eccc882e60a319e1683ca3d5ce62794b30258e436c0cc8a"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-3.gz",
+      "rawBytes": 1610400,
+      "bytes": 1181532,
+      "rawSha256": "f074e4a79ea9a451cb2bb7d3a119e843b58ea94d74f22f7167a3b360906e0f54",
+      "sha256": "3fb730284e4d10a38f63c92488be8493d64fa8d63026e61b837e9d045bc62f82"
+     },
+     "asset": "breath-images/ct-breath-3.glb",
+     "bytes": 1748012,
+     "sha256": "1ac479c559525c8c85338a4c31ea5af24efcbd9b2987e2c38e66db0480fa6785"
+    },
+    {
+     "phase": 4,
+     "percent": 40,
+     "caption": "40% respiratory phase",
+     "volumeMl": 4304,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c40"
+       ],
+       "roiNumber": 46,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 100,
+       "voxels": 584862,
+       "repeatedPixels": 957,
+       "touchesEdge": false,
+       "volumeMl": 1673.4,
+       "vertices": 87559,
+       "triangles": 175126
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c40"
+       ],
+       "roiNumber": 27,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 122,
+       "voxels": 919318,
+       "repeatedPixels": 693,
+       "touchesEdge": false,
+       "volumeMl": 2630.4,
+       "vertices": 111058,
+       "triangles": 222052
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c40"
+       ],
+       "roiNumber": 199,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 33,
+       "voxels": 371065,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1061.7,
+       "vertices": 50402,
+       "triangles": 100800
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c40"
+       ],
+       "roiNumber": 6,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 73,
+       "voxels": 18528,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 53,
+       "vertices": 9992,
+       "triangles": 19980
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c40"
+       ],
+       "roiNumber": 189,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 82,
+       "voxels": 14830,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 42.4,
+       "vertices": 10924,
+       "triangles": 21844
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c40"
+       ],
+       "roiNumber": 171,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 26,
+       "voxels": 26421,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 75.6,
+       "vertices": 12308,
+       "triangles": 24612
+      }
+     ],
+     "overlappingVoxels": 7244,
+     "omittedLabels": [
+      "Carina_c40",
+      "Cord_c40",
+      "LN_c40",
+      "MarkerA_c40",
+      "MarkerB_c40",
+      "MarkerC_c40"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.346792788302694778312512645229",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.5",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         52,
+         164,
+         284
+        ],
+        "size": [
+         74,
+         187,
+         134
+        ],
+        "runs": 11252,
+        "voxels": 584862,
+        "ctSha256": "50227f72a4e4f20f22f06753ad701e07c84201eb8910ce95f76383bd0093237b"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         39,
+         157,
+         123
+        ],
+        "size": [
+         86,
+         203,
+         171
+        ],
+        "runs": 13196,
+        "voxels": 919318,
+        "ctSha256": "d4f9cee36b8ee2ee1128e29ba200a222fb212459a70ff0e9f17879044e115cc6"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         49,
+         226,
+         231
+        ],
+        "size": [
+         33,
+         129,
+         154
+        ],
+        "runs": 3717,
+        "voxels": 371065,
+        "ctSha256": "35ff4bd2a31570f8963b367c6cd9a6c5afda352406c2c89314e8ed177a58cfdd"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         79,
+         218,
+         226
+        ],
+        "size": [
+         63,
+         66,
+         113
+        ],
+        "runs": 1273,
+        "voxels": 18528,
+        "ctSha256": "249e20c8cef425abc3849c76803a15fbcbc3562de8884ea255469282e0c4648f"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         52,
+         213,
+         260
+        ],
+        "size": [
+         82,
+         49,
+         39
+        ],
+        "runs": 1161,
+        "voxels": 14830,
+        "ctSha256": "003a46556003a9a425a1098f3c5ccc9a8dfd7048e7442bc959d446116acc6e43"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         77,
+         215,
+         211
+        ],
+        "size": [
+         26,
+         57,
+         62
+        ],
+        "runs": 1204,
+        "voxels": 26421,
+        "ctSha256": "c6e3a90b39b5ebdb52c70f30d90cc328cfffdce730bcafd1dbe57a55cdde2619"
+       }
+      ],
+      "file": "breath-images/ct-breath-4.gz",
+      "rawBytes": 2125842,
+      "bytes": 1463101,
+      "rawSha256": "69ce47a9bd946b432c31f73a59bc856134c37d6b8adfde49cf19c613692f027c",
+      "sha256": "b196017c8daae2904c056b0c4e36b783843739a60a3da130c72a896f6ff0a7d7"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-4.gz",
+      "rawBytes": 1610400,
+      "bytes": 1175879,
+      "rawSha256": "80c6d395cab303e859639a49a15e2415779eb009f8c4f5d050d4ffe0b7f6a88f",
+      "sha256": "f7dc66c749b433d51cf048d29aad4a7ec32c396f9aa7bd8660617cc7c319651c"
+     },
+     "asset": "breath-images/ct-breath-4.glb",
+     "bytes": 1718296,
+     "sha256": "58c2d0fad4f8f15f8892fe94d60feae80d05954e2310c7a1289308c907f932bf"
+    },
+    {
+     "phase": 5,
+     "percent": 50,
+     "caption": "50% respiratory phase",
+     "volumeMl": 4216,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c50"
+       ],
+       "roiNumber": 47,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 103,
+       "voxels": 571083,
+       "repeatedPixels": 246,
+       "touchesEdge": false,
+       "volumeMl": 1634,
+       "vertices": 88408,
+       "triangles": 176800
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c50"
+       ],
+       "roiNumber": 28,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 124,
+       "voxels": 902328,
+       "repeatedPixels": 536,
+       "touchesEdge": false,
+       "volumeMl": 2581.8,
+       "vertices": 109807,
+       "triangles": 219578
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c50"
+       ],
+       "roiNumber": 200,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 33,
+       "voxels": 374339,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1071.1,
+       "vertices": 51284,
+       "triangles": 102564
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c50"
+       ],
+       "roiNumber": 7,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 72,
+       "voxels": 18402,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 52.7,
+       "vertices": 9876,
+       "triangles": 19748
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c50"
+       ],
+       "roiNumber": 190,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 82,
+       "voxels": 15287,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 43.7,
+       "vertices": 11450,
+       "triangles": 22896
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c50"
+       ],
+       "roiNumber": 172,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 26,
+       "voxels": 26895,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 77,
+       "vertices": 12604,
+       "triangles": 25204
+      }
+     ],
+     "overlappingVoxels": 7662,
+     "omittedLabels": [
+      "Carina_c50",
+      "Cord_c50",
+      "LN_c50",
+      "MarkerA_c50",
+      "MarkerB_c50",
+      "MarkerC_c50"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.235823857759482707932854857212",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.6",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         52,
+         165,
+         284
+        ],
+        "size": [
+         74,
+         185,
+         134
+        ],
+        "runs": 11188,
+        "voxels": 571083,
+        "ctSha256": "a63236a9f50d7cf99b0e7b8a2f61a412316357fe463a97bfc79ea2ad971d9ea3"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         40,
+         157,
+         124
+        ],
+        "size": [
+         85,
+         203,
+         170
+        ],
+        "runs": 13053,
+        "voxels": 902328,
+        "ctSha256": "725732d8f7d13a8a4a2ef8dd2a4469b794831f3bef78cd2ea4c25fc9c5b3e744"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         49,
+         227,
+         231
+        ],
+        "size": [
+         33,
+         128,
+         154
+        ],
+        "runs": 3661,
+        "voxels": 374339,
+        "ctSha256": "113efa77a722f3c0f6d1bd825e17ba64ecdd50a2c4f7946ffa692f216c1aed9e"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         79,
+         222,
+         226
+        ],
+        "size": [
+         63,
+         62,
+         111
+        ],
+        "runs": 1257,
+        "voxels": 18402,
+        "ctSha256": "cb1c8ece87ac9533a8e91d4595207ff26bf985dc0f362213da10fd5210e8dc2d"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         52,
+         215,
+         260
+        ],
+        "size": [
+         82,
+         47,
+         47
+        ],
+        "runs": 1156,
+        "voxels": 15287,
+        "ctSha256": "c46887e577fc27cbd9321a697a8df94a846888f458694b521e95ad07fb5eb0c4"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         77,
+         215,
+         211
+        ],
+        "size": [
+         26,
+         57,
+         62
+        ],
+        "runs": 1209,
+        "voxels": 26895,
+        "ctSha256": "2d2d6d88ba981834c4e9770891435245304ccbeef5e95e43e48088158a8a47ae"
+       }
+      ],
+      "file": "breath-images/ct-breath-5.gz",
+      "rawBytes": 2097478,
+      "bytes": 1455818,
+      "rawSha256": "799340eeebe460c093078f9f9f724b61c412e31d1e32db245d245fe563565352",
+      "sha256": "6e0ab6369616d04bec2e77898df4664f0d7e191d3ed691b3a01e23af7ad95b48"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-5.gz",
+      "rawBytes": 1610400,
+      "bytes": 1176786,
+      "rawSha256": "214fa7370740f763057b2a70b1de7b1f733076755a137868c61bcca87bf96780",
+      "sha256": "f4b53ccf07fb427495cb3b089b32aaf580648af18777122042e4cfae8839dd84"
+     },
+     "asset": "breath-images/ct-breath-5.glb",
+     "bytes": 1713368,
+     "sha256": "02df45ff68a8c241ed71d5ce1e1b525fc2056c5c5eef6d916f35fd3c477872f1"
+    },
+    {
+     "phase": 6,
+     "percent": 60,
+     "caption": "60% respiratory phase",
+     "volumeMl": 4243,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c60"
+       ],
+       "roiNumber": 48,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 103,
+       "voxels": 573636,
+       "repeatedPixels": 2252,
+       "touchesEdge": false,
+       "volumeMl": 1641.3,
+       "vertices": 87736,
+       "triangles": 175472
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c60"
+       ],
+       "roiNumber": 29,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 111,
+       "voxels": 909361,
+       "repeatedPixels": 102,
+       "touchesEdge": false,
+       "volumeMl": 2601.9,
+       "vertices": 110657,
+       "triangles": 221282
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c60"
+       ],
+       "roiNumber": 201,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 32,
+       "voxels": 370376,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1059.7,
+       "vertices": 50560,
+       "triangles": 101116
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c60"
+       ],
+       "roiNumber": 8,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 72,
+       "voxels": 19463,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 55.7,
+       "vertices": 10254,
+       "triangles": 20504
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c60"
+       ],
+       "roiNumber": 191,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 82,
+       "voxels": 15238,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 43.6,
+       "vertices": 11456,
+       "triangles": 22908
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c60"
+       ],
+       "roiNumber": 173,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 28,
+       "voxels": 26408,
+       "repeatedPixels": 1,
+       "touchesEdge": false,
+       "volumeMl": 75.6,
+       "vertices": 11965,
+       "triangles": 23938
+      }
+     ],
+     "overlappingVoxels": 5514,
+     "omittedLabels": [
+      "Carina_c60",
+      "Cord_c60",
+      "LN_c60",
+      "MarkerA_c60",
+      "MarkerB_c60",
+      "MarkerC_c60"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.211370457211109403388277199194",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.7",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         52,
+         165,
+         284
+        ],
+        "size": [
+         74,
+         184,
+         134
+        ],
+        "runs": 11002,
+        "voxels": 573636,
+        "ctSha256": "f6d2fa70f8c678999980db1bf0c43d6d9e80fbe0bc51faab68ccb4ebeec67b43"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         40,
+         157,
+         123
+        ],
+        "size": [
+         85,
+         203,
+         171
+        ],
+        "runs": 13141,
+        "voxels": 909361,
+        "ctSha256": "5d53df1bbd606b5c0161eb79d1f68b4aca90dcb84554e31eac2ddd471967de97"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         50,
+         227,
+         228
+        ],
+        "size": [
+         32,
+         128,
+         158
+        ],
+        "runs": 3600,
+        "voxels": 370376,
+        "ctSha256": "347b31fcbbb0ef3a41f7192d7a11e92a1fe26fe884e171e0f9ce52be28763e88"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         79,
+         220,
+         226
+        ],
+        "size": [
+         63,
+         64,
+         113
+        ],
+        "runs": 1293,
+        "voxels": 19463,
+        "ctSha256": "04ceb04fa5752c137d20269c3ec3b6b86ef3be5b50b64050e89c184633c4278a"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         52,
+         215,
+         260
+        ],
+        "size": [
+         82,
+         47,
+         47
+        ],
+        "runs": 1158,
+        "voxels": 15238,
+        "ctSha256": "baa624b4ca9ffd8027bf44ec5d62e68be376253ed3c99cf2d18c1bb39561f5c6"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         77,
+         214,
+         210
+        ],
+        "size": [
+         26,
+         57,
+         62
+        ],
+        "runs": 1210,
+        "voxels": 26408,
+        "ctSha256": "7769ac15d25e9bf8c81095e962d63c7a4f984d73080e61e7a5fc5a28942bf1b3"
+       }
+      ],
+      "file": "breath-images/ct-breath-6.gz",
+      "rawBytes": 2102906,
+      "bytes": 1449172,
+      "rawSha256": "6c0908bb2b33728b71bc65de8d25f102267e321e200150a06fb7a4894b451c07",
+      "sha256": "55aed0b56cb9f8e251ea4b93719a01c507195804a1770aa315a973e40c3281e4"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-6.gz",
+      "rawBytes": 1610400,
+      "bytes": 1180848,
+      "rawSha256": "facde066c27494ba5bf3ceb18175718daae3495a822dd88f4fd422c79802c7ed",
+      "sha256": "5dff25b28c672020743a6bec60688fcc5e58251c38fe9ca96fac483a9e94e44a"
+     },
+     "asset": "breath-images/ct-breath-6.glb",
+     "bytes": 1701960,
+     "sha256": "942249b56b50eb2642dc38072560d7925120c5eade3c2a9e5b8a0680bf11bc3e"
+    },
+    {
+     "phase": 7,
+     "percent": 70,
+     "caption": "70% respiratory phase",
+     "volumeMl": 4408,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c70"
+       ],
+       "roiNumber": 49,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 101,
+       "voxels": 599132,
+       "repeatedPixels": 1815,
+       "touchesEdge": false,
+       "volumeMl": 1714.3,
+       "vertices": 88357,
+       "triangles": 176718
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c70"
+       ],
+       "roiNumber": 30,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 121,
+       "voxels": 941485,
+       "repeatedPixels": 24,
+       "touchesEdge": false,
+       "volumeMl": 2693.8,
+       "vertices": 112253,
+       "triangles": 224454
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c70"
+       ],
+       "roiNumber": 202,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 32,
+       "voxels": 367481,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1051.5,
+       "vertices": 50754,
+       "triangles": 101504
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c70"
+       ],
+       "roiNumber": 9,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 71,
+       "voxels": 19728,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 56.4,
+       "vertices": 10176,
+       "triangles": 20348
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c70"
+       ],
+       "roiNumber": 192,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 82,
+       "voxels": 15381,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 44,
+       "vertices": 11548,
+       "triangles": 23092
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c70"
+       ],
+       "roiNumber": 174,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 27,
+       "voxels": 27181,
+       "repeatedPixels": 1,
+       "touchesEdge": false,
+       "volumeMl": 77.8,
+       "vertices": 11994,
+       "triangles": 23984
+      }
+     ],
+     "overlappingVoxels": 5016,
+     "omittedLabels": [
+      "Carina_c70",
+      "Cord_c70",
+      "LN_c70",
+      "MarkerA_c70",
+      "MarkerB_c70",
+      "MarkerC_c70"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.309178825287344133434085485451",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.8",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         48,
+         163,
+         285
+        ],
+        "size": [
+         78,
+         186,
+         134
+        ],
+        "runs": 11107,
+        "voxels": 599132,
+        "ctSha256": "fe1a7a1a3bddd569d62ee9beeb6d862d0c8b03fe5096f9a1404a7700589c8858"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         39,
+         157,
+         122
+        ],
+        "size": [
+         86,
+         203,
+         170
+        ],
+        "runs": 13540,
+        "voxels": 941485,
+        "ctSha256": "d6d1cd3916d430763b80d5c1ef5199f606af643452512f08a4f615cd236a71f9"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         50,
+         227,
+         228
+        ],
+        "size": [
+         32,
+         128,
+         159
+        ],
+        "runs": 3547,
+        "voxels": 367481,
+        "ctSha256": "8a8995d2c93badb16cd75aa5e1ccf04e325ab95417bbd0f598da20030cf15353"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         79,
+         219,
+         225
+        ],
+        "size": [
+         63,
+         65,
+         113
+        ],
+        "runs": 1316,
+        "voxels": 19728,
+        "ctSha256": "5cb34cb891f09820d1e4d73d05dfba96b3c5217f00eb2fc1f79e36341b71955c"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         52,
+         215,
+         260
+        ],
+        "size": [
+         82,
+         51,
+         47
+        ],
+        "runs": 1163,
+        "voxels": 15381,
+        "ctSha256": "9ac13504c0f46dc18fbc7dbf667d0a56d0c2c8d1583fb215d4b3f36318b37f2c"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         77,
+         215,
+         210
+        ],
+        "size": [
+         26,
+         57,
+         62
+        ],
+        "runs": 1195,
+        "voxels": 27181,
+        "ctSha256": "d7d28efe0d63cd6a138ef876530ed4674de4739cf50ab67a447b3401823e08e1"
+       }
+      ],
+      "file": "breath-images/ct-breath-7.gz",
+      "rawBytes": 2161596,
+      "bytes": 1472342,
+      "rawSha256": "ef571fd653cde184b8d90d6fd0bf6859fca53d9e85f3ec554de6ebc7b3bbf1d0",
+      "sha256": "7146884dd2a807bf3ab1bb99d0c978eb9335fffc62734a2277a54fbe21c41acc"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-7.gz",
+      "rawBytes": 1610400,
+      "bytes": 1176976,
+      "rawSha256": "852938cc5da184a709662ae9b86e6d5842f1cca96e2f1e1b701082328f7efd27",
+      "sha256": "7501e20ae3587c1ea3407503b0b743abeb77ec11ccfe4f43b2344df805070836"
+     },
+     "asset": "breath-images/ct-breath-7.glb",
+     "bytes": 1718184,
+     "sha256": "18e58692a97110f2bb26254a3f6503f7481fe84e8de885d8d6dfedc39b162d90"
+    },
+    {
+     "phase": 8,
+     "percent": 80,
+     "caption": "80% respiratory phase",
+     "volumeMl": 4646,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c80"
+       ],
+       "roiNumber": 50,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 109,
+       "voxels": 631007,
+       "repeatedPixels": 2267,
+       "touchesEdge": false,
+       "volumeMl": 1805.5,
+       "vertices": 92394,
+       "triangles": 184792
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c80"
+       ],
+       "roiNumber": 31,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 118,
+       "voxels": 992913,
+       "repeatedPixels": 1804,
+       "touchesEdge": false,
+       "volumeMl": 2841,
+       "vertices": 114402,
+       "triangles": 228792
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c80"
+       ],
+       "roiNumber": 204,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 32,
+       "voxels": 373926,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1069.9,
+       "vertices": 51298,
+       "triangles": 102592
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c80"
+       ],
+       "roiNumber": 10,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 73,
+       "voxels": 20354,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 58.2,
+       "vertices": 10512,
+       "triangles": 21020
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c80"
+       ],
+       "roiNumber": 193,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 84,
+       "voxels": 16276,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 46.6,
+       "vertices": 11732,
+       "triangles": 23460
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c80"
+       ],
+       "roiNumber": 175,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 26,
+       "voxels": 26970,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 77.2,
+       "vertices": 12002,
+       "triangles": 24000
+      }
+     ],
+     "overlappingVoxels": 6788,
+     "omittedLabels": [
+      "Carina_c80",
+      "Cord_c80",
+      "LN_c80",
+      "MarkerA_c80",
+      "MarkerB_c80",
+      "MarkerC_c80"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.103521604337852189272990015277",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.9",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         46,
+         162,
+         285
+        ],
+        "size": [
+         80,
+         188,
+         135
+        ],
+        "runs": 11598,
+        "voxels": 631007,
+        "ctSha256": "90372e68ab2a13da764b981d0c87f18f89e0ce0cd71adca020ff0129c1c220e4"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         39,
+         157,
+         120
+        ],
+        "size": [
+         86,
+         203,
+         173
+        ],
+        "runs": 14031,
+        "voxels": 992913,
+        "ctSha256": "cf3d3bf08aa8ae8d631b210faa8cf28a257bc666b9a907db53a5f362d5cba53d"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         50,
+         227,
+         227
+        ],
+        "size": [
+         32,
+         128,
+         158
+        ],
+        "runs": 3613,
+        "voxels": 373926,
+        "ctSha256": "8ad52b4bed8ab336a4e64a701332aaefb0718f9d25f2e27319474bba80964bd0"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         78,
+         218,
+         225
+        ],
+        "size": [
+         64,
+         66,
+         113
+        ],
+        "runs": 1356,
+        "voxels": 20354,
+        "ctSha256": "57ee9b8baa2b8bf42b8c2b1e57013628824d4d7fe901d6459559558701a5470d"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         50,
+         215,
+         260
+        ],
+        "size": [
+         84,
+         56,
+         43
+        ],
+        "runs": 1212,
+        "voxels": 16276,
+        "ctSha256": "73071389b41dc281db1938696f752253c35e243a5154f23dd98070a2d3eb2d6e"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         77,
+         215,
+         210
+        ],
+        "size": [
+         26,
+         57,
+         62
+        ],
+        "runs": 1194,
+        "voxels": 26970,
+        "ctSha256": "da26686c837ca6489b4e29979cb6d31636022015d0cebc1d7ac5e5529de9133c"
+       }
+      ],
+      "file": "breath-images/ct-breath-8.gz",
+      "rawBytes": 2259470,
+      "bytes": 1566656,
+      "rawSha256": "588575a8e96a019fe90619bc6eb7b473065cfcaa803dfb64ac14dcf4ac2b9e92",
+      "sha256": "28adab9765de4684b8c34d9f090486084178afbd839c6ec6fd4e336903e4ee36"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-8.gz",
+      "rawBytes": 1610400,
+      "bytes": 1185631,
+      "rawSha256": "14d7e9ae9cdc9f57fbe46539b2f67aa88b6dc56c9c7de2f4249b4103733bf923",
+      "sha256": "f7d3718ab7ddad1b8ae2213276106c654d06410a72ce46ca951ff83ce343f750"
+     },
+     "asset": "breath-images/ct-breath-8.glb",
+     "bytes": 1775796,
+     "sha256": "bbd88f296e4f2b440e6bec64093e80458dfd772f0d92249ca02bd42ee10de912"
+    },
+    {
+     "phase": 9,
+     "percent": 90,
+     "caption": "90% respiratory phase",
+     "volumeMl": 4939,
+     "parts": [
+      {
+       "key": "ct-breath-left",
+       "title": "Left lung",
+       "labels": [
+        "LLung_c90"
+       ],
+       "roiNumber": 51,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 105,
+       "voxels": 677014,
+       "repeatedPixels": 1996,
+       "touchesEdge": false,
+       "volumeMl": 1937.1,
+       "vertices": 96692,
+       "triangles": 193376
+      },
+      {
+       "key": "ct-breath-right",
+       "title": "Right lung",
+       "labels": [
+        "RLung_c90"
+       ],
+       "roiNumber": 32,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 113,
+       "voxels": 1048996,
+       "repeatedPixels": 384,
+       "touchesEdge": false,
+       "volumeMl": 3001.4,
+       "vertices": 115936,
+       "triangles": 231848
+      },
+      {
+       "key": "ct-breath-heart",
+       "title": "Heart",
+       "labels": [
+        "Heart_c90"
+       ],
+       "roiNumber": 203,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 34,
+       "voxels": 364992,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 1044.3,
+       "vertices": 50512,
+       "triangles": 101020
+      },
+      {
+       "key": "ct-breath-trachea",
+       "title": "Trachea",
+       "labels": [
+        "Trachea_c90"
+       ],
+       "roiNumber": 11,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 75,
+       "voxels": 21002,
+       "repeatedPixels": 0,
+       "touchesEdge": true,
+       "volumeMl": 60.1,
+       "vertices": 10768,
+       "triangles": 21532
+      },
+      {
+       "key": "ct-breath-esophagus",
+       "title": "Esophagus",
+       "labels": [
+        "Esophagus_c90"
+       ],
+       "roiNumber": 194,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 85,
+       "voxels": 15633,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 44.7,
+       "vertices": 11608,
+       "triangles": 23212
+      },
+      {
+       "key": "ct-breath-tumor",
+       "title": "Tumor",
+       "labels": [
+        "Tumor_c90"
+       ],
+       "roiNumber": 176,
+       "generationAlgorithm": "SEMIAUTOMATIC",
+       "contours": 26,
+       "voxels": 26906,
+       "repeatedPixels": 0,
+       "touchesEdge": false,
+       "volumeMl": 77,
+       "vertices": 12930,
+       "triangles": 25856
+      }
+     ],
+     "overlappingVoxels": 7325,
+     "omittedLabels": [
+      "Carina_c90",
+      "Cord_c90",
+      "LN_c90",
+      "MarkerA_c90",
+      "MarkerB_c90",
+      "MarkerC_c90"
+     ],
+     "ctSeries": "1.3.6.1.4.1.14519.5.2.1.6834.5010.334245065657098504984831070956",
+     "rtSeries": "2.25.5618076857306634880164728989441809423.10",
+     "sections": {
+      "parts": [
+       {
+        "key": "ct-breath-left",
+        "origin": [
+         45,
+         162,
+         284
+        ],
+        "size": [
+         81,
+         190,
+         137
+        ],
+        "runs": 12209,
+        "voxels": 677014,
+        "ctSha256": "7706de58b626e4c0e50da76b3afa3c4da3ff84b4d9095c4dbd0cc18c223e13de"
+       },
+       {
+        "key": "ct-breath-right",
+        "origin": [
+         38,
+         157,
+         118
+        ],
+        "size": [
+         87,
+         203,
+         175
+        ],
+        "runs": 14188,
+        "voxels": 1048996,
+        "ctSha256": "ae34a40cbe2e4f58452103f31aa5d04652b0d331a50bbd17669eb5e5a286b119"
+       },
+       {
+        "key": "ct-breath-heart",
+        "origin": [
+         48,
+         226,
+         228
+        ],
+        "size": [
+         33,
+         129,
+         157
+        ],
+        "runs": 3621,
+        "voxels": 364992,
+        "ctSha256": "9a5b8aaae036d95a4f9b0e3bb6de8a37077ec563b8d15431ff4cf4fb5cc02b93"
+       },
+       {
+        "key": "ct-breath-trachea",
+        "origin": [
+         78,
+         210,
+         225
+        ],
+        "size": [
+         64,
+         74,
+         112
+        ],
+        "runs": 1407,
+        "voxels": 21002,
+        "ctSha256": "69573ab31846f53c839777ee839213dd2243a39e7d0c925e24f93deeaaa82310"
+       },
+       {
+        "key": "ct-breath-esophagus",
+        "origin": [
+         49,
+         215,
+         260
+        ],
+        "size": [
+         85,
+         56,
+         37
+        ],
+        "runs": 1197,
+        "voxels": 15633,
+        "ctSha256": "d174b43fc9917059985687f583e76afa2e3434f59ac74ccc21d003d13685828c"
+       },
+       {
+        "key": "ct-breath-tumor",
+        "origin": [
+         77,
+         214,
+         209
+        ],
+        "size": [
+         26,
+         58,
+         64
+        ],
+        "runs": 1204,
+        "voxels": 26906,
+        "ctSha256": "11f8332d6fa8d3c515efeeae629ee2d03170ed06e1f47316cb3c857ef5512be2"
+       }
+      ],
+      "file": "breath-images/ct-breath-9.gz",
+      "rawBytes": 2357499,
+      "bytes": 1603260,
+      "rawSha256": "9725f7939fef66a673720122467a30047c2576a97815c8ab08e0ec6b3746787a",
+      "sha256": "98d4f86876a140e6608b5edca84bf5cd0e13f9472504c460dab2d88453bd7eca"
+     },
+     "image": {
+      "shape": [
+       122,
+       100,
+       132
+      ],
+      "origin": [
+       6,
+       99,
+       75
+      ],
+      "stride": [
+       1,
+       3,
+       3
+      ],
+      "file": "breath-images/context-9.gz",
+      "rawBytes": 1610400,
+      "bytes": 1180403,
+      "rawSha256": "9bc9854e7d80fbee5773b1e1f8810205bf14e7acd90ace794d27dd09f4cb4b3b",
+      "sha256": "6fddc82863fc68fde0b14c20af15a34e02b170af80efae903ff799704102aa39"
+     },
+     "asset": "breath-images/ct-breath-9.glb",
+     "bytes": 1818580,
+     "sha256": "440d6654dcecf4625ba91803a1cff774710654b9849522b1f2b030847f0efa92"
+    }
+   ]
+  }
+ ]
+}

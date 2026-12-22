@@ -1,0 +1,75 @@
+{
+ "about": "Bundled copies of PDB entries, byte-identical to the download. Written by pipeline/fetch-molecules.mjs. An entry not listed here is loaded live from RCSB PDB.",
+ "files": {
+  "2CV5": {
+   "file": "molecule/2CV5.pdb",
+   "bytes": 1084995,
+   "sha256": "d5ac7271eeb84991fed6dbf4bf977309e4cad205cbf3ab1825f1b76ec3a95cbe",
+   "from": "https://files.rcsb.org/download/2CV5.pdb",
+   "fetched": "2026-12-18"
+  },
+  "4HHB": {
+   "file": "molecule/4HHB.pdb",
+   "bytes": 473850,
+   "sha256": "abf382e0fd84b53bd4c08b373d37c0d7fe9fbe1a9a9c3851b2f5f2fbbe627101",
+   "from": "https://files.rcsb.org/download/4HHB.pdb",
+   "fetched": "2026-12-18"
+  },
+  "3I40": {
+   "file": "molecule/3I40.pdb",
+   "bytes": 64557,
+   "sha256": "b0033f02f90a7ccfbc71faf21499e85d95a8b7bb22ee155ff70d07a71616a1e4",
+   "from": "https://files.rcsb.org/download/3I40.pdb",
+   "fetched": "2026-12-18"
+  },
+  "1HZH": {
+   "file": "molecule/1HZH.pdb",
+   "bytes": 950778,
+   "sha256": "d47d146ee087cfced727df65176c75d7f3472069a304e6c7063d78c863e58951",
+   "from": "https://files.rcsb.org/download/1HZH.pdb",
+   "fetched": "2026-12-18"
+  },
+  "1AO6": {
+   "file": "molecule/1AO6.pdb",
+   "bytes": 797283,
+   "sha256": "cbbd4651ac15938855d269d6def85da14568b7874521c9e3eca9dfc9d62b9140",
+   "from": "https://files.rcsb.org/download/1AO6.pdb",
+   "fetched": "2026-12-18"
+  },
+  "4NEF": {
+   "file": "molecule/4NEF.pdb",
+   "bytes": 1177740,
+   "sha256": "c8603a66d06bac129b5be47236d14e2ac8b780d41bfaaf785c9e68aacd86cfe0",
+   "from": "https://files.rcsb.org/download/4NEF.pdb",
+   "fetched": "2026-12-18"
+  },
+  "4CSK": {
+   "file": "molecule/4CSK.pdb",
+   "bytes": 178767,
+   "sha256": "bd17d7261b71ed48dc0cb8522ae62d6579a0005165c003f5b2ac65018c3e4cb5",
+   "from": "https://files.rcsb.org/download/4CSK.pdb",
+   "fetched": "2026-12-18"
+  },
+  "6TQK": {
+   "file": "molecule/6TQK.pdb",
+   "bytes": 958716,
+   "sha256": "702a0597e43fb8c7a15fec535d67913433872c3e47f900cab7404f7be30751b4",
+   "from": "https://files.rcsb.org/download/6TQK.pdb",
+   "fetched": "2026-12-18"
+  },
+  "2O72": {
+   "file": "molecule/2O72.pdb",
+   "bytes": 193752,
+   "sha256": "ae22d30387c8dcf0559c3f6887b759ac13044c193276bf6bf5356eae898c5c06",
+   "from": "https://files.rcsb.org/download/2O72.pdb",
+   "fetched": "2026-12-18"
+  },
+  "1BNA": {
+   "file": "molecule/1BNA.pdb",
+   "bytes": 76464,
+   "sha256": "df42f1506792f191b957227b061360652adcf6f813eb69d9ec553067ea584670",
+   "from": "https://files.rcsb.org/download/1BNA.pdb",
+   "fetched": "2026-12-18"
+  }
+ }
+}

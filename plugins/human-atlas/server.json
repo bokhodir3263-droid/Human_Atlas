@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bokhodir3263-droid/human-atlas",
+  "description": "Human anatomy for agents: cited records, open 3D models, labelled scans, games, simulations",
+  "version": "1.13.0",
+  "repository": {
+    "url": "https://github.com/bokhodir3263-droid/Human_Atlas",
+    "source": "github",
+    "subfolder": "plugins/human-atlas"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "human-atlas",
+      "version": "1.13.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

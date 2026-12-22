@@ -1,0 +1,19 @@
+{
+  "name": "human-atlas-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds data/ from pinned upstream sources. Not needed to run the atlas.",
+  "scripts": {
+    "body": "node build-body.mjs",
+    "catalog": "node build-catalog.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "draco3dgltf": "1.5.9",
+    "meshoptimizer": "^0.24.0",
+    "numcodecs": "0.3.2",
+    "yaml": "2.6.1"
+  }
+}

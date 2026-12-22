@@ -1,0 +1,506 @@
+[
+  {
+    "id": "sternum",
+    "type": "bone",
+    "name": "Sternum",
+    "latinName": "Sternum",
+    "synonyms": ["manubrium", "sternal angle", "angle of Louis"],
+    "region": "thorax",
+    "meshes": ["Manubrium of sternum", "Body of sternum", "Xiphoid process"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The sternal angle (angle of Louis, manubriosternal joint) marks the T4/T5 intervertebral disc, 2nd costal cartilage, beginning and end of the [[aortic-arch|aortic arch]], bifurcation of the [[trachea|trachea]] (carina), and entry of the [[azygos-vein|azygos vein]] into the [[superior-vena-cava|SVC]].",
+        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Median sternotomy provides full access to the heart and great vessels; the [[internal-thoracic-artery|internal thoracic arteries]] run 1–2 cm lateral to the sternal border.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "first-rib",
+    "type": "bone",
+    "name": "First rib",
+    "latinName": "Costa prima",
+    "region": "thorax",
+    "meshes": ["First rib"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Broad, flat, sharply curved rib with the scalene tubercle ([[scalenus-anterior|scalenus anterior]] insertion) separating the anterior groove for the subclavian vein from the posterior groove for the subclavian artery and lower trunk (C8–T1) of the brachial plexus.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: ribs)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "First rib fracture requires extreme high-energy force and mandates CT angiography to exclude aortic arch or subclavian vascular injury.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "diaphragm",
+    "type": "muscle",
+    "name": "Diaphragm",
+    "latinName": "Diaphragma",
+    "region": "thorax",
+    "meshes": ["Diaphragm"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Three major openings ('I Ate 10 Eggs At 12'): T8 caval opening in central tendon (IVC + right phrenic nerve), T10 oesophageal hiatus in right crus ([[oesophagus|oesophagus]] + [[vagus-nerve|vagal]] trunks), T12 aortic hiatus posterior to median arcuate ligament ([[abdominal-aorta|aorta]], thoracic duct, [[azygos-vein|azygos vein]]).",
+        "source": "Last's Anatomy, 12th ed. (Thorax: diaphragm)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Motor innervation is strictly from the phrenic nerves (C3, C4, C5 — 'keeps the diaphragm alive'); central diaphragmatic irritation refers pain to the C4 shoulder tip (Kehr's sign).",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: diaphragm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intercostal-muscles",
+    "type": "muscle",
+    "name": "Intercostal muscles",
+    "latinName": "Musculi intercostales",
+    "region": "thorax",
+    "meshes": ["External intercostal muscles", "Internal intercostal muscles", "Innermost intercostal muscles"],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "intercostal-nerves",
+        "roots": ["T1–T11"],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: intercostal spaces)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "The neurovascular bundle (Vein, Artery, Nerve from superior to inferior — VAN) runs in the subcostal groove between the internal and innermost intercostal layers. Insert chest drains directly ABOVE the upper border of the rib inside the safe triangle (5th intercostal space, mid-axillary line).",
+        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intercostal-nerves",
+    "type": "nerve",
+    "name": "Intercostal nerves (T1–T11)",
+    "latinName": "Nervi intercostales",
+    "region": "thorax",
+    "meshes": ["Intercostal nerves"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Anterior rami of T1–T11 running in the neurovascular plane between internal and innermost intercostal muscles (VAN: nerve is lowest and most exposed in the subcostal groove); T7–T11 continue anteriorly to supply the abdominal wall muscles.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: intercostal nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Key dermatomes: T4 = nipple line, T6 = xiphoid process, T10 = umbilicus, T12/L1 = inguinal ligament.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "aortic-arch",
+    "type": "artery",
+    "name": "Aortic arch & thoracic aorta",
+    "latinName": "Arcus aortae et aorta thoracica",
+    "synonyms": ["ascending aorta", "descending thoracic aorta"],
+    "region": "thorax",
+    "meshes": ["Ascending aorta", "Aortic arch", "Thoracic aorta", "Brachiocephalic trunk"],
+    "facts": [],
+    "details": [
+      {
+        "field": "branches",
+        "text": "Arch begins and ends at T4/T5, giving off (1) brachiocephalic trunk, (2) left [[common-carotid-artery|common carotid artery]], and (3) left subclavian artery.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: great vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The aortic isthmus (just distal to the left subclavian artery at the ligamentum arteriosum) is the classic site of traumatic aortic transection in rapid deceleration injuries; the left recurrent laryngeal nerve ([[vagus-nerve|CN X]]) hooks directly underneath the arch here.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: superior mediastinum)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "left-coronary-artery",
+    "type": "artery",
+    "name": "Left coronary artery (LCA & LAD)",
+    "latinName": "Arteria coronaria sinistra",
+    "synonyms": ["LAD", "anterior interventricular artery", "circumflex artery"],
+    "region": "thorax",
+    "meshes": ["Left coronary artery", "Anterior interventricular artery", "Circumflex artery of heart"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "aortic-arch",
+        "note": "Arises from the left posterior aortic sinus immediately above the aortic valve",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: coronary circulation)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Divides into the anterior interventricular (LAD) artery (anterior [[left-ventricle|left ventricle]], anterior 2/3 of interventricular septum, apex) and circumflex artery (lateral/posterior left ventricle). LAD is the most commonly occluded vessel in myocardial infarction.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "right-coronary-artery",
+    "type": "artery",
+    "name": "Right coronary artery",
+    "latinName": "Arteria coronaria dextra",
+    "synonyms": ["RCA"],
+    "region": "thorax",
+    "meshes": ["Right coronary artery", "Right inferolateral branch of right coronary artery"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "aortic-arch",
+        "note": "Arises from the anterior aortic sinus",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: coronary circulation)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Supplies the [[right-atrium|right atrium]], [[right-ventricle|right ventricle]], SA node (~60%), AV node (~80–90%), and in right-dominant hearts (~85%) gives off the posterior interventricular (PDA) artery supplying the inferior wall and posterior 1/3 of the septum.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pulmonary-arteries",
+    "type": "artery",
+    "name": "Pulmonary trunk & arteries",
+    "latinName": "Truncus pulmonalis",
+    "region": "thorax",
+    "meshes": ["Pulmonary trunk", "Bifurcation of pulmonary trunk", "Left pulmonary artery", "Right pulmonary artery"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Arises from the [[right-ventricle|right ventricle]], passes posteriorly beneath the [[aortic-arch|aortic arch]] (tethered by the ligamentum arteriosum), and divides into right and left pulmonary arteries carrying deoxygenated blood to the lungs.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: great vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "internal-thoracic-artery",
+    "type": "artery",
+    "name": "Internal thoracic (mammary) artery",
+    "latinName": "Arteria thoracica interna",
+    "synonyms": ["LIMA", "internal mammary artery"],
+    "region": "thorax",
+    "meshes": ["Internal thoracic artery"],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Arises from the first part of the subclavian artery and descends 1–2 cm lateral to the [[sternum|sternum]] before bifurcating at the 6th intercostal space into superior epigastric and musculophrenic arteries. The left internal mammary artery (LIMA) is the gold-standard conduit for LAD grafting in CABG (>90% 10-year patency).",
+        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-vena-cava",
+    "type": "vein",
+    "name": "Superior vena cava",
+    "latinName": "Vena cava superior",
+    "synonyms": ["SVC"],
+    "region": "thorax",
+    "meshes": ["Superior vena cava", "Left brachiocephalic vein", "Right brachiocephalic vein"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Formed behind the right 1st costal cartilage by union of the right and left brachiocephalic veins; receives the [[azygos-vein|azygos vein]] posteriorly at T4 and enters the [[right-atrium|right atrium]] at the 3rd costal cartilage.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: superior mediastinum)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Compression by right lung or mediastinal malignancy produces SVC obstruction (facial plethora, non-pulsatile raised JVP, Pemberton's sign). Optimal central venous catheter tip sits at the cavoatrial junction.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: great veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "azygos-vein",
+    "type": "vein",
+    "name": "Azygos & hemiazygos veins",
+    "latinName": "Vena azygos",
+    "region": "thorax",
+    "meshes": ["Azygos vein", "Hemi-azygos vein", "Accessory hemi-azygos vein"],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "superior-vena-cava",
+        "note": "Arches over the root of the right lung at T4 to enter the posterior SVC",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: posterior mediastinum)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Forms a crucial cavocaval collateral shunt between the [[inferior-vena-cava|IVC]] and [[superior-vena-cava|SVC]] and receives lower oesophageal venous drainage (portal-systemic anastomosis site for oesophageal varices).",
+        "source": "Last's Anatomy, 12th ed. (Thorax: posterior mediastinum)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "coronary-sinus",
+    "type": "vein",
+    "name": "Coronary sinus",
+    "latinName": "Sinus coronarius",
+    "region": "thorax",
+    "meshes": ["Coronary sinus", "Great cardiac vein", "Middle cardiac vein"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Lies in the posterior atrioventricular groove and drains most myocardial venous blood directly into the [[right-atrium|right atrium]] between the IVC opening and tricuspid orifice.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "mediastinal-nodes",
+    "type": "lymph",
+    "name": "Tracheobronchial & parasternal nodes",
+    "latinName": "Nodi lymphoidei tracheobronchiales",
+    "region": "thorax",
+    "meshes": ["Inferior tracheobronchial nodes", "Superior tracheobronchial nodes", "Paratracheal thoracic nodes", "Parasternal nodes"],
+    "facts": [],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Tracheobronchial (carinal / Station 7) and paratracheal nodes are key staging stations in lung cancer (EBUS / mediastinoscopy); parasternal nodes along the [[internal-thoracic-artery|internal thoracic artery]] receive medial breast drainage.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: lymphatics)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "right-atrium",
+    "type": "organ",
+    "name": "Right atrium",
+    "latinName": "Atrium dextrum",
+    "region": "thorax",
+    "meshes": ["Right atrium"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Forms the right cardiac border on CXR; receives [[superior-vena-cava|SVC]], [[inferior-vena-cava|IVC]], and [[coronary-sinus|coronary sinus]]; contains the sinoatrial (SA) node at the upper crista terminalis and the atrioventricular (AV) node in the triangle of Koch.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "right-ventricle",
+    "type": "organ",
+    "name": "Right ventricle",
+    "latinName": "Ventriculus dexter",
+    "region": "thorax",
+    "meshes": ["Right ventricle"],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Forms the majority of the anterior (sternocostal) surface of the heart — making it the chamber MOST frequently injured in penetrating anterior chest trauma.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "left-atrium",
+    "type": "organ",
+    "name": "Left atrium",
+    "latinName": "Atrium sinistrum",
+    "region": "thorax",
+    "meshes": ["Left atrium"],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Forms the posterior base of the heart directly anterior to the [[oesophagus|oesophagus]] (enlargement in mitral stenosis indents the oesophagus on barium swallow and can compress the left recurrent laryngeal nerve — Ortner's syndrome); receives 4 pulmonary veins.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "left-ventricle",
+    "type": "organ",
+    "name": "Left ventricle",
+    "latinName": "Ventriculus sinister",
+    "region": "thorax",
+    "meshes": ["Left ventricle"],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "left-coronary-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Wall is ~3× thicker than the right ventricle; forms the left cardiac border and apex beat (5th intercostal space, mid-clavicular line).",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trachea",
+    "type": "organ",
+    "name": "Trachea & main bronchi",
+    "latinName": "Trachea et bronchi principales",
+    "region": "thorax",
+    "meshes": ["Trachea", "Right main bronchus", "Left main bronchus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Extends from C6 (lower border of cricoid) to T4/T5 (carina at the sternal angle); supported by 16–20 C-shaped hyaline cartilage rings with posterior trachealis muscle.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: trachea & bronchi)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The right main bronchus is wider, shorter (~2.5 cm), and more vertical than the left (~5 cm), so aspirated foreign bodies and over-inserted endotracheal tubes preferentially enter the right main bronchus.",
+        "source": "Last's Anatomy, 12th ed. (Thorax: trachea)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "right-lung",
+    "type": "organ",
+    "name": "Right lung",
+    "latinName": "Pulmo dexter",
+    "region": "thorax",
+    "meshes": ["Superior lobe of right lung", "Middle lobe of right lung", "Inferior lobe of right lung"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Three lobes (superior, middle, inferior) separated by the oblique and horizontal fissures, and 10 bronchopulmonary segments. At the hilum, the eparterial upper-lobe bronchus lies superior to the pulmonary artery.",
+        "source": "Gray's Anatomy, 42nd ed. (Thorax: lungs)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "left-lung",
+    "type": "organ",
+    "name": "Left lung",
+    "latinName": "Pulmo sinister",
+    "region": "thorax",
+    "meshes": ["Superior lobe of left lung", "Inferior lobe of left lung"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Two lobes (superior with cardiac notch & lingula; inferior) separated by the oblique fissure alone. Pleural reflection descends 2 ribs below the lung edge (ribs 6–8 mid-clavicular, 8–10 mid-axillary, 10–12 paravertebral).",
+        "source": "Last's Anatomy, 12th ed. (Thorax: lungs and pleura)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "oesophagus",
+    "type": "organ",
+    "name": "Oesophagus",
+    "latinName": "Oesophagus",
+    "synonyms": ["esophagus"],
+    "region": "thorax",
+    "meshes": ["Oesophagus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "25 cm muscular tube from C6 (cricopharyngeus, 15 cm from incisors) through the T10 diaphragmatic hiatus to T11 (gastro-oesophageal junction, 40 cm from incisors). Three anatomical constrictions: cricopharyngeus (15 cm), aortic arch / left main bronchus (25 cm), diaphragmatic hiatus (38–40 cm).",
+        "source": "Last's Anatomy, 12th ed. (Thorax: oesophagus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Lacks a serosal layer (explaining rapid local tumour spread and higher anastomotic leak risk); lower third venous drainage forms a major portal-systemic anastomosis (left gastric → portal vs azygos → systemic).",
+        "source": "Last's Anatomy, 12th ed. (Thorax: oesophagus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

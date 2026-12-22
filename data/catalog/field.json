@@ -1,0 +1,1858 @@
+{
+ "inputs": {
+  "ct-end": {
+   "bytes": 500000,
+   "sha256": "4688941c2eccedf4160773ef7a37c1679d705320d0fd1d67834c1af2dab60b7e",
+   "url": "https://zenodo.org/records/8367088/files/Totalsegmentator_dataset_v2.zip",
+   "byteRange": [
+    23586475073,
+    23586975072
+   ]
+  },
+  "ct-stream": {
+   "bytes": 12980711,
+   "sha256": "7cebdb50a0c94c4ffd76dff872be67562a81469b30583a5ebb4459d95e9b2918",
+   "url": "https://zenodo.org/records/8367088/files/Totalsegmentator_dataset_v2.zip",
+   "byteRange": [
+    23090713139,
+    23103693849
+   ]
+  },
+  "mr.json": {
+   "bytes": 3328,
+   "sha256": "eae3508cb94fecb63894389a415ccb0de4c87baaf3d55bce6364f9d43143765d",
+   "url": "https://openneuro.s3.amazonaws.com/ds000030/ds000030_R1.0.5/uncompressed/dataset_description.json",
+   "byteRange": null
+  },
+  "brain.nii.gz": {
+   "bytes": 11637742,
+   "sha256": "0cb8a28928917b452b516e4e4694b3b79eb96b4c558f47ac63603035d0072e8b",
+   "url": "https://openneuro.s3.amazonaws.com/ds000030/ds000030_R1.0.5/uncompressed/sub-10159/anat/sub-10159_T1w.nii.gz",
+   "byteRange": null
+  },
+  "zattrs": {
+   "bytes": 4946,
+   "sha256": "978cc6a6449b0eb2e833396450e240b4278d9bb239bd25d083ec9d29da405e86",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/.zattrs",
+   "byteRange": null
+  },
+  "zarray0": {
+   "bytes": 329,
+   "sha256": "c0a0850faf624012b28f9578366541c4404bfccfa17a27dee9115997fa3ed8d9",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/.zarray",
+   "byteRange": null
+  },
+  "em-4-3-51": {
+   "bytes": 1447838,
+   "sha256": "f3b144e7f0a6f150b3f842552d2fcbae2ade391f31bc1be735a54b683a1f47a0",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/4/3/51",
+   "byteRange": null
+  },
+  "em-4-3-52": {
+   "bytes": 1442911,
+   "sha256": "654c75a243ab1e051393112ac3edfbf72c8e0150f46f4f5f27420267bb79c9ec",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/4/3/52",
+   "byteRange": null
+  },
+  "em-4-4-51": {
+   "bytes": 1408708,
+   "sha256": "dccd7db8f9db1cfba3aba2f882aa416c2b53edb4a663494d0d267af747f4d2ca",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/4/4/51",
+   "byteRange": null
+  },
+  "em-4-4-52": {
+   "bytes": 1402320,
+   "sha256": "8d2feba1c1614292554d9ca3e7951b6a86870b4ec2df980c2997ebb2b59a9b30",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/4/4/52",
+   "byteRange": null
+  },
+  "em-5-3-51": {
+   "bytes": 1447328,
+   "sha256": "1070d2953a656fcb61688efb984e28320750ed6851c2a2a0e40fd49ea735d8be",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/5/3/51",
+   "byteRange": null
+  },
+  "em-5-3-52": {
+   "bytes": 1435767,
+   "sha256": "5af56a4097459a95776676b9e22374d96e0ea391f12e13ef365561ebcaa37418",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/5/3/52",
+   "byteRange": null
+  },
+  "em-5-4-51": {
+   "bytes": 1426760,
+   "sha256": "35f53f6b5597363012c31d67ec67d87ee4ca540f002f581bfd25fc520d69123f",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/5/4/51",
+   "byteRange": null
+  },
+  "em-5-4-52": {
+   "bytes": 1436089,
+   "sha256": "40bafada752beb29b13c7edc103df36480ed6427df259d635e77743a182605ca",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0/5/4/52",
+   "byteRange": null
+  },
+  "mito.json": {
+   "bytes": 3818,
+   "sha256": "eb77c8edd115c796c4b8b742f81849589b45b500734c0a7f7e22ca4a5e43a006",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/.zattrs",
+   "byteRange": null
+  },
+  "mito-grid": {
+   "bytes": 322,
+   "sha256": "fc0ec0170b0618ce8ffb038ca2a0e926970a74a68d361d0be8ba2a577cf1b182",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/.zarray",
+   "byteRange": null
+  },
+  "mito-0-3-1": {
+   "bytes": 3369,
+   "sha256": "5f48c9dd429df1573f86fce53b8103aa77c9e702ace0116e800706f7dd1562b8",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/3/1",
+   "byteRange": null
+  },
+  "mito-0-3-2": {
+   "bytes": 3110,
+   "sha256": "916e25ed52cb3a2f550f3a15b688f785200d2c424293fe5e3fcf8b485e003f15",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/3/2",
+   "byteRange": null
+  },
+  "mito-0-3-3": {
+   "bytes": 3140,
+   "sha256": "c37cbcd65deb78f7abac1eb75744c1ec67f0e37f4a27e1a2b048323d1d4e933b",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/3/3",
+   "byteRange": null
+  },
+  "mito-0-4-1": {
+   "bytes": 4550,
+   "sha256": "1debb05a4d76a92c7d1b72cd616ec19403126c3326fee9dd5da9472744f3bdbd",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/4/1",
+   "byteRange": null
+  },
+  "mito-0-4-2": {
+   "bytes": 1994,
+   "sha256": "c579cd5c15aab317feaaefb631c3d3baf4e4122c046b8c09a4cf47a61379105b",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/4/2",
+   "byteRange": null
+  },
+  "mito-0-4-3": {
+   "bytes": 2846,
+   "sha256": "2ea74820b7ebe9c636de0a06cd6b2a7a0dc09860010addf7393aa5cd55555ad0",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/4/3",
+   "byteRange": null
+  },
+  "mito-0-5-1": {
+   "bytes": 214,
+   "sha256": "fac2fe4130b5bcde60963cb7e034a949aa80a17bf40f32b9f75393c60890aefb",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/5/1",
+   "byteRange": null
+  },
+  "mito-0-5-2": {
+   "bytes": 1056,
+   "sha256": "4e6f4feb02957eaa32653f5e74b0c0f5a3468e65bce763a9f1333fafa200fdad",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/5/2",
+   "byteRange": null
+  },
+  "mito-0-5-3": {
+   "bytes": 272,
+   "sha256": "3a61fbf987403ea590b7bfb960728181bde5fbd9e16b287a0ca1fdea71b4d79d",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/mito/s1/0/5/3",
+   "byteRange": null
+  },
+  "er.json": {
+   "bytes": 3848,
+   "sha256": "ba0a80304664d65204c2534361869b884ff17a4fbcdc00c05f5850f6d55165c8",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/.zattrs",
+   "byteRange": null
+  },
+  "er-grid": {
+   "bytes": 322,
+   "sha256": "fc0ec0170b0618ce8ffb038ca2a0e926970a74a68d361d0be8ba2a577cf1b182",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/.zarray",
+   "byteRange": null
+  },
+  "er-0-3-1": {
+   "bytes": 5858,
+   "sha256": "bebc0ac3eab298bde6958a39c1a7d217cc9a43dc0f554e45963b950181d239d2",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/3/1",
+   "byteRange": null
+  },
+  "er-0-3-2": {
+   "bytes": 4428,
+   "sha256": "ddd35c70a08409a9feba3dc7741a8cb40db9ee44ca4e9fc1928d959a504947f3",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/3/2",
+   "byteRange": null
+  },
+  "er-0-3-3": {
+   "bytes": 6211,
+   "sha256": "8dc64caa9ac4f4d80d7fdeb2f23fb6f8b811220bea7dbd7d7dc0e216a703eb6a",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/3/3",
+   "byteRange": null
+  },
+  "er-0-4-1": {
+   "bytes": 688,
+   "sha256": "cdd84ea5729b212e58c76caa31ea5d3afc11cf1ac866e4644cb440b70ab1e2c0",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/4/1",
+   "byteRange": null
+  },
+  "er-0-4-2": {
+   "bytes": 1501,
+   "sha256": "54b87ea14a7bc1d7b66d56ef97b4dcfc6a921851c19398f10ff146c05a3a8d2f",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/4/2",
+   "byteRange": null
+  },
+  "er-0-4-3": {
+   "bytes": 2299,
+   "sha256": "a6d7e458181bf6c3d88851ada354cf95e1336904e7be7ea26ad2b82a447e03f8",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/4/3",
+   "byteRange": null
+  },
+  "er-0-5-1": {
+   "bytes": 2044,
+   "sha256": "2f6f28585c2d2061579444ee799e294b709913c0c720c318aabfc2ac33ef6690",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/5/1",
+   "byteRange": null
+  },
+  "er-0-5-2": {
+   "bytes": 1110,
+   "sha256": "4f959dad0ca38008fccb3dfcbe87bc589a5de32e67dd774a088b2ab5871c7761",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/5/2",
+   "byteRange": null
+  },
+  "er-0-5-3": {
+   "bytes": 337,
+   "sha256": "fff7bb91f37f1c82416e654fad248501432be6d5bb601b2c82a12492ff0208a6",
+   "url": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/labels/groundtruth/crop1/er/s1/0/5/3",
+   "byteRange": null
+  },
+  "kidney.jpg": {
+   "bytes": 794560,
+   "sha256": "cb13a51cf1f47f69fc0bc5460d67e04a64427a14daedcac7949b4419481275e2",
+   "url": "https://images.proteinatlas.org/46834/147521_A_8_5.jpg",
+   "byteRange": null
+  },
+  "pancreas.jpg": {
+   "bytes": 926356,
+   "sha256": "852699580e270ea506285ac708c820eabdb7022164dd4257b455cc07edd26691",
+   "url": "https://images.proteinatlas.org/4932/115849_A_3_3.jpg",
+   "byteRange": null
+  },
+  "hbb.jpg": {
+   "bytes": 379987,
+   "sha256": "00256046641ba8819163aa310a6a9c081f3ca2299b66aa296e4cb418803b71e4",
+   "url": "https://images.proteinatlas.org/43234/116324_B_5_4.jpg",
+   "byteRange": null
+  },
+  "islet.jpg": {
+   "bytes": 235404,
+   "sha256": "70da438d568af067b7e1dd2842c8d7d6ef62320cddcca1397c0a0215b01a555f",
+   "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7235089.1/41467_2020_16287_Fig1_HTML.jpg",
+   "byteRange": null
+  },
+  "ecg.hea": {
+   "bytes": 596,
+   "sha256": "051aa38ee3f530df1f2dd35ec097439a54befceef18c60d4157da2a5628aefbb",
+   "url": "https://physionet.org/files/ptb-xl/1.0.1/records100/00000/00001_lr.hea",
+   "byteRange": null
+  },
+  "ecg.dat": {
+   "bytes": 24000,
+   "sha256": "308012fb657e1eea29a86902a8576e2e173594bd16f11ec1f45c7445cec97572",
+   "url": "https://physionet.org/files/ptb-xl/1.0.1/records100/00000/00001_lr.dat",
+   "byteRange": null
+  }
+ },
+ "files": {
+  "ct-spleen.gz": {
+   "bytes": 15203,
+   "sha256": "ed1d9eaf433c85de94f7def8aaa4a016ec7d5b71c2f9fee76e2f7159a909e069",
+   "file": "field/ct-spleen.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-kidney-right.gz": {
+   "bytes": 15600,
+   "sha256": "0ba9621c8b36bc77e1c32a5133b63ea0b7fb8b67b9e48b3746e4fef6c0e12b7b",
+   "file": "field/ct-kidney-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-kidney-left.gz": {
+   "bytes": 15605,
+   "sha256": "6d528b8245d54eae5efb08ae825bf8b4e9e2ed02828fac4b7095628919323a2a",
+   "file": "field/ct-kidney-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-gallbladder.gz": {
+   "bytes": 11145,
+   "sha256": "6ce52e1f8c612b5942de7b7ea39965ab490167fd2f9a849e88358b659599068b",
+   "file": "field/ct-gallbladder.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-liver.gz": {
+   "bytes": 35104,
+   "sha256": "9b451552114d94ef6944923e7ab85bbedb15494fc03cd04597ea8a3eb5fb1e2e",
+   "file": "field/ct-liver.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-stomach.gz": {
+   "bytes": 16150,
+   "sha256": "e771a1c81bef720a06b38df6c35a6c779aa40a19d4e1c3c7471b14962a083a70",
+   "file": "field/ct-stomach.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-pancreas.gz": {
+   "bytes": 13531,
+   "sha256": "0680077c22d0e2a20ebe770b1699eeaaef63391a7cd5dbc54a50b891b8e6990a",
+   "file": "field/ct-pancreas.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-adrenal-gland-right.gz": {
+   "bytes": 10075,
+   "sha256": "f2cd7fd3f15894960419d86dfa55503d2b3c925473952c94303c1b0f9b2c54ad",
+   "file": "field/ct-adrenal-gland-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-adrenal-gland-left.gz": {
+   "bytes": 10149,
+   "sha256": "a4de8b2d58daa3ebe7d43220a9fbcd1e840365cae26ae58882508c24192295a6",
+   "file": "field/ct-adrenal-gland-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-lung-upper-lobe-left.gz": {
+   "bytes": 12165,
+   "sha256": "df80cf3ac4bf1ba4407c54bf8d9891c37ab74ac2ce315a876b0d84476e67a9a5",
+   "file": "field/ct-lung-upper-lobe-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-lung-lower-lobe-left.gz": {
+   "bytes": 22739,
+   "sha256": "fe5204f39122c6944990eb7321103fa8bbd07f5b699547551da4ed83dc9b1109",
+   "file": "field/ct-lung-lower-lobe-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-lung-middle-lobe-right.gz": {
+   "bytes": 12383,
+   "sha256": "f13ca186d52c4a29eda8ac92398df48e14f3fe8ee17e1982ec0e0560530949e2",
+   "file": "field/ct-lung-middle-lobe-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-lung-lower-lobe-right.gz": {
+   "bytes": 22914,
+   "sha256": "ecd02165ee227f1f280df05deb1041c8492311a3fc24aa7668fb28cede5302ee",
+   "file": "field/ct-lung-lower-lobe-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-esophagus.gz": {
+   "bytes": 10684,
+   "sha256": "1bcb9e3b61f10c951c9a5d8feec55c59394c692b2bfbff91337f292f28ac6901",
+   "file": "field/ct-esophagus.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-small-bowel.gz": {
+   "bytes": 39645,
+   "sha256": "54ebcceac043da78496a4f6b6470c48e316a83e403a632be98f28fb18c1e1be9",
+   "file": "field/ct-small-bowel.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-duodenum.gz": {
+   "bytes": 12724,
+   "sha256": "62b288e3b214dd390454899cd86a93de0205cee09329be71475d083905fa5d09",
+   "file": "field/ct-duodenum.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-colon.gz": {
+   "bytes": 38352,
+   "sha256": "5960ebd036487bfb58d3623db58e29a31ef54d98418f37f72aab8809f9dea623",
+   "file": "field/ct-colon.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-urinary-bladder.gz": {
+   "bytes": 16794,
+   "sha256": "be4424854d53dadddf25b491a2b05cad9bf137723942bfa2c55b389a5e71d287",
+   "file": "field/ct-urinary-bladder.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-sacrum.gz": {
+   "bytes": 20094,
+   "sha256": "b43e4039c8e6512e6ee9e6492a2dba092455e28c9ac0398bc1621b6a3d181b2d",
+   "file": "field/ct-sacrum.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-s1.gz": {
+   "bytes": 12186,
+   "sha256": "ec0ccfb69a7daeae5b8d28b0df448b506aaaa0c5cda72510b944dc4cadce19f3",
+   "file": "field/ct-vertebrae-s1.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-l5.gz": {
+   "bytes": 13535,
+   "sha256": "96c69cd918d5a87e3e247c7bf3c816a9841eaf741fcc62dd5ec8f6076581faf8",
+   "file": "field/ct-vertebrae-l5.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-l4.gz": {
+   "bytes": 13872,
+   "sha256": "b00fbac332a4aae97928e7770e2d58f10e6c0834bd24919eab6b98ff93d21bb4",
+   "file": "field/ct-vertebrae-l4.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-l3.gz": {
+   "bytes": 13745,
+   "sha256": "ff56b3b7cda1f2ec823bb9093b0692f426b53766a35d5987d1345139db40e381",
+   "file": "field/ct-vertebrae-l3.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-l2.gz": {
+   "bytes": 13165,
+   "sha256": "751f46c8108f6285f01bf6554bc49d5953e34673e2256a6af3b2dcfd6e6b4792",
+   "file": "field/ct-vertebrae-l2.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-l1.gz": {
+   "bytes": 12921,
+   "sha256": "a4d915b3bb82ba9dccffc96577fb15aee38a21fd1a0bb9afe4171a2e5c936931",
+   "file": "field/ct-vertebrae-l1.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-t12.gz": {
+   "bytes": 12654,
+   "sha256": "5f10601d32a15d28bcdacdef7c8aa15e8b34c8bb4537ed216c065ed7918a43a3",
+   "file": "field/ct-vertebrae-t12.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-t11.gz": {
+   "bytes": 10937,
+   "sha256": "c4981b84717cc7288dc00e9f25f7816d67a6d4ffe47037c5a1d56bf1db6ef1ac",
+   "file": "field/ct-vertebrae-t11.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-vertebrae-t10.gz": {
+   "bytes": 9645,
+   "sha256": "9ed87518018168169a75d4ae5f47da55c47c05e16687415d594521aefc32e9c0",
+   "file": "field/ct-vertebrae-t10.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-heart.gz": {
+   "bytes": 13175,
+   "sha256": "4cd92b6a0d5f817b42d02b48993a759efa0519e651929ea32edacdef7c9f2d76",
+   "file": "field/ct-heart.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-aorta.gz": {
+   "bytes": 14602,
+   "sha256": "a76cac4d0dffa5cd29034b815cade7fdddcb4dd2f98153b4430a7e23f9b6d3f2",
+   "file": "field/ct-aorta.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-inferior-vena-cava.gz": {
+   "bytes": 15049,
+   "sha256": "4b83a6a8c3c9612964e4f0f4af5a0ea2e6ceb6a61706a30983c4239ea1c179f6",
+   "file": "field/ct-inferior-vena-cava.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-portal-vein-and-splenic-vein.gz": {
+   "bytes": 11613,
+   "sha256": "9608b9598a9d5d70db5cb8c9058f9c42dace4d3951ef51ab4c6d6255afead25a",
+   "file": "field/ct-portal-vein-and-splenic-vein.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-iliac-artery-left.gz": {
+   "bytes": 12141,
+   "sha256": "019b99686494ef245d9e8adbd86aa1a4c1bccd85ed4b3e02fc609abe4c7ee83a",
+   "file": "field/ct-iliac-artery-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-iliac-artery-right.gz": {
+   "bytes": 11967,
+   "sha256": "4631c2c56fe323f357b8b2153df612b677b9b27b50ebbb242a82b5e0ae9bc42e",
+   "file": "field/ct-iliac-artery-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-iliac-vena-left.gz": {
+   "bytes": 12749,
+   "sha256": "b7f1b1696f7332033f999284de38b48a18a0d4a0782e7ed9e4e3bd5040c38414",
+   "file": "field/ct-iliac-vena-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-iliac-vena-right.gz": {
+   "bytes": 12455,
+   "sha256": "6b323c87af3d71b7c9681d9ba365214eafdd472a5bf6bca4db90f6317435660c",
+   "file": "field/ct-iliac-vena-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-femur-left.gz": {
+   "bytes": 14874,
+   "sha256": "c658a82794af590c7ff2ce434ee50583ea1db52bb2dd533cdda6958ce458b798",
+   "file": "field/ct-femur-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-femur-right.gz": {
+   "bytes": 15081,
+   "sha256": "e00a8467ca49f363dbab5f211ed946cb3e194551299d9f6ec6abebecab27c8db",
+   "file": "field/ct-femur-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-hip-left.gz": {
+   "bytes": 29575,
+   "sha256": "0a887b3863dd1874f4a41984ceecd057b86b9d6b40528724c19100c6ef9ae531",
+   "file": "field/ct-hip-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-hip-right.gz": {
+   "bytes": 28872,
+   "sha256": "77d66014137de3e3db60fe89599c96235ca0074e786577992a660a731f5f7bf8",
+   "file": "field/ct-hip-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-spinal-cord.gz": {
+   "bytes": 13728,
+   "sha256": "159753f2cce90d1149f395b042f4bf38b72e2dd6be4090b13cbf16a14a65721a",
+   "file": "field/ct-spinal-cord.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-gluteus-maximus-left.gz": {
+   "bytes": 24842,
+   "sha256": "edecf01354f0b4e583f34f9ebcf9f8d24e7709ce5f7caeeaa8a52e7b98e39241",
+   "file": "field/ct-gluteus-maximus-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-gluteus-maximus-right.gz": {
+   "bytes": 24041,
+   "sha256": "cf08ec5d6ac9e20d535a527cd50aef46598c2b377a494881991acd9a24e23bf5",
+   "file": "field/ct-gluteus-maximus-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-gluteus-medius-left.gz": {
+   "bytes": 20045,
+   "sha256": "60eaa1a6d74d94764d35586eb3126886af3aaa7e99116577423a88564b92a922",
+   "file": "field/ct-gluteus-medius-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-gluteus-medius-right.gz": {
+   "bytes": 19708,
+   "sha256": "ffc7710550c715224bb81423949e38e9bb68694f7f3333523d9bcbb68ca5621f",
+   "file": "field/ct-gluteus-medius-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-gluteus-minimus-left.gz": {
+   "bytes": 13636,
+   "sha256": "5f21576adbf5343c2eec234c28c5188ba61f66396f88efdd176ac972ad927720",
+   "file": "field/ct-gluteus-minimus-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-gluteus-minimus-right.gz": {
+   "bytes": 13891,
+   "sha256": "b9954a5f100f50955ab5348bb993b6ffbd16c52de445b3950817c5dd66299da3",
+   "file": "field/ct-gluteus-minimus-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-autochthon-left.gz": {
+   "bytes": 21198,
+   "sha256": "94553378ce23a6b1fe4aca818b621241871fa137abcd92e4d6109ffdb5c8cfee",
+   "file": "field/ct-autochthon-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-autochthon-right.gz": {
+   "bytes": 20822,
+   "sha256": "4e04f54da2a100322233bb566e16d0b467f5fb91ad227e3b3ed4c6da0b173552",
+   "file": "field/ct-autochthon-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-iliopsoas-left.gz": {
+   "bytes": 24725,
+   "sha256": "ecb416876dd6612b2d1b5ba2253996db1adddc364d1f65fe8a05054eb09d085a",
+   "file": "field/ct-iliopsoas-left.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-iliopsoas-right.gz": {
+   "bytes": 23323,
+   "sha256": "3efcb29d1b9cb5e1da9c1d93376f37a69f1ec928d719c1884ea82b6e0983b9a2",
+   "file": "field/ct-iliopsoas-right.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-left-6.gz": {
+   "bytes": 9598,
+   "sha256": "98d4c0d1d69f4c01b4989e5b642902ff6b2f1549b478da6e827e6f943f793f6d",
+   "file": "field/ct-rib-left-6.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-left-7.gz": {
+   "bytes": 10005,
+   "sha256": "ae47d26c1e8022b7431bc17433af9a75164c17d5e9721493159ca782501ecb9c",
+   "file": "field/ct-rib-left-7.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-left-8.gz": {
+   "bytes": 10340,
+   "sha256": "e2682d162a65420f56ee14849a67954407b32a1858d36220a31af2523f413550",
+   "file": "field/ct-rib-left-8.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-left-9.gz": {
+   "bytes": 10640,
+   "sha256": "12f654cd397f072b1fd18e755dea0236736e111b43010935e6c6de532a945567",
+   "file": "field/ct-rib-left-9.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-left-10.gz": {
+   "bytes": 11045,
+   "sha256": "e0ef046de20889587dc237e6f8414e482d5b821ee7acf320fde39ec022cfac8a",
+   "file": "field/ct-rib-left-10.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-left-11.gz": {
+   "bytes": 11028,
+   "sha256": "b8c00c3ca9f784b818be76d0dd4ee6a064002b29d1eec44b2aece999e0ccd726",
+   "file": "field/ct-rib-left-11.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-left-12.gz": {
+   "bytes": 10375,
+   "sha256": "3aff27964c2ce4692f5d66a97ab5ace62876fb90a58303815e8549137baaa5af",
+   "file": "field/ct-rib-left-12.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-right-7.gz": {
+   "bytes": 9957,
+   "sha256": "5970b8902882030b1cab44740e922ab81d560799a22adbafea4727438d0ff7c9",
+   "file": "field/ct-rib-right-7.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-right-8.gz": {
+   "bytes": 10256,
+   "sha256": "faf6f6e1203014dd58b3c7ec2583639609865eb847b355aee7dca7cc4492a541",
+   "file": "field/ct-rib-right-8.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-right-9.gz": {
+   "bytes": 10336,
+   "sha256": "5cc6026fcb561dba716ca0586ac9c24e911686cd4f76d724095d69a54fca358d",
+   "file": "field/ct-rib-right-9.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-right-10.gz": {
+   "bytes": 10809,
+   "sha256": "e2c08401868b7c5c359f201bb504b1f8e6a75c745412dd4b40581d3225e70e1d",
+   "file": "field/ct-rib-right-10.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-right-11.gz": {
+   "bytes": 10933,
+   "sha256": "d953243be23af8ff5ba095153982b147a72d21e4376dc3fdb3ba20b006bf67f8",
+   "file": "field/ct-rib-right-11.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-rib-right-12.gz": {
+   "bytes": 10426,
+   "sha256": "1e6baa222323038c17cb968d6dce3f7983ae349622b2f06d5356627588e2ecfd",
+   "file": "field/ct-rib-right-12.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-sternum.gz": {
+   "bytes": 9597,
+   "sha256": "f929f0efac49e58fda72dcf328ad6d0f0bd26c3fca6886403b6f01cb164676f1",
+   "file": "field/ct-sternum.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct-costal-cartilages.gz": {
+   "bytes": 14837,
+   "sha256": "972a38e32469f089a62c171922eeedb581cfe2adf09d5a80d07cdcc0bfdc4591",
+   "file": "field/ct-costal-cartilages.gz",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "ct.bin": {
+   "bytes": 9831348,
+   "sha256": "3bdfca3ab0be9255874dee667be2f478e097570310a8f1e70e2a92226a101768",
+   "file": "field/ct.bin",
+   "inputs": [
+    "ct-end",
+    "ct-stream"
+   ],
+   "operation": "NIfTI reoriented to closest canonical axes. Stored intensities clipped to [−1000, 1000] and rounded to 8 bits. Voxel sizes in file units, header units unspecified. Source masks are segmentations, not original signal."
+  },
+  "mr.bin": {
+   "bytes": 1680000,
+   "sha256": "f226bb4a178dc951ac0e10f46d328bab950bbb7e1381cc32f8034b9b4ddb0687",
+   "file": "field/mr.bin",
+   "inputs": [
+    "brain.nii.gz",
+    "mr.json"
+   ],
+   "operation": "T1-weighted MRI. Central excerpt [28:148, 48:188, 100:200] in closest canonical order. Stored intensities clipped to [0, 435] and rounded to 8 bits. No segmentation."
+  },
+  "em-mito.gz": {
+   "bytes": 22697,
+   "sha256": "8b70e1c1e2ed020217eabdf5d058401eeea0bfee027f4ca08991db1a76162429",
+   "file": "field/em-mito.gz",
+   "inputs": [
+    "mito.json",
+    "mito-grid",
+    "mito-0-3-1",
+    "mito-0-3-2",
+    "mito-0-3-3",
+    "mito-0-4-1",
+    "mito-0-4-2",
+    "mito-0-4-3",
+    "mito-0-5-1",
+    "mito-0-5-2",
+    "mito-0-5-3"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "em-er.gz": {
+   "bytes": 25093,
+   "sha256": "7043860a0690ed41d9586227733c7fa8cd3cd9124853b1af4d505bd69b93edcc",
+   "file": "field/em-er.gz",
+   "inputs": [
+    "er.json",
+    "er-grid",
+    "er-0-3-1",
+    "er-0-3-2",
+    "er-0-3-3",
+    "er-0-4-1",
+    "er-0-4-2",
+    "er-0-4-3",
+    "er-0-5-1",
+    "er-0-5-2",
+    "er-0-5-3"
+   ],
+   "operation": "Binary segmentation on matching grid, X fastest, gzip. Zero is background."
+  },
+  "em.bin": {
+   "bytes": 2359296,
+   "sha256": "5fd75dde42c77dbb3fc8adfce100968fc5d70ea49e67c6f6bfaa105b406df8c4",
+   "file": "field/em.bin",
+   "inputs": [
+    "zattrs",
+    "zarray0",
+    "em-4-3-51",
+    "em-4-3-52",
+    "em-4-4-51",
+    "em-4-4-52",
+    "em-5-3-51",
+    "em-5-3-52",
+    "em-5-4-51",
+    "em-5-4-52"
+   ],
+   "operation": "Human cell line. FIB-SEM s0, ZYX origin [598,417,6530]. Aligned crop1 s1 organelle masks at [0,192,64], verified with Zarr scales and translations. Nonzero instances merged by class. No resampling. This sample is independent of the tissue slides."
+  },
+  "kidney.jpg": {
+   "bytes": 794560,
+   "sha256": "cb13a51cf1f47f69fc0bc5460d67e04a64427a14daedcac7949b4419481275e2",
+   "file": "field/kidney.jpg",
+   "inputs": [
+    "kidney.jpg"
+   ],
+   "operation": "Original Human Protein Atlas JPEG, unchanged."
+  },
+  "pancreas.jpg": {
+   "bytes": 926356,
+   "sha256": "852699580e270ea506285ac708c820eabdb7022164dd4257b455cc07edd26691",
+   "file": "field/pancreas.jpg",
+   "inputs": [
+    "pancreas.jpg"
+   ],
+   "operation": "Original Human Protein Atlas JPEG, unchanged."
+  },
+  "hbb.jpg": {
+   "bytes": 379987,
+   "sha256": "00256046641ba8819163aa310a6a9c081f3ca2299b66aa296e4cb418803b71e4",
+   "file": "field/hbb.jpg",
+   "inputs": [
+    "hbb.jpg"
+   ],
+   "operation": "Original Human Protein Atlas JPEG, unchanged."
+  },
+  "islet.jpg": {
+   "bytes": 235404,
+   "sha256": "70da438d568af067b7e1dd2842c8d7d6ef62320cddcca1397c0a0215b01a555f",
+   "file": "field/islet.jpg",
+   "inputs": [
+    "islet.jpg"
+   ],
+   "operation": "Unchanged publication figure 1, including authors’ annotations and scale bars."
+  },
+  "ecg.bin": {
+   "bytes": 24000,
+   "sha256": "308012fb657e1eea29a86902a8576e2e173594bd16f11ec1f45c7445cec97572",
+   "file": "field/ecg.bin",
+   "inputs": [
+    "ecg.dat",
+    "ecg.hea"
+   ],
+   "operation": "Unchanged interleaved little-endian signed 16-bit ECG samples, 1000 counts/mV. All lead checksums verified."
+  }
+ },
+ "volumes": {
+  "ct": {
+   "title": "Abdominal CT",
+   "source": "Jakob Wasserthal · TotalSegmentator v2 · s0768",
+   "license": "CC BY 4.0",
+   "url": "https://doi.org/10.5281/zenodo.8367088",
+   "method": "NIfTI reoriented to closest canonical axes. Stored intensities clipped to [−1000, 1000] and rounded to 8 bits. Voxel sizes in file units, header units unspecified. Source masks are segmentations, not original signal.",
+   "affine": [
+    [
+     1.4998821020126343,
+     -0.01812058687210083,
+     0.004799975547939539,
+     -173.15170288085938
+    ],
+    [
+     0.018120484426617622,
+     1.4998905658721924,
+     0.0,
+     17.698467254638672
+    ],
+    [
+     -0.005034701433032751,
+     -3.1252500587442e-11,
+     1.4999922513961792,
+     1099.8511962890625
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spacing": [
+    1.500000006704071,
+    1.5000000217536649,
+    1.4999999313379448
+   ],
+   "units": "file units",
+   "masks": {
+    "spleen": {
+     "file": "ct-spleen.gz",
+     "at": [
+      55,
+      73,
+      208
+     ],
+     "count": 47939
+    },
+    "kidney_right": {
+     "file": "ct-kidney-right.gz",
+     "at": [
+      159,
+      71,
+      150
+     ],
+     "count": 33631
+    },
+    "kidney_left": {
+     "file": "ct-kidney-left.gz",
+     "at": [
+      69,
+      65,
+      151
+     ],
+     "count": 33095
+    },
+    "gallbladder": {
+     "file": "ct-gallbladder.gz",
+     "at": [
+      142,
+      122,
+      141
+     ],
+     "count": 6662
+    },
+    "liver": {
+     "file": "ct-liver.gz",
+     "at": [
+      155,
+      77,
+      218
+     ],
+     "count": 398870
+    },
+    "stomach": {
+     "file": "ct-stomach.gz",
+     "at": [
+      91,
+      113,
+      197
+     ],
+     "count": 43318
+    },
+    "pancreas": {
+     "file": "ct-pancreas.gz",
+     "at": [
+      98,
+      113,
+      189
+     ],
+     "count": 19336
+    },
+    "adrenal_gland_right": {
+     "file": "ct-adrenal-gland-right.gz",
+     "at": [
+      136,
+      86,
+      197
+     ],
+     "count": 828
+    },
+    "adrenal_gland_left": {
+     "file": "ct-adrenal-gland-left.gz",
+     "at": [
+      91,
+      85,
+      205
+     ],
+     "count": 803
+    },
+    "lung_upper_lobe_left": {
+     "file": "ct-lung-upper-lobe-left.gz",
+     "at": [
+      53,
+      133,
+      252
+     ],
+     "count": 14613
+    },
+    "lung_lower_lobe_left": {
+     "file": "ct-lung-lower-lobe-left.gz",
+     "at": [
+      59,
+      118,
+      238
+     ],
+     "count": 190346
+    },
+    "lung_middle_lobe_right": {
+     "file": "ct-lung-middle-lobe-right.gz",
+     "at": [
+      162,
+      137,
+      240
+     ],
+     "count": 21873
+    },
+    "lung_lower_lobe_right": {
+     "file": "ct-lung-lower-lobe-right.gz",
+     "at": [
+      159,
+      61,
+      256
+     ],
+     "count": 177659
+    },
+    "esophagus": {
+     "file": "ct-esophagus.gz",
+     "at": [
+      106,
+      109,
+      228
+     ],
+     "count": 3407
+    },
+    "small_bowel": {
+     "file": "ct-small-bowel.gz",
+     "at": [
+      82,
+      121,
+      107
+     ],
+     "count": 183039
+    },
+    "duodenum": {
+     "file": "ct-duodenum.gz",
+     "at": [
+      129,
+      108,
+      147
+     ],
+     "count": 14072
+    },
+    "colon": {
+     "file": "ct-colon.gz",
+     "at": [
+      107,
+      49,
+      92
+     ],
+     "count": 206033
+    },
+    "urinary_bladder": {
+     "file": "ct-urinary-bladder.gz",
+     "at": [
+      105,
+      91,
+      32
+     ],
+     "count": 119740
+    },
+    "sacrum": {
+     "file": "ct-sacrum.gz",
+     "at": [
+      113,
+      16,
+      92
+     ],
+     "count": 51072
+    },
+    "vertebrae_S1": {
+     "file": "ct-vertebrae-s1.gz",
+     "at": [
+      113,
+      61,
+      123
+     ],
+     "count": 13839
+    },
+    "vertebrae_L5": {
+     "file": "ct-vertebrae-l5.gz",
+     "at": [
+      116,
+      49,
+      136
+     ],
+     "count": 19204
+    },
+    "vertebrae_L4": {
+     "file": "ct-vertebrae-l4.gz",
+     "at": [
+      116,
+      42,
+      141
+     ],
+     "count": 20248
+    },
+    "vertebrae_L3": {
+     "file": "ct-vertebrae-l3.gz",
+     "at": [
+      115,
+      70,
+      166
+     ],
+     "count": 18529
+    },
+    "vertebrae_L2": {
+     "file": "ct-vertebrae-l2.gz",
+     "at": [
+      114,
+      65,
+      196
+     ],
+     "count": 15682
+    },
+    "vertebrae_L1": {
+     "file": "ct-vertebrae-l1.gz",
+     "at": [
+      114,
+      48,
+      212
+     ],
+     "count": 14601
+    },
+    "vertebrae_T12": {
+     "file": "ct-vertebrae-t12.gz",
+     "at": [
+      114,
+      30,
+      224
+     ],
+     "count": 12579
+    },
+    "vertebrae_T11": {
+     "file": "ct-vertebrae-t11.gz",
+     "at": [
+      113,
+      62,
+      256
+     ],
+     "count": 5062
+    },
+    "vertebrae_T10": {
+     "file": "ct-vertebrae-t10.gz",
+     "at": [
+      114,
+      18,
+      256
+     ],
+     "count": 71
+    },
+    "heart": {
+     "file": "ct-heart.gz",
+     "at": [
+      94,
+      130,
+      243
+     ],
+     "count": 48904
+    },
+    "aorta": {
+     "file": "ct-aorta.gz",
+     "at": [
+      110,
+      100,
+      198
+     ],
+     "count": 23000
+    },
+    "inferior_vena_cava": {
+     "file": "ct-inferior-vena-cava.gz",
+     "at": [
+      128,
+      103,
+      220
+     ],
+     "count": 23568
+    },
+    "portal_vein_and_splenic_vein": {
+     "file": "ct-portal-vein-and-splenic-vein.gz",
+     "at": [
+      122,
+      130,
+      211
+     ],
+     "count": 5918
+    },
+    "iliac_artery_left": {
+     "file": "ct-iliac-artery-left.gz",
+     "at": [
+      90,
+      86,
+      110
+     ],
+     "count": 7397
+    },
+    "iliac_artery_right": {
+     "file": "ct-iliac-artery-right.gz",
+     "at": [
+      138,
+      88,
+      104
+     ],
+     "count": 6027
+    },
+    "iliac_vena_left": {
+     "file": "ct-iliac-vena-left.gz",
+     "at": [
+      81,
+      73,
+      100
+     ],
+     "count": 11210
+    },
+    "iliac_vena_right": {
+     "file": "ct-iliac-vena-right.gz",
+     "at": [
+      143,
+      90,
+      73
+     ],
+     "count": 9134
+    },
+    "femur_left": {
+     "file": "ct-femur-left.gz",
+     "at": [
+      41,
+      73,
+      15
+     ],
+     "count": 36499
+    },
+    "femur_right": {
+     "file": "ct-femur-right.gz",
+     "at": [
+      175,
+      90,
+      17
+     ],
+     "count": 38762
+    },
+    "hip_left": {
+     "file": "ct-hip-left.gz",
+     "at": [
+      62,
+      57,
+      17
+     ],
+     "count": 104880
+    },
+    "hip_right": {
+     "file": "ct-hip-right.gz",
+     "at": [
+      159,
+      66,
+      72
+     ],
+     "count": 101357
+    },
+    "spinal_cord": {
+     "file": "ct-spinal-cord.gz",
+     "at": [
+      114,
+      61,
+      199
+     ],
+     "count": 14272
+    },
+    "gluteus_maximus_left": {
+     "file": "ct-gluteus-maximus-left.gz",
+     "at": [
+      51,
+      32,
+      104
+     ],
+     "count": 130033
+    },
+    "gluteus_maximus_right": {
+     "file": "ct-gluteus-maximus-right.gz",
+     "at": [
+      170,
+      43,
+      32
+     ],
+     "count": 136084
+    },
+    "gluteus_medius_left": {
+     "file": "ct-gluteus-medius-left.gz",
+     "at": [
+      32,
+      85,
+      76
+     ],
+     "count": 66105
+    },
+    "gluteus_medius_right": {
+     "file": "ct-gluteus-medius-right.gz",
+     "at": [
+      191,
+      58,
+      99
+     ],
+     "count": 64688
+    },
+    "gluteus_minimus_left": {
+     "file": "ct-gluteus-minimus-left.gz",
+     "at": [
+      34,
+      82,
+      62
+     ],
+     "count": 14367
+    },
+    "gluteus_minimus_right": {
+     "file": "ct-gluteus-minimus-right.gz",
+     "at": [
+      185,
+      106,
+      80
+     ],
+     "count": 16032
+    },
+    "autochthon_left": {
+     "file": "ct-autochthon-left.gz",
+     "at": [
+      91,
+      29,
+      176
+     ],
+     "count": 102308
+    },
+    "autochthon_right": {
+     "file": "ct-autochthon-right.gz",
+     "at": [
+      137,
+      33,
+      148
+     ],
+     "count": 97918
+    },
+    "iliopsoas_left": {
+     "file": "ct-iliopsoas-left.gz",
+     "at": [
+      66,
+      89,
+      74
+     ],
+     "count": 74112
+    },
+    "iliopsoas_right": {
+     "file": "ct-iliopsoas-right.gz",
+     "at": [
+      156,
+      82,
+      100
+     ],
+     "count": 66697
+    },
+    "rib_left_6": {
+     "file": "ct-rib-left-6.gz",
+     "at": [
+      50,
+      148,
+      257
+     ],
+     "count": 2
+    },
+    "rib_left_7": {
+     "file": "ct-rib-left-7.gz",
+     "at": [
+      37,
+      132,
+      254
+     ],
+     "count": 700
+    },
+    "rib_left_8": {
+     "file": "ct-rib-left-8.gz",
+     "at": [
+      27,
+      113,
+      248
+     ],
+     "count": 1043
+    },
+    "rib_left_9": {
+     "file": "ct-rib-left-9.gz",
+     "at": [
+      25,
+      102,
+      228
+     ],
+     "count": 1523
+    },
+    "rib_left_10": {
+     "file": "ct-rib-left-10.gz",
+     "at": [
+      35,
+      50,
+      240
+     ],
+     "count": 2430
+    },
+    "rib_left_11": {
+     "file": "ct-rib-left-11.gz",
+     "at": [
+      53,
+      35,
+      223
+     ],
+     "count": 2406
+    },
+    "rib_left_12": {
+     "file": "ct-rib-left-12.gz",
+     "at": [
+      70,
+      38,
+      215
+     ],
+     "count": 1242
+    },
+    "rib_right_7": {
+     "file": "ct-rib-right-7.gz",
+     "at": [
+      181,
+      143,
+      249
+     ],
+     "count": 569
+    },
+    "rib_right_8": {
+     "file": "ct-rib-right-8.gz",
+     "at": [
+      191,
+      123,
+      236
+     ],
+     "count": 969
+    },
+    "rib_right_9": {
+     "file": "ct-rib-right-9.gz",
+     "at": [
+      200,
+      88,
+      255
+     ],
+     "count": 994
+    },
+    "rib_right_10": {
+     "file": "ct-rib-right-10.gz",
+     "at": [
+      200,
+      66,
+      238
+     ],
+     "count": 1633
+    },
+    "rib_right_11": {
+     "file": "ct-rib-right-11.gz",
+     "at": [
+      176,
+      39,
+      231
+     ],
+     "count": 2308
+    },
+    "rib_right_12": {
+     "file": "ct-rib-right-12.gz",
+     "at": [
+      159,
+      40,
+      210
+     ],
+     "count": 1245
+    },
+    "sternum": {
+     "file": "ct-sternum.gz",
+     "at": [
+      107,
+      159,
+      257
+     ],
+     "count": 2
+    },
+    "costal_cartilages": {
+     "file": "ct-costal-cartilages.gz",
+     "at": [
+      83,
+      157,
+      251
+     ],
+     "count": 13093
+    }
+   },
+   "size": [
+    219,
+    174,
+    258
+   ],
+   "file": "ct.bin",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "mr": {
+   "title": "Brain MRI",
+   "source": "UCLA LA5c · OpenNeuro ds000030 R1.0.5",
+   "license": "PDDL",
+   "url": "https://openneuro.s3.amazonaws.com/ds000030/ds000030_R1.0.5/uncompressed/dataset_description.json",
+   "method": "T1-weighted MRI. Central excerpt [28:148, 48:188, 100:200] in closest canonical order. Stored intensities clipped to [0, 435] and rounded to 8 bits. No segmentation.",
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -65.92587280273438
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -86.39767456054688
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -30.728363037109375
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "units": "mm",
+   "masks": {},
+   "size": [
+    120,
+    140,
+    100
+   ],
+   "file": "mr.bin",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "em": {
+   "title": "HeLa ultrastructure",
+   "source": "Janelia COSEM · jrc_hela-2 · crop1",
+   "license": "CC BY 4.0",
+   "url": "https://registry.opendata.aws/janelia-cosem/",
+   "method": "Human cell line. FIB-SEM s0, ZYX origin [598,417,6530]. Aligned crop1 s1 organelle masks at [0,192,64], verified with Zarr scales and translations. Nonzero instances merged by class. No resampling. This sample is independent of the tissue slides.",
+   "units": "nm",
+   "spacing": [
+    4,
+    4,
+    5.24
+   ],
+   "masks": {
+    "mito": {
+     "file": "em-mito.gz",
+     "at": [
+      95,
+      95,
+      31
+     ],
+     "count": 741974
+    },
+    "er": {
+     "file": "em-er.gz",
+     "at": [
+      96,
+      111,
+      12
+     ],
+     "count": 171768
+    }
+   },
+   "size": [
+    192,
+    192,
+    64
+   ],
+   "file": "em.bin",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ]
+  }
+ },
+ "slides": {
+  "kidney": {
+   "title": "Kidney",
+   "marker": "AQP2",
+   "antibody": "HPA046834",
+   "source": "Human Protein Atlas · Uhlén et al.",
+   "url": "https://www.proteinatlas.org/ENSG00000167580-AQP2/tissue/kidney",
+   "image": "https://images.proteinatlas.org/46834/147521_A_8_5.jpg",
+   "license": "CC BY 4.0",
+   "file": "kidney.jpg",
+   "related": "4NEF"
+  },
+  "pancreas": {
+   "title": "Pancreas",
+   "marker": "INS",
+   "antibody": "HPA004932",
+   "source": "Human Protein Atlas · Uhlén et al.",
+   "url": "https://www.proteinatlas.org/ENSG00000254647-INS/tissue/pancreas",
+   "image": "https://images.proteinatlas.org/4932/115849_A_3_3.jpg",
+   "license": "CC BY 4.0",
+   "file": "pancreas.jpg",
+   "related": "3I40"
+  },
+  "hbb": {
+   "title": "Bone marrow",
+   "marker": "HBB",
+   "antibody": "HPA043234",
+   "source": "Human Protein Atlas · Uhlén et al.",
+   "url": "https://www.proteinatlas.org/ENSG00000244734-HBB/tissue/bone+marrow",
+   "image": "https://images.proteinatlas.org/43234/116324_B_5_4.jpg",
+   "license": "CC BY 4.0",
+   "file": "hbb.jpg",
+   "related": "4HHB"
+  },
+  "islet": {
+   "title": "Islet granules",
+   "marker": "EM",
+   "source": "de Boer et al. · Nat Commun 11, 2475 (2020) · Fig. 1",
+   "url": "https://doi.org/10.1038/s41467-020-16287-5",
+   "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7235089.1/41467_2020_16287_Fig1_HTML.jpg",
+   "license": "CC BY 4.0",
+   "file": "islet.jpg",
+   "related": "3I40"
+  }
+ },
+ "build": "build-field.py, numpy 2.2.6, nibabel 5.3.2, numcodecs 0.15.1",
+ "ecg": {
+  "title": "12-lead ECG",
+  "file": "ecg.bin",
+  "hz": 100,
+  "gain": 1000,
+  "leads": [
+   "I",
+   "II",
+   "III",
+   "AVR",
+   "AVL",
+   "AVF",
+   "V1",
+   "V2",
+   "V3",
+   "V4",
+   "V5",
+   "V6"
+  ],
+  "source": "Wagner et al. · PhysioNet PTB-XL v1.0.1 · 00001_lr",
+  "license": "CC BY 4.0",
+  "url": "https://doi.org/10.13026/x4td-x982"
+ }
+}

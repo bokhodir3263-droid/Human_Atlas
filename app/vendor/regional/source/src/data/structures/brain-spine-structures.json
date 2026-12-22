@@ -1,0 +1,307 @@
+[
+  {
+    "id": "pituitary-gland",
+    "type": "organ",
+    "name": "Pituitary gland (hypophysis)",
+    "latinName": "Hypophysis",
+    "synonyms": ["adenohypophysis", "neurohypophysis"],
+    "region": "brain",
+    "meshes": ["Adenohypophysis", "Neurohypophysis", "Pineal gland"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Sits within the sella turcica of the [[sphenoid-bone|sphenoid bone]], flanked laterally by the [[cavernous-sinus|cavernous sinuses]] and immediately inferior to the [[optic-nerve|optic chiasm]].",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: pituitary gland)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Pituitary macroadenomas compress the central [[optic-nerve|optic chiasm]] producing bitemporal hemianopia, or invade laterally into the [[cavernous-sinus|cavernous sinus]] (CN III/IV/VI palsy); resected via an endoscopic transsphenoidal approach.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial cavity)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "circle-of-willis",
+    "type": "artery",
+    "name": "Circle of Willis (ACA, PCA & communicating)",
+    "latinName": "Circulus arteriosus cerebri",
+    "synonyms": ["ACA", "PCA", "ACom", "PCom", "anterior cerebral artery", "posterior cerebral artery"],
+    "region": "brain",
+    "meshes": [
+      "Anterior cerebral artery",
+      "Posterior cerebral artery",
+      "Anterior communicating artery",
+      "Posterior communicating artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "internal-carotid-artery",
+        "note": "Connects anterior (ICA) and posterior (vertebrobasilar) cerebral circulations around the interpeduncular cistern",
+        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cerebral vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "ACA supplies the medial frontal/parietal cortex (contralateral lower-limb motor & sensory); [[middle-cerebral-artery|MCA]] supplies the lateral cortex (face/upper limb); PCA supplies the occipital lobe (contralateral homonymous hemianopia with macular sparing).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cerebral circulation)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Berry (saccular) aneurysms cluster at arterial bifurcations — most commonly anterior communicating (~30–35%), posterior communicating (~20–25%, classically causing a surgical [[oculomotor-nerve|CN III]] palsy with blown pupil), and MCA bifurcation (~20%).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cerebral circulation)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "dural-venous-sinuses",
+    "type": "vein",
+    "name": "Dural venous sinuses (sagittal, transverse & sigmoid)",
+    "latinName": "Sinus durae matris",
+    "synonyms": ["superior sagittal sinus", "transverse sinus", "sigmoid sinus", "straight sinus"],
+    "region": "brain",
+    "meshes": [
+      "Superior sagittal sinus",
+      "Transverse sinus",
+      "Sigmoid sinus",
+      "Straight sinus"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "internal-jugular-vein",
+        "note": "Sigmoid sinus exits the jugular foramen directly as the internal jugular vein",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial cavity: dural venous sinuses)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Valveless endothelial channels between periosteal and meningeal dura receiving arachnoid granulations (CSF reabsorption) and cortical bridging veins — tearing of bridging veins entering the superior sagittal sinus produces a crescentic subdural haematoma.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: dural sinuses)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "brainstem",
+    "type": "nerve",
+    "name": "Brainstem (midbrain, pons & medulla)",
+    "latinName": "Truncus encephali",
+    "synonyms": ["midbrain", "pons", "medulla oblongata"],
+    "region": "brain",
+    "meshes": ["Midbrain", "Pons", "Medulla oblongata"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Cranial nerve exit levels ('Rule of 4s'): Midbrain = [[oculomotor-nerve|CN III]], [[trochlear-nerve|CN IV]]; Pons = [[trigeminal-nerve|CN V]], [[abducens-nerve|CN VI]], [[facial-nerve|CN VII]], [[vestibulocochlear-nerve|CN VIII]]; Medulla = [[glossopharyngeal-nerve|CN IX]], [[vagus-nerve|CN X]], [[accessory-nerve|CN XI]], [[hypoglossal-nerve|CN XII]].",
+        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: brainstem)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "PICA occlusion causes lateral medullary (Wallenberg) syndrome: dysphagia/hoarseness (nucleus ambiguus), ipsilateral facial pain/temp loss + Horner's, contralateral body pain/temp loss, and ataxia.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: brainstem)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ventricular-system",
+    "type": "nerve",
+    "name": "Cerebral ventricles & dural folds",
+    "latinName": "Ventriculi cerebri",
+    "synonyms": ["lateral ventricle", "third ventricle", "fourth ventricle", "falx cerebri", "tentorium cerebelli"],
+    "region": "brain",
+    "meshes": ["Lateral ventricle", "Third ventricle", "Fourth ventricle", "Falx cerebri", "Tentorium cerebelli"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "CSF flows from lateral ventricles → foramina of Monro → 3rd ventricle → cerebral aqueduct of Sylvius (narrowest site, prone to obstructive hydrocephalus) → 4th ventricle → foramina of Luschka & Magendie → subarachnoid space → arachnoid granulations.",
+        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: ventricular system)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Raised supratentorial pressure drives the uncus through the tentorial notch (compressing [[oculomotor-nerve|CN III]]) or cingulate gyrus beneath the falx cerebri (subfalcine herniation).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: meninges)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "spinal-cord-tracts",
+    "type": "nerve",
+    "name": "Spinal cord white-matter tracts",
+    "latinName": "Medulla spinalis",
+    "synonyms": ["corticospinal tract", "spinothalamic tract", "dorsal columns", "gracile fasciculus", "cuneate fasciculus"],
+    "region": "back-spine",
+    "meshes": [
+      "Lateral corticospinal tract",
+      "Anterior corticospinal tract",
+      "Lateral spinothalamic tract",
+      "Gracile fasciculus",
+      "Cuneate fasciculus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Lateral corticospinal tract (motor) decussates at the medullary pyramids; dorsal columns (gracile = lower limb, cuneate = upper limb; vibration/proprioception) decussate in the lower medulla; lateral spinothalamic tract (pain/temp) decussates within 1–2 segments of entry via the anterior white commissure.",
+        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: spinal cord)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Hemisection (Brown–Séquard syndrome) causes ipsilateral UMN motor loss & dorsal-column loss below the lesion + contralateral pain/temperature loss starting 1–2 levels below. Anterior spinal artery occlusion spares the dorsal columns (posterior spinal arteries).",
+        "source": "Last's Anatomy, 12th ed. (Back: spinal cord)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cervical-vertebrae",
+    "type": "bone",
+    "name": "Subaxial cervical vertebrae (C3–C7)",
+    "latinName": "Vertebrae cervicales (C3–C7)",
+    "region": "back-spine",
+    "meshes": ["Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Characterised by foramina transversaria (transmitting the [[vertebral-basilar-artery|vertebral artery]] from C6 upwards — NOT C7!), bifid spinous processes (C2–C6), and the prominent non-bifid C7 spinous process (vertebra prominens). C6 Chassaignac's tubercle is the landmark for the carotid artery.",
+        "source": "Gray's Anatomy, 42nd ed. (Back: cervical vertebrae)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Cervical nerve roots C1–C7 exit ABOVE their corresponding vertebra, whereas C8 exits below C7 (between C7 and T1); all thoracic/lumbar roots exit below their numbered pedicle.",
+        "source": "Last's Anatomy, 12th ed. (Back: vertebral column)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thoracic-vertebrae",
+    "type": "bone",
+    "name": "Thoracic vertebrae (T1–T12)",
+    "latinName": "Vertebrae thoracicae",
+    "region": "back-spine",
+    "meshes": [
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3",
+      "Vertebra T4",
+      "Vertebra T5",
+      "Vertebra T6",
+      "Vertebra T7",
+      "Vertebra T8",
+      "Vertebra T9",
+      "Vertebra T10",
+      "Vertebra T11",
+      "Vertebra T12"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Heart-shaped vertebral bodies with costal demifacets for rib articulation and long downward-sloping spinous processes; the thoracolumbar junction (T12–L1) is the most common site of osteoporotic and traumatic burst fractures.",
+        "source": "Gray's Anatomy, 42nd ed. (Back: thoracic vertebrae)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "erector-spinae",
+    "type": "muscle",
+    "name": "Erector spinae (iliocostalis, longissimus & spinalis)",
+    "latinName": "Musculus erector spinae",
+    "region": "back-spine",
+    "meshes": [
+      "Iliocostalis thoracis muscle",
+      "Iliocostalis lumborum muscle",
+      "Longissimus thoracis muscle",
+      "Spinalis thoracis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "action",
+        "text": "Primary extensor and lateral flexor of the vertebral column ('I Love Standing': Iliocostalis lateral, Longissimus intermediate, Spinalis medial); innervated segmentally by the posterior rami of spinal nerves.",
+        "source": "Gray's Anatomy, 42nd ed. (Back: intrinsic muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "navicular-bone",
+    "type": "bone",
+    "name": "Navicular bone (foot)",
+    "latinName": "Os naviculare",
+    "region": "lower-limbs",
+    "meshes": ["Navicular bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Keystone of the medial longitudinal arch of the foot; receives the main insertion of [[tibialis-posterior|tibialis posterior]] on its medial tuberosity and lies directly beneath the [[dorsalis-pedis-artery|dorsalis pedis artery]].",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "metatarsals-foot-arch",
+    "type": "bone",
+    "name": "Metatarsals (1st–5th)",
+    "latinName": "Ossa metatarsi",
+    "synonyms": ["Jones fracture", "Lisfranc joint"],
+    "region": "lower-limbs",
+    "meshes": [
+      "First metatarsal bone",
+      "Second metatarsal bone",
+      "Third metatarsal bone",
+      "Fourth metatarsal bone",
+      "Fifth metatarsal bone"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "The recessed 2nd metatarsal base forms the keystone of the tarsometatarsal (Lisfranc) joint (stabilised by the Lisfranc ligament from medial cuneiform to 2nd metatarsal base). The 5th metatarsal base is the site of [[fibularis-brevis|fibularis brevis]] avulsion (pseudo-Jones) and watershed metaphyseal-diaphyseal Jones fractures.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "brain-ladaf-2021-17": {
+    "input": "948a5e38a5cd7187c438a152fb470ac0106ef61ce48b0ba05112ce9c9817604b",
+    "sha256": "88f61066570136d27fd58b10a85fcf94df29af7c3aa5485c5d52a6183d9820c4",
+    "yaw": 14,
+    "pitch": 8,
+    "zoom": 118,
+    "axis": "y",
+    "cut": 50,
+    "level": 92
+  },
+  "heart-s-20-28": {
+    "input": "7ee893cdcd9ef0a252e81a63f8de15674d66ac0b9885822ccfb79fa28b0ab970",
+    "sha256": "b2d002fae72681e2b24219cda944e501c9c03b6adb11ad6e3ff90b28f792f339",
+    "yaw": 16,
+    "pitch": 10,
+    "zoom": 118,
+    "axis": "y",
+    "cut": 50,
+    "level": 96
+  },
+  "lung-ladaf-2020-27": {
+    "input": "8666ea744d9c0f4650a952e86b31dc298f7d07b11ed39c393610372f069a0718",
+    "sha256": "d263895a99470924febc92624739141cbe9bc4e45606a3d50079ad6a31f56572",
+    "yaw": 74,
+    "pitch": 10,
+    "zoom": 118,
+    "axis": "x",
+    "cut": 50,
+    "level": 113
+  },
+  "liver-ladaf-2020-27": {
+    "input": "1fe4c7ab9f4e016ee29d1ced3e61a75a29927176d2db586b38fa58de4a2957a2",
+    "sha256": "f8a040edbd845c82ec10a4fbd9e0cba8ac3e8038cbfa305f703620271df2fb66",
+    "yaw": 16,
+    "pitch": 10,
+    "zoom": 118,
+    "axis": "y",
+    "cut": 50,
+    "level": 89
+  },
+  "spleen-ladaf-2022-16": {
+    "input": "42045c17604ec06217702647ab7c0d6d5a6c028a235ae2f334364fb91b88115f",
+    "sha256": "a2be705323c3bee74825c314f19042381c25cacb7e851896da2f08d6b449fd20",
+    "yaw": 16,
+    "pitch": 10,
+    "zoom": 118,
+    "axis": "y",
+    "cut": 50,
+    "level": 70
+  },
+  "testis-ladaf-2021-17": {
+    "input": "8128f65ff06e969529a4b56813dde8a0d14a196dd29d3bade8293a0b16b545c5",
+    "sha256": "e84588df12a96541e3762a2326bec00ec90cce00321f4e9d4d8089bbc20a1652",
+    "yaw": 0,
+    "pitch": 68,
+    "zoom": 118,
+    "axis": "z",
+    "cut": 50,
+    "level": 87
+  },
+  "uterus-aumc-005": {
+    "input": "e352c07d86a28281de79ff4ceb5a5cd601c47d37a0433e7c5f023dd1c5d32022",
+    "sha256": "45ce4d9721e8cab7d783ba7376cecaeb8c907210f5bac4ce1ba6956bcd099b32",
+    "yaw": 14,
+    "pitch": 8,
+    "zoom": 118,
+    "axis": "y",
+    "cut": 50,
+    "level": 69
+  },
+  "placenta-mr-1": {
+    "input": "a526b11e0d105a1cdb6c76822bfd1415e16bb67e04f84bce96e94edf98f727e2",
+    "sha256": "33992499ae09034c3dfd6c5c33904d4d26aa4423618f95c01aa20aa9922b469c",
+    "yaw": 14,
+    "pitch": 10,
+    "zoom": 118,
+    "axis": "y",
+    "cut": 50,
+    "level": 103
+  },
+  "eye-ladaf-2024-39": {
+    "input": "bcc42fe4c15d149e71e0462e96ca2ec598a7042bfce510a9653e317264edb808",
+    "sha256": "8af66c913e04a539fa4774f9c5240743aa6c975f920661196388af4c08549ebb",
+    "yaw": 76,
+    "pitch": 10,
+    "zoom": 118,
+    "axis": "x",
+    "cut": 50,
+    "level": 113
+  }
+}

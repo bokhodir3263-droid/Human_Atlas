@@ -1,0 +1,56 @@
+{
+  "name": "human-atlas",
+  "version": "1.13.0",
+  "description": "Real human anatomy for agents. Search cited records, take openly licensed 3D models, labelled CT and MRI scans and recorded movement into games, simulations and lessons, and control the atlas viewer.",
+  "license": "Apache-2.0 AND MIT AND CC-BY-4.0 AND CC-BY-3.0 AND CC0-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bokhodir3263-droid/Human_Atlas.git",
+    "directory": "plugins/human-atlas"
+  },
+  "homepage": "https://github.com/bokhodir3263-droid/Human_Atlas#readme",
+  "bugs": "https://github.com/bokhodir3263-droid/Human_Atlas/issues",
+  "keywords": [
+    "anatomy",
+    "mcp",
+    "mcp-server",
+    "agent",
+    "3d-models",
+    "glb",
+    "ct",
+    "mri",
+    "medical-imaging",
+    "simulation",
+    "game",
+    "education"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "human-atlas": "cli.mjs"
+  },
+  "exports": {
+    ".": "./tools.mjs",
+    "./mesh": "./mesh.mjs",
+    "./volume": "./volume.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.mjs",
+    "guides",
+    "index",
+    "skills",
+    "templates",
+    "vendor",
+    "plugin.json",
+    "mcp.json",
+    "codex.mcp.json",
+    ".mcp.json",
+    ".claude-plugin",
+    ".codex-plugin",
+    "LICENSE*",
+    "NOTICE"
+  ],
+  "mcpName": "io.github.bokhodir3263-droid/human-atlas"
+}

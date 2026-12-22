@@ -1,0 +1,222 @@
+/* Browse photographed regions as separable parts or as frozen sections. */
+.dissection-dialog {
+  width: min(960px, calc(100vw - 32px));
+  height: min(812px, 91dvh);
+  max-height: 96dvh;
+  padding: 0;
+}
+.dissection-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dissection-dialog :is(header, footer),
+.dissection-query {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+.dissection-dialog p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.dissection-dialog p[role='status'] {
+  padding: 20px 24px;
+}
+.dissection-query {
+  padding-block: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.dissection-query label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  max-width: 368px;
+  padding-left: 12px;
+  color: var(--muted);
+  background: var(--tool);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.dissection-query label:focus-within {
+  border-color: var(--accent);
+}
+.dissection-query input[type='search'] {
+  flex: 1;
+  color: var(--text);
+  background: none;
+  border: 0;
+  outline: none;
+}
+.dissection-query [role='group'] {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--tool);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.dissection-query button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: var(--t-sm);
+  font-weight: 550;
+  color: var(--muted);
+  border-radius: 7px;
+}
+.dissection-query button:hover {
+  color: var(--accent);
+}
+.dissection-query button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--panel);
+  box-shadow: 0 1px 3px #0615281f;
+}
+.dissection-query button .glyph {
+  width: 16px;
+  height: 16px;
+}
+.dissection-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: 20px 16px;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dissection-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.4;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--r-lg);
+}
+.dissection-list strong {
+  font-weight: 600;
+}
+.dissection-list small {
+  color: var(--muted);
+}
+.dissection-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 132px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  background: var(--well);
+  border-radius: var(--r-lg);
+}
+.dissection-list[data-mode='solid'] .dissection-preview {
+  background: var(--canvas-flat);
+}
+.dissection-preview .glyph {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  color: var(--well-muted);
+}
+.dissection-list[data-mode='solid'] .dissection-preview .glyph {
+  color: var(--muted);
+}
+.dissection-preview img {
+  width: auto;
+  max-width: 94%;
+  height: auto;
+  max-height: 120px;
+  object-fit: contain;
+}
+.dissection-list a:is(:hover, :focus-visible) strong {
+  color: var(--accent);
+}
+.dissection-list a:is(:hover, :focus-visible) .dissection-preview {
+  outline: 2px solid var(--accent);
+}
+.dissection-dialog footer {
+  padding-block: 12px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.dissection-dialog footer a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.dissection-dialog footer .glyph {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 800px) {
+  .dissection-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dissection-query {
+    flex-wrap: wrap;
+  }
+  .dissection-query label {
+    max-width: none;
+    min-width: 200px;
+  }
+}
+@media (max-width: 640px) {
+  .dissection-dialog {
+    width: 96vw;
+    height: 95dvh;
+  }
+  .dissection-dialog :is(header, footer),
+  .dissection-query,
+  .dissection-list {
+    padding: 12px 16px;
+  }
+  .dissection-query {
+    gap: 8px;
+    padding-top: 0;
+  }
+  .dissection-query [role='group'] {
+    width: 100%;
+  }
+  .dissection-query button {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 4px;
+  }
+  .dissection-dialog header h2 {
+    margin-right: 48px;
+    font-size: 18px;
+  }
+  .dissection-dialog header p {
+    margin-right: 40px;
+    font-size: var(--t-sm);
+  }
+  .dissection-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .dissection-preview {
+    height: 104px;
+  }
+  .dissection-preview img {
+    max-height: 96px;
+  }
+  .dissection-dialog footer {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+}
+@media (max-width: 364px) {
+  .dissection-query button .glyph {
+    display: none;
+  }
+}

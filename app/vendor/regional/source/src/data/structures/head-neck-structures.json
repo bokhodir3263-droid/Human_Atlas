@@ -1,0 +1,1437 @@
+[
+  {
+    "id": "mandible",
+    "type": "bone",
+    "name": "Mandible",
+    "latinName": "Mandibula",
+    "synonyms": [
+      "jawbone"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Mandible"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Body, symphysis menti, mental foramen (transmits mental nerve & vessels), angle, ramus, coronoid process ([[temporalis|temporalis]] insertion), condylar head (TMJ), and mandibular foramen on the medial ramus (lingula landmark for inferior alveolar nerve block).",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: mandible)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Because the mandible forms a ring with the skull via the TMJs, trauma commonly produces bilateral fractures (e.g. body + contralateral condylar neck); fractures of the body endanger the [[trigeminal-nerve|inferior alveolar nerve]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "temporal-bone",
+    "type": "bone",
+    "name": "Temporal bone",
+    "latinName": "Os temporale",
+    "region": "head-neck",
+    "meshes": [
+      "Temporal bone"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Squamous part (pterion overlying the [[middle-meningeal-artery|middle meningeal artery]]), petrous part (carotid canal, internal acoustic meatus for [[facial-nerve|CN VII]] & [[vestibulocochlear-nerve|CN VIII]]), mastoid process, and stylomastoid foramen (exit of [[facial-nerve|facial nerve]]).",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: temporal bone)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Base of skull fracture across the petrous temporal bone causes Battle's sign (mastoid ecchymosis), haemotympanum, CSF otorrhoea, and [[facial-nerve|facial nerve]] palsy.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: skull base)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sphenoid-bone",
+    "type": "bone",
+    "name": "Sphenoid bone",
+    "latinName": "Os sphenoidale",
+    "region": "head-neck",
+    "meshes": [
+      "Sphenoid bone"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Body (sella turcica / pituitary fossa and sphenoid sinus), optic canal ([[optic-nerve|CN II]]), superior orbital fissure ([[oculomotor-nerve|III]], [[trochlear-nerve|IV]], V1, [[abducens-nerve|VI]]), foramen rotundum (V2), foramen ovale (V3), and foramen spinosum ([[middle-meningeal-artery|middle meningeal artery]]).",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: sphenoid)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hyoid-bone",
+    "type": "bone",
+    "name": "Hyoid bone",
+    "latinName": "Os hyoideum",
+    "region": "head-neck",
+    "meshes": [
+      "Hyoid bone"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "U-shaped bone suspended at the C3 vertebral level; articulates with no other bone and anchors the suprahyoid and infrahyoid (strap) muscles plus the middle pharyngeal constrictor.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: anterior neck)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thyroid-cricoid-cartilage",
+    "type": "bone",
+    "name": "Thyroid & cricoid cartilages",
+    "latinName": "Cartilago thyroidea et cricoidea",
+    "synonyms": [
+      "larynx cartilages",
+      "cricothyroid membrane"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Thyroid cartilage",
+      "Cricoid cartilage"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Thyroid cartilage sits at C4–C5 (laryngeal prominence); cricoid cartilage sits at C6 and is the ONLY complete cartilaginous ring in the airway.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The cricothyroid membrane between the thyroid and cricoid cartilages is the target site for emergency surgical cricothyroidotomy (front-of-neck airway); C6 also marks the junction of pharynx/oesophagus and larynx/trachea.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "atlas-axis",
+    "type": "bone",
+    "name": "Atlas (C1) & Axis (C2)",
+    "latinName": "Atlas et axis",
+    "synonyms": [
+      "C1",
+      "C2",
+      "odontoid peg"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Atlas (C1)",
+      "Axis (C2)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "C1 (atlas) has no body or spinous process; C2 (axis) bears the dens (odontoid process) held against the anterior arch of C1 by the transverse ligament of the atlas.",
+        "source": "Gray's Anatomy, 42nd ed. (Back: cervical vertebrae)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Axial loading causes a Jefferson burst fracture of C1; hyperextension causes a Hangman's fracture of the C2 pars interarticularis; Type II odontoid peg fractures have high non-union rates.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: vertebral column)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sternocleidomastoid",
+    "type": "muscle",
+    "name": "Sternocleidomastoid",
+    "latinName": "Musculus sternocleidomastoideus",
+    "synonyms": [
+      "SCM"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Sternocleidomastoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "accessory-nerve",
+        "roots": [
+          "CN XI"
+        ],
+        "extent": "full",
+        "note": "Motor via spinal accessory nerve (CN XI); proprioception via C2–C3",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: superficial muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Sternal head from anterior manubrium; clavicular head from medial third of the clavicle.",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: superficial muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lateral surface of the mastoid process of the [[temporal-bone|temporal bone]] and lateral superior nuchal line.",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: superficial muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Unilaterally tilts the head to the same side and rotates the chin to the OPPOSITE side; bilaterally flexes the neck. Divides the neck into anterior and posterior triangles; its two heads form Sedillot's triangle over the [[internal-jugular-vein|internal jugular vein]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: triangles of neck)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "scalenus-anterior",
+    "type": "muscle",
+    "name": "Scalenus anterior",
+    "latinName": "Musculus scalenus anterior",
+    "synonyms": [
+      "anterior scalene"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Scalenus anterior muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Anterior tubercles of C3–C6 transverse processes; inserts onto the scalene tubercle of the [[first-rib|first rib]].",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: prevertebral muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Key landmark at the root of the neck: the phrenic nerve descends on its anterior surface, the subclavian vein passes anterior to it, and the subclavian artery plus brachial plexus roots pass posterior to it in the interscalene triangle.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: root of neck)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "masseter",
+    "type": "muscle",
+    "name": "Masseter",
+    "latinName": "Musculus masseter",
+    "region": "head-neck",
+    "meshes": [
+      "Superficial part of masseter",
+      "Deep part of masseter"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "trigeminal-nerve",
+        "roots": [
+          "CN V3"
+        ],
+        "extent": "full",
+        "note": "Mandibular division (V3) of trigeminal nerve",
+        "source": "Gray's Anatomy, 42nd ed. (Head: muscles of mastication)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Powerful elevator of the [[mandible|mandible]]; the parotid duct crosses its superficial surface before piercing buccinator opposite the upper second molar.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: face)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "temporalis",
+    "type": "muscle",
+    "name": "Temporalis",
+    "latinName": "Musculus temporalis",
+    "region": "head-neck",
+    "meshes": [
+      "Temporalis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "trigeminal-nerve",
+        "roots": [
+          "CN V3"
+        ],
+        "extent": "full",
+        "note": "Deep temporal branches of mandibular nerve (V3)",
+        "source": "Gray's Anatomy, 42nd ed. (Head: muscles of mastication)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "insertion",
+        "text": "Coronoid process and anterior ramus of the [[mandible|mandible]]; elevates and (posterior fibres) retracts the mandible.",
+        "source": "Gray's Anatomy, 42nd ed. (Head: muscles of mastication)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "digastric",
+    "type": "muscle",
+    "name": "Digastric",
+    "latinName": "Musculus digastricus",
+    "region": "head-neck",
+    "meshes": [
+      "Anterior belly of digastric muscle",
+      "Posterior belly of digastric muscle",
+      "Intermediate tendon of digastric muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "trigeminal-nerve",
+        "roots": [
+          "CN V3"
+        ],
+        "extent": "partial",
+        "note": "Anterior belly (1st pharyngeal arch) via nerve to mylohyoid (CN V3)",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: suprahyoid muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "roots": [
+          "CN VII"
+        ],
+        "extent": "partial",
+        "note": "Posterior belly (2nd pharyngeal arch) via facial nerve (CN VII)",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: suprahyoid muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Classic MRCS embryology favourite (dual arch innervation); the posterior belly is a vital surgical shield covering the carotid sheath, [[internal-jugular-vein|internal jugular vein]], and [[hypoglossal-nerve|CN XII]] during neck dissection.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: anterior triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "orbicularis-oculi",
+    "type": "muscle",
+    "name": "Orbicularis oculi",
+    "latinName": "Musculus orbicularis oculi",
+    "region": "head-neck",
+    "meshes": [
+      "Orbital part of orbicularis oculi",
+      "Palpebral part of orbicularis oculi"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "roots": [
+          "CN VII"
+        ],
+        "extent": "full",
+        "note": "Temporal and zygomatic branches of CN VII",
+        "source": "Gray's Anatomy, 42nd ed. (Face: muscles of facial expression)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Closes the eyelids (efferent limb of the corneal reflex); paralysis in lower motor neuron [[facial-nerve|CN VII]] palsy risks exposure keratitis.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: face)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lateral-rectus",
+    "type": "muscle",
+    "name": "Lateral rectus",
+    "latinName": "Musculus rectus lateralis",
+    "region": "head-neck",
+    "meshes": [
+      "Lateral rectus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "abducens-nerve",
+        "roots": [
+          "CN VI"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Orbit: extraocular muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Purely abducts the eyeball (LR6); palsy causes convergent strabismus and horizontal diplopia worse on ipsilateral gaze.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: orbit)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-oblique",
+    "type": "muscle",
+    "name": "Superior oblique",
+    "latinName": "Musculus obliquus superior",
+    "region": "head-neck",
+    "meshes": [
+      "Superior oblique muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "trochlear-nerve",
+        "roots": [
+          "CN IV"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Orbit: extraocular muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Intorts, depresses (especially in adduction), and abducts the eyeball (SO4); palsy causes vertical diplopia worse looking down and in (walking downstairs or reading).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: orbit)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extraocular-cn3-muscles",
+    "type": "muscle",
+    "name": "Oculomotor extraocular muscles",
+    "latinName": "Musculi bulbi (CN III)",
+    "synonyms": [
+      "superior rectus",
+      "inferior rectus",
+      "medial rectus",
+      "inferior oblique",
+      "levator palpebrae superioris"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Superior rectus muscle",
+      "Inferior rectus muscle",
+      "Medial rectus muscle",
+      "Inferior oblique muscle",
+      "Levator palpebrae superioris"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "oculomotor-nerve",
+        "roots": [
+          "CN III"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Orbit: extraocular muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Elevate the upper eyelid (levator palpebrae superioris) and adduct/elevate/depress the globe; [[oculomotor-nerve|CN III]] palsy leaves the eye 'down and out' with ptosis.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: orbit)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "posterior-cricoarytenoid",
+    "type": "muscle",
+    "name": "Posterior cricoarytenoid",
+    "latinName": "Musculus cricoarytenoideus posterior",
+    "region": "head-neck",
+    "meshes": [
+      "Posterior crico-arytenoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "vagus-nerve",
+        "roots": [
+          "CN X"
+        ],
+        "extent": "full",
+        "note": "Via recurrent laryngeal branch of vagus nerve",
+        "source": "Gray's Anatomy, 42nd ed. (Larynx: intrinsic muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "The ONLY abductor of the vocal folds ('keeps the airway open'); bilateral recurrent laryngeal nerve injury during [[thyroid-gland|thyroidectomy]] leaves both cords adducted, causing life-threatening stridor.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cricothyroid",
+    "type": "muscle",
+    "name": "Cricothyroid",
+    "latinName": "Musculus cricothyroideus",
+    "region": "head-neck",
+    "meshes": [
+      "Oblique part of cricothyroid muscle",
+      "Straight part of cricothyroid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "vagus-nerve",
+        "roots": [
+          "CN X"
+        ],
+        "extent": "full",
+        "note": "ONLY intrinsic laryngeal muscle supplied by the external laryngeal nerve (not recurrent laryngeal)",
+        "source": "Gray's Anatomy, 42nd ed. (Larynx: intrinsic muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Tenses and lengthens the vocal folds for high-pitched phonation; its external laryngeal nerve runs closely with the superior thyroid artery during [[thyroid-gland|thyroidectomy]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "genioglossus",
+    "type": "muscle",
+    "name": "Genioglossus",
+    "latinName": "Musculus genioglossus",
+    "region": "head-neck",
+    "meshes": [
+      "Genioglossus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "hypoglossal-nerve",
+        "roots": [
+          "CN XII"
+        ],
+        "extent": "full",
+        "source": "Gray's Anatomy, 42nd ed. (Oral cavity: tongue)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "action",
+        "text": "Protrudes the [[tongue|tongue]] and prevents it falling back into the oropharynx; unilateral [[hypoglossal-nerve|CN XII]] palsy causes the protruded tongue to deviate TOWARDS the side of the lesion.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: tongue)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "olfactory-nerve",
+    "type": "nerve",
+    "name": "Olfactory nerve (CN I)",
+    "latinName": "Nervus olfactorius (I)",
+    "synonyms": [
+      "CN I",
+      "CN 1"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Olfactory nerve (I)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Olfactory fila traverse the cribriform plate of the ethmoid bone into the olfactory bulb; sheared in anterior cranial fossa fractures causing anosmia and CSF rhinorrhoea.",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN I)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "optic-nerve",
+    "type": "nerve",
+    "name": "Optic nerve (CN II)",
+    "latinName": "Nervus opticus (II)",
+    "synonyms": [
+      "CN II",
+      "CN 2"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Optic nerve (II)",
+      "Optic chiasm"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Leaves the orbit via the optic canal of the [[sphenoid-bone|sphenoid bone]] (surrounded by all 3 meningeal layers) to decussate nasal retinal fibres at the optic chiasm above the pituitary gland.",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN II)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Pituitary adenomas compress the central chiasm producing bitemporal hemianopia; optic nerve lesion causes ipsilateral blindness and a relative afferent pupillary defect (RAPD).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: visual pathway)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "oculomotor-nerve",
+    "type": "nerve",
+    "name": "Oculomotor nerve (CN III)",
+    "latinName": "Nervus oculomotorius (III)",
+    "synonyms": [
+      "CN III",
+      "CN 3"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Oculomotor nerve (III)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Emerges from the interpeduncular fossa of the midbrain, runs beside the posterior communicating artery, travels in the lateral wall of the [[cavernous-sinus|cavernous sinus]], and enters the orbit via the superior orbital fissure.",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN III)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Surgical CN III palsy (posterior communicating artery aneurysm or uncal herniation) compresses superficial parasympathetic fibres first, producing a fixed dilated ('blown') pupil + ptosis + 'down and out' eye.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trochlear-nerve",
+    "type": "nerve",
+    "name": "Trochlear nerve (CN IV)",
+    "latinName": "Nervus trochlearis (IV)",
+    "synonyms": [
+      "CN IV",
+      "CN 4"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Trochlear nerve (IV)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "ONLY cranial nerve to emerge dorsally from the brainstem and decussate completely; has the longest intracranial course, passes in the lateral wall of the [[cavernous-sinus|cavernous sinus]], and supplies [[superior-oblique|superior oblique]].",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN IV)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trigeminal-nerve",
+    "type": "nerve",
+    "name": "Trigeminal nerve (CN V)",
+    "latinName": "Nervus trigeminus (V)",
+    "synonyms": [
+      "CN V",
+      "CN 5",
+      "lingual nerve",
+      "inferior alveolar nerve"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Trigeminal nerve (V)",
+      "Ophthalmic nerve",
+      "Maxillary nerve",
+      "Anterior division of mandibular nerve",
+      "Posterior division of mandibular nerve",
+      "Lingual nerve",
+      "Inferior alveolar nerve"
+    ],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "mandible",
+        "note": "Inferior alveolar nerve runs inside the mandibular canal",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: trigeminal nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "branches",
+        "text": "V1 Ophthalmic (superior orbital fissure — afferent limb of corneal reflex), V2 Maxillary (foramen rotundum), V3 Mandibular (foramen ovale — carries ALL motor fibres to muscles of mastication plus lingual & inferior alveolar nerves).",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN V)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The lingual nerve loops under the submandibular duct (at risk in submandibular gland excision and lower third molar extraction), carrying general sensation (V3) and taste (via chorda tympani of [[facial-nerve|CN VII]]) from the anterior two-thirds of the [[tongue|tongue]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: infratemporal fossa)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "abducens-nerve",
+    "type": "nerve",
+    "name": "Abducens nerve (CN VI)",
+    "latinName": "Nervus abducens (VI)",
+    "synonyms": [
+      "CN VI",
+      "CN 6"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Abducens nerve (VI)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Runs through the substance of the [[cavernous-sinus|cavernous sinus]] immediately lateral to the [[internal-carotid-artery|internal carotid artery]] and enters the orbit via the superior orbital fissure to supply [[lateral-rectus|lateral rectus]].",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN VI)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Classic 'false localising sign' in raised intracranial pressure due to tethering over the petrous temporal ridge (Dorello's canal); causes failure of ipsilateral eye abduction.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "facial-nerve",
+    "type": "nerve",
+    "name": "Facial nerve (CN VII)",
+    "latinName": "Nervus facialis (VII)",
+    "synonyms": [
+      "CN VII",
+      "CN 7",
+      "chorda tympani"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Facial nerve (VII)",
+      "Chorda tympani"
+    ],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "temporal-bone",
+        "note": "Petrous temporal bone fractures injure CN VII in the facial canal",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: facial nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Enters internal acoustic meatus, gives greater petrosal nerve (lacrimation), nerve to stapedius, and chorda tympani (taste to anterior 2/3 tongue + submandibular/sublingual secretomotor), then exits the stylomastoid foramen to divide within the [[parotid-gland|parotid gland]] into 5 motor branches (Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical).",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN VII)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "LMN lesion (Bell's palsy, parotidectomy, mastoid surgery) paralyses the entire ipsilateral face including forehead; UMN lesion spares the forehead due to bilateral cortical input. Marginal mandibular branch is at risk in submandibular incision (keep >2 cm below mandibular border).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: parotid region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "vestibulocochlear-nerve",
+    "type": "nerve",
+    "name": "Vestibulocochlear nerve (CN VIII)",
+    "latinName": "Nervus vestibulocochlearis (VIII)",
+    "synonyms": [
+      "CN VIII",
+      "CN 8"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Vestibulocochlear nerve (VIII)",
+      "Cochlear nerve",
+      "Vestibular nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Traverses the cerebellopontine angle and internal acoustic meatus with [[facial-nerve|CN VII]]; vestibular schwannomas (acoustic neuromas) present with unilateral sensorineural hearing loss, tinnitus, and imbalance before compressing CN V and CN VII.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "glossopharyngeal-nerve",
+    "type": "nerve",
+    "name": "Glossopharyngeal nerve (CN IX)",
+    "latinName": "Nervus glossopharyngeus (IX)",
+    "synonyms": [
+      "CN IX",
+      "CN 9"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Glossopharyngeal nerve (IX)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Exits via the jugular foramen; provides afferent limb of the gag reflex, general sensation and taste to the posterior one-third of the [[tongue|tongue]], carotid body/sinus chemoreception, motor to stylopharyngeus, and secretomotor fibres to the [[parotid-gland|parotid gland]] (via otic ganglion).",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN IX)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "vagus-nerve",
+    "type": "nerve",
+    "name": "Vagus nerve (CN X)",
+    "latinName": "Nervus vagus (X)",
+    "synonyms": [
+      "CN X",
+      "CN 10",
+      "recurrent laryngeal nerve"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Vagus nerve (X)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Exits the jugular foramen and descends posteriorly inside the carotid sheath between the [[internal-jugular-vein|internal jugular vein]] and [[common-carotid-artery|common/internal carotid artery]]. Gives superior laryngeal (internal sensory + external to [[cricothyroid|cricothyroid]]) and recurrent laryngeal nerves (right hooks under subclavian artery; left hooks under the [[aortic-arch|aortic arch]]).",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN X)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "High vagal injury causes palatal droop with uvular deviation AWAY from the lesion, loss of efferent gag reflex, and hoarseness. Left recurrent laryngeal nerve palsy can be caused by apical lung tumours, aortic arch aneurysms, or [[thyroid-gland|thyroid]] surgery.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: vagus nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "accessory-nerve",
+    "type": "nerve",
+    "name": "Spinal accessory nerve (CN XI)",
+    "latinName": "Nervus accessorius (XI)",
+    "synonyms": [
+      "CN XI",
+      "CN 11"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Accessory nerve (XI)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Enters via foramen magnum, exits via jugular foramen, pierces [[sternocleidomastoid|sternocleidomastoid]], and crosses the posterior triangle superficially on levator scapulae (Erb's point) to supply trapezius.",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN XI)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Most commonly injured iatrogenically during posterior triangle lymph node biopsy; causes shoulder droop, weakness of shoulder abduction above 90°, and lateral scapular winging (trapezius palsy).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: posterior triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hypoglossal-nerve",
+    "type": "nerve",
+    "name": "Hypoglossal nerve (CN XII)",
+    "latinName": "Nervus hypoglossus (XII)",
+    "synonyms": [
+      "CN XII",
+      "CN 12"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Hypoglossal nerve (XII)"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Exits the hypoglossal canal and loops forward across the [[external-carotid-artery|external carotid artery]] above the [[hyoid-bone|hyoid]] to supply ALL intrinsic and extrinsic muscles of the [[tongue|tongue]] EXCEPT palatoglossus (CN X).",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN XII)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "At risk during carotid endarterectomy and submandibular gland excision; lesion causes ipsilateral tongue wasting, fasciculation, and deviation TOWARDS the injured side on protrusion.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: carotid triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cervical-sympathetic-trunk",
+    "type": "nerve",
+    "name": "Sympathetic trunk",
+    "latinName": "Truncus sympathicus",
+    "synonyms": [
+      "cervical sympathetic chain",
+      "stellate ganglion"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Sympathetic trunk",
+      "Ganglia of sympathetic trunk"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Lies posterior to the carotid sheath on the prevertebral fascia (superior, middle, and inferior/stellate cervical ganglia) and continues along the thoracic vertebral heads.",
+        "source": "Gray's Anatomy, 42nd ed. (Autonomic nervous system)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Interruption (e.g. Pancoast apical lung tumour, carotid dissection, neck trauma) causes Horner's syndrome: ipsilateral partial ptosis, miosis, and facial anhidrosis.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: autonomic nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "common-carotid-artery",
+    "type": "artery",
+    "name": "Common carotid artery",
+    "latinName": "Arteria carotis communis",
+    "region": "head-neck",
+    "meshes": [
+      "Left common carotid artery",
+      "Right common carotid artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "aortic-arch",
+        "note": "Left arises directly from the aortic arch; right arises from the brachiocephalic trunk",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: carotid arteries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Ascends inside the carotid sheath medial to the [[internal-jugular-vein|internal jugular vein]] with no neck branches, bifurcating at the upper border of the [[thyroid-cricoid-cartilage|thyroid cartilage]] (C4) into the [[internal-carotid-artery|internal]] and [[external-carotid-artery|external]] carotid arteries (carotid sinus baroreceptor & carotid body chemoreceptor).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: carotid triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "internal-carotid-artery",
+    "type": "artery",
+    "name": "Internal carotid artery",
+    "latinName": "Arteria carotis interna",
+    "synonyms": [
+      "ICA"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Internal carotid artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "common-carotid-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: ICA)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Gives NO branches in the neck; traverses the carotid canal of the [[temporal-bone|temporal bone]] and the [[cavernous-sinus|cavernous sinus]] (adjacent to [[abducens-nerve|CN VI]]), giving the ophthalmic artery before dividing into the anterior and [[middle-cerebral-artery|middle cerebral arteries]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: intracranial vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Atherosclerotic stenosis at the ICA origin is treated by carotid endarterectomy (at-risk nerves: [[hypoglossal-nerve|CN XII]], [[vagus-nerve|CN X]], and marginal mandibular branch of [[facial-nerve|CN VII]]).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: carotid triangle)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "external-carotid-artery",
+    "type": "artery",
+    "name": "External carotid artery",
+    "latinName": "Arteria carotis externa",
+    "synonyms": [
+      "ECA"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "External carotid artery",
+      "Facial artery",
+      "Superficial temporal artery",
+      "Maxillary artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "common-carotid-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: ECA)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "branches",
+        "text": "Superior thyroid, ascending pharyngeal, lingual, facial, occipital, and posterior auricular arteries; terminates within the [[parotid-gland|parotid gland]] as maxillary and superficial temporal arteries.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: ECA)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "middle-meningeal-artery",
+    "type": "artery",
+    "name": "Middle meningeal artery",
+    "latinName": "Arteria meningea media",
+    "synonyms": [
+      "MMA"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Middle meningeal artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "external-carotid-artery",
+        "note": "Branch of the first part of the maxillary artery entering via foramen spinosum",
+        "source": "Gray's Anatomy, 42nd ed. (Head: meninges & vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Its anterior division runs deep to the pterion (junction of frontal, parietal, temporal, and sphenoid bones); trauma here tears the MMA, causing a classic biconvex (lens-shaped) extradural haematoma with a lucid interval.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial cavity)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "middle-cerebral-artery",
+    "type": "artery",
+    "name": "Middle cerebral artery",
+    "latinName": "Arteria cerebri media",
+    "synonyms": [
+      "MCA"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Middle cerebral artery (M1-segment)",
+      "Insular branches of middle cerebral artery (M2-segment)"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "internal-carotid-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cerebral vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Supplies the lateral cerebral cortex (motor/sensory face and upper limb, Broca's & Wernicke's areas in dominant hemisphere) and internal capsule via lenticulostriate perforators.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: cerebral circulation)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "vertebral-basilar-artery",
+    "type": "artery",
+    "name": "Vertebral & basilar arteries",
+    "latinName": "Arteria vertebralis et basilaris",
+    "region": "head-neck",
+    "meshes": [
+      "Vertebral artery",
+      "Basilar artery"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Vertebral arteries arise from the subclavian arteries, ascend through the C6–C1 foramina transversaria, enter the foramen magnum, and unite at the lower pons to form the basilar artery (posterior cerebral circulation).",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: vertebrobasilar system)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "internal-jugular-vein",
+    "type": "vein",
+    "name": "Internal jugular vein",
+    "latinName": "Vena jugularis interna",
+    "synonyms": [
+      "IJV"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Internal jugular vein"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "superior-vena-cava",
+        "note": "Joins the subclavian vein behind the sternoclavicular joint to form the brachiocephalic vein",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Begins at the jugular foramen as the continuation of the sigmoid sinus and descends lateral to the [[common-carotid-artery|common carotid artery]] in the carotid sheath; primary target for ultrasound-guided central venous cannulation (right side preferred for straight path to SVC and avoidance of thoracic duct).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cavernous-sinus",
+    "type": "vein",
+    "name": "Cavernous sinus",
+    "latinName": "Sinus cavernosus",
+    "region": "head-neck",
+    "meshes": [
+      "Cavernous sinus"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "internal-jugular-vein",
+        "note": "Via superior and inferior petrosal sinuses",
+        "source": "Gray's Anatomy, 42nd ed. (Cranial cavity: dural venous sinuses)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Lateral wall contains [[oculomotor-nerve|CN III]], [[trochlear-nerve|CN IV]], V1, and V2; the [[internal-carotid-artery|ICA]] and [[abducens-nerve|CN VI]] run directly inside the sinus. Valveless facial/ophthalmic vein connections allow mid-face infections ('danger triangle') to cause cavernous sinus thrombosis (earliest palsy: CN VI).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: dural sinuses)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cervical-lymph-nodes",
+    "type": "lymph",
+    "name": "Deep cervical & supraclavicular lymph nodes",
+    "latinName": "Nodi lymphoidei cervicales profundi",
+    "synonyms": [
+      "Virchow's node",
+      "jugulodigastric node"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Jugulodigastric node",
+      "Supraclavicular nodes",
+      "Submandibular nodes",
+      "Inferior deep lateral cervical nodes"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Jugulodigastric node (Level II) drains the palatine tonsil and tongue; left supraclavicular (Virchow's) node receives thoracic duct drainage from abdominal/thoracic viscera (Troisier's sign in gastric malignancy).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: lymphatics)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thyroid-gland",
+    "type": "organ",
+    "name": "Thyroid gland",
+    "latinName": "Glandula thyroidea",
+    "region": "head-neck",
+    "meshes": [
+      "Thyroid gland"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "external-carotid-artery",
+        "note": "Superior thyroid artery (from ECA) and inferior thyroid artery (from thyrocervical trunk)",
+        "source": "Gray's Anatomy, 42nd ed. (Neck: thyroid gland)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Isthmus overlies tracheal rings 2–4; invested in pretracheal fascia (attaches to cricoid & thyroid cartilages via Berry's ligament so thyroid swellings move upwards on swallowing).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: thyroid)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "During thyroidectomy: ligate the superior thyroid artery CLOSE to the gland to spare the external laryngeal nerve, and identify the recurrent laryngeal nerve ([[vagus-nerve|CN X]]) in the tracheo-oesophageal groove plus all four [[parathyroid-glands|parathyroid glands]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: thyroid)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "parathyroid-glands",
+    "type": "organ",
+    "name": "Parathyroid glands",
+    "latinName": "Glandulae parathyroideae",
+    "region": "head-neck",
+    "meshes": [
+      "Superior parathyroid gland",
+      "Inferior parathyroid gland"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Superior parathyroids derive from the 4th pharyngeal pouch (more constant, posterior to the upper pole of the [[thyroid-gland|thyroid]]); inferior parathyroids derive from the 3rd pouch with the thymus (more variable). Blood supply for both is chiefly via the inferior thyroid artery.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: parathyroids)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "parotid-gland",
+    "type": "organ",
+    "name": "Parotid gland",
+    "latinName": "Glandula parotidea",
+    "region": "head-neck",
+    "meshes": [
+      "Parotid gland",
+      "Parotid duct"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Traversed from superficial to deep by: (1) [[facial-nerve|facial nerve]] (pes anserinus), (2) retromandibular vein, and (3) [[external-carotid-artery|external carotid artery]]. Secretomotor supply is via [[glossopharyngeal-nerve|CN IX]] → otic ganglion → auriculotemporal nerve (injury causes Frey's gustatory sweating).",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: parotid region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "submandibular-gland",
+    "type": "organ",
+    "name": "Submandibular gland",
+    "latinName": "Glandula submandibularis",
+    "region": "head-neck",
+    "meshes": [
+      "Submandibular gland",
+      "Submandibular duct"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Wraps around the free posterior border of mylohyoid; most common site of salivary calculi (~80%, mucoid alkaline secretions draining uphill via Wharton's duct). Three nerves at risk during excision: marginal mandibular ([[facial-nerve|CN VII]]), lingual ([[trigeminal-nerve|CN V3]]), and [[hypoglossal-nerve|CN XII]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: submandibular region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tongue",
+    "type": "organ",
+    "name": "Tongue",
+    "latinName": "Lingua",
+    "region": "head-neck",
+    "meshes": [
+      "Tongue"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Innervation summary: motor = [[hypoglossal-nerve|CN XII]] (except palatoglossus = CN X); anterior 2/3 general sensation = lingual nerve ([[trigeminal-nerve|CN V3]]) & taste = chorda tympani ([[facial-nerve|CN VII]]); posterior 1/3 general sensation & taste = [[glossopharyngeal-nerve|CN IX]].",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: tongue)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inner-middle-ear",
+    "type": "organ",
+    "name": "Middle ear ossicles & tympanic membrane",
+    "latinName": "Ossicula auditus",
+    "synonyms": [
+      "malleus",
+      "incus",
+      "stapes",
+      "tympanic membrane",
+      "ear ossicles"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Malleus",
+      "Incus",
+      "Stapes",
+      "Tympanic membrane"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Housed inside the petrous [[temporal-bone|temporal bone]]: tympanic membrane transmits sound via malleus, incus, and stapes (footplate at oval window) to the cochlea (hearing) and vestibule (balance), innervated by [[vestibulocochlear-nerve|CN VIII]].",
+        "source": "Gray's Anatomy, 42nd ed. (Head & neck: ear)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The chorda tympani ([[facial-nerve|CN VII]]) crosses the medial aspect of the tympanic membrane between malleus and incus; myringotomy/grommet insertion is placed in the anteroinferior quadrant to avoid the ossicular chain and chorda tympani.",
+        "source": "Last's Anatomy, 12th ed. (Head & neck: ear)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

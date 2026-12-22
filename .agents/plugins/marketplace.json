@@ -1,0 +1,17 @@
+{
+  "name": "atlas-local",
+  "plugins": [
+    {
+      "name": "human-atlas",
+      "source": {
+        "source": "local",
+        "path": "./plugins/human-atlas"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

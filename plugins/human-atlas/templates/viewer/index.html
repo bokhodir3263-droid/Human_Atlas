@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anatomy viewer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      aside select,
+      input[type='range'] {
+        display: block;
+        width: 100%;
+        margin: 4px 0 0;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      #value {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      #chart {
+        display: block;
+        width: 100%;
+        height: 72px;
+        margin: 8px 0;
+        overflow: visible;
+      }
+      #chart polyline {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.5;
+      }
+      #chart line {
+        stroke: var(--text);
+      }
+      #chart * {
+        vector-effect: non-scaling-stroke;
+      }
+      #parts {
+        max-height: 280px;
+        padding: 0;
+        overflow: auto;
+        list-style: none;
+      }
+      #parts label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+    </script>
+  </head>
+  <body>
+    <main class="stage" id="stage" aria-label="3D model"></main>
+    <aside>
+      <h1 id="title">Loading</h1>
+      <p class="muted" id="about"></p>
+      <div id="choose" hidden><label for="model">Model</label><select id="model"></select></div>
+      <section id="time" hidden>
+        <div class="row"><button id="play" class="primary">Play</button><span class="number" id="step-text"></span></div>
+        <input type="range" id="step" min="0" value="0" aria-label="Step" />
+      </section>
+      <section id="values" hidden>
+        <label for="metric">Recorded value</label>
+        <select id="metric"></select>
+        <svg id="chart" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline /><line y1="0" y2="40" /></svg>
+        <p class="number" id="value" role="status"></p>
+        <small id="method"></small>
+      </section>
+      <section>
+        <h2>Parts</h2>
+        <p class="muted" id="picked" role="status">Click the model to read a name.</p>
+        <ul id="parts"></ul>
+        <small id="colors" hidden>Colors only tell parts apart. They are not the color of the tissue.</small>
+      </section>
+      <footer>
+        Made with <a href="https://github.com/bokhodir3263-droid/Human_Atlas">Human Atlas</a>. <span id="credit"></span> <a href="assets/models/CREDITS.md">All credits</a>. For learning, not medical use.
+      </footer>
+    </aside>
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

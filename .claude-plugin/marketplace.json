@@ -1,0 +1,14 @@
+{
+  "name": "atlas-local",
+  "description": "Human Atlas, an open anatomy reference for agents.",
+  "owner": {
+    "name": "Human Atlas"
+  },
+  "plugins": [
+    {
+      "name": "human-atlas",
+      "source": "./plugins/human-atlas",
+      "description": "Real human anatomy for agents. Search cited records, take openly licensed 3D models, labelled CT and MRI scans and recorded movement into games, simulations and lessons, and control the atlas viewer."
+    }
+  ]
+}

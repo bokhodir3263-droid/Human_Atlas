@@ -1,0 +1,83 @@
+{
+  "title": "Kidney journey: body, measured scan, tissue drawing, cell type, molecule",
+  "note": "Curated by hand. Each step names a thing that is already in the catalogs; each transition says what ties one step to the next and how strong that tie is. Nothing here adds a fact: the basis of every transition repeats what a listed source states. A step is never presented as the same object as the step before unless the relationship is 'same specimen'.",
+  "relationships": {
+    "same model": "Parts of one 3D reference model of one donor.",
+    "same specimen": "The same organ of the same donor, according to the dataset records.",
+    "different specimen, same anatomy": "Another person's organ of the same kind. Linked only by the organ's name or ontology id.",
+    "illustration": "A drawing of typical tissue. Not made from any donor shown in this atlas.",
+    "related molecular example": "A molecule that a published table associates with the cell type, shown as a separately measured structure. Not measured in the cell, tissue or donor shown."
+  },
+  "review": {
+    "reviewer": null,
+    "reviewDate": null,
+    "note": "No anatomist or other expert has reviewed these links. The fields stay empty until someone does."
+  },
+  "steps": [
+    { "id": "body", "level": "body", "hash": "#/body/male", "catalog": "catalog/body-male.json", "what": "whole body of the Visible Human Male reference model" },
+    { "id": "system", "level": "body", "systemId": "urinary-system", "catalog": "catalog/body-male.json", "what": "renal system of the same model" },
+    { "id": "organ", "level": "body", "ontologyId": "UBERON:0002113", "catalog": "catalog/body-male.json", "what": "kidney of the same model" },
+    { "id": "scan-whole", "level": "scan", "scanId": "kidney-s-20-28-whole", "catalog": "catalog/scans.json", "what": "measured whole-kidney scan of donor S-20-28" },
+    { "id": "scan-10um", "level": "scan", "scanId": "kidney-s-20-28-voi04-10um", "catalog": "catalog/scans.json", "what": "finer scan of one region of that kidney" },
+    { "id": "scan-2.5um", "level": "scan", "scanId": "kidney-s-20-28-voi04-2.5um", "catalog": "catalog/scans.json", "what": "the same region at full detail" },
+    { "id": "drawing", "level": "tissue", "tissueId": "2d-ftu-kidney-cortical-collecting-duct", "catalog": "catalog/tissue.json", "what": "reviewed drawing of a cortical collecting duct" },
+    { "id": "cell", "level": "tissue", "tissueId": "2d-ftu-kidney-cortical-collecting-duct", "group": "Cortical_Collecting_Duct_Principal_Cell", "cellId": "CL:1000714", "catalog": "catalog/tissue.json", "what": "principal cell as outlined in that drawing" },
+    { "id": "molecule", "level": "molecule", "moleculeId": "4NEF", "marker": "AQP2", "markerId": "HGNC:634", "catalog": "catalog/molecules.json", "what": "measured structure of human aquaporin-2" }
+  ],
+  "transitions": [
+    {
+      "from": "body", "to": "system", "relationship": "same model",
+      "basis": "The renal system is a named part of the HRA 3D reference organ set for the Visible Human Male.",
+      "source": "HuBMAP HRA 3D Reference Organ Set for United, Male", "sourceVersion": "v1.10 (HRA release v2.6)", "record": "https://doi.org/10.48539/HBM833.WZWN.425",
+      "specimens": ["Visible Human Male"], "reviewer": null, "reviewDate": null
+    },
+    {
+      "from": "system", "to": "organ", "relationship": "same model",
+      "basis": "The kidney is a named part of the same model; the HRA crosswalk gives it the id UBERON:0002113.",
+      "source": "HuBMAP HRA 3D Reference Organ Set for United, Male", "sourceVersion": "v1.10 (HRA release v2.6)", "record": "https://doi.org/10.48539/HBM833.WZWN.425",
+      "specimens": ["Visible Human Male"], "reviewer": null, "reviewDate": null
+    },
+    {
+      "from": "organ", "to": "scan-whole", "relationship": "different specimen, same anatomy",
+      "basis": "The Human Organ Atlas dataset names its organ 'kidney'. The atlas matched that name to UBERON:0002113, the id of the kidney in the HRA model. The scanned kidney belongs to donor S-20-28, not to the Visible Human donor.",
+      "source": "Human Organ Atlas (ESRF, UCL): complete scan at 25.0 um of a kidney of the body donor S-20-28", "sourceVersion": "dataset page read 2026-12-18", "record": "https://doi.org/10.15151/ESRF-DC-2008212555",
+      "specimens": ["Visible Human Male", "S-20-28"], "reviewer": null, "reviewDate": null
+    },
+    {
+      "from": "scan-whole", "to": "scan-10um", "relationship": "same specimen",
+      "basis": "Both dataset records name the kidney of donor S-20-28; the second is a zoom scan of a region the dataset calls VOI-04. Where that region lies inside the whole kidney is not drawn: the dataset publishes a transform, and the atlas has not verified how it is to be applied.",
+      "source": "Human Organ Atlas (ESRF, UCL): zoom (VOI-04) at 2.5um of the kidney of donor S-20-28", "sourceVersion": "dataset page read 2026-12-18", "record": "https://doi.org/10.15151/ESRF-DC-2191835557",
+      "specimens": ["S-20-28"], "reviewer": null, "reviewDate": null
+    },
+    {
+      "from": "scan-10um", "to": "scan-2.5um", "relationship": "same specimen",
+      "basis": "Both pieces are cut from the same dataset, one from its 10 um level and one from its full 2.5 um level. The position of the finer piece inside the coarser one follows from the voxel positions and is exact.",
+      "source": "Human Organ Atlas (ESRF, UCL): zoom (VOI-04) at 2.5um of the kidney of donor S-20-28", "sourceVersion": "dataset page read 2026-12-18", "record": "https://doi.org/10.15151/ESRF-DC-2191835557",
+      "specimens": ["S-20-28"], "reviewer": null, "reviewDate": null
+    },
+    {
+      "from": "scan-2.5um", "to": "drawing", "relationship": "illustration",
+      "basis": "The drawing is of typical kidney tissue and shares only the organ id UBERON:0002113 with the scan. No source states which tissue structures the scanned region contains, so the atlas does not say the scan shows a cortical collecting duct.",
+      "source": "HuBMAP HRA 2D reference library: 2D Cortical Collecting Duct FTU for Kidney", "sourceVersion": "v1.5 (HRA release v2.6)", "record": "https://doi.org/10.48539/HBM334.XPNG.824",
+      "specimens": [], "reviewer": null, "reviewDate": null
+    },
+    {
+      "from": "drawing", "to": "cell", "relationship": "illustration",
+      "basis": "The HRA table for this drawing lists the outlined group 'Cortical Collecting Duct Principal Cell' with the Cell Ontology id CL:1000714.",
+      "source": "HuBMAP HRA 2D reference library: 2D Cortical Collecting Duct FTU for Kidney", "sourceVersion": "v1.5 (HRA release v2.6)", "record": "https://doi.org/10.48539/HBM334.XPNG.824",
+      "specimens": [], "reviewer": null, "reviewDate": null
+    },
+    {
+      "from": "cell", "to": "molecule", "relationship": "related molecular example",
+      "basis": "The HuBMAP ASCT+B table for kidney lists AQP2 (HGNC:634) as a gene and protein marker of CL:1000714; the table calls its markers predicted and a guide only. HGNC:634 names UniProt P41181, and the RCSB entry 4NEF lists P41181 for its chains (both read 2026-12-18). The protein sample for 4NEF was made in yeast, not taken from a kidney.",
+      "source": "HuBMAP ASCT+B table for kidney; RCSB PDB entry 4NEF", "sourceVersion": "table v1.9 (HRA release v2.6); PDB entry read 2026-12-18", "record": "https://doi.org/10.48539/HBM743.MJQV.789",
+      "specimens": [], "reviewer": null, "reviewDate": null
+    }
+  ],
+  "missing": [
+    "Microscopy of a matching human kidney cell. The atlas bundles none, and the cell libraries it links to were not searched for one.",
+    "A link that puts the scan, the drawing and the molecule in one specimen. Each comes from a different source.",
+    "The position of the zoom scan inside the whole kidney, until the published transform is verified.",
+    "Review of these links by an anatomist."
+  ]
+}

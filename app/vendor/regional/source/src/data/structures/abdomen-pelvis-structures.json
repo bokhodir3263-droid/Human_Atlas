@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "lumbar-vertebrae",
+    "type": "bone",
+    "name": "Lumbar vertebrae (L1–L5)",
+    "latinName": "Vertebrae lumbales",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "L1 = transpyloric plane (conus medullaris ends at L1/L2 in adults); L4 = intercristal (Tuffier's) line joining the iliac crests — standard landmark for lumbar puncture at L3/L4 or L4/L5 below the spinal cord.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen & back: lumbar spine)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hip-bone-pelvis",
+    "type": "bone",
+    "name": "Hip bone & sacrum",
+    "latinName": "Os coxae et os sacrum",
+    "synonyms": [
+      "pelvis",
+      "ilium",
+      "ischium",
+      "pubis",
+      "sacrum"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Hip bone",
+      "Sacrum",
+      "Coccyx"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Open-book pelvic ring fractures disrupt the presacral venous plexus and branches of the [[internal-iliac-artery|internal iliac artery]], causing life-threatening retroperitoneal haemorrhage managed initially with a pelvic binder over the greater trochanters.",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "rectus-abdominis",
+    "type": "muscle",
+    "name": "Rectus abdominis",
+    "latinName": "Musculus rectus abdominis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Rectus abdominis muscle",
+      "Linea alba"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "inferior-epigastric-artery",
+        "note": "Anastomoses with the superior epigastric artery behind rectus abdominis",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: anterior abdominal wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Enclosed in the rectus sheath: above the arcuate line (midway between umbilicus and pubis) the internal oblique aponeurosis splits around rectus; BELOW the arcuate line all three flat aponeuroses pass ANTERIORLY, leaving only transversalis fascia posteriorly.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: anterior abdominal wall)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Innervated segmentally by T7–T12 thoracoabdominal nerves; midline laparotomy enters through the avascular linea alba. Lateral border = linea semilunaris (site of Spigelian hernia).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: anterior abdominal wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "external-oblique",
+    "type": "muscle",
+    "name": "External abdominal oblique",
+    "latinName": "Musculus obliquus externus abdominis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "External abdominal oblique muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Fibres run inferomedially ('hands in pockets'); its rolled lower aponeurotic border forms the inguinal ligament (ASIS to pubic tubercle) and the anterior wall + superficial ring of the inguinal canal.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "internal-oblique",
+    "type": "muscle",
+    "name": "Internal abdominal oblique",
+    "latinName": "Musculus obliquus internus abdominis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Internal abdominal oblique muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Arching lower fibres join [[transversus-abdominis|transversus abdominis]] to form the roof of the inguinal canal and the conjoint tendon (falx inguinalis), and contribute cremasteric muscle/fascia to the spermatic cord.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "transversus-abdominis",
+    "type": "muscle",
+    "name": "Transversus abdominis",
+    "latinName": "Musculus transversus abdominis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Transversus abdominis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Deepest flat abdominal wall muscle; the neurovascular plane (T7–T12, [[iliohypogastric-nerve|iliohypogastric]], and [[ilioinguinal-nerve|ilioinguinal]] nerves) runs immediately superficial to it (target plane for TAP blocks).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: anterior abdominal wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "levator-ani",
+    "type": "muscle",
+    "name": "Levator ani & external anal sphincter",
+    "latinName": "Musculus levator ani",
+    "synonyms": [
+      "pelvic floor",
+      "pubococcygeus",
+      "iliococcygeus"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Pubococcygeus muscle",
+      "Iliococcygeus muscle",
+      "Coccygeus muscle",
+      "External anal sphincter"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "pudendal-nerve",
+        "roots": [
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "extent": "main",
+        "note": "External anal sphincter via inferior rectal branch of pudendal nerve; levator ani via S3–S4 + pudendal",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvis: pelvic floor)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Puborectalis sling maintains the anorectal angle (~90°) for faecal continence; levator ani separates the pelvic cavity from the ischioanal fossa below.",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: perineum)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "iliohypogastric-nerve",
+    "type": "nerve",
+    "name": "Iliohypogastric nerve",
+    "latinName": "Nervus iliohypogastricus",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Iliohypogastric nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L1 (lumbar plexus); runs in the TAP plane between [[internal-oblique|internal oblique]] and [[transversus-abdominis|transversus abdominis]] to supply suprapubic skin and lower abdominal wall muscles.",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "At risk during Pfannenstiel incisions and open appendicectomy (gridiron/Lanz incision) or mesh fixation in inguinal hernia repair.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ilioinguinal-nerve",
+    "type": "nerve",
+    "name": "Ilioinguinal nerve",
+    "latinName": "Nervus ilioinguinalis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Ilio-inguinal nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L1 (lumbar plexus); enters the inguinal canal through [[internal-oblique|internal oblique]] (NOT via the deep ring) and exits through the superficial ring on the anterior surface of the spermatic cord.",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: inguinal canal)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Most frequently injured nerve during open Lichtenstein inguinal hernia repair, causing burning paraesthesia or numbness over the upper medial thigh, root of penis, and anterior scrotum/labium majus.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "genitofemoral-nerve",
+    "type": "nerve",
+    "name": "Genitofemoral nerve",
+    "latinName": "Nervus genitofemoralis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Genitofemoral nerve",
+      "Genital branch of genitofemoral nerve",
+      "Femoral branch of genitofemoral nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "L1, L2; pierces the anterior surface of psoas major. Genital branch enters the deep inguinal ring to supply cremaster (efferent limb of the cremasteric reflex) and scrotal skin; femoral branch supplies skin over the femoral triangle.",
+        "source": "Gray's Anatomy, 42nd ed. (Posterior abdominal wall: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pudendal-nerve",
+    "type": "nerve",
+    "name": "Pudendal nerve",
+    "latinName": "Nervus pudendus",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Pudendal nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "S2, S3, S4 ('keeps the pelvic floor off the floor'); exits greater sciatic foramen below piriformis, hooks around the ischial spine / sacrospinous ligament (landmark for pudendal nerve block), and enters the lesser sciatic foramen into Alcock's (pudendal) canal.",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvis & perineum: pudendal nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Supplies somatic sensation to the perineum and anal canal BELOW the dentate line, plus motor to [[levator-ani|external anal sphincter]] and external urethral sphincter (injury causes faecal/urinary incontinence and perineal numbness).",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: perineum)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cauda-equina",
+    "type": "nerve",
+    "name": "Cauda equina",
+    "latinName": "Cauda equina",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Cauda equina"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Bundle of L2–Co1 nerve roots descending inside the lumbar thecal sac below the conus medullaris (L1/L2). Central L4/L5 or L5/S1 disc prolapse causes cauda equina syndrome: bilateral sciatica, saddle anaesthesia (S2–S4), painless urinary retention, and reduced anal tone (neurosurgical emergency).",
+        "source": "Last's Anatomy, 12th ed. (Back: spinal cord)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "abdominal-aorta",
+    "type": "artery",
+    "name": "Abdominal aorta",
+    "latinName": "Aorta abdominalis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Abdominal aorta"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Enters abdomen at T12, gives unpaired anterior branches at T12 ([[coeliac-trunk|coeliac trunk]]), L1 ([[superior-mesenteric-artery|SMA]]), and L3 ([[inferior-mesenteric-artery|IMA]]), paired [[renal-arteries|renal arteries]] at L1/L2, and bifurcates into [[common-iliac-artery|common iliac arteries]] at L4 (umbilicus level).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: posterior wall)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Over 90% of abdominal aortic aneurysms (AAA) are infrarenal (below L1/L2 renal arteries); rupture typically occurs retroperitoneally on the left, or rarely into the 3rd part of the [[duodenum|duodenum]] (aortoenteric fistula).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "coeliac-trunk",
+    "type": "artery",
+    "name": "Coeliac trunk (foregut)",
+    "latinName": "Truncus coeliacus",
+    "synonyms": [
+      "celiac axis",
+      "left gastric",
+      "splenic artery",
+      "common hepatic artery"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Coeliac trunk",
+      "Left gastric artery",
+      "Splenic artery",
+      "Common hepatic artery",
+      "Proper hepatic artery",
+      "Gastroduodenal artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "abdominal-aorta",
+        "note": "Arises anteriorly at T12/L1",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: coeliac trunk)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "branches",
+        "text": "Supplies foregut derivatives via three branches: left gastric, splenic, and common hepatic arteries. The gastroduodenal artery runs directly posterior to the 1st part of the [[duodenum|duodenum]] (classic source of massive haemorrhage from posterior duodenal ulcers).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: foregut vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-mesenteric-artery",
+    "type": "artery",
+    "name": "Superior mesenteric artery (SMA)",
+    "latinName": "Arteria mesenterica superior",
+    "synonyms": [
+      "SMA",
+      "midgut artery",
+      "appendicular artery"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Superior mesenteric artery",
+      "Ileocolic artery",
+      "Right colic artery",
+      "Middle colic artery",
+      "Appendicular artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "abdominal-aorta",
+        "note": "Arises anteriorly at L1 behind the neck of the pancreas",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: SMA)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Supplies midgut from the 2nd part of [[duodenum|duodenum]] to the distal third of the [[colon|transverse colon]] (via jejunal/ileal, ileocolic, right colic, and middle colic branches). Crosses anterior to the left renal vein and 3rd part of duodenum ('nutcracker' / SMA syndrome).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: midgut vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inferior-mesenteric-artery",
+    "type": "artery",
+    "name": "Inferior mesenteric artery (IMA)",
+    "latinName": "Arteria mesenterica inferior",
+    "synonyms": [
+      "IMA",
+      "hindgut artery"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Inferior mesenteric artery",
+      "Left colic artery",
+      "Sigmoid arteries",
+      "Superior anorectal artery",
+      "Marginal artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "abdominal-aorta",
+        "note": "Arises anteriorly at L3",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: IMA)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Supplies hindgut from the splenic flexure (Griffith's watershed point between SMA & IMA — highest risk of ischaemic colitis) to the upper rectum via left colic, sigmoid, and superior rectal arteries; linked to the SMA by the marginal artery of Drummond.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: hindgut vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "renal-arteries",
+    "type": "artery",
+    "name": "Renal arteries",
+    "latinName": "Arteria renalis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Left renal artery",
+      "Right renal artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "abdominal-aorta",
+        "note": "Arise laterally at L1/L2 just below the SMA",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: renal vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The right renal artery is LONGER and passes posterior to the [[inferior-vena-cava|IVC]]; conversely, the left renal vein is LONGER (preferred in live-donor nephrectomy) and passes anterior to the [[abdominal-aorta|aorta]] below the [[superior-mesenteric-artery|SMA]].",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: posterior wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "common-iliac-artery",
+    "type": "artery",
+    "name": "Common iliac artery",
+    "latinName": "Arteria iliaca communis",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Common iliac artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "abdominal-aorta",
+        "note": "Bifurcates at L4; external iliac becomes femoral artery at the inguinal ligament",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvis: iliac vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The [[ureter|ureter]] crosses anterior to the bifurcation of the common iliac artery at the pelvic brim (key surgical landmark to avoid ureteric injury during colorectal/pelvic surgery).",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "external-iliac-artery",
+    "type": "artery",
+    "name": "External iliac artery",
+    "latinName": "Arteria iliaca externa",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "External iliac artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "common-iliac-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvis: iliac vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "branches",
+        "text": "Gives off the [[inferior-epigastric-artery|inferior epigastric artery]] and deep circumflex iliac artery just above the inguinal ligament before continuing as the [[femoral-artery|femoral artery]].",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "internal-iliac-artery",
+    "type": "artery",
+    "name": "Internal iliac artery",
+    "latinName": "Arteria iliaca interna",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Internal iliac artery",
+      "Anterior division of internal iliac artery",
+      "Posterior division of internal iliac artery",
+      "Internal pudendal artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "common-iliac-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvis: iliac vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "branches",
+        "text": "Supplies pelvic viscera, perineum (via internal pudendal artery), and gluteal region (via superior/inferior gluteal and obturator arteries); emergency ligation/embolisation controls intractable obstetric or pelvic fracture haemorrhage.",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: vessels)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inferior-epigastric-artery",
+    "type": "artery",
+    "name": "Inferior epigastric artery",
+    "latinName": "Arteria epigastrica inferior",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Inferior epigastric artery"
+    ],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "external-iliac-artery",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: inguinal region)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Forms the lateral border of Hesselbach's triangle (bounded by inferior epigastric artery, lateral border of [[rectus-abdominis|rectus abdominis]], and inguinal ligament): DIRECT inguinal hernias protrude MEDIAL to these vessels, whereas INDIRECT hernias emerge LATERAL to them through the deep inguinal ring.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inferior-vena-cava",
+    "type": "vein",
+    "name": "Inferior vena cava (IVC)",
+    "latinName": "Vena cava inferior",
+    "synonyms": [
+      "IVC"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Inferior vena cava (abdominal part)",
+      "Inferior vena cava (thoracic part)",
+      "Common iliac vein"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Formed at L5 behind the right common iliac artery by union of the common iliac veins; ascends to the RIGHT of the [[abdominal-aorta|abdominal aorta]], receives renal, right gonadal, and hepatic veins, and pierces the central tendon of the [[diaphragm|diaphragm]] at T8.",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: IVC)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The left testicular vein drains at 90° into the left renal vein (whereas the right drains directly into the IVC), explaining why >90% of varicoceles are left-sided (and why a sudden new left varicocele in an older man prompts renal imaging).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: posterior wall)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "external-iliac-vein",
+    "type": "vein",
+    "name": "External iliac vein",
+    "latinName": "Vena iliaca externa",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "External iliac vein"
+    ],
+    "facts": [
+      {
+        "relation": "drains_to",
+        "target": "inferior-vena-cava",
+        "note": "Unites with internal iliac vein to form the common iliac vein",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvis: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Continuation of the [[femoral-vein|femoral vein]] superior to the inguinal ligament.",
+        "source": "Gray's Anatomy, 42nd ed. (Pelvis: veins)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hepatic-portal-vein",
+    "type": "vein",
+    "name": "Hepatic portal vein",
+    "latinName": "Vena portae hepatis",
+    "synonyms": [
+      "portal vein",
+      "SMV",
+      "splenic vein"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Hepatic portal vein",
+      "Superior mesenteric vein",
+      "Splenic vein",
+      "Inferior mesenteric vein"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Formed behind the neck of the [[pancreas|pancreas]] (L1/L2) by union of the splenic vein and superior mesenteric vein; ascends posteriorly in the free edge of the lesser omentum (portal triad: [[bile-duct|bile duct]] right-anterior, hepatic artery left-anterior, portal vein posterior) and provides ~75% of [[liver|liver]] blood flow.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: portal system)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Portal hypertension opens four classic portosystemic anastomoses: lower [[oesophagus|oesophagus]] (varices), anorectal junction, paraumbilical veins (caput medusae), and retroperitoneal bare area.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: portal system)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inguinal-nodes",
+    "type": "lymph",
+    "name": "Inguinal & pre-aortic lymph nodes",
+    "latinName": "Nodi lymphoidei inguinales",
+    "synonyms": [
+      "Cloquet's node",
+      "superficial inguinal nodes"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Superolateral superficial inguinal nodes",
+      "Superomedial superficial inguinal nodes",
+      "Inferior superficial inguinal nodes",
+      "Coeliac nodes",
+      "Pre-aortic nodes"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Superficial inguinal nodes drain the lower limb, perineum, scrotum, and anal canal BELOW the dentate line (NOTE: the [[testis|testis]] drains to PARA-AORTIC nodes at L1/L2, NOT inguinal nodes!). Deep inguinal Cloquet's node sits inside the femoral canal.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen & pelvis: lymphatics)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "spleen",
+    "type": "lymph",
+    "name": "Spleen",
+    "latinName": "Splen",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Spleen"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "coeliac-trunk",
+        "note": "Via tortuous splenic artery running along the upper border of the pancreas",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: spleen)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies deep to left ribs 9–11 ('odd numbers 1×3×5 inches, 7 oz, ribs 9–11'); its hilum contains the tail of the [[pancreas|pancreas]] inside the splenorenal ligament (at risk of pancreatic fistula during splenectomy).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: spleen)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Most commonly injured solid organ in blunt abdominal trauma; post-splenectomy patients require vaccination against encapsulated organisms (S. pneumoniae, N. meningitidis, H. influenzae type b).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: spleen)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "liver",
+    "type": "organ",
+    "name": "Liver",
+    "latinName": "Hepar",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Liver",
+      "Posterior segment of liver (I)",
+      "Left posterior lateral segment of liver (II)",
+      "Left anterior lateral segment of liver (III)",
+      "Left medial segment of liver (IV)",
+      "Anterior medial segment of liver (V)",
+      "Anterior lateral segment of liver (VI)",
+      "Posterior lateral segment of liver (VII)",
+      "Posterior medial segment of liver (VIII)"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "coeliac-trunk",
+        "note": "Dual blood supply: ~75% hepatic portal vein + ~25% proper hepatic artery",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: liver)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Divided functionally along Cantlie's line ([[gallbladder|gallbladder]] fossa to [[inferior-vena-cava|IVC]]) into 8 Couinaud segments; Segment I (caudate lobe) has autonomous venous drainage directly into the IVC and hypertrophies in Budd–Chiari syndrome. Pringle's manoeuvre compresses the free edge of the lesser omentum to arrest hepatic bleeding.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: liver)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gallbladder",
+    "type": "organ",
+    "name": "Gallbladder",
+    "latinName": "Vesica biliaris",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Gallbladder"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Fundus meets the abdominal wall at the tip of the 9th right costal cartilage (lateral border of rectus — Murphy's sign). Supplied by the cystic artery (usually from right hepatic artery) located inside Calot's hepatocystic triangle (cystic duct, common hepatic duct, inferior border of [[liver|liver]]).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: biliary tract)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "bile-duct",
+    "type": "organ",
+    "name": "Common bile duct",
+    "latinName": "Ductus choledochus",
+    "synonyms": [
+      "CBD"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Bile duct"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Descends in the right-anterior edge of the hepatoduodenal ligament (portal triad), passes behind the 1st part of the [[duodenum|duodenum]] and through the head of the [[pancreas|pancreas]], and opens with the main pancreatic duct at the ampulla of Vater in the 2nd part of duodenum.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: biliary tract)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "stomach",
+    "type": "organ",
+    "name": "Stomach",
+    "latinName": "Gaster",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Stomach",
+      "Mucosa of stomach"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "coeliac-trunk",
+        "note": "Rich arcades along lesser curvature (left/right gastric) and greater curvature (left/right gastro-omental)",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: stomach)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Posterior stomach bed (across the lesser sac) includes the [[pancreas|pancreas]], splenic artery, left suprarenal gland, and transverse mesocolon; vagal trunks supply acid secretion (anterior vagus = left, posterior vagus = right).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: stomach)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "duodenum",
+    "type": "organ",
+    "name": "Duodenum",
+    "latinName": "Duodenum",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Duodenum"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "25 cm C-shaped loop framing the head of the [[pancreas|pancreas]]; retroperitoneal EXCEPT the proximal 2 cm of D1 (duodenal cap). Anterior D1 ulcer perforates freely into the peritoneal cavity; posterior D1 ulcer erodes the gastroduodenal artery. D2 receives the [[bile-duct|bile duct]] (foregut/midgut junction). Kocher's manoeuvre mobilises D2.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: duodenum)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pancreas",
+    "type": "organ",
+    "name": "Pancreas",
+    "latinName": "Pancreas",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Pancreas",
+      "Pancreatic duct"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Retroperitoneal across L1/L2 (except the tail in the splenorenal ligament); the [[hepatic-portal-vein|portal vein]] forms directly behind its neck, and the [[superior-mesenteric-artery|SMA]]/SMV pass over its uncinate process.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: pancreas)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Carcinoma of the pancreatic head compresses the intrapancreatic [[bile-duct|common bile duct]], causing painless obstructive jaundice with a palpable gallbladder (Courvoisier's law); treated by Whipple's pancreaticoduodenectomy.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: pancreas)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "appendix",
+    "type": "organ",
+    "name": "Vermiform appendix",
+    "latinName": "Appendix vermiformis",
+    "synonyms": [
+      "appendix"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Vermiform appendix",
+      "Meso-appendix"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "superior-mesenteric-artery",
+        "note": "Via appendicular end-artery (branch of ileocolic artery in the mesoappendix)",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: caecum & appendix)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Base consistently lies at the convergence of the 3 taeniae coli at McBurney's point (one-third of the way from right ASIS to umbilicus); most common tip position is retrocaecal (~65%). Early visceral pain is referred to T10 (umbilicus) before localising to RIF parietal peritoneum.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: caecum and appendix)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "colon",
+    "type": "organ",
+    "name": "Colon (large intestine)",
+    "latinName": "Colon",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Ascending colon",
+      "Transverse colon",
+      "Descending colon",
+      "Sigmoid colon"
+    ],
+    "facts": [
+      {
+        "relation": "supplied_by",
+        "target": "superior-mesenteric-artery",
+        "note": "Caecum to distal 1/3 transverse colon (midgut)",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: large intestine)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "relation": "supplied_by",
+        "target": "inferior-mesenteric-artery",
+        "note": "Splenic flexure to upper rectum (hindgut)",
+        "source": "Gray's Anatomy, 42nd ed. (Abdomen: large intestine)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Distinguished from small bowel by taeniae coli, haustra, and appendices epiploicae; ascending and descending colon are secondarily retroperitoneal while transverse and sigmoid colon have mesenteries (sigmoid colon is the most common site of colonic volvulus).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen: large intestine)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ureter",
+    "type": "organ",
+    "name": "Ureter",
+    "latinName": "Ureter",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Ureter"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "25 cm retroperitoneal muscular tube descending on psoas major (tips of L2–L5 transverse processes), crossing anterior to the [[common-iliac-artery|common iliac bifurcation]] (and under the uterine artery / vas deferens — 'water under the bridge'). Three sites of calculus impaction: PUJ, pelvic brim, and VUJ.",
+        "source": "Last's Anatomy, 12th ed. (Abdomen & pelvis: urinary tract)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "urinary-bladder",
+    "type": "organ",
+    "name": "Urinary bladder",
+    "latinName": "Vesica urinaria",
+    "synonyms": [
+      "bladder"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Urinary bladder"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "When full, the extraperitoneal dome rises above the pubic symphysis, allowing suprapubic catheter insertion 2 cm above the symphysis without entering the peritoneal cavity. Detrusor contraction is parasympathetic (pelvic splanchnic nerves S2–S4).",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: urinary bladder)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "prostate",
+    "type": "organ",
+    "name": "Prostate gland",
+    "latinName": "Prostata",
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Prostate",
+      "Seminal gland"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Surrounds the prostatic urethra directly anterior to the rectum (separated by Denonvilliers' fascia): BPH arises in the transitional zone causing obstructive LUTS, whereas ~75% of prostate carcinomas arise in the posterior peripheral zone (palpable on DRE).",
+        "source": "Last's Anatomy, 12th ed. (Pelvis: male genital organs)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "testis",
+    "type": "organ",
+    "name": "Testis & vas deferens",
+    "latinName": "Testis et ductus deferens",
+    "synonyms": [
+      "testicle",
+      "spermatic cord"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Testis",
+      "Epididymis",
+      "Ductus deferens"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "surgical_notes",
+        "text": "Embryologically retroperitoneal (L2): testicular arteries arise from the [[abdominal-aorta|abdominal aorta]], left vein drains to left renal vein, and lymphatics drain to PARA-AORTIC nodes (NOT inguinal nodes, so never perform a trans-scrotal biopsy for suspected testicular cancer!).",
+        "source": "Last's Anatomy, 12th ed. (Abdomen & pelvis: testis)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

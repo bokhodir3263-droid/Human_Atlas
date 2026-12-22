@@ -1,0 +1,305 @@
+# License of every file, in the format of https://reuse.software. A later rule wins over an earlier one.
+# tests/check-licenses.mjs compares this list with the files and with the records of the agent tools.
+version = 1
+SPDX-PackageName = "Human Atlas"
+SPDX-PackageDownloadLocation = "https://github.com/bokhodir3263-droid/Human_Atlas"
+
+# Code written for this project. Everything below narrows this first rule.
+[[annotations]]
+path = ["**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Human Atlas contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Documents, research notes, evidence reviews and pictures made for this project.
+[[annotations]]
+path = [
+  "*.md",
+  "docs/**",
+  "research/**",
+  "**/README.md",
+  "data/PROVENANCE.md",
+  "plugins/human-atlas/guides/**",
+  "plugins/human-atlas/skills/**",
+  "data/catalog/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Human Atlas contributors and the authors named in ATTRIBUTION.md"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# HuBMAP Human Reference Atlas: body models, tissue drawings, tables and pictures made from them.
+[[annotations]]
+path = [
+  "data/body/female/**",
+  "data/body/male/**",
+  "data/tissue/**",
+  "data/reference/**",
+  "data/previews/**",
+  "data/catalog/body-female.json",
+  "data/catalog/body-male.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "HuBMAP Human Reference Atlas, authors in ATTRIBUTION.md"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Navigation pictures of studies under CC BY 4.0. Pictures of other studies are listed with their study.
+[[annotations]]
+path = "data/organ-previews/*.webp"
+precedence = "override"
+SPDX-FileCopyrightText = "Authors of each study, see ATTRIBUTION.md"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Definitions from Uberon. Those from the Cell Ontology are CC BY 4.0.
+[[annotations]]
+path = ["data/catalog/terms.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Uberon and Cell Ontology contributors"
+SPDX-License-Identifier = "CC-BY-3.0 AND CC-BY-4.0"
+
+# BodyParts3D, a separate body with a share-alike license.
+[[annotations]]
+path = [
+  "data/body/bp3d/**",
+  "data/catalog/body-bp3d.json",
+  "data/catalog/bp3d-files.json",
+  "data/previews/bp3d.webp",
+  "plugins/human-atlas/share-alike/bp3d.json.gz",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "The Database Center for Life Science, BodyParts3D"
+SPDX-License-Identifier = "CC-BY-SA-2.1-JP"
+
+# Z-Anatomy, a separate body with a share-alike license.
+[[annotations]]
+path = [
+  "data/body/z-anatomy/**",
+  "data/catalog/regional.json",
+  "plugins/human-atlas/share-alike/z-anatomy.json.gz",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Z-Anatomy, Kousaku Okubo, Gauthier Kervyn, DBCLS and contributors named in ATTRIBUTION.md"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Frozen section torso of the Visible Human Male.
+[[annotations]]
+path = [
+  "data/specimens/sio-*",
+  "data/textures/sio-*",
+  "data/dissection/sio-*",
+  "data/organ-previews/sio-*",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2025 Höhne, Pflesser, Pommert, Riemer, Schiemann, Schubert, Schumacher and Tiede, VOXEL-MAN"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Four-chamber heart, mitral valves and simulated flow.
+[[annotations]]
+path = [
+  "data/specimens/ct-heart.glb",
+  "data/specimens/flow.json",
+  "data/specimens/mitral-*",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Rodero et al., Tautz et al., see ATTRIBUTION.md"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Beating heart. The provider states CC BY without a version.
+[[annotations]]
+path = [
+  "data/specimens/beat-*",
+  "data/cardiac-sections/pm0027-*",
+  "data/organ-previews/beat.webp",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University"
+SPDX-License-Identifier = "LicenseRef-CC-BY"
+
+# Breathing lungs from MRI.
+[[annotations]]
+path = ["data/respiration/*.glb", "data/organ-previews/breath.webp"]
+precedence = "override"
+SPDX-FileCopyrightText = "2021 Duetschler et al."
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Breathing chest CT.
+[[annotations]]
+path = [
+  "data/breath-images/*.gz",
+  "data/breath-images/*.glb",
+  "data/organ-previews/ct-breath.webp",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2016 Hugo et al., The Cancer Imaging Archive"
+SPDX-License-Identifier = "CC-BY-3.0"
+
+# Left atrium, blood flow, torso CT, brain MRI, shoulder, voice, airway and robotic surgery.
+[[annotations]]
+path = [
+  "data/cine-heart/*.gz",
+  "data/cine-heart/*.glb",
+  "data/flow/*.gz",
+  "data/flow/inlet.json",
+  "data/ct-atlas/*.gz",
+  "data/ct-atlas/*.glb",
+  "data/brain-mri/*.gz",
+  "data/brain-mri/*.glb",
+  "data/shoulder/*.glb",
+  "data/shoulder/*.bin",
+  "data/voice/*.mp4",
+  "data/airway/*.mp4",
+  "data/scope-heart/*.mp4",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Authors of each study, see ATTRIBUTION.md"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Walking, running and squatting.
+[[annotations]]
+path = [
+  "data/gait/*",
+  "data/running/*",
+  "data/squat/*",
+  "data/organ-previews/gait.webp",
+  "data/organ-previews/running.webp",
+  "data/organ-previews/squat.webp",
+  "plugins/human-atlas/LICENSE-open*",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Stanford University, OpenSim and OpenCap authors, see the NOTICE files"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["plugins/human-atlas/NOTICE"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Human Atlas contributors, Stanford University and OpenSim authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Optical eye model. The iris photograph is in the public domain.
+[[annotations]]
+path = ["data/eye/*.glb", "data/eye/LICENSE.md", "data/organ-previews/eye.webp"]
+precedence = "override"
+SPDX-FileCopyrightText = "2018 Geoffrey Karl Aguirre"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["data/eye/iris.jpg"]
+precedence = "override"
+SPDX-FileCopyrightText = "ylem, https://commons.wikimedia.org/wiki/File:030608_Pupil.jpg"
+SPDX-License-Identifier = "LicenseRef-Public-Domain"
+
+# Protein Data Bank entries.
+[[annotations]]
+path = ["data/molecule/*.pdb"]
+precedence = "override"
+SPDX-FileCopyrightText = "RCSB Protein Data Bank, depositors named in each file"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Visible Human CT.
+[[annotations]]
+path = ["data/sections/*.gz", "data/sections/*-sources.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "U.S. National Library of Medicine, Harvard Dataverse 10.7910/DVN/3JDZCT"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Whole organ scans.
+[[annotations]]
+path = ["data/scan/*.gz", "data/scan-previews/*.webp"]
+precedence = "override"
+SPDX-FileCopyrightText = "Human Organ Atlas, ESRF and UCL, donors and DOIs in data/catalog/organ-scans.json"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Torso CT, electron microscopy, stained tissue, heart rhythm.
+[[annotations]]
+path = [
+  "data/field/*.gz",
+  "data/field/*.bin",
+  "data/field/*.jpg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Authors of each study, see ATTRIBUTION.md"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Brain MRI excerpt.
+[[annotations]]
+path = ["data/field/mr.bin"]
+precedence = "override"
+SPDX-FileCopyrightText = "UCLA Consortium for Neuropsychiatric Phenomics"
+SPDX-License-Identifier = "PDDL-1.0"
+
+# Search index of the agent tools. Mostly HuBMAP tables, with definitions from Uberon.
+[[annotations]]
+path = ["plugins/human-atlas/index/*.gz"]
+precedence = "override"
+SPDX-FileCopyrightText = "Authors named in plugins/human-atlas/README.md"
+SPDX-License-Identifier = "CC-BY-4.0 AND CC-BY-3.0"
+
+[[annotations]]
+path = ["plugins/human-atlas/index/coordinates.json.gz"]
+precedence = "override"
+SPDX-FileCopyrightText = "RCSB Protein Data Bank"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["plugins/human-atlas/index/signals.json.gz"]
+precedence = "override"
+SPDX-FileCopyrightText = "Authors named in plugins/human-atlas/README.md"
+SPDX-License-Identifier = "Apache-2.0 AND CC-BY-4.0"
+
+[[annotations]]
+path = ["plugins/human-atlas/share-alike/assets.json.gz"]
+precedence = "override"
+SPDX-FileCopyrightText = "DBCLS and Z-Anatomy"
+SPDX-License-Identifier = "CC-BY-SA-2.1-JP AND CC-BY-SA-4.0"
+
+# The regional viewer is a separate program. Its study records are also in the add-on for agents.
+[[annotations]]
+path = [
+  "app/vendor/regional/**",
+  "plugins/human-atlas/share-alike/teaching.json",
+  "plugins/human-atlas/share-alike/gpl-3.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Musi and Human Atlas contributors, bundled packages in app/vendor/regional/notices.txt"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Third-party libraries.
+[[annotations]]
+path = ["app/vendor/three/**", "plugins/human-atlas/vendor/three/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2010-2024 three.js authors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["app/vendor/three/draco/**", "plugins/human-atlas/vendor/draco/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "The Draco Authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["plugins/human-atlas/vendor/meshoptimizer/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2016-2025 Arseny Kapoulkine"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["app/vendor/3dmol/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014 University of Pittsburgh and contributors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = ["app/vendor/icons/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Lucide contributors and Health Icons"
+SPDX-License-Identifier = "ISC AND MIT AND CC0-1.0"
+
+# License texts.
+[[annotations]]
+path = [
+  "LICENSE",
+  "LICENSES/**",
+  "plugins/human-atlas/LICENSE",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Authors of each license"
+SPDX-License-Identifier = "MIT"

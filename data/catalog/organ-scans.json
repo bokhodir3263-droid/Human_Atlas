@@ -1,0 +1,719 @@
+{
+ "source": "Human Organ Atlas (ESRF)",
+ "paper": "https://doi.org/10.1126/sciadv.adz2240",
+ "metadataRevision": "07096df811f21f973056d978f56e9c29b8e1149b",
+ "note": "Nine organs from seven donors. The scans are not placed in the 3D bodies and are not compared with each other.",
+ "scans": [
+  {
+   "id": "brain-ladaf-2021-17",
+   "title": "Brain, donor LADAF-2021-17, 339 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "brain",
+   "organId": "UBERON:0000955",
+   "whole": true,
+   "donor": {
+    "id": "LADAF-2021-17",
+    "age": "63 years",
+    "sex": "male",
+    "medicalInfo": "cause of death: Pancreatic cancer; stomach hypertrophy noticed during autopsy, stomach liquid into the lungs",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": null,
+   "scanDate": "2021-12-06",
+   "dataset": "Overview at 42.4um of the brain of donor LADAF-2021-17, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2313098569",
+   "doi": "10.15151/ESRF-DC-2313098569",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2313098569. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2021-17/brain/42.4um_complete-organ_bm18/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/LADAF-2021-17_brain_complete-organ_42.4um_bm18.json",
+    "sha256": "333bda9f4f570b4df6569c8939ecd41769300882b0758e86d3955e02b4d7e783"
+   },
+   "level": 3,
+   "levelDimensions": [
+    402,
+    402,
+    485
+   ],
+   "fullDimensions": [
+    3210,
+    3210,
+    3879
+   ],
+   "origin": [
+    0,
+    8,
+    0
+   ],
+   "size": [
+    402,
+    384,
+    485
+   ],
+   "voxelMicrometres": [
+    339.2,
+    339.2,
+    339.2
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/brain-ladaf-2021-17.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 38099763,
+   "sha256": "948a5e38a5cd7187c438a152fb470ac0106ef61ce48b0ba05112ce9c9817604b",
+   "rawBytes": 74868480,
+   "rawSha256": "560e97ca36c434849c788b05924980c84361b88287e18c9c83146fa9854f3d8b",
+   "window": [
+    3949,
+    8021
+   ],
+   "windowFrom": "percentiles 20 and 99.9 of this box, chosen for this atlas",
+   "surfaceLevel": 92,
+   "sourceRange": [
+    0,
+    49931
+   ],
+   "clippedLow": 0.2933,
+   "clippedHigh": 0.0009,
+   "sourceSha256": "8aa4c49357423bfbd8b6ed049a143389f55ac781e1904744026fc8b028d2a6e5"
+  },
+  {
+   "id": "heart-s-20-28",
+   "title": "Heart, donor S-20-28, 335 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "heart",
+   "organId": "UBERON:0000948",
+   "whole": true,
+   "donor": {
+    "id": "S-20-28",
+    "age": "84 years",
+    "sex": "male",
+    "medicalInfo": "cause of death: COVID-19",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": null,
+   "scanDate": "2022-02-25",
+   "dataset": "Overview at 41.84um of the heart of donor S-20-28, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2313098601",
+   "doi": "10.15151/ESRF-DC-2313098601",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2313098601. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/S-20-28/heart/41.84um_complete-organ_bm18/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/S-20-28_heart_complete-organ_41.84um_bm18.json",
+    "sha256": "5f6eb367ba9bd0303a9d1417f00b0893055013ffcf9f4cab554179b29eec616d"
+   },
+   "level": 3,
+   "levelDimensions": [
+    456,
+    456,
+    480
+   ],
+   "fullDimensions": [
+    3647,
+    3647,
+    3840
+   ],
+   "origin": [
+    72,
+    40,
+    0
+   ],
+   "size": [
+    344,
+    364,
+    480
+   ],
+   "voxelMicrometres": [
+    334.72,
+    334.72,
+    334.72
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/heart-s-20-28.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 42636466,
+   "sha256": "7ee893cdcd9ef0a252e81a63f8de15674d66ac0b9885822ccfb79fa28b0ab970",
+   "rawBytes": 60103680,
+   "rawSha256": "0a7aa1d12c9d31ba0e9ee5ad69dfce4e15d8e8c0a8434e14be18f534501c7faf",
+   "window": [
+    25911,
+    27271
+   ],
+   "windowFrom": "percentiles 10 and 98.8 of this box, chosen for this atlas",
+   "surfaceLevel": 96,
+   "sourceRange": [
+    5294,
+    59872
+   ],
+   "clippedLow": 0.0991,
+   "clippedHigh": 0.012,
+   "sourceSha256": "6c4f660fd901ca073d97afa66e40d43bd26cc944d3ca7f00db01e15452a88bbe"
+  },
+  {
+   "id": "lung-ladaf-2020-27",
+   "title": "Right lung, donor LADAF-2020-27, 628 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "lung",
+   "organId": "UBERON:0002048",
+   "whole": true,
+   "donor": {
+    "id": "LADAF-2020-27",
+    "age": "94 years",
+    "sex": "female",
+    "medicalInfo": "right sylvian and right cerebellar stroke, Cognitive disorders of vascular origin, Depressive syndrome, Rhythmic and hypertensive heart disease (AF), Micro-crystalline arthritis (gout), Right lung pneumopathy (3 years before death), Left cataract, Left temporal squamous cell carcinoma.",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": null,
+   "scanDate": "2022-07-08",
+   "dataset": "Overview at 19.61um of the lung of donor LADAF-2020-27, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2217843080",
+   "doi": "10.15151/ESRF-DC-2217843080",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2217843080. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "zarr://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2020-27/lung-right/19.61um_complete-organ_bm18.ome.zarr/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/LADAF-2020-27_lung_right_complete-organ_19.61um_bm18.json",
+    "sha256": "577871bd4550a8c50dda04577fab72634d824ac8456bdf1d47f65791d761f8cc"
+   },
+   "level": 5,
+   "levelDimensions": [
+    239,
+    239,
+    314
+   ],
+   "fullDimensions": [
+    7643,
+    7643,
+    10048
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    239,
+    239,
+    314
+   ],
+   "voxelMicrometres": [
+    627.52,
+    627.52,
+    627.52
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/lung-ladaf-2020-27.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 12212254,
+   "sha256": "8666ea744d9c0f4650a952e86b31dc298f7d07b11ed39c393610372f069a0718",
+   "rawBytes": 17935994,
+   "rawSha256": "9502445c974e5f813e19ff345e794b0613d5f0620f03a0ea604657fcc211778e",
+   "window": [
+    23695,
+    24202
+   ],
+   "windowFrom": "percentiles 5 and 95 of this box, chosen for this atlas",
+   "surfaceLevel": 113,
+   "sourceRange": [
+    12597,
+    63192
+   ],
+   "clippedLow": 0.0497,
+   "clippedHigh": 0.05,
+   "sourceSha256": "df603247820bd682cc62282d85440226b17ad5e83bb324c1bf0eb39e60e17aa2"
+  },
+  {
+   "id": "liver-ladaf-2020-27",
+   "title": "Liver, donor LADAF-2020-27, 404 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM05, ESRF",
+   "organ": "liver",
+   "organId": "UBERON:0002107",
+   "whole": true,
+   "donor": {
+    "id": "LADAF-2020-27",
+    "age": "94 years",
+    "sex": "female",
+    "medicalInfo": "right sylvian and right cerebellar stroke, Cognitive disorders of vascular origin, Depressive syndrome, Rhythmic and hypertensive heart disease (AF), Micro-crystalline arthritis (gout), Right lung pneumopathy (3 years before death), Left cataract, Left temporal squamous cell carcinoma.",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": null,
+   "scanDate": "2020-09-25",
+   "dataset": "Overview at 25.25um of the liver of donor LADAF-2020-27, scanned at ESRF on beamline BM05.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2217843064",
+   "doi": "10.15151/ESRF-DC-2217843064",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2217843064. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2020-27/liver/25.25um_complete-organ_bm05/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/LADAF-2020-27_liver_complete-organ_25.25um_bm05.json",
+    "sha256": "0281a0b07efc4f1b3647ccd95059a05d3ab2577dbe45c5455e747ac577d863e6"
+   },
+   "level": 4,
+   "levelDimensions": [
+    357,
+    357,
+    403
+   ],
+   "fullDimensions": [
+    5703,
+    5703,
+    6447
+   ],
+   "origin": [
+    0,
+    44,
+    4
+   ],
+   "size": [
+    357,
+    282,
+    399
+   ],
+   "voxelMicrometres": [
+    404.0,
+    404.0,
+    404.0
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/liver-ladaf-2020-27.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 15400376,
+   "sha256": "1fe4c7ab9f4e016ee29d1ced3e61a75a29927176d2db586b38fa58de4a2957a2",
+   "rawBytes": 40168926,
+   "rawSha256": "109a0df9306444af49b1912fec250f5d2b06b636cc525d5be4aa20340fa0c718",
+   "window": [
+    13403,
+    20542
+   ],
+   "windowFrom": "percentiles 45 and 99.9 of this box, chosen for this atlas",
+   "surfaceLevel": 89,
+   "sourceRange": [
+    6503,
+    65533
+   ],
+   "clippedLow": 0.4499,
+   "clippedHigh": 0.001,
+   "sourceSha256": "cce62b6f72478df1b6f87a684653cd101eaebf10b6a34a7997c3eee2b63baaca"
+  },
+  {
+   "id": "spleen-ladaf-2022-16",
+   "title": "Spleen, donor LADAF-2022-16, 252 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "spleen",
+   "organId": "UBERON:0002106",
+   "whole": true,
+   "donor": {
+    "id": "LADAF-2022-16",
+    "age": "75 years",
+    "sex": "male",
+    "medicalInfo": "Hypertension - Dyslipidemia - Polypectomies - Benign prostatic hyperplasia (surgical planing in 2016) - Non-oxygen dependent chronic obstructive pulmonary disease - Appendectomy - Tuberculosis - COVID positive 24 hours before death - Smoker",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": null,
+   "scanDate": "2022-07-06",
+   "dataset": "Overview at 15.75um of the spleen of donor LADAF-2022-16, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2222697498",
+   "doi": "10.15151/ESRF-DC-2222697498",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2222697498. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2022-16/spleen/15.75um_complete-organ_bm18/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/LADAF-2022-16_spleen_complete-organ_15.75um_bm18.json",
+    "sha256": "2d29c47f045318d037b8df6dd3ad415685756e6eaed42b5679bebb82dc34e8b8"
+   },
+   "level": 4,
+   "levelDimensions": [
+    385,
+    268,
+    556
+   ],
+   "fullDimensions": [
+    6156,
+    4283,
+    8885
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    385,
+    268,
+    556
+   ],
+   "voxelMicrometres": [
+    252.0,
+    252.0,
+    252.0
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/spleen-ladaf-2022-16.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 22925887,
+   "sha256": "42045c17604ec06217702647ab7c0d6d5a6c028a235ae2f334364fb91b88115f",
+   "rawBytes": 57368080,
+   "rawSha256": "598a85d3fa42a9ff8802c94b4cf0cc96adc731841c67f07872ea6e15d3198a6d",
+   "window": [
+    34828,
+    43722
+   ],
+   "windowFrom": "percentiles 50 and 99.9 of this box, chosen for this atlas",
+   "surfaceLevel": 70,
+   "sourceRange": [
+    12391,
+    55879
+   ],
+   "clippedLow": 0.5,
+   "clippedHigh": 0.001,
+   "sourceSha256": "e9f2014633e9d4f9cf1eea3791bcc839559cd25c12440b2a4a15ef9bfdb3ff72"
+  },
+  {
+   "id": "testis-ladaf-2021-17",
+   "title": "Testis, donor LADAF-2021-17, 154 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "testis",
+   "organId": "UBERON:0000473",
+   "whole": true,
+   "donor": {
+    "id": "LADAF-2021-17",
+    "age": "63 years",
+    "sex": "male",
+    "medicalInfo": "cause of death: Pancreatic cancer; stomach hypertrophy noticed during autopsy, stomach liquid into the lungs",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": null,
+   "scanDate": "2023-09-24",
+   "dataset": "Overview at 9.595um of the testis of donor LADAF-2021-17, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2222689456",
+   "doi": "10.15151/ESRF-DC-2222689456",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2222689456. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2021-17/testis-1/9.595um_complete-organ_bm18/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/LADAF-2021-17_testis_1_complete-organ_9.595um_bm18.json",
+    "sha256": "ff40f00079c1640d4c18d6561dcf3192171e1bb2d62e828448bb23bcbef3920a"
+   },
+   "level": 4,
+   "levelDimensions": [
+    425,
+    287,
+    210
+   ],
+   "fullDimensions": [
+    6797,
+    4583,
+    3351
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    425,
+    287,
+    210
+   ],
+   "voxelMicrometres": [
+    153.52,
+    153.52,
+    153.52
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/testis-ladaf-2021-17.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 11808950,
+   "sha256": "8128f65ff06e969529a4b56813dde8a0d14a196dd29d3bade8293a0b16b545c5",
+   "rawBytes": 25614750,
+   "rawSha256": "a575411947010d34cfc30c4214390a1f5055e29e780efe92e378dd0566055f63",
+   "window": [
+    1454,
+    2614
+   ],
+   "windowFrom": "percentiles 40 and 95 of this box, chosen for this atlas",
+   "surfaceLevel": 87,
+   "sourceRange": [
+    475,
+    60721
+   ],
+   "clippedLow": 0.397,
+   "clippedHigh": 0.0497,
+   "sourceSha256": "6d668ae72f75cde84af463248cf28dc35d32ec006760d4380bdace88d3a6bef6"
+  },
+  {
+   "id": "uterus-aumc-005",
+   "title": "Uterus, donor AUMC-005, 320 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "uterus",
+   "organId": "UBERON:0000995",
+   "whole": true,
+   "donor": {
+    "id": "AUMC-005",
+    "age": ">18",
+    "sex": "female",
+    "medicalInfo": "cause of death: not applicable; Adenomyosis |colon condition- TRO; surgery - Sigmoid",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": "scanned in ethanol",
+   "scanDate": "2024-04-05",
+   "dataset": "Overview at 20.026um of the uterus of donor AUMC-005, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2212115072",
+   "doi": "10.15151/ESRF-DC-2212115072",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2212115072. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "n5://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/AUMC-005/uterus/20.026um_complete-organ_bm18/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/AUMC-005_uterus_complete-organ_20.026um_bm18.json",
+    "sha256": "376c6adc6ce3f74228407769bb91008782423c67abc1cbc7f737f602e90a9ac6"
+   },
+   "level": 4,
+   "levelDimensions": [
+    208,
+    266,
+    312
+   ],
+   "fullDimensions": [
+    3322,
+    4247,
+    4980
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    208,
+    266,
+    312
+   ],
+   "voxelMicrometres": [
+    320.416,
+    320.416,
+    320.416
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/uterus-aumc-005.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 6463263,
+   "sha256": "e352c07d86a28281de79ff4ceb5a5cd601c47d37a0433e7c5f023dd1c5d32022",
+   "rawBytes": 17262336,
+   "rawSha256": "0acfea313d04e028266601417149a9d9aa1aeb1b5deed20302998b1f85cd33d2",
+   "window": [
+    23960,
+    33826
+   ],
+   "windowFrom": "percentiles 60 and 99.9 of this box, chosen for this atlas",
+   "surfaceLevel": 69,
+   "sourceRange": [
+    21960,
+    39704
+   ],
+   "clippedLow": 0.5996,
+   "clippedHigh": 0.001,
+   "sourceSha256": "e9d4f302e7ed60184f0868b82392b004bf033cc98879df571e6812590e303119"
+  },
+  {
+   "id": "placenta-mr-1",
+   "title": "Placenta, donor MR-1, 614 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "placenta",
+   "organId": "UBERON:0001987",
+   "whole": true,
+   "donor": {
+    "id": "MR-1",
+    "age": null,
+    "sex": null,
+    "medicalInfo": null,
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": "fixed in formalin; held in agar cubes; scanned in ethanol 70%",
+   "scanDate": "2023-09-15",
+   "dataset": "Overview at 19.19 um of the placenta of donor MR-1, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2311938115",
+   "doi": "10.15151/ESRF-DC-2311938115",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2311938115. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "zarr://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/MR-1/placenta/19.19um_overview_bm18.ome.zarr/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/MR-1_placenta_overview_19.19um_bm18.json",
+    "sha256": "f1ef80d234c1ec57f32576d677d5364d0489ed04d4c160a9bf77e179cff97578"
+   },
+   "level": 5,
+   "levelDimensions": [
+    200,
+    172,
+    251
+   ],
+   "fullDimensions": [
+    6372,
+    5481,
+    8031
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    200,
+    172,
+    251
+   ],
+   "voxelMicrometres": [
+    614.08,
+    614.08,
+    614.08
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/placenta-mr-1.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 5918555,
+   "sha256": "a526b11e0d105a1cdb6c76822bfd1415e16bb67e04f84bce96e94edf98f727e2",
+   "rawBytes": 8634400,
+   "rawSha256": "902821dfb934232535365f25e5a78417fde6ce04c792f3103cb1cba4e8caa147",
+   "window": [
+    43273,
+    46955
+   ],
+   "windowFrom": "percentiles 10 and 98.2 of this box, chosen for this atlas",
+   "surfaceLevel": 103,
+   "sourceRange": [
+    305,
+    62544
+   ],
+   "clippedLow": 0.0995,
+   "clippedHigh": 0.018,
+   "sourceSha256": "73bb191b7ca390d091f36b9a1839b903d4dee79b9ce7995e2b4d64a110b5bd89"
+  },
+  {
+   "id": "eye-ladaf-2024-39",
+   "title": "Left eye, donor LADAF-2024-39, 135 µm voxels",
+   "kind": "measured",
+   "method": "Hierarchical Phase-Contrast Tomography (HiP-CT), beamline BM18, ESRF",
+   "organ": "eye",
+   "organId": "UBERON:0000970",
+   "whole": true,
+   "donor": {
+    "id": "LADAF-2024-39",
+    "age": "82 years",
+    "sex": "male",
+    "medicalInfo": "no known medical history",
+    "note": "Donor details as recorded in the Human Organ Atlas metadata file. Empty fields are not provided by the source."
+   },
+   "preparation": "scanned in formalin",
+   "scanDate": "2024-06-23",
+   "dataset": "Overview at 4.234um of the eye of donor LADAF-2024-39, scanned at ESRF on beamline BM18.",
+   "datasetPage": "https://doi.org/10.15151/ESRF-DC-2378105380",
+   "doi": "10.15151/ESRF-DC-2378105380",
+   "license": "CC BY 4.0",
+   "cite": "Publications using this data must cite the DOI 10.15151/ESRF-DC-2378105380. The Human Organ Atlas also encourages citing https://doi.org/10.1126/sciadv.adz2240.",
+   "store": "zarr3://gs://ucl-hip-ct-35a68e99feaae8932b1d44da0358940b/LADAF-2024-39/eye-left/4.234um_complete-organ_bm18.ome.zarr/",
+   "metadata": {
+    "file": "https://raw.githubusercontent.com/HumanOrganAtlas/metadata-schemas/07096df811f21f973056d978f56e9c29b8e1149b/metadata/LADAF-2024-39_eye_left_complete-organ_4.234um_bm18.json",
+    "sha256": "aa46306a7079fdcda068605e7baca555485b891ebeffb338510633070565bbe0"
+   },
+   "level": 5,
+   "levelDimensions": [
+    216,
+    215,
+    200
+   ],
+   "fullDimensions": [
+    6902,
+    6878,
+    6380
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    216,
+    215,
+    200
+   ],
+   "voxelMicrometres": [
+    135.488,
+    135.488,
+    135.488
+   ],
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "order": "x fastest, then y, then z",
+   "file": "scan/eye-ladaf-2024-39.u8d.gz",
+   "encoding": "delta-x-gzip",
+   "bytes": 5680266,
+   "sha256": "bcc42fe4c15d149e71e0462e96ca2ec598a7042bfce510a9653e317264edb808",
+   "rawBytes": 9288000,
+   "rawSha256": "5031814489061b7bc6f3f5b099b752fa2cb8c3d70f5014142092a26c057aef30",
+   "window": [
+    19008,
+    27819
+   ],
+   "windowFrom": "percentiles 2 and 98.8 of this box, chosen for this atlas",
+   "surfaceLevel": 113,
+   "sourceRange": [
+    8093,
+    56197
+   ],
+   "clippedLow": 0.0164,
+   "clippedHigh": 0.012,
+   "sourceSha256": "3883717c32e1bdb2fe6a54c1c52a511788a00f7b4501e61903f767de0532852a"
+  }
+ ]
+}

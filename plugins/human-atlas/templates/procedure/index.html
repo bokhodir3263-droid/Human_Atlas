@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Needle path exercise</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      label {
+        display: grid;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      label select,
+      label input {
+        font-weight: 400;
+      }
+      h2 {
+        margin-bottom: 4px;
+      }
+      .sides {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      #slice {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        background: var(--well);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      caption {
+        padding-bottom: 4px;
+        text-align: left;
+        font-weight: 600;
+      }
+      td {
+        padding: 4px 0;
+        border-top: 1px solid var(--line);
+      }
+      td:last-child {
+        text-align: right;
+      }
+      tr[aria-current] td {
+        background: var(--active);
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+    </script>
+  </head>
+  <body>
+    <main class="stage" id="stage" aria-label="3D torso"></main>
+    <aside>
+      <h1>Needle path exercise</h1>
+      <p class="muted">Choose a target, then click the body to set where the needle enters. The aim is to cross no other named structure.</p>
+      <label>Target <select id="target"></select></label>
+      <div>
+        <h2 id="side-title">Enter from the</h2>
+        <div class="sides" role="group" aria-labelledby="side-title">
+        <button data-from="0,0,1">Front</button>
+        <button data-from="0,0,-1">Back</button>
+        <button data-from="1,0,0">Left</button>
+        <button data-from="-1,0,0">Right</button>
+        </div>
+      </div>
+      <ul class="key" aria-label="Colors">
+        <li><i style="--color: #155fc8"></i>Target</li>
+        <li><i style="--color: #d06a1f"></i>Crossed first</li>
+        <li><i style="--color: #16253a"></i>Needle</li>
+      </ul>
+      <p class="status" id="status" role="status">Loading the scan</p>
+      <label><span>Needle depth <span id="depth-text" class="number muted"></span></span><input id="depth" type="range" min="0" step="0.5" /></label>
+      <canvas id="slice" width="640" height="360" role="img" aria-label="CT along the needle"></canvas>
+      <p class="muted">CT in the plane of the needle. Yellow is the needle, blue is the target.</p>
+      <table>
+        <caption>Along the needle</caption>
+        <tbody id="path" class="number"></tbody>
+      </table>
+      <p class="muted" id="near"></p>
+      <footer>
+        Made with <a href="https://github.com/bokhodir3263-droid/Human_Atlas">Human Atlas</a>. One patient’s CT. Nerves, small vessels and skin have no names in it. Tissue does not move or push back. Scan:
+        Wasserthal, TotalSegmentator, CC BY 4.0. <a href="assets/scan/CREDITS.md">Credits</a>. A geometry exercise, not
+        medical training or planning.
+      </footer>
+    </aside>
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

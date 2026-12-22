@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human Atlas Build"
+  short_description: "Build games and simulations with real anatomy"
+  default_prompt: "Use $human-atlas-build to make a small anatomy game with real organ models, their credits and their limits."

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Human Atlas</title>
+  <meta name="description" content="Interactive atlas of the human body from whole body to DNA, built from open scientific libraries.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/reference.css">
+  <link rel="stylesheet" href="css/organ.css">
+  <link rel="stylesheet" href="css/dissection.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+  <!-- preloads: written by pipeline/write-preloads.mjs -->
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/viewer-bridge.js">
+  <link rel="modulepreload" href="js/studio.js">
+  <link rel="modulepreload" href="js/navigation.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="vendor/icons/icons.js">
+  <link rel="modulepreload" href="js/organ-studies.js">
+  <link rel="modulepreload" href="js/scan-probe.mjs">
+  <link rel="modulepreload" href="js/scan-tools.js">
+  <link rel="modulepreload" href="js/motion-records.mjs">
+  <link rel="modulepreload" href="js/eye-optics.js">
+  <link rel="modulepreload" href="js/site-map.mjs">
+  <link rel="modulepreload" href="js/sections.js">
+  <link rel="modulepreload" href="js/steady-fetch.mjs">
+  <link rel="modulepreload" href="js/field.js">
+  <link rel="modulepreload" href="js/surface.js">
+  <link rel="modulepreload" href="vendor/three/three.module.min.js">
+  <link rel="modulepreload" href="vendor/three/addons/controls/OrbitControls.js">
+  <link rel="modulepreload" href="js/volume.js">
+  <link rel="modulepreload" href="js/guides.js">
+  <link rel="modulepreload" href="js/workspace.js">
+  <link rel="modulepreload" href="js/cells.js">
+  <link rel="modulepreload" href="js/search.js">
+  <link rel="modulepreload" href="js/tissue.js">
+  <link rel="modulepreload" href="js/organ-index.mjs">
+  <link rel="modulepreload" href="js/body.js">
+  <link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
+  <link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
+  <link rel="modulepreload" href="vendor/three/addons/loaders/DRACOLoader.js">
+  <link rel="modulepreload" href="js/molecule.js">
+  <link rel="modulepreload" href="js/scan.js">
+  <link rel="modulepreload" href="js/scan-volume.js">
+  <link rel="modulepreload" href="js/scan-views.mjs">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/organs.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/terms.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/tissue.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/molecules.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/cells.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/molecule-files.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/detail.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/field.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/regional.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/scans.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/markers.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/journey.json">
+  <link rel="preload" as="fetch" crossorigin href="../data/catalog/organ-scans.json">
+  <script>
+    // The default view and every organ link share one more set of files.
+    if (!location.hash || location.hash.startsWith('#/organ'))
+      for (const [rel, list] of [['modulepreload', ["js/organ.js","js/dissection.js","js/organ-layout.js","js/organ-landmarks.js","js/organ-player.js","js/atlas-tree.js","js/organ-scene.js","js/contour-sections.js","js/specimen-textures.js","js/valve-flow.js"]], ['preload', ["../data/catalog/specimens.json","../data/catalog/respiration.json","../data/catalog/eye.json","../data/catalog/cine-heart.json","../data/catalog/breath-images.json","../data/catalog/ct-atlas.json","../data/catalog/brain-mri.json","../data/catalog/assemblies.json","../data/catalog/interiors.json","../data/catalog/body-female.json","../data/catalog/body-male.json","../data/catalog/body-bp3d.json","../research/sources.json","vendor/regional/source/src/data/generated/body-manifest.json"]]])
+        for (const href of list) {
+          const link = Object.assign(document.createElement('link'), { rel });
+          if (rel === 'preload') Object.assign(link, { as: 'fetch', crossOrigin: 'anonymous' });
+          link.href = href;
+          document.head.append(link);
+        }
+  </script>
+  <!-- /preloads -->
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/organ/regional/all" aria-label="Human Atlas, start">
+      <svg viewBox="0 0 38 38" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="19" cy="19" r="17"/><circle cx="19" cy="10" r="2.5"/><path d="M5 14Q19 18 33 14M10 32L19 19L28 32M19 15V21M6 10L19 18L32 10M15 35L19 20L23 35"/></svg>
+      <span class="brand-name">Human Atlas</span>
+    </a>
+    <nav class="levels" aria-label="Sections">
+      <a href="#/organ/regional/all" data-section="anatomy"><b>Anatomy</b></a>
+      <a href="#/scan" data-section="scans"><b>Scans</b></a>
+      <a href="#/organ/beat?play=1" data-section="motion"><b>Motion</b></a>
+      <a href="#/tissue" data-section="micro"><b>Tissue to atoms</b></a>
+      <a href="#/learn/kidney" data-section="library"><b>Library</b></a>
+    </nav>
+    <div class="top-tools">
+      <div class="search">
+        <button type="button" id="search-button" title="Search (⌘ K or Ctrl K)" aria-label="Search" aria-controls="search-results"></button>
+        <input id="search" type="search" placeholder="Search" role="combobox" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list" autocomplete="off" aria-label="Search the atlas">
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <button id="modes" type="button" aria-haspopup="dialog" title="Every page, grouped (M)"><span>All views</span></button>
+      <button id="btn-tour" hidden>Guided tour</button>
+      <button id="btn-sources" hidden>Sources</button>
+      <button id="preferences" type="button" title="Settings" aria-label="Settings"></button>
+    </div>
+    <div class="page-bar"></div>
+  </header>
+
+  <main>
+    <!-- BODY -->
+    <section id="view-body" class="view" hidden>
+      <aside class="panel left" id="body-controls">
+        <button class="dismiss" aria-label="Close layers">×</button><h2>Body layers</h2>
+        <div class="seg" role="group" aria-label="Body">
+          <button data-sex="male" class="on">Male</button>
+          <button data-sex="female">Female</button>
+          <button data-sex="bp3d" title="BodyParts3D: a separate whole-body model with skull, ribs, arms, stomach and muscles. Not one of the two donors.">BodyParts3D</button>
+        </div>
+        <div class="tabs"><button aria-pressed="true" id="layers">Systems</button><button aria-pressed="false" id="dissect">Cut and separate</button></div>
+        <div id="system-panel">
+        <ul id="systems" class="systems"></ul>
+        <div class="row">
+          <button id="btn-all" class="btn small">Show all</button>
+          <button id="btn-reset" class="btn small">Reset view</button>
+          <button id="btn-link" class="btn small" title="Copy a link that reopens this part with exactly this camera">Copy link to this view</button>
+        </div>
+        </div>
+        <div id="cut-panel" hidden>
+        <h3>Separate</h3>
+        <label class="slider">Pull apart <output id="explode-out">0%</output>
+          <input id="explode" type="range" min="0" max="100" value="0">
+        </label>
+        <label class="check"><input id="autorotate" type="checkbox"> Turn slowly</label>
+        <h3>Cut open</h3>
+        <label class="slider"><select id="cut-axis" aria-label="Direction of the cut">
+            <option value="">No cut</option>
+            <option value="y">Across the height (the model's up axis)</option>
+            <option value="x">Across the model's x axis</option>
+            <option value="z">Across the model's z axis</option>
+          </select>
+          <input id="cut" type="range" min="0" max="100" value="50" aria-label="Position of the cut" disabled>
+        </label>
+        <p class="hint">Drag to turn. Scroll or pinch to zoom. Right-drag to move. Click or tap a part to read about it. With the keyboard: focus the model, then use the arrow keys and + or −.</p><button class="btn" id="clear-cut">Restore anatomy</button></div>
+      </aside>
+      <div class="stage">
+        <img hidden id="preview" alt="Still preview while the interactive model loads">
+        <canvas id="body-canvas" tabindex="0" role="img" aria-label="3D model of the human body. With the keyboard: arrow keys turn it, plus and minus zoom. Parts can be chosen by name in the list of organ systems and in the search box."></canvas>
+        <div id="labels"></div>
+        <div id="stage-caption"></div>
+        <div id="dock" role="group" aria-label="View controls">
+          <button data-action="out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button data-action="in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button data-action="left" title="Rotate left" aria-label="Rotate left">↶</button>
+          <button data-action="right" title="Rotate right" aria-label="Rotate right">↷</button>
+          <button data-action="home" title="Reset camera">Fit</button>
+          <button data-action="labels" aria-pressed="true">Labels</button>
+          <button data-action="study" aria-pressed="false" title="Recall the front landmarks and reveal their names">Study</button>
+          <button data-action="expand" title="Toggle wide view">Expand</button>
+        </div>
+        <div id="body-loading" class="loading"><div class="bar"><i></i></div><span>Loading models…</span></div>
+        <div id="body-badge" class="badge" hidden></div>
+      </div>
+      <aside class="panel right" id="info" aria-live="polite"></aside>
+    </section>
+
+    <!-- SCAN -->
+    <section id="view-scan" class="view" hidden>
+      <div class="split">
+        <aside class="panel left" id="scan-list"></aside>
+        <div class="stage"><div id="scan-host" class="scan-host"></div>
+          <div id="scan-loading" class="loading" hidden><div class="bar"><i></i></div><span>Loading the scan piece…</span></div>
+        </div>
+        <aside class="panel right" id="scan-info"></aside>
+      </div>
+    </section>
+
+    <!-- TISSUE -->
+    <section id="view-tissue" class="view" hidden>
+      <div id="tissue-grid" class="grid-wrap"></div>
+      <div id="tissue-viewer" class="split" hidden>
+        <aside class="panel left" id="tissue-legend"></aside>
+        <div class="stage paper"><div id="tissue-svg" class="svg-host"></div>
+          <div id="tissue-loading" class="loading" hidden><div class="bar"><i></i></div><span>Loading illustration…</span></div>
+        </div>
+        <aside class="panel right" id="tissue-info"></aside>
+      </div>
+    </section>
+
+    <!-- CELL -->
+    <section id="view-cell" class="view" hidden><div id="cell-content" class="grid-wrap"></div></section>
+
+    <!-- MOLECULE -->
+    <section id="view-molecule" class="view" hidden>
+      <div class="split">
+        <aside class="panel left" id="mol-list"></aside>
+        <div class="stage"><div id="mol-host" class="mol-host"></div>
+          <div id="mol-loading" class="loading" hidden><div class="bar"><i></i></div><span>Loading from RCSB PDB…</span></div>
+        </div>
+        <aside class="panel right" id="mol-info"></aside>
+      </div>
+    </section>
+  </main>
+  <div id="mobile-bar" hidden><h1 id="mobile-title" class="spoken"></h1><button id="open-tools">Browse</button><button id="selection" aria-label="View selection"></button><button id="open-info">Inspect</button></div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <div id="tour" class="tour" hidden>
+    <div class="tour-text"><small id="tour-step"></small><span id="tour-trail" class="tour-trail" aria-label="Steps of the journey"></span><b id="tour-title"></b><p id="tour-body"></p><em id="tour-rel" hidden></em><cite id="tour-src"></cite><span id="tour-links" class="tour-links"></span></div>
+    <div class="tour-nav"><button id="tour-prev" class="btn small">Back</button><button id="tour-next" class="btn small accent">Next</button><button id="tour-end" class="btn small">End</button></div>
+  </div>
+
+  <dialog id="sources">
+    <h2>Sources and licenses</h2>
+    <p id="purpose"><b>Free for commercial and non-commercial use with credit.</b> Write “Made with <a href="https://github.com/bokhodir3263-droid/Human_Atlas" target="_blank" rel="noopener">Human Atlas</a>” and name the authors of each model, scan or table you use. Each keeps the license of its source. The code is under Apache 2.0. No anatomist or clinician has reviewed this atlas. Do not use it for diagnosis, treatment or planning a procedure.</p>
+    <div id="sources-body"></div>
+    <form method="dialog"><button class="btn accent">Close</button></form>
+  </dialog>
+
+  <noscript><p style="padding:2rem">The atlas needs JavaScript.</p></noscript>
+  <script>
+    // If one of the first scripts is dropped on the way, ask for the page again, once.
+    function atlasRetry() {
+      const last = Number(sessionStorage.getItem('atlas.reload'));
+      if (Date.now() - last > 20000) {
+        sessionStorage.setItem('atlas.reload', String(Date.now()));
+        location.reload();
+      } else {
+        document.querySelector('main').innerHTML =
+          '<p class="load-fault">The atlas could not load all of its scripts. Check the connection, then <a href="">reload</a>.</p>';
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js" onerror="atlasRetry()"></script>
+</body>
+</html>

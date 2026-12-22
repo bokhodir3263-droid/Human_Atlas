@@ -1,0 +1,760 @@
+[
+  {
+    "id": "brachial-plexus-roots",
+    "type": "nerve",
+    "name": "Brachial plexus roots",
+    "latinName": "Radices plexus brachialis",
+    "synonyms": ["C5-T1 roots"],
+    "region": "upper-limb",
+    "meshes": ["Roots of brachial plexus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "Anterior (ventral) rami of spinal nerves C5, C6, C7, C8, and T1.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Emerge between anterior and middle scalene muscles in the posterior triangle of the neck, giving off [[dorsal-scapular-nerve|dorsal scapular nerve]] (C5) and [[long-thoracic-nerve|long thoracic nerve]] (C5–C7) before uniting into trunks.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Prefixed plexus receives a large C4 contribution; postfixed plexus receives a T2 contribution.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus variants)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-trunk",
+    "type": "nerve",
+    "name": "Superior trunk of brachial plexus",
+    "latinName": "Truncus superior plexus brachialis",
+    "synonyms": ["upper trunk", "Erb's point"],
+    "region": "upper-limb",
+    "meshes": ["Superior trunk of brachial plexus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "Formed by union of C5 and C6 roots; gives rise to [[suprascapular-nerve|suprascapular nerve]] and [[subclavian-nerve|nerve to subclavius]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Traction widening the neck–shoulder angle causes Erb–Duchenne palsy (C5–C6): loss of shoulder abduction/external rotation ([[deltoid|deltoid]], [[supraspinatus|supraspinatus]], [[infraspinatus|infraspinatus]]) and weak elbow flexion/supination ([[biceps-brachii|biceps brachii]], [[brachialis|brachialis]], [[brachioradialis|brachioradialis]]) — classic 'waiter's tip' posture.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: brachial plexus injuries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "middle-trunk",
+    "type": "nerve",
+    "name": "Middle trunk of brachial plexus",
+    "latinName": "Truncus medius plexus brachialis",
+    "synonyms": ["C7 trunk"],
+    "region": "upper-limb",
+    "meshes": ["Middle trunk of brachial plexus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "Direct continuation of the C7 anterior ramus; splits behind the [[clavicle|clavicle]] into anterior and posterior divisions.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inferior-trunk",
+    "type": "nerve",
+    "name": "Inferior trunk of brachial plexus",
+    "latinName": "Truncus inferior plexus brachialis",
+    "synonyms": ["lower trunk"],
+    "region": "upper-limb",
+    "meshes": ["Inferior trunk of brachial plexus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "Formed by union of C8 and T1 roots resting directly on the upper surface of the first rib behind the [[subclavian-artery|subclavian artery]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Forced hyperabduction of the arm or compression by a cervical rib / Pancoast apical lung tumour causes Klumpke palsy (C8–T1): wasting of all intrinsic hand muscles (total claw hand), sensory loss along medial forearm/hand, and possible Horner syndrome if T1 sympathetic fibres are avulsed.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: brachial plexus injuries)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "posterior-cord",
+    "type": "nerve",
+    "name": "Posterior cord of brachial plexus",
+    "latinName": "Fasciculus posterior plexus brachialis",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Posterior cord of brachial plexus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5–T1 — formed by union of the posterior divisions of all three trunks posterior to the second part of the [[axillary-artery|axillary artery]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "branches",
+        "text": "Mnemonic STAR: [[superior-subscapular-nerve|Superior subscapular]], [[thoracodorsal-nerve|Thoracodorsal]], [[axillary-nerve|Axillary]], [[inferior-subscapular-nerve|Lower subscapular]], and [[radial-nerve|Radial]] nerves.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "dorsal-scapular-nerve",
+    "type": "nerve",
+    "name": "Dorsal scapular nerve",
+    "latinName": "Nervus dorsalis scapulae",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Dorsal scapular nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5 (arises directly from the C5 root before the superior trunk).",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Pierces scalenus medius and descends along the medial border of [[scapula|scapula]] deep to [[levator-scapulae|levator scapulae]] and the rhomboids.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "long-thoracic-nerve",
+    "type": "nerve",
+    "name": "Long thoracic nerve",
+    "latinName": "Nervus thoracicus longus",
+    "synonyms": ["nerve of Bell"],
+    "region": "upper-limb",
+    "meshes": ["Long thoracic nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6, C7 (arises directly from the roots; C5 and C6 pierce scalenus medius).",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Descends vertically on the outer (superficial) surface of [[serratus-anterior|serratus anterior]] along the medial wall of the axilla.",
+        "source": "Gray's Anatomy, 42nd ed. (Axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Classic surgical injury during axillary lymph node clearance, radical mastectomy, or chest drain insertion (mid-axillary line): paralysis of [[serratus-anterior|serratus anterior]] causes medial winging of the [[scapula|scapula]] (accentuated pushing against a wall) and inability to abduct the arm above 90°.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "suprascapular-nerve",
+    "type": "nerve",
+    "name": "Suprascapular nerve",
+    "latinName": "Nervus suprascapularis",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Suprascapular nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6 — branch of the [[superior-trunk|superior trunk]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Passes beneath the superior transverse scapular ligament at the suprascapular notch to supply [[supraspinatus|supraspinatus]], then winds around the spinoglenoid notch to supply [[infraspinatus|infraspinatus]].",
+        "source": "Gray's Anatomy, 42nd ed. (Shoulder: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Compression at the suprascapular notch weakens both initiation of abduction ([[supraspinatus|supraspinatus]]) and external rotation ([[infraspinatus|infraspinatus]]); compression at the spinoglenoid notch (e.g. paralabral ganglion cyst) selectively wastes [[infraspinatus|infraspinatus]].",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "subclavian-nerve",
+    "type": "nerve",
+    "name": "Subclavian nerve",
+    "latinName": "Nervus subclavius",
+    "synonyms": ["nerve to subclavius"],
+    "region": "upper-limb",
+    "meshes": ["Subclavian nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6 — small branch of the [[superior-trunk|superior trunk]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Frequently carries accessory phrenic nerve fibres (C5) descending anterior to the [[subclavian-vein|subclavian vein]] to join the phrenic nerve in the thorax.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus variants)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lateral-pectoral-nerve",
+    "type": "nerve",
+    "name": "Lateral pectoral nerve",
+    "latinName": "Nervus pectoralis lateralis",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Lateral pectoral nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6, C7 — arises from the lateral cord; pierces the clavipectoral fascia to supply [[pectoralis-major|pectoralis major]] (especially clavicular head).",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "medial-pectoral-nerve",
+    "type": "nerve",
+    "name": "Medial pectoral nerve",
+    "latinName": "Nervus pectoralis medialis",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Medial pectoral nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C8, T1 — arises from the medial cord; pierces [[pectoralis-minor|pectoralis minor]] (supplying it) to reach the sternocostal head of [[pectoralis-major|pectoralis major]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-subscapular-nerve",
+    "type": "nerve",
+    "name": "Superior subscapular nerve",
+    "latinName": "Nervus subscapularis superior",
+    "synonyms": ["upper subscapular nerve"],
+    "region": "upper-limb",
+    "meshes": ["Superior subscapular nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6 — branch of the [[posterior-cord|posterior cord]] supplying the upper portion of [[subscapularis|subscapularis]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inferior-subscapular-nerve",
+    "type": "nerve",
+    "name": "Inferior subscapular nerve",
+    "latinName": "Nervus subscapularis inferior",
+    "synonyms": ["lower subscapular nerve"],
+    "region": "upper-limb",
+    "meshes": ["Inferior subscapular nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6 — branch of the [[posterior-cord|posterior cord]] supplying the lower portion of [[subscapularis|subscapularis]] and [[teres-major|teres major]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thoracodorsal-nerve",
+    "type": "nerve",
+    "name": "Thoracodorsal nerve",
+    "latinName": "Nervus thoracodorsalis",
+    "synonyms": ["middle subscapular nerve", "nerve to latissimus dorsi"],
+    "region": "upper-limb",
+    "meshes": ["Thoracodorsal nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C6, C7, C8 — arises from the [[posterior-cord|posterior cord]] between the superior and inferior subscapular nerves.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Runs along the posterior axillary wall with the thoracodorsal vessels (subscapular pedicle) and is at risk during Level II/III axillary lymph node dissection — injury weakens arm adduction, extension, and internal rotation ([[latissimus-dorsi|latissimus dorsi]]) and threatens viability of a latissimus dorsi reconstructive flap.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "musculocutaneous-nerve",
+    "type": "nerve",
+    "name": "Musculocutaneous nerve",
+    "latinName": "Nervus musculocutaneus",
+    "synonyms": ["MCN"],
+    "region": "upper-limb",
+    "meshes": [
+      "Musculocutaneous nerve",
+      "Lateral antebrachial cutaneous nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6, C7 — terminal branch of the lateral cord of the brachial plexus.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Pierces [[coracobrachialis|coracobrachialis]], descends obliquely laterally between [[biceps-brachii|biceps brachii]] and [[brachialis|brachialis]], and emerges lateral to the biceps tendon to continue as the lateral cutaneous nerve of the forearm.",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "skin_supplied",
+        "text": "Anterolateral and posterolateral skin of the forearm down to the base of the thenar eminence (via the lateral cutaneous nerve of the forearm).",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Weakened elbow flexion (partially preserved by [[brachioradialis|brachioradialis]] and [[pronator-teres|pronator teres]]), marked loss of supination with the elbow flexed, diminished biceps reflex, and sensory loss over the lateral forearm. Vulnerable to retraction injury below the coracoid during anterior shoulder procedures (e.g. Latarjet).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: brachial plexus injuries)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Communicating branches between the musculocutaneous and [[median-nerve|median nerve]] in the arm are relatively common; occasionally the nerve does not pierce [[coracobrachialis|coracobrachialis]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus variants)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "axillary-nerve",
+    "type": "nerve",
+    "name": "Axillary nerve",
+    "latinName": "Nervus axillaris",
+    "synonyms": ["circumflex nerve"],
+    "region": "upper-limb",
+    "meshes": ["Axillary nerve", "Muscular branches of axillary nerve"],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "humerus",
+        "note": "Winds around the surgical neck of the humerus",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5, C6 — terminal branch of the [[posterior-cord|posterior cord]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Passes posteriorly through the quadrangular space (bounded by [[teres-minor|teres minor]], [[teres-major|teres major]], long head of [[triceps-brachii|triceps]], and [[humerus|humerus]]) with the posterior circumflex humeral vessels, winding horizontally around the surgical neck ~5 cm below the lateral acromion.",
+        "source": "Gray's Anatomy, 42nd ed. (Shoulder: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "skin_supplied",
+        "text": "Skin over the lower half of [[deltoid|deltoid]] ('regimental badge' area) via the superior lateral brachial cutaneous nerve.",
+        "source": "Gray's Anatomy, 42nd ed. (Shoulder: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Injured in anterior shoulder dislocation or surgical neck fracture of the [[humerus|humerus]]: inability to abduct arm beyond 15° ([[deltoid|deltoid]]), weakened external rotation ([[teres-minor|teres minor]]), flattened shoulder contour, and regimental badge numbness.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "radial-nerve",
+    "type": "nerve",
+    "name": "Radial nerve",
+    "latinName": "Nervus radialis",
+    "synonyms": ["radial"],
+    "region": "upper-limb",
+    "meshes": ["Radial nerve", "Muscular branches of radial nerve"],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "humerus",
+        "note": "Runs in the radial (spiral) groove of the posterior humeral shaft",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: arm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5–T1 — largest terminal branch of the [[posterior-cord|posterior cord]].",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Descends behind [[axillary-artery|axillary artery]], enters the posterior arm via the triangular interval with [[profunda-brachii-artery|profunda brachii artery]], spirals around the radial groove of [[humerus|humerus]], pierces the lateral intermuscular septum to lie between [[brachialis|brachialis]] and [[brachioradialis|brachioradialis]], and divides at the lateral epicondyle into [[superficial-radial-nerve|superficial radial]] and [[posterior-interosseous-nerve|deep / posterior interosseous]] branches.",
+        "source": "Gray's Anatomy, 42nd ed. (Arm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Axillary injury ('crutch palsy'): loss of elbow extension ([[triceps-brachii|triceps]]) + wrist/finger drop + sensory loss. Humeral mid-shaft fracture (Holstein–Lewis): wrist drop and loss of MCP extension with triceps spared (branches arise proximally) + numbness in the 1st dorsal web space.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: arm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superficial-radial-nerve",
+    "type": "nerve",
+    "name": "Superficial branch of radial nerve",
+    "latinName": "Ramus superficialis nervi radialis",
+    "synonyms": ["superficial radial nerve", "Wartenberg nerve"],
+    "region": "upper-limb",
+    "meshes": ["Superficial branch of radial nerve"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Purely sensory continuation of [[radial-nerve|radial nerve]] descending under [[brachioradialis|brachioradialis]] lateral to the [[radial-artery|radial artery]]; emerges subcutaneously ~8 cm proximal to the radial styloid to cross the anatomical snuffbox.",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "skin_supplied",
+        "text": "Dorsolateral hand and dorsal proximal phalanges of radial 3½ digits (autonomous zone: 1st dorsal web space).",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: innervation)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Cheiralgia paraesthetica (Wartenberg syndrome — compression by tight watchband or [[brachioradialis|brachioradialis]] tendon); at risk during K-wiring of distal [[radius|radius]] or de Quervain first-compartment release.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "posterior-interosseous-nerve",
+    "type": "nerve",
+    "name": "Posterior interosseous nerve",
+    "latinName": "Nervus interosseus antebrachii posterior",
+    "synonyms": ["PIN", "deep branch of radial nerve"],
+    "region": "upper-limb",
+    "meshes": [
+      "Deep branch of radial nerve",
+      "Posterior interosseous nerve of forearm"
+    ],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "radius",
+        "note": "Winds around the radial neck inside supinator (arcade of Frohse)",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Purely motor branch of [[radial-nerve|radial nerve]] passing beneath the arcade of Frohse between the two heads of [[supinator|supinator]] around the neck of the [[radius|radius]] into the posterior forearm compartment.",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "PIN palsy (radial neck fracture, Monteggia dislocation, arcade of Frohse entrapment): finger & thumb drop (loss of MCP extension) WITHOUT true wrist drop because [[extensor-carpi-radialis-longus|ECRL]] is supplied proximally by the main [[radial-nerve|radial nerve]] (wrist extends with radial deviation), and NO cutaneous sensory loss.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "median-nerve",
+    "type": "nerve",
+    "name": "Median nerve",
+    "latinName": "Nervus medianus",
+    "synonyms": ["median"],
+    "region": "upper-limb",
+    "meshes": ["Median nerve", "Muscular branches of median nerve"],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "humerus",
+        "note": "Endangered in supracondylar humeral fractures",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: elbow)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C5–T1 — formed anterior to the third part of [[axillary-artery|axillary artery]] by lateral root (C5–C7) and medial root (C8–T1).",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Descends in the arm crossing [[brachial-artery|brachial artery]] from lateral to medial (no branches in the arm); enters cubital fossa medial to brachial artery, passes between the two heads of [[pronator-teres|pronator teres]], descends between [[flexor-digitorum-superficialis|FDS]] and [[flexor-digitorum-profundus|FDP]], gives off the palmar cutaneous branch proximal to the wrist, and enters the hand through the carpal tunnel.",
+        "source": "Gray's Anatomy, 42nd ed. (Arm & forearm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "skin_supplied",
+        "text": "Palmar aspect and dorsal nailbeds of the radial 3½ digits (central palm supplied by palmar cutaneous branch, which travels SUPERFICIAL to the flexor retinaculum and is spared in carpal tunnel syndrome).",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: innervation)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Carpal tunnel syndrome: thenar wasting (LOAF muscles), loss of thumb opposition, paraesthesia of palmar radial 3½ digits with palmar skin spared. High elbow lesion adds loss of forearm pronation, radial wrist flexion, and index/middle DIP flexion ('hand of benediction' on attempted fist).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm and hand)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Martin–Gruber anastomosis (forearm communication from median/AIN to ulnar nerve) and Riche–Cannieu anastomosis (hand) can mask classic motor deficits. Recurrent motor branch to thenar muscles has extraligamentous, subligamentous, and transligamentous variants—stay on the ulnar side of median nerve during carpal tunnel release.",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: surgical variants)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "anterior-interosseous-nerve",
+    "type": "nerve",
+    "name": "Anterior interosseous nerve",
+    "latinName": "Nervus interosseus antebrachii anterior",
+    "synonyms": ["AIN"],
+    "region": "upper-limb",
+    "meshes": ["Anterior interosseous nerve of forearm"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Purely motor branch of [[median-nerve|median nerve]] arising just distal to [[pronator-teres|pronator teres]]; descends on the anterior surface of the interosseous membrane between [[flexor-pollicis-longus|FPL]] and [[flexor-digitorum-profundus|FDP]] to terminate in [[pronator-quadratus|pronator quadratus]].",
+        "source": "Gray's Anatomy, 42nd ed. (Forearm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Most commonly injured nerve in paediatric supracondylar humeral fractures (or Kiloh–Nevin syndrome): inability to flex thumb IP ([[flexor-pollicis-longus|FPL]]) and index DIP ([[flexor-digitorum-profundus|FDP]] radial half) → flattened pinch / inability to make an 'OK' sign, with NO cutaneous sensory loss.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ulnar-nerve",
+    "type": "nerve",
+    "name": "Ulnar nerve",
+    "latinName": "Nervus ulnaris",
+    "synonyms": ["ulnar"],
+    "region": "upper-limb",
+    "meshes": ["Ulnar nerve", "Muscular branches of ulnar nerve"],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "humerus",
+        "note": "Passes posterior to the medial epicondyle of the humerus",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: elbow)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C8, T1 (frequently with C7 fibres to [[flexor-carpi-ulnaris|FCU]]) — continuation of the medial cord.",
+        "source": "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Descends medial to [[brachial-artery|brachial artery]], pierces the medial intermuscular septum at mid-arm, runs posterior to the medial epicondyle of [[humerus|humerus]] into the cubital tunnel between the two heads of [[flexor-carpi-ulnaris|FCU]], descends medial to [[ulnar-artery|ulnar artery]], and enters the hand via Guyon's canal (between [[pisiform|pisiform]] and hook of [[hamate|hamate]]).",
+        "source": "Gray's Anatomy, 42nd ed. (Arm & forearm: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "skin_supplied",
+        "text": "Palmar and dorsal surfaces of the ulnar 1½ digits and adjacent ulnar palm/dorsum (dorsal cutaneous branch arises ~5 cm proximal to wrist—spared in Guyon's canal lesions, lost in cubital tunnel lesions).",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: innervation)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Ulnar paradox: a distal wrist (Guyon's canal) lesion produces MORE severe clawing of the ring and little fingers than a proximal elbow lesion because the medial half of [[flexor-digitorum-profundus|FDP]] remains intact distally and pulls the DIPs into flexion. Positive Froment's sign (compensatory thumb IP flexion via [[flexor-pollicis-longus|FPL]] when [[adductor-pollicis|adductor pollicis]] is paralysed).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "deep-ulnar-nerve",
+    "type": "nerve",
+    "name": "Deep branch of ulnar nerve",
+    "latinName": "Ramus profundus nervi ulnaris",
+    "synonyms": ["deep ulnar nerve"],
+    "region": "upper-limb",
+    "meshes": ["Deep branch of ulnar nerve"],
+    "facts": [
+      {
+        "relation": "at_risk_in_fracture_of",
+        "target": "hamate",
+        "note": "Curves around the hook of hamate exiting Guyon's canal",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "Purely motor terminal branch of [[ulnar-nerve|ulnar nerve]] diving between hypothenar muscles around the hook of [[hamate|hamate]] across the palm with the [[deep-palmar-arch|deep palmar arch]] to terminate in [[adductor-pollicis|adductor pollicis]] and the deep head of [[flexor-pollicis-brevis|FPB]].",
+        "source": "Gray's Anatomy, 42nd ed. (Hand: nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Zone 2 Guyon's canal compression (ganglion cyst, cyclist's handlebar palsy, hook of [[hamate|hamate]] fracture): pure motor wasting of interossei (weak finger abduction/adduction) and positive Froment's sign with preserved ulnar digit sensation.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "medial-antebrachial-cutaneous-nerve",
+    "type": "nerve",
+    "name": "Medial cutaneous nerve of forearm",
+    "latinName": "Nervus cutaneus antebrachii medialis",
+    "synonyms": ["MABC", "medial antebrachial cutaneous nerve"],
+    "region": "upper-limb",
+    "meshes": [
+      "Medial antebrachial cutaneous nerve",
+      "Anterior branch of medial antebrachial cutaneous nerve",
+      "Posterior branch of medial antebrachial cutaneous nerve"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "roots",
+        "text": "C8, T1 — direct sensory branch of the medial cord; descends beside the [[basilic-vein|basilic vein]] and pierces deep fascia at mid-arm.",
+        "source": "Gray's Anatomy, 42nd ed. (Arm & forearm: cutaneous nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "At risk during medial elbow surgery (cubital tunnel decompression) and basilic vein transposition for AV fistula — injury causes painful neuroma or medial forearm numbness.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: arm and elbow)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

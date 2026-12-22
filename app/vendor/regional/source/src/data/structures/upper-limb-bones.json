@@ -1,0 +1,361 @@
+[
+  {
+    "id": "clavicle",
+    "type": "bone",
+    "name": "Clavicle",
+    "latinName": "Clavicula",
+    "synonyms": ["collarbone"],
+    "region": "upper-limb",
+    "meshes": ["Clavicle"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Sternal end, shaft (medial two-thirds convex anteriorly, lateral third concave anteriorly), subclavian groove ([[subclavius|subclavius]]), conoid tubercle and trapezoid line (coracoclavicular ligament), and acromial end.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: clavicle)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "articulations",
+        "text": "Sternoclavicular joint medially (with sternum and first costal cartilage); acromioclavicular joint laterally (with acromion of [[scapula|scapula]]).",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: clavicle)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Most frequently fractured bone, classically at the junction of the middle and lateral thirds. The medial fragment elevates via sternocleidomastoid pull while the lateral fragment drops with arm weight. Directly overlies the [[subclavian-artery|subclavian artery]], [[subclavian-vein|subclavian vein]], brachial plexus trunks, and lung apex.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "scapula",
+    "type": "bone",
+    "name": "Scapula",
+    "latinName": "Scapula",
+    "synonyms": ["shoulder blade"],
+    "region": "upper-limb",
+    "meshes": ["Scapula"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Glenoid cavity, supraglenoid and infraglenoid tubercles, coracoid process ([[biceps-brachii|biceps brachii]] short head, [[coracobrachialis|coracobrachialis]], [[pectoralis-minor|pectoralis minor]]), suprascapular notch, spine, acromion, and spinoglenoid notch.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: scapula)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "articulations",
+        "text": "Glenohumeral joint with [[humerus|humerus]]; acromioclavicular joint with [[clavicle|clavicle]]; scapulothoracic gliding plane over ribs 2–7.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: scapula)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "At the suprascapular notch, the suprascapular artery passes above the superior transverse scapular ligament while the [[suprascapular-nerve|suprascapular nerve]] passes beneath it ('Army over Navy'). Scapular winging indicates [[long-thoracic-nerve|long thoracic nerve]] ([[serratus-anterior|serratus anterior]]) or spinal accessory nerve ([[trapezius|trapezius]]) injury.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "humerus",
+    "type": "bone",
+    "name": "Humerus",
+    "latinName": "Humerus",
+    "synonyms": ["arm bone"],
+    "region": "upper-limb",
+    "meshes": ["Humerus"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Head, anatomical neck, surgical neck, greater tubercle ([[supraspinatus|supraspinatus]], [[infraspinatus|infraspinatus]], [[teres-minor|teres minor]]), lesser tubercle ([[subscapularis|subscapularis]]), intertubercular sulcus (long head of [[biceps-brachii|biceps brachii]]), deltoid tuberosity, radial (spiral) groove, medial and lateral epicondyles, trochlea, and capitulum.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: humerus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "articulations",
+        "text": "Glenohumeral joint proximally with [[scapula|scapula]]; humeroulnar and humeroradial joints distally with [[ulna|ulna]] and [[radius|radius]].",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: humerus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "High-yield MRCS fracture-nerve triad: surgical neck → [[axillary-nerve|axillary nerve]]; mid-shaft spiral groove → [[radial-nerve|radial nerve]] (and [[profunda-brachii-artery|profunda brachii artery]]); medial epicondyle → [[ulnar-nerve|ulnar nerve]]; supracondylar fracture → [[brachial-artery|brachial artery]] and [[median-nerve|median nerve]] ([[anterior-interosseous-nerve|anterior interosseous branch]]).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: osteology)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "radius",
+    "type": "bone",
+    "name": "Radius",
+    "latinName": "Radius",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Radius"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Head, neck, radial tuberosity (insertion of [[biceps-brachii|biceps brachii]]), pronator tuberosity ([[pronator-teres|pronator teres]]), Lister's dorsal tubercle (pulley for [[extensor-pollicis-longus|extensor pollicis longus]]), ulnar notch, and radial styloid process.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: radius)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "articulations",
+        "text": "Capitulum of [[humerus|humerus]], proximal and distal radioulnar joints with [[ulna|ulna]], and radiocarpal joint with [[scaphoid|scaphoid]] and [[lunate|lunate]].",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: radius)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Colles fracture (extra-articular distal radius with dorsal angulation/displacement) risks late attrition rupture of the [[extensor-pollicis-longus|extensor pollicis longus]] tendon around Lister's tubercle and acute [[median-nerve|median nerve]] compression. Radial head/neck approaches must protect the [[posterior-interosseous-nerve|posterior interosseous nerve]] winding through [[supinator|supinator]].",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm and wrist)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ulna",
+    "type": "bone",
+    "name": "Ulna",
+    "latinName": "Ulna",
+    "synonyms": [],
+    "region": "upper-limb",
+    "meshes": ["Ulna"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Olecranon ([[triceps-brachii|triceps brachii]]), trochlear notch, coronoid process and ulnar tuberosity ([[brachialis|brachialis]]), radial notch, supinator crest, subcutaneous posterior border, distal ulnar head, and styloid process.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: ulna)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "articulations",
+        "text": "Trochlea of [[humerus|humerus]], proximal and distal radioulnar joints with [[radius|radius]]; separated from the carpal bones by the triangular fibrocartilage complex (TFCC).",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: ulna)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Monteggia fracture-dislocation (proximal ulnar shaft fracture + radial head dislocation) puts the [[posterior-interosseous-nerve|posterior interosseous nerve]] at risk. Subcutaneous border of the ulna provides the safe internervous plane between [[flexor-carpi-ulnaris|flexor carpi ulnaris]] ([[ulnar-nerve|ulnar nerve]]) and [[extensor-carpi-ulnaris|extensor carpi ulnaris]] ([[posterior-interosseous-nerve|PIN]]).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "scaphoid",
+    "type": "bone",
+    "name": "Scaphoid",
+    "latinName": "Os scaphoideum",
+    "synonyms": ["scaphoid bone"],
+    "region": "upper-limb",
+    "meshes": ["Scaphoid bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Proximal pole, waist, distal pole, and scaphoid tubercle (palpable at base of thenar eminence; radial attachment of flexor retinaculum). Forms floor of the anatomical snuffbox.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Most commonly fractured carpal bone (fall on outstretched hand; anatomical snuffbox tenderness). Major blood supply enters distally via dorsal carpal branches of the [[radial-artery|radial artery]] and runs retrograde—waist and proximal pole fractures carry high risk of non-union and avascular necrosis of the proximal pole.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist and hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lunate",
+    "type": "bone",
+    "name": "Lunate",
+    "latinName": "Os lunatum",
+    "synonyms": ["lunate bone"],
+    "region": "upper-limb",
+    "meshes": ["Lunate bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Articulates proximally with [[radius|radius]] and TFCC, laterally with [[scaphoid|scaphoid]], medially with [[triquetrum|triquetrum]], and distally with [[capitate|capitate]].",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Most commonly dislocated carpal bone; dislocates anteriorly into the carpal tunnel where it directly compresses the [[median-nerve|median nerve]] ('spilled teacup' sign on lateral X-ray). Idiopathic avascular necrosis of the lunate is Kienböck disease.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist and hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "triquetrum",
+    "type": "bone",
+    "name": "Triquetrum",
+    "latinName": "Os triquetrum",
+    "synonyms": ["triquetral bone"],
+    "region": "upper-limb",
+    "meshes": ["Triquetrum bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Proximal carpal row medial bone; articulates anteriorly with [[pisiform|pisiform]], laterally with [[lunate|lunate]], and distally with [[hamate|hamate]].",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Second most commonly fractured carpal bone (usually dorsal cortical avulsion chip seen on lateral wrist radiograph).",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pisiform",
+    "type": "bone",
+    "name": "Pisiform",
+    "latinName": "Os pisiforme",
+    "synonyms": ["pisiform bone"],
+    "region": "upper-limb",
+    "meshes": ["Pisiform bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Sesamoid bone within the tendon of [[flexor-carpi-ulnaris|flexor carpi ulnaris]]; articulates solely with the palmar surface of [[triquetrum|triquetrum]].",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Forms the medial wall of Guyon's canal (ulnar tunnel), which transmits the [[ulnar-nerve|ulnar nerve]] and [[ulnar-artery|ulnar artery]] superficial to the flexor retinaculum.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trapezium",
+    "type": "bone",
+    "name": "Trapezium",
+    "latinName": "Os trapezium",
+    "synonyms": ["trapezium bone"],
+    "region": "upper-limb",
+    "meshes": ["Trapezium bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Saddle-shaped distal articular surface for the 1st metacarpal (enabling thumb opposition); palmar tubercle forms lateral attachment of flexor retinaculum and groove for [[flexor-carpi-radialis|flexor carpi radialis]].",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "1st carpometacarpal osteoarthritis is treated surgically with trapeziectomy; protect the [[radial-artery|radial artery]] and [[superficial-radial-nerve|superficial radial nerve]] branches crossing dorsally.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trapezoid",
+    "type": "bone",
+    "name": "Trapezoid",
+    "latinName": "Os trapezoideum",
+    "synonyms": ["trapezoid bone"],
+    "region": "upper-limb",
+    "meshes": ["Trapezoid bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Smallest bone of the distal carpal row; wedges tightly between [[trapezium|trapezium]], [[capitate|capitate]], [[scaphoid|scaphoid]], and 2nd metacarpal.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "capitate",
+    "type": "bone",
+    "name": "Capitate",
+    "latinName": "Os capitatum",
+    "synonyms": ["capitate bone"],
+    "region": "upper-limb",
+    "meshes": ["Capitate bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Largest carpal bone, central keystone of the distal row; its rounded head fits into the concavity of [[scaphoid|scaphoid]] and [[lunate|lunate]], and it articulates distally with the 3rd metacarpal.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hamate",
+    "type": "bone",
+    "name": "Hamate",
+    "latinName": "Os hamatum",
+    "synonyms": ["hamate bone"],
+    "region": "upper-limb",
+    "meshes": ["Hamate bone"],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Medial distal carpal bone bearing the palmar hook of hamate (hamulus), which forms the medial attachment of the flexor retinaculum and lateral border of Guyon's canal.",
+        "source": "Gray's Anatomy, 42nd ed. (Osteology: carpus)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Fracture of the hook of hamate (classic in golf, tennis, or cycling falls) directly endangers the [[deep-ulnar-nerve|deep motor branch of the ulnar nerve]] and [[ulnar-artery|ulnar artery]] as they curve around its ulnar and distal borders.",
+        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  }
+]

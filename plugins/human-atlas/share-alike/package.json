@@ -1,0 +1,25 @@
+{
+  "name": "human-atlas-share-alike",
+  "version": "1.13.0",
+  "description": "Optional records for human-atlas from BodyParts3D, Z-Anatomy and Live Anatomy Atlas. Each part keeps its share-alike or GPL license.",
+  "license": "CC-BY-SA-4.0 AND CC-BY-SA-2.1-JP AND GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bokhodir3263-droid/Human_Atlas.git",
+    "directory": "plugins/human-atlas/share-alike"
+  },
+  "homepage": "https://github.com/bokhodir3263-droid/Human_Atlas#readme",
+  "keywords": [
+    "anatomy",
+    "human-atlas",
+    "share-alike"
+  ],
+  "files": [
+    "*.json",
+    "*.json.gz",
+    "gpl-3.txt"
+  ],
+  "peerDependencies": {
+    "human-atlas": "1.13.0"
+  }
+}

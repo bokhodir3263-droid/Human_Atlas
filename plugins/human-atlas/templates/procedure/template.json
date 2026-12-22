@@ -1,0 +1,15 @@
+{
+  "title": "Needle path exercise",
+  "volume": true,
+  "assets": [
+    { "ids": ["organ:ct-atlas"], "out": "scan", "format": "nrrd" },
+    { "ids": ["organ:ct-atlas"], "out": "surfaces", "triangles": 160000 }
+  ],
+  "skin": { "id": "organ:ct-atlas", "triangles": 24000 },
+  "edit": {
+    "sim.mjs": "The simulation. Loads the scan, finds a skin point, follows a straight line. No graphics, so it can be tested alone.",
+    "main.mjs": "3D view, slice and texts.",
+    "volume.mjs": "Reads the scan and measures along a line. Copied from the plugin."
+  },
+  "limits": "One patient's CT at 1.5 mm. The line is stiff and straight. Tissue does not move, stretch, bleed or push back. Nerves, small vessels, skin and fat have no names in this scan. The score is a geometry exercise, not a clinical rule."
+}

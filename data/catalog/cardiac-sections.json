@@ -1,0 +1,1127 @@
+{
+ "source": {
+  "id": "duke-heart",
+  "name": "Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University · PROMISE cardiac CT labelmaps via MONAI Physio",
+  "level": [
+   "organ"
+  ],
+  "url": "https://github.com/Project-MONAI/monai-physio/blob/e9ac83f1edbec787b2f6f242f2feade7cbc45e33/data/Duke-Heart-4DLabelmaps/README.md",
+  "version": "2026.07.1 · pm0027",
+  "license": "CC BY",
+  "license_verified": true,
+  "used_in_atlas": "bundled"
+ },
+ "input": {
+  "url": "https://github.com/Project-MONAI/monai-physio/releases/download/2026.07.1/Duke-Heart-4DLabelmaps.zip",
+  "sha256": "00195910521e80c65187e9603d90da56c78d363307dca0c57b6690dbc7605f4e",
+  "bytes": 99057317,
+  "byteRange": null
+ },
+ "format": "duke-label-1",
+ "model": "beat",
+ "axes": [
+  "k",
+  "j",
+  "i"
+ ],
+ "method": "Original full-grid segmentation labels 1–5. Other labels and background omitted. NIfTI i, k and j increase along display X, Y and Z. No CT intensity values.",
+ "frames": [
+  {
+   "phase": 0,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g000_s0.500_n0392_8_labelmap.nii.gz",
+   "inputSha256": "6fa013bebc489569266a104192f3117694f4ea806b947a1d538c7f28a51188a8",
+   "geometrySha256": "3e6e2c4017b32510da3867ae05ca2c92e6619370c131a9f6fe078f2004f24c57",
+   "nativeGeometrySha256": "2c2f44f92f540930f911d0a9bf7b71dc5e7bd93596106921baf7495b194cf754",
+   "file": "cardiac-sections/pm0027-0.gz",
+   "bytes": 242957,
+   "rawBytes": 1267572,
+   "sha256": "d3652f733c942d03fe8c7995d211a56a48b7ffe8ecff7ebc0813f8d94ad349a5",
+   "gridSha256": "b86fc1d4af0e3d81dc9e1d0abfa9d4d82f6125589c15e80b4cb954fd68d72d87",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 2373684,
+     "runs": 38779,
+     "origin": [
+      45,
+      219,
+      171
+     ],
+     "size": [
+      233,
+      198,
+      170
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 3053975,
+     "runs": 35931,
+     "origin": [
+      15,
+      292,
+      102
+     ],
+     "size": [
+      333,
+      152,
+      177
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1269158,
+     "runs": 25155,
+     "origin": [
+      148,
+      148,
+      48
+     ],
+     "size": [
+      244,
+      130,
+      243
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 1417101,
+     "runs": 31173,
+     "origin": [
+      45,
+      218,
+      72
+     ],
+     "size": [
+      347,
+      137,
+      118
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2916782,
+     "runs": 80224,
+     "origin": [
+      22,
+      204,
+      174
+     ],
+     "size": [
+      272,
+      230,
+      188
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 10,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g010_s0.500_n0392_9_labelmap.nii.gz",
+   "inputSha256": "60eb2f16d9370fc05fee5e42200e9b94cb0c1b5f50cbcae7910dc5767e1b1c31",
+   "geometrySha256": "6ed25f6de65b899a73a490d46985274330b9c106fdbf3e5ac479160bae9ce800",
+   "nativeGeometrySha256": "d29b0adbd17805fd8649086ec2409c124407e9ac02c7f4629c5b02fa59f8aeb4",
+   "file": "cardiac-sections/pm0027-10.gz",
+   "bytes": 236919,
+   "rawBytes": 1222152,
+   "sha256": "463871ec6e4f8703875f1ee25f65b50982232032be5e6800add58fcffaace6d1",
+   "gridSha256": "4fd577847acedf0bfe5dcb6e4bba7e6056adaa216adbd72de9442150b5492736",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 2121832,
+     "runs": 35298,
+     "origin": [
+      45,
+      225,
+      170
+     ],
+     "size": [
+      233,
+      191,
+      171
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 2745786,
+     "runs": 34218,
+     "origin": [
+      15,
+      295,
+      106
+     ],
+     "size": [
+      329,
+      146,
+      175
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1317117,
+     "runs": 26153,
+     "origin": [
+      147,
+      148,
+      46
+     ],
+     "size": [
+      245,
+      144,
+      244
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 1507630,
+     "runs": 33508,
+     "origin": [
+      49,
+      216,
+      71
+     ],
+     "size": [
+      343,
+      151,
+      123
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2942874,
+     "runs": 74515,
+     "origin": [
+      25,
+      211,
+      171
+     ],
+     "size": [
+      256,
+      226,
+      191
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 20,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g020_s0.500_n0392_10_labelmap.nii.gz",
+   "inputSha256": "5fb33deeb47c633bc6a5e9adf4ba03f39b24189a01fdf1a43e5166a6b887aaa7",
+   "geometrySha256": "85f79f7bba37277b2e91af5f2404374085acdd51cead5febfe5b5e2b7e1aae89",
+   "nativeGeometrySha256": "9e62047eb3fd6bc2c21590fcf94197e4b26aae3eaab3dbde2da69f132bf12f3c",
+   "file": "cardiac-sections/pm0027-20.gz",
+   "bytes": 216261,
+   "rawBytes": 1128822,
+   "sha256": "bc28d3a208ee6fa2b568631c5116ac75960d72f5d1a65a7e0b0c331b6a11c0a5",
+   "gridSha256": "d05551bc88202c9b9936adbcdde70ca3060d9c0c3b37019c631c25d6cadfe5ae",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 1518768,
+     "runs": 28436,
+     "origin": [
+      54,
+      232,
+      173
+     ],
+     "size": [
+      211,
+      182,
+      161
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 2104696,
+     "runs": 28899,
+     "origin": [
+      19,
+      313,
+      123
+     ],
+     "size": [
+      312,
+      126,
+      162
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1648994,
+     "runs": 28341,
+     "origin": [
+      128,
+      148,
+      48
+     ],
+     "size": [
+      264,
+      149,
+      242
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 2040014,
+     "runs": 40435,
+     "origin": [
+      35,
+      221,
+      71
+     ],
+     "size": [
+      357,
+      167,
+      135
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2882197,
+     "runs": 62026,
+     "origin": [
+      29,
+      216,
+      173
+     ],
+     "size": [
+      242,
+      218,
+      189
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 30,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g030_s0.500_n0392_11_labelmap.nii.gz",
+   "inputSha256": "4784a9c80154b8cb8c0a3025e19f5874c2ce1ffbf1948d77f9db9992ba61943e",
+   "geometrySha256": "e53882921e397f28822ba314f9aa4d25e9dc43f41b509880360acce758f9b7bf",
+   "nativeGeometrySha256": "2955809525cc2e84bb448d94414ae10b80b28927ba0bb26ad5bc19ef39373e93",
+   "file": "cardiac-sections/pm0027-30.gz",
+   "bytes": 201455,
+   "rawBytes": 1056972,
+   "sha256": "0ca834194336da569a9e66117c53fb00d8407eaedecf04103fcb1f3330d8a06b",
+   "gridSha256": "51d0b2e3278f21c825981669379e410d60af5b466bc305a1ccd02cde6f4225ca",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 1058272,
+     "runs": 21932,
+     "origin": [
+      65,
+      241,
+      180
+     ],
+     "size": [
+      202,
+      168,
+      152
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 1785945,
+     "runs": 26569,
+     "origin": [
+      25,
+      316,
+      132
+     ],
+     "size": [
+      296,
+      121,
+      156
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1849629,
+     "runs": 30074,
+     "origin": [
+      125,
+      148,
+      48
+     ],
+     "size": [
+      267,
+      156,
+      243
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 2395282,
+     "runs": 43544,
+     "origin": [
+      32,
+      223,
+      71
+     ],
+     "size": [
+      360,
+      176,
+      138
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2915635,
+     "runs": 54043,
+     "origin": [
+      32,
+      227,
+      188
+     ],
+     "size": [
+      239,
+      207,
+      172
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 40,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g040_s0.500_n0392_12_labelmap.nii.gz",
+   "inputSha256": "da5fe33b09768d92ce6d0e0db0b51f1ba9d1694902128570c19dfe34106c7e4b",
+   "geometrySha256": "6203ddea899d7bdd71e3ef266cf0615b3326adc87d7e87ea1dc5563a39e7e896",
+   "nativeGeometrySha256": "a87cf94573e4374c6720440270e4141e9d7353d6379f15ca613ed71daba7c2b7",
+   "file": "cardiac-sections/pm0027-40.gz",
+   "bytes": 196356,
+   "rawBytes": 1044540,
+   "sha256": "ebb4f1d38580c236279d75e81556e7a1d4d7d3acd2f0eb0b71964b44e1339a10",
+   "gridSha256": "d5f4fff9b26cf79422a657798f8922a8722d404993f4c2d73ea3c4f475f35129",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 944031,
+     "runs": 21080,
+     "origin": [
+      65,
+      248,
+      181
+     ],
+     "size": [
+      196,
+      158,
+      147
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 1686147,
+     "runs": 25235,
+     "origin": [
+      29,
+      318,
+      134
+     ],
+     "size": [
+      283,
+      119,
+      149
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1990735,
+     "runs": 30590,
+     "origin": [
+      123,
+      148,
+      48
+     ],
+     "size": [
+      269,
+      157,
+      244
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 2480248,
+     "runs": 44117,
+     "origin": [
+      29,
+      220,
+      71
+     ],
+     "size": [
+      363,
+      184,
+      142
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2856360,
+     "runs": 53068,
+     "origin": [
+      31,
+      227,
+      185
+     ],
+     "size": [
+      238,
+      205,
+      175
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 50,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g050_s0.500_n0392_13_labelmap.nii.gz",
+   "inputSha256": "45c2b94dc01ee7c40a98a3126264d7cc89e4f8872755506b6ed3493d7337c95f",
+   "geometrySha256": "1eea90705c6d9db44e9aa59ec58ed9cab5c32772888eca15fec1a5454802a97c",
+   "nativeGeometrySha256": "d5aad510dc0a5201a858bab350ecf298ce46b5c57b25ea053c0c7dd34f6372e1",
+   "file": "cardiac-sections/pm0027-50.gz",
+   "bytes": 211735,
+   "rawBytes": 1122000,
+   "sha256": "890cf868cb5d0b2a1497ef32e711191b1007f5a408ac8e928630253c23f1bb85",
+   "gridSha256": "c076c417031b21448990ff0db3536c076a66e98ceca0e3f8c4823b874577572a",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 1211679,
+     "runs": 26112,
+     "origin": [
+      62,
+      241,
+      181
+     ],
+     "size": [
+      199,
+      168,
+      149
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 1971697,
+     "runs": 28231,
+     "origin": [
+      25,
+      309,
+      130
+     ],
+     "size": [
+      305,
+      135,
+      155
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1949348,
+     "runs": 29991,
+     "origin": [
+      125,
+      148,
+      46
+     ],
+     "size": [
+      267,
+      154,
+      246
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 2249804,
+     "runs": 42215,
+     "origin": [
+      29,
+      218,
+      71
+     ],
+     "size": [
+      363,
+      177,
+      142
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2736778,
+     "runs": 60451,
+     "origin": [
+      25,
+      218,
+      182
+     ],
+     "size": [
+      250,
+      216,
+      178
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 60,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g060_s0.500_n0392_14_labelmap.nii.gz",
+   "inputSha256": "8ba971a6314729ff5bdc0a3f28a1680e31bd8a9f057dd0bdf9d5742541679361",
+   "geometrySha256": "7549d83134b2373362a05a00aa484540fa6f91faa55748a8491e46f6ae70e16f",
+   "nativeGeometrySha256": "dc0e345a861778499506151508a0cce2e7ee5aac926b12278319b5c9cb4b43c0",
+   "file": "cardiac-sections/pm0027-60.gz",
+   "bytes": 233343,
+   "rawBytes": 1231848,
+   "sha256": "c5fc2a5de7a3911164735e8a886a166ac0af78c325735f7a186f80e0d9db627b",
+   "gridSha256": "7bf8656269f120462bec8735ad31dd519d81683b5f93b1ab07c62e572aec803b",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 1695830,
+     "runs": 32423,
+     "origin": [
+      59,
+      226,
+      178
+     ],
+     "size": [
+      212,
+      187,
+      161
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 2597304,
+     "runs": 33478,
+     "origin": [
+      19,
+      299,
+      116
+     ],
+     "size": [
+      325,
+      145,
+      167
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1669963,
+     "runs": 28756,
+     "origin": [
+      132,
+      146,
+      48
+     ],
+     "size": [
+      260,
+      146,
+      244
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 2010003,
+     "runs": 39197,
+     "origin": [
+      29,
+      211,
+      71
+     ],
+     "size": [
+      363,
+      170,
+      133
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2964669,
+     "runs": 71454,
+     "origin": [
+      19,
+      209,
+      180
+     ],
+     "size": [
+      266,
+      225,
+      182
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 70,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g070_s0.500_n0392_15_ref_labelmap.nii.gz",
+   "inputSha256": "78c9a07bdde7a938356bcbc625b1cfac9972e4b22b912d05734b94b987d458cc",
+   "geometrySha256": "b12e73eb58c0bb41225b6c241ff4c2a36e45c6915198ad29a874d180c9cc3394",
+   "nativeGeometrySha256": "cc9faeedeb9144a194dc516131313b62350b4ecff6385de34da48bc4cd7bb5af",
+   "file": "cardiac-sections/pm0027-70.gz",
+   "bytes": 243852,
+   "rawBytes": 1294182,
+   "sha256": "706cb7a1303368d4673bce7939ccc5c644dbe95ea09555fcf14b1c7680d5d959",
+   "gridSha256": "87673dccf5da1dd7389f42a1aef95ab7d2cb3a86b45cf2881f973cdf6181681b",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 1958664,
+     "runs": 36361,
+     "origin": [
+      48,
+      225,
+      178
+     ],
+     "size": [
+      227,
+      191,
+      161
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 2726972,
+     "runs": 34776,
+     "origin": [
+      15,
+      301,
+      113
+     ],
+     "size": [
+      330,
+      143,
+      168
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1664616,
+     "runs": 28263,
+     "origin": [
+      135,
+      146,
+      46
+     ],
+     "size": [
+      257,
+      144,
+      249
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 2061066,
+     "runs": 39742,
+     "origin": [
+      29,
+      209,
+      71
+     ],
+     "size": [
+      363,
+      172,
+      135
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2921838,
+     "runs": 76555,
+     "origin": [
+      19,
+      209,
+      180
+     ],
+     "size": [
+      272,
+      225,
+      182
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 80,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g080_s0.500_n0392_16_labelmap.nii.gz",
+   "inputSha256": "363867c06c51862bdd4b343c945ed175ae4a7836f079fa98f6c7b0856e56dc37",
+   "geometrySha256": "fea09b44ee551da8c1cd1786859887107eb4902b66fc48074f6041d6aa6707c4",
+   "nativeGeometrySha256": "3a58cfd73c09397f2fa52266770cd88bd7e12f2fa9b9845ac5723136bb2269ca",
+   "file": "cardiac-sections/pm0027-80.gz",
+   "bytes": 247184,
+   "rawBytes": 1297380,
+   "sha256": "e7e4b93457ec4d65dc5a093784339373e7c98471188fc6704d2400dc7b614fd9",
+   "gridSha256": "beb70433ec4f8171f50df1b20dc955dc14988c131b88330ece59da96905df72d",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 1980903,
+     "runs": 36577,
+     "origin": [
+      49,
+      224,
+      178
+     ],
+     "size": [
+      228,
+      192,
+      161
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 2716484,
+     "runs": 34502,
+     "origin": [
+      19,
+      299,
+      113
+     ],
+     "size": [
+      322,
+      145,
+      168
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1718115,
+     "runs": 28688,
+     "origin": [
+      137,
+      146,
+      46
+     ],
+     "size": [
+      255,
+      144,
+      249
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 2029105,
+     "runs": 39864,
+     "origin": [
+      32,
+      209,
+      71
+     ],
+     "size": [
+      360,
+      172,
+      135
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2924456,
+     "runs": 76599,
+     "origin": [
+      19,
+      209,
+      180
+     ],
+     "size": [
+      272,
+      225,
+      182
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 90,
+   "sourceFile": "pm0027/pm0027_dupr_304-0059_304_4700_g090_s0.500_n0392_17_labelmap.nii.gz",
+   "inputSha256": "00ba2a58a494df427b2bc458f825fa890c91d32208af0a1a1cb1c3cfbcb40773",
+   "geometrySha256": "b63d890022f26215d93a7ca879ff006138bea834e2d2ad472779027a447b9d98",
+   "nativeGeometrySha256": "11d024275546f29a1d24133625bbedeb65c5d2180a4732583a8260cf1c416be9",
+   "file": "cardiac-sections/pm0027-90.gz",
+   "bytes": 246255,
+   "rawBytes": 1298676,
+   "sha256": "c224a3fee925cdc6930c273d6a37320324239ac2b0bdec21743babec24b90837",
+   "gridSha256": "9f5b6f60e4b430f5ad3bd8f2918d0dd6ffd783c3274d4d04b043a14bc1a128e0",
+   "parts": [
+    {
+     "key": "beat-1",
+     "labels": [
+      1
+     ],
+     "voxels": 2092584,
+     "runs": 37520,
+     "origin": [
+      45,
+      220,
+      174
+     ],
+     "size": [
+      230,
+      196,
+      165
+     ]
+    },
+    {
+     "key": "beat-2",
+     "labels": [
+      2
+     ],
+     "voxels": 2782383,
+     "runs": 34698,
+     "origin": [
+      18,
+      302,
+      113
+     ],
+     "size": [
+      324,
+      142,
+      168
+     ]
+    },
+    {
+     "key": "beat-3",
+     "labels": [
+      3
+     ],
+     "voxels": 1642019,
+     "runs": 28206,
+     "origin": [
+      135,
+      146,
+      46
+     ],
+     "size": [
+      257,
+      142,
+      248
+     ]
+    },
+    {
+     "key": "beat-4",
+     "labels": [
+      4
+     ],
+     "voxels": 1796671,
+     "runs": 37550,
+     "origin": [
+      33,
+      213,
+      71
+     ],
+     "size": [
+      359,
+      165,
+      131
+     ]
+    },
+    {
+     "key": "beat-5",
+     "labels": [
+      5
+     ],
+     "voxels": 2909713,
+     "runs": 78472,
+     "origin": [
+      19,
+      204,
+      175
+     ],
+     "size": [
+      273,
+      233,
+      187
+     ]
+    }
+   ]
+  }
+ ],
+ "affine": [
+  [
+   -0.4300000071525574,
+   0,
+   0,
+   57.03125
+  ],
+  [
+   0,
+   0.4300000071525574,
+   0,
+   -97.85501098632812
+  ],
+  [
+   0,
+   0,
+   0.301025390625,
+   1618.299072265625
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "displayMm": [
+  [
+   0.4300000071525574,
+   0.0,
+   0.0,
+   -110.08000183105469
+  ],
+  [
+   0.0,
+   0.0,
+   0.301025390625,
+   -59.0009765625
+  ],
+  [
+   0.0,
+   0.4300000071525574,
+   0.0,
+   -110.08000183105469
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "shape": [
+  392,
+  512,
+  512
+ ]
+}

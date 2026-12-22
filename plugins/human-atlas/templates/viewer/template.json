@@ -1,0 +1,11 @@
+{
+  "title": "Model and movement viewer",
+  "ids": true,
+  "assets": [{ "ids": ["organ:gait"], "out": "models", "everyPhase": true, "triangles": 200000 }],
+  "edit": {
+    "player.mjs": "Which models there are, what each step means and which recorded value belongs to it. No graphics, so it can be tested alone.",
+    "main.mjs": "3D view, slider, values and list of parts.",
+    "assets": "Run atlas_export into assets/models to change the models. The page reads atlas.json and needs no other change."
+  },
+  "limits": "Movement shows recorded samples. Phases of a moving organ are separate shapes without real durations. Models from different people never appear together."
+}

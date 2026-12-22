@@ -1,0 +1,82 @@
+{
+  "gait": {
+    "source": "opensim-walk",
+    "frame": 33,
+    "input": "eeffcb138a9ae5b40390e747d71a98a5741e11759f5635cc2e0510028b091a14",
+    "geometry": "b13446a159bb67ad9ca6e9d82a41a4636e8aaaa727d4eecd307cc143151aa2da",
+    "sha256": "912ff6b769587c1b38a8762f81ee2c25e7f776ea402146b040335265d5f64f56"
+  },
+  "running": {
+    "source": "opensim-run",
+    "frame": 110,
+    "input": "ec7451ebbdc4bf7dbd1e9ff27cc428b9cec98aeb3bb590970e55d2ae6503d474",
+    "geometry": "29ea9d85c3b37e623152a74a3a2782fcc742068194e040222c1a77ff6c8239cb",
+    "sha256": "3bbf1975ca3b243fb523985a541b7d2e95947fd79f44163dce6382fab838ac07"
+  },
+  "squat": {
+    "source": "opencap-squat",
+    "frame": 76,
+    "input": "f36b5b0c468822c87d900e6b5622e890fa6733c07dd2c9daf0a418fdb25fa3ed",
+    "geometry": "be2862eaa021a40c5f46b34e6cf8ece45edee7b6187baaebba0fb55d649c977f",
+    "sha256": "b068ee952c33bf8f037127b0b098a942aa22afaf2c4910cf5c80a1cc997a78f9"
+  },
+  "shoulder": {
+    "source": "shoulder-biplane",
+    "frame": 160,
+    "input": "0678d9b6eb2bc2656bf5609587bb160bf5701def38e037c9da0180e1c10d8af8",
+    "geometry": "bf320c4acce4515be124d609870331000b4ed9431afd10554fa3015643ea0587",
+    "sha256": "6143bd08f2d3a291f028f1b1cad340e4caf1bf1970aa94718b8dc71b4aafef10"
+  },
+  "shoulder-side": {
+    "source": "shoulder-biplane",
+    "frame": 160,
+    "input": "0678d9b6eb2bc2656bf5609587bb160bf5701def38e037c9da0180e1c10d8af8",
+    "geometry": "bf320c4acce4515be124d609870331000b4ed9431afd10554fa3015643ea0587",
+    "sha256": "ba90381cbe85b14c80c3a197c4dab9dfc5e3b409a9dd6274357961283637a702"
+  },
+  "shoulder-front": {
+    "source": "shoulder-biplane",
+    "frame": 135,
+    "input": "0678d9b6eb2bc2656bf5609587bb160bf5701def38e037c9da0180e1c10d8af8",
+    "geometry": "bf320c4acce4515be124d609870331000b4ed9431afd10554fa3015643ea0587",
+    "sha256": "d625ef850cf927fabb92360f56f5abd3af2ca0b2f19b46578e7ab74739bb827d"
+  },
+  "shoulder-turn-90": {
+    "source": "shoulder-biplane",
+    "frame": 145,
+    "input": "0678d9b6eb2bc2656bf5609587bb160bf5701def38e037c9da0180e1c10d8af8",
+    "geometry": "bf320c4acce4515be124d609870331000b4ed9431afd10554fa3015643ea0587",
+    "sha256": "dccee8507ccdabb1d19bda2d731331fbf681c756339e47c4c95eaf66f0364592"
+  },
+  "shoulder-turn-low": {
+    "source": "shoulder-biplane",
+    "frame": 126,
+    "input": "0678d9b6eb2bc2656bf5609587bb160bf5701def38e037c9da0180e1c10d8af8",
+    "geometry": "bf320c4acce4515be124d609870331000b4ed9431afd10554fa3015643ea0587",
+    "sha256": "079ff83905f61d9787d80ca7c611387b85bdab84acd1a6ad81d711b6c1da6376"
+  },
+  "pupil": {
+    "source": "meyelens",
+    "frame": 100,
+    "input": "b76cd7bf7466303670d21e23c6a6ca8b67fecd85b4467f5a7bebd9d8b77b2d1d",
+    "sha256": "c4d3f045841b00136aa82c6478de6caef80826a723d19da5c48a08279bc7673a"
+  },
+  "cmr-flow": {
+    "source": "cmr-flow",
+    "frame": 5,
+    "input": "f06a30e2abe308fb70931fa1199534fce56509c685a94155cb4b1e37e3fc91a6",
+    "sha256": "9ccaa80447041cd29d6bdcc8d5625e806d09ebec18ff2699773a27518693da25"
+  },
+  "inlet-flow": {
+    "source": "inlet-flow",
+    "frame": 3,
+    "input": "f59d33ab8d3854c55c2833355a432a37310c05d15527bc8c73b343a7dba8647a",
+    "sha256": "451c9af91e8766ac4fa7436d67fb31317da8eb548b4ea53873b69fbec43e2396"
+  },
+  "voice": {
+    "source": "openhsv",
+    "frame": 120,
+    "input": "c8e7690a154b9554af43bd42d65e57b95b5aa66f010e3a37be14b7a7fa225629",
+    "sha256": "892b3b6463c0815048083393a3bfa178c11bcb6379229adebed61ebe0dde35a1"
+  }
+}

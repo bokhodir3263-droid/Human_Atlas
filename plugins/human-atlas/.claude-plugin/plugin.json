@@ -1,0 +1,19 @@
+{
+  "name": "human-atlas",
+  "version": "1.13.0",
+  "description": "Real human anatomy for agents. Search cited records, take openly licensed 3D models, labelled CT and MRI scans and recorded movement into games, simulations and lessons, and control the atlas viewer.",
+  "author": {
+    "name": "Human Atlas"
+  },
+  "repository": "https://github.com/bokhodir3263-droid/Human_Atlas",
+  "network": { "hosts": [] },
+  "keywords": [
+    "anatomy",
+    "evidence",
+    "3d-models",
+    "medical-imaging",
+    "simulation",
+    "games",
+    "education"
+  ]
+}

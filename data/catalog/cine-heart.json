@@ -1,0 +1,2122 @@
+{
+ "sources": {
+  "cine-heart": {
+   "level": [
+    "organ"
+   ],
+   "license_verified": true,
+   "used_in_atlas": "bundled",
+   "id": "cine-heart",
+   "name": "Galazis et al. · Aladdin left atrial 3D cine MRI",
+   "url": "https://doi.org/10.5281/zenodo.13645121",
+   "version": "2024-09-03 · 13645121",
+   "license": "CC BY 4.0"
+  }
+ },
+ "upstream": {
+  "record": "https://doi.org/10.5281/zenodo.13645121",
+  "version": "2024-09-03 · 13645121",
+  "license": "CC BY 4.0",
+  "paper": "https://doi.org/10.1109/TMI.2025.3526364",
+  "authorLabelSelection": "https://github.com/cgalaz01/aladdin_cmr_la/blob/f3fb737c6bb116cb19c128be1952616f8df159e7/src/loader/data_generator.py#L212",
+  "archive": "https://zenodo.org/records/13645121/files/aladdin_cmr_la_data.zip",
+  "archiveBytes": 424994369,
+  "archiveMd5": "4dc201db81dd92d5cafc923a6cc86599",
+  "ranges": [
+   {
+    "start": 0,
+    "end": 3720662,
+    "sha256": "729f0d76f60b42831d90b9c2cc2b15525d7332b7d88eaa9dd2f510ea7c8ba362"
+   }
+  ],
+  "case": "HLTH01",
+  "sourceShape": [
+   96,
+   96,
+   36
+  ],
+  "niftiAffineMm": [
+   [
+    -1.7200000286102295,
+    0.0,
+    0.0,
+    8.0
+   ],
+   [
+    0.0,
+    -1.7200000286102295,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    2.0,
+    6.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "label": 1
+ },
+ "models": [
+  {
+   "id": "cine-heart",
+   "title": "Left atrium",
+   "source": "cine-heart",
+   "subtitle": "3D cine MRI · HLTH01",
+   "method": "One volunteer, 20 ECG-gated 3D MRI phases. Expert reference contours define the left atrial cavity. The pulmonary veins and appendage are excluded. Grayscale shows normalized MR signal from the same phase. The contour does not measure wall thickness or flow.",
+   "timing": "Phase 0 starts at the ECG R peak. The acquisition uses view sharing. Playback at 110 ms per phase is illustrative. No intermediate shapes are generated.",
+   "measurement": "Label volume equals the count of included voxels times the NIfTI voxel volume. Values describe this case and contour definition.",
+   "transform": "Use the released NIfTI affine, centre the crop and orient X left, Y superior, Z anterior. Display in metres. The original scanner coordinates are unavailable.",
+   "frameMs": 110,
+   "voxelMm3": 5.916800196838381,
+   "grid": {
+    "shape": [
+     36,
+     96,
+     96
+    ],
+    "zero": {
+     "x": -81.7000013589859,
+     "y": -35.0,
+     "z": -81.7000013589859
+    },
+    "step": {
+     "x": 1.7200000286102295,
+     "y": 2.0,
+     "z": 1.7200000286102295
+    },
+    "axes": [
+     "k",
+     "95-j",
+     "i"
+    ],
+    "units": "mm"
+   },
+   "frames": [
+    {
+     "phase": 0,
+     "percent": 0,
+     "caption": "0% R–R",
+     "volumeMl": 45.252,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 3418,
+       "triangles": 6832,
+       "voxels": 7648,
+       "volumeMl": 45.252,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-00.glb",
+     "bytes": 124196,
+     "sha256": "d4566b5e5ddc84931de1a532d9d1fa9f89d1c61cdfd5ce3b13c73410c49c55c7",
+     "sections": {
+      "file": "cine-heart/atrial-00-section.gz",
+      "bytes": 6579,
+      "sha256": "6f5accd432feacf4ec14ff990955dbb4eca304c26f73b1f8096b2a259278eabe",
+      "rawBytes": 10972,
+      "rawSha256": "1a6d7e76710a627d4184c5f30a3feaccd5837b99c3c9d21b25bb8f6907b3f086",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         33,
+         30
+        ],
+        "size": [
+         18,
+         40,
+         30
+        ],
+        "runs": 554,
+        "voxels": 7648,
+        "graySha256": "f9141cfed7b41bd0c749155ebe44d5c21fd317b7300f913c350e70f9658c9010"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-00-image.gz",
+      "bytes": 104729,
+      "sha256": "bb52930bf9286cdde5f9e6e5be11a21feb466460d61125c89deccf9b4f9af961",
+      "rawBytes": 331776,
+      "rawSha256": "b71175a90ae09f165dbb82c2a9d11f87bd2b553907aed51b822d55f716dbd577",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/00.nii.gz",
+       "bytes": 189249,
+       "sha256": "a8768e88d7a024d6a669e55b22742bf53ee7ad465537e55b34c46557f4160b56",
+       "float64Sha256": "e32834dda1064d0e2b0040630152ffed7b3c6e31edde1fc42d831392312cbd27"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/00.nii.gz",
+       "bytes": 2876,
+       "sha256": "b7f6ac955e3ff8560b5409b7627cd10043ba380f27bbf134ef956694fe6f042c",
+       "otherLabelVoxels": {
+        "2": 4035,
+        "3": 4328
+       },
+       "binarySha256": "a82cdc3706d64e7e9750f2a9dc714244572bb3638ca18fe3ba1c0a978ca4469c"
+      }
+     }
+    },
+    {
+     "phase": 1,
+     "percent": 5,
+     "caption": "5% R–R",
+     "volumeMl": 53.245,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 3852,
+       "triangles": 7700,
+       "voxels": 8999,
+       "volumeMl": 53.245,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-01.glb",
+     "bytes": 139820,
+     "sha256": "82bd6acf4eb138280883bc92f719b33ef82fa00af2f85bd3bb3faba46c7abc46",
+     "sections": {
+      "file": "cine-heart/atrial-01-section.gz",
+      "bytes": 8022,
+      "sha256": "aade4be60a85a1076a1cd1b4ff845b276ce35621fcb69aaac93e8ed50cd5e02c",
+      "rawBytes": 12707,
+      "rawSha256": "3bae6b30c88f0ffc491ca8dacc2cd1faa8c856f01de5e7418b11e2a5ac76e958",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         32,
+         29
+        ],
+        "size": [
+         18,
+         41,
+         32
+        ],
+        "runs": 618,
+        "voxels": 8999,
+        "graySha256": "87b67f8f40cec15605bb3a9339da5b9a7823fd07e59ea0c6c23db0eede3edb21"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-01-image.gz",
+      "bytes": 106907,
+      "sha256": "126f5a6011b36069175f1bb93890a46ed6d0d02bfdf6743d9187a79d24570b2e",
+      "rawBytes": 331776,
+      "rawSha256": "50caeec4d12c224019de336316cabf1659c3f2ab7f07dca7fa437700f1f19836",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/01.nii.gz",
+       "bytes": 193079,
+       "sha256": "06c1539f1034324c474ecc8584c54031e961a5e2c53dda6b90e597b5a3dc05e7",
+       "float64Sha256": "c63f267a30344b44c70638430ecf8cfc152fab5c36c0560ce9ecc4e90676fe7b"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/01.nii.gz",
+       "bytes": 2091,
+       "sha256": "470454b3e32a346779b7dfc24052beb97c705b57869940cbec6a9ce0c4e90d21",
+       "otherLabelVoxels": {},
+       "binarySha256": "05232c7ab529a7574c29f93ea0e2b60d71b6c214b7a39b987f40cd02c3305754"
+      }
+     }
+    },
+    {
+     "phase": 2,
+     "percent": 10,
+     "caption": "10% R–R",
+     "volumeMl": 57.281,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4072,
+       "triangles": 8140,
+       "voxels": 9681,
+       "volumeMl": 57.281,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-02.glb",
+     "bytes": 147740,
+     "sha256": "62b218d48aea27d64cdb0732afc2e0456230d3f3945e67062f47a73fd2f7af84",
+     "sections": {
+      "file": "cine-heart/atrial-02-section.gz",
+      "bytes": 8694,
+      "sha256": "6650527ea90293fde4fd8681255cfb1f23f9e8caeee1e2da54d955b76e6763ca",
+      "rawBytes": 13473,
+      "rawSha256": "f6d9e69939903e6a74b58c3cd163ce64c4eb7b0eed20faa3fbc68deb87f3a063",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         30,
+         28
+        ],
+        "size": [
+         18,
+         44,
+         34
+        ],
+        "runs": 632,
+        "voxels": 9681,
+        "graySha256": "0734699c7bb626bcfd5dca211fe95e376db8134c725e9338a75aa9cabdff11c8"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-02-image.gz",
+      "bytes": 107041,
+      "sha256": "4409660e58abf9e42bb6a4aefacfb2c55d65e7c48281c2f738ed5b531c367bf6",
+      "rawBytes": 331776,
+      "rawSha256": "e8b1c5574da7995b8a6054406a8a677716e53f7010ad6208a734f0af5a108d9b",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/02.nii.gz",
+       "bytes": 193197,
+       "sha256": "90a13888e15b9ba7c29f88237cf05853a17d58f6c1d8105fcf18ea75256a2c14",
+       "float64Sha256": "46c5d9743177baf018d1e8caa3b2d9efeca711f331e6393aab7cd9243f7174ea"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/02.nii.gz",
+       "bytes": 2096,
+       "sha256": "a7058f16a165db04357d67aab75b9a4659c9e2102f9d7560f73f47350ffce4a3",
+       "otherLabelVoxels": {},
+       "binarySha256": "80062d2d5c1359abbd9aab9896c90c58598ca35d21b76b3f02e677bd189d9f30"
+      }
+     }
+    },
+    {
+     "phase": 3,
+     "percent": 15,
+     "caption": "15% R–R",
+     "volumeMl": 62.984,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4296,
+       "triangles": 8588,
+       "voxels": 10645,
+       "volumeMl": 62.984,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-03.glb",
+     "bytes": 155804,
+     "sha256": "1b8234f6ee83edf92db68c316f95b0e292044f077b58e97a34226da448950ec0",
+     "sections": {
+      "file": "cine-heart/atrial-03-section.gz",
+      "bytes": 9770,
+      "sha256": "4c2cf16e3039d44c0ec8c6cb6991fb484064eb3e894f56873c98c7b7e6bd1497",
+      "rawBytes": 14473,
+      "rawSha256": "037f608472d3f43e54bfb11ba9f9301e981537a9bfce9f9acce4dbe3570d7604",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         30,
+         27
+        ],
+        "size": [
+         18,
+         44,
+         35
+        ],
+        "runs": 638,
+        "voxels": 10645,
+        "graySha256": "92ed908352f25899f0d5b764952bee6afe38926aacaf3306e8974b064d19993c"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-03-image.gz",
+      "bytes": 107880,
+      "sha256": "a577fe4b4bdb0d3174420454af5d6e78c89f8fa3b70cfc88b9910e9a51a9f490",
+      "rawBytes": 331776,
+      "rawSha256": "fdf29429835d1a324e7677efbce962b2d273e5b99000cec224ef61999571f8f3",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/03.nii.gz",
+       "bytes": 194487,
+       "sha256": "f68b2f81cc36d86b19bbf2eec64772ce870dc2b89e0313022f20378a0212e369",
+       "float64Sha256": "3c2bac1732d3110fc087ffe4691e60a3a5138d8aacbdedfb3d81244818ec3793"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/03.nii.gz",
+       "bytes": 2100,
+       "sha256": "754d038687011b440318486d2d1845fe4f72e5f7dcaddd252b1282acd0cb3c6c",
+       "otherLabelVoxels": {},
+       "binarySha256": "cb5774b3a6455e0593a7d7a830dc0aac423589043c2f94bdf63783b6dcf64cbf"
+      }
+     }
+    },
+    {
+     "phase": 4,
+     "percent": 20,
+     "caption": "20% R–R",
+     "volumeMl": 68.877,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4502,
+       "triangles": 9000,
+       "voxels": 11641,
+       "volumeMl": 68.877,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-04.glb",
+     "bytes": 163220,
+     "sha256": "081d6a93031001e3927b8b33bf89985ac4996ebdd0fe54af3d6b4d8aabe6fe59",
+     "sections": {
+      "file": "cine-heart/atrial-04-section.gz",
+      "bytes": 10783,
+      "sha256": "6100e5be1684bc507e2aa85799c9a116c95fe70c212df60567e4abfa081862d3",
+      "rawBytes": 15517,
+      "rawSha256": "0e5918fb5ba22810ba4339496220f6f3c465dba56bdf60e421d35e3627eed414",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         30,
+         27
+        ],
+        "size": [
+         18,
+         43,
+         37
+        ],
+        "runs": 646,
+        "voxels": 11641,
+        "graySha256": "88a03b89ad2c7cf6d78fa358401ac7e67a5a5aecc12625ff99f55eb9fc155536"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-04-image.gz",
+      "bytes": 108459,
+      "sha256": "0976178996d56ef4947a1a8d2b84170c2775637729d44e5a1a8a5d46ede26f51",
+      "rawBytes": 331776,
+      "rawSha256": "0e748406e058975fa9f5a89cbe28edaca102dcd725767f43deb4c3df5a444694",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/04.nii.gz",
+       "bytes": 195632,
+       "sha256": "6ff1fdca6e0c9e2ea610c887c08de7108fdbac678871bb6c328168e748d12cdd",
+       "float64Sha256": "629518b164387a02f604812e140ec890d2dbea2c3b4fa5e4d3d0d549a7a5013d"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/04.nii.gz",
+       "bytes": 2161,
+       "sha256": "5bf40d8c632e8fb53765bd8d6a727d53b50ca43265ac82923dffc3e4264afa51",
+       "otherLabelVoxels": {},
+       "binarySha256": "c9526457ad325f89dcb2899181851505b2707eae534a4a8ca3027274772e2c1c"
+      }
+     }
+    },
+    {
+     "phase": 5,
+     "percent": 25,
+     "caption": "25% R–R",
+     "volumeMl": 79.871,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4960,
+       "triangles": 9916,
+       "voxels": 13499,
+       "volumeMl": 79.871,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-05.glb",
+     "bytes": 179708,
+     "sha256": "6be8a1812e978c6ea2a45d6d636fb0339055a8fbf86f8f81b9024f9990d028bf",
+     "sections": {
+      "file": "cine-heart/atrial-05-section.gz",
+      "bytes": 12445,
+      "sha256": "499ded7dd0f190bd4caf07858aa463df5f59f40ac00953a92e8e55bcad5a6563",
+      "rawBytes": 17855,
+      "rawSha256": "692399d7aa6790433ae149d2be81b324577998181b78e3618c69fd4b565348f8",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         8,
+         30,
+         26
+        ],
+        "size": [
+         19,
+         44,
+         39
+        ],
+        "runs": 726,
+        "voxels": 13499,
+        "graySha256": "28c11035ab47c3b5cf7b5fdc53e1b7ce95f337ff5199b29e6969d5de17f19644"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-05-image.gz",
+      "bytes": 108592,
+      "sha256": "dd9c1a5a829b83e03120311a34622c84624f9bfbb59d26e374d73623b5c3fe40",
+      "rawBytes": 331776,
+      "rawSha256": "fa729a672260e4d5e45af374cac7c7b6169924ce7c93172b42f6a3234f2732fb",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/05.nii.gz",
+       "bytes": 195847,
+       "sha256": "64c94a9a8a35e7760bc25f455aec03ae8554597d5abe12158bd017e548e41d84",
+       "float64Sha256": "d33d66551e94346efc94c26f05a8324022b88c0fe6f9b4567f7db87ef16252ca"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/05.nii.gz",
+       "bytes": 2336,
+       "sha256": "25b6792fc686a2a311c0850553dd76dbcd0ba81cd9b4cd89e67912ea0698c36e",
+       "otherLabelVoxels": {},
+       "binarySha256": "b53ed406e21b49c20005a18241b3a992bb263dbc51f8210a535f79509b671262"
+      }
+     }
+    },
+    {
+     "phase": 6,
+     "percent": 30,
+     "caption": "30% R–R",
+     "volumeMl": 89.143,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 5232,
+       "triangles": 10460,
+       "voxels": 15066,
+       "volumeMl": 89.143,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-06.glb",
+     "bytes": 189500,
+     "sha256": "2fd269996f215b53611c1cc7bd97b0a1e66ad8963081b5162b9d10c00dfc45a4",
+     "sections": {
+      "file": "cine-heart/atrial-06-section.gz",
+      "bytes": 13823,
+      "sha256": "3eeade6ca57448f1bb8786a1c1ca83548edc08f93187685cb6dd27a8be01ccdb",
+      "rawBytes": 19584,
+      "rawSha256": "38143ed5cf927b3ce17f7602657c0e6814cd2a035acc445213f2e1b33956e933",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         7,
+         30,
+         24
+        ],
+        "size": [
+         20,
+         44,
+         42
+        ],
+        "runs": 753,
+        "voxels": 15066,
+        "graySha256": "15143b65f9145b6ec569cc9e955e482b4a6819bb9ce5ad5c471fcb4dfd100020"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-06-image.gz",
+      "bytes": 108966,
+      "sha256": "228c695595732d56f6c79440942e8bbcc9d832f36ad63abd6d1d62b47de7f4ad",
+      "rawBytes": 331776,
+      "rawSha256": "b6fa64689c98ed190adb7007edb92f49ad943dd55baa0a94098447532fdb861a",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/06.nii.gz",
+       "bytes": 197211,
+       "sha256": "3e1a8d2ff6dfdfe11d84c727133c01c4ab00640dfac544f384dfad5bc307db12",
+       "float64Sha256": "b512597e07430e29f3b86df11a66793954c9f7837ea814651713bd479c2c5989"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/06.nii.gz",
+       "bytes": 2398,
+       "sha256": "fa2fc22c18411d9a42a02db0da1ce3284950fa770efc4247ee43ce56bf3eb296",
+       "otherLabelVoxels": {},
+       "binarySha256": "525da385b09ae47403d4e473a1e5730ffe70221f7277084a6e30c2857a59b50a"
+      }
+     }
+    },
+    {
+     "phase": 7,
+     "percent": 35,
+     "caption": "35% R–R",
+     "volumeMl": 95.343,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 5450,
+       "triangles": 10896,
+       "voxels": 16114,
+       "volumeMl": 95.343,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-07.glb",
+     "bytes": 197348,
+     "sha256": "03c3481dd8445cdab768969eb1d504ebcb4048c7cd8730712605f8aa84bdfb87",
+     "sections": {
+      "file": "cine-heart/atrial-07-section.gz",
+      "bytes": 14502,
+      "sha256": "2fce5bfdeab56433c2f19d7f296b45b3333a69da833551d0fa0198ec0ca9e516",
+      "rawBytes": 20806,
+      "rawSha256": "1dce7ceaecac07ba4aac44f8ce36bfdac3d8a6a6a3a6cd877372fc99fd81f8b5",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         7,
+         29,
+         24
+        ],
+        "size": [
+         20,
+         45,
+         42
+        ],
+        "runs": 782,
+        "voxels": 16114,
+        "graySha256": "c878ef579706f2ef9dcf5d091ba530bc466ae2c8ffe98836b313f0c8001ed703"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-07-image.gz",
+      "bytes": 108637,
+      "sha256": "5197a9d5e63dcd4921a5053936d98394564dfce94bc049129e9627bcb84a6f60",
+      "rawBytes": 331776,
+      "rawSha256": "898f61610808e71e2be96969cbf466550787972c559ca2417665f60b1e8e43eb",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/07.nii.gz",
+       "bytes": 196466,
+       "sha256": "e770695a6d6733800f6d25a7338485fcaa0eacdcf831c6713c535915099f670a",
+       "float64Sha256": "bae029517c1b41a6fa015321cc4bcaf8cd85f2700338f423b7b21b80fb44afbe"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/07.nii.gz",
+       "bytes": 2482,
+       "sha256": "e6b0011ef3d7647e743ff0d396bab1c12b6edcce1147c73437d2ee8f8cd2347f",
+       "otherLabelVoxels": {},
+       "binarySha256": "d876348ebb3c89d78684cf891f24b9607fcf8befdde7be1d7e7dc48d185ef3ee"
+      }
+     }
+    },
+    {
+     "phase": 8,
+     "percent": 40,
+     "caption": "40% R–R",
+     "volumeMl": 96.97,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 5462,
+       "triangles": 10920,
+       "voxels": 16389,
+       "volumeMl": 96.97,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-08.glb",
+     "bytes": 197780,
+     "sha256": "6a849d74d40495f23de4c1b3e112a5d81eb474b6b52562af8388ec979f3e9cd0",
+     "sections": {
+      "file": "cine-heart/atrial-08-section.gz",
+      "bytes": 14645,
+      "sha256": "61741ea57fe797a554bf54edb940d891b8bc2e2e48d85ea0373b30fc37ca64a9",
+      "rawBytes": 21135,
+      "rawSha256": "b36aed0cbb5db4d090b64e4a3c01538525be35d82b8cf1a3146be2cd142d5bb5",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         7,
+         29,
+         24
+        ],
+        "size": [
+         20,
+         45,
+         43
+        ],
+        "runs": 791,
+        "voxels": 16389,
+        "graySha256": "c27369ab1c7733aa9f9f5145dcf12137347df072389b964055c7142076664e1e"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-08-image.gz",
+      "bytes": 108119,
+      "sha256": "48555e1f14c1be3bf18e175422f916606d59d1ad3013b1e5c5bd15b535e6fb8c",
+      "rawBytes": 331776,
+      "rawSha256": "62be48bfc09d7f62a13eea9a6eea27beb98fbe5918d6b36428f2a502624fca57",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/08.nii.gz",
+       "bytes": 195779,
+       "sha256": "2cbdcf87dbb554c7194de2617767c51200f12a6e383092e42794e56e55379e5f",
+       "float64Sha256": "66ea405418e70866174763a571b8f3de46fb462aa56d31030ed4ac2ccc0acad3"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/08.nii.gz",
+       "bytes": 2480,
+       "sha256": "295ea70218ac8a6a95be61ee4fdc9e31065d7ee2804bc0f51314cc3135c28860",
+       "otherLabelVoxels": {},
+       "binarySha256": "59963835f46ce8be8d67bfa4f11064b25fd52f94cf79863234fb630b135ab33a"
+      }
+     }
+    },
+    {
+     "phase": 9,
+     "percent": 45,
+     "caption": "45% R–R",
+     "volumeMl": 86.036,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4976,
+       "triangles": 9948,
+       "voxels": 14541,
+       "volumeMl": 86.036,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-09.glb",
+     "bytes": 180284,
+     "sha256": "826b74480d0de49e1ff5986ff953c4c8715474aba185f056a5fbc9c711c917bf",
+     "sections": {
+      "file": "cine-heart/atrial-09-section.gz",
+      "bytes": 13094,
+      "sha256": "f2383fde38e6106da3cbe7ebc96b508bc9a89a214ec00a3b33a4da52ec9412fa",
+      "rawBytes": 18843,
+      "rawSha256": "327862407a17ffb45a411d33e676d2b1d2d4eacab61c17b5978fc50c5b5978a6",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         8,
+         31,
+         27
+        ],
+        "size": [
+         19,
+         43,
+         38
+        ],
+        "runs": 717,
+        "voxels": 14541,
+        "graySha256": "0f7db4a208fdaf72d85c9f46904dc7cd59eddb17e2f7f2de4b0f09072afdaa80"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-09-image.gz",
+      "bytes": 107694,
+      "sha256": "552bbcc768afd815f8091a61d2a1ee6fbaf577adf0da5f2928b60c068937b0d7",
+      "rawBytes": 331776,
+      "rawSha256": "50eb12251ee93d5f9f3ebabd9d08fb436b844b38b9b977819e6eaf559f1fbde2",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/09.nii.gz",
+       "bytes": 194392,
+       "sha256": "376b55a82bcea3ec9d5e73e4e124b349ca20c6bdea1f7c08be98173f4c58c3b5",
+       "float64Sha256": "10076afd66035da19fc64b748c355ba4626ce0c3e94b98bb00cd78ca9eaa1513"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/09.nii.gz",
+       "bytes": 2316,
+       "sha256": "67648138bd4312cdff04843325ad035938cc81620c4845652a12c80e76bb7b97",
+       "otherLabelVoxels": {},
+       "binarySha256": "67639e5ea8a152215615ec0545c4a1765d0e1e80275d837294edebceaa942bc2"
+      }
+     }
+    },
+    {
+     "phase": 10,
+     "percent": 50,
+     "caption": "50% R–R",
+     "volumeMl": 70.499,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4512,
+       "triangles": 9020,
+       "voxels": 11915,
+       "volumeMl": 70.499,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-10.glb",
+     "bytes": 163584,
+     "sha256": "ee1a65e321de4cf4411ddb4a632c85c8b8144d0a0bea702cf9cf6491d5489d2b",
+     "sections": {
+      "file": "cine-heart/atrial-10-section.gz",
+      "bytes": 10847,
+      "sha256": "cc8e81f5ca2eb05370a75a25bc090cdb8711883a46ff05af735c278d19802625",
+      "rawBytes": 15845,
+      "rawSha256": "1271c0a9e284233a7628b88ea0f1beed0ea1a7b5cf55c0e5639507ec009b7a44",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         8,
+         33,
+         29
+        ],
+        "size": [
+         19,
+         42,
+         36
+        ],
+        "runs": 655,
+        "voxels": 11915,
+        "graySha256": "41a472b63d29350a4bb8b876ed905dd8bd7fc95c7f6173177058dd447fd5cf8f"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-10-image.gz",
+      "bytes": 107414,
+      "sha256": "80de06cc4076040161d1348a307002e35dc76f7d0c90d91590eb02a70cc52c9c",
+      "rawBytes": 331776,
+      "rawSha256": "c15a954de0db577947ba47811fa8da98b3a4ef6e8b47caf8a6940becc94e1151",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/10.nii.gz",
+       "bytes": 194356,
+       "sha256": "8e4a8fd50fa0ff7e80649b10af48320beba5cc812ab3dc1bb7856cc9ad2b04b2",
+       "float64Sha256": "271ce80023e41d9ada2a6afaa85925be855f81b88952954709888e7cfdab0e45"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/10.nii.gz",
+       "bytes": 2197,
+       "sha256": "fa7d374f35acd51dd2debe4e5531faf741723fdb09afbf6a0f352b41189a2f3b",
+       "otherLabelVoxels": {},
+       "binarySha256": "34378e3cf3947f01f40ebb91c4a566565d378e47045a4b47dfcab4ca0ad7d60a"
+      }
+     }
+    },
+    {
+     "phase": 11,
+     "percent": 55,
+     "caption": "55% R–R",
+     "volumeMl": 59.138,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4074,
+       "triangles": 8144,
+       "voxels": 9995,
+       "volumeMl": 59.138,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-11.glb",
+     "bytes": 147812,
+     "sha256": "ac7a88260c8b8e761c8afcacecf87c5e91e3c347f0477faadb442e1e8313f56d",
+     "sections": {
+      "file": "cine-heart/atrial-11-section.gz",
+      "bytes": 9279,
+      "sha256": "fc52983993f8d46d2b2a5865d64bf5251174e6c71da459c087aaf60d5a43444f",
+      "rawBytes": 13787,
+      "rawSha256": "78aaa5ebae474e13882094738f07de37dd169621fa5ea075a7b3b2f3f39760a9",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         32,
+         30
+        ],
+        "size": [
+         18,
+         42,
+         32
+        ],
+        "runs": 632,
+        "voxels": 9995,
+        "graySha256": "860fe08d42721942b6ce11f57452f0910e7d0f9f110df7f3cd148e8a910f7708"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-11-image.gz",
+      "bytes": 107642,
+      "sha256": "6f7e0e2b4dd6ee4936c4d1a53ee94098cf0bb600c21e8731e3581f5e2030e429",
+      "rawBytes": 331776,
+      "rawSha256": "73dd020ed158b448151a3f9a04912cedddc0f3132f0876dd2e1e0371f07d53c6",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/11.nii.gz",
+       "bytes": 195787,
+       "sha256": "18c21620d2572331efa4a1456d34870be0980b017431fa1818d96dd400fa6249",
+       "float64Sha256": "906904fb520bc9fb330ac98ad4cbc791c88eb6820e7556448871d96bcf880d08"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/11.nii.gz",
+       "bytes": 2129,
+       "sha256": "a65f6166dbca5df25674dabdb1822ecc13ed7f4ece70cb4133ee0b8c526099af",
+       "otherLabelVoxels": {},
+       "binarySha256": "d496804c7befa3d76979716d1bc64db29f5059b5102a5e6f58a5c0754ac8880a"
+      }
+     }
+    },
+    {
+     "phase": 12,
+     "percent": 60,
+     "caption": "60% R–R",
+     "volumeMl": 57.032,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 3972,
+       "triangles": 7940,
+       "voxels": 9639,
+       "volumeMl": 57.032,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-12.glb",
+     "bytes": 144140,
+     "sha256": "c6b69fd5917b1627652bdce0e00e77a5c26a7267799c66e1d738574bdd7ef932",
+     "sections": {
+      "file": "cine-heart/atrial-12-section.gz",
+      "bytes": 9135,
+      "sha256": "ca4d58a8f89c060241987885032818e362b525e30d631bd498a8c6dfe853e358",
+      "rawBytes": 13395,
+      "rawSha256": "eefaf34c63afee106cf7c393060da96c14738a069770649be055c4284dca23e9",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         32,
+         30
+        ],
+        "size": [
+         18,
+         41,
+         32
+        ],
+        "runs": 626,
+        "voxels": 9639,
+        "graySha256": "2cb58843c614b4371182954f0b75043fa0f12a94cb7400ad5905539c26136099"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-12-image.gz",
+      "bytes": 107810,
+      "sha256": "23d9fad784bd265328ef9af6c05102b2fb7019763c513f37015db1f4815977f8",
+      "rawBytes": 331776,
+      "rawSha256": "4107feebf41ddb448367b00f6af53c02fa639d4ac614aa343131f854189c258e",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/12.nii.gz",
+       "bytes": 196014,
+       "sha256": "7e5a39b9e4cb9038cc6d3586b7448d684a0929f000d23d4b8561bc6ba21e1047",
+       "float64Sha256": "3369041ee3fc103dbf0df452ab3e0cbf4a5f79bf1a3ec0c17a27087a24da81cd"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/12.nii.gz",
+       "bytes": 2112,
+       "sha256": "6bba16b5db9ced4abd885f852bfb308600285bb7e251747aab442825ed996425",
+       "otherLabelVoxels": {},
+       "binarySha256": "7febbab72f4d1561a55559c174933c670ec916e291a3fc7408dba3cd60701782"
+      }
+     }
+    },
+    {
+     "phase": 13,
+     "percent": 65,
+     "caption": "65% R–R",
+     "volumeMl": 58.334,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4056,
+       "triangles": 8108,
+       "voxels": 9859,
+       "volumeMl": 58.334,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-13.glb",
+     "bytes": 147164,
+     "sha256": "545452edf27e8cf8d20597f701bbb181d17d6730d2c38c104e550af011a39917",
+     "sections": {
+      "file": "cine-heart/atrial-13-section.gz",
+      "bytes": 9335,
+      "sha256": "025d094d61174584eebfad522b4ce13f383f9985063f7ab038fce7454b097d0a",
+      "rawBytes": 13609,
+      "rawSha256": "1724bfe5ab87af7259a66fae7d073f3647edd91f7a181ade0e8e126423049766",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         32,
+         30
+        ],
+        "size": [
+         18,
+         41,
+         33
+        ],
+        "runs": 625,
+        "voxels": 9859,
+        "graySha256": "621c0264fab82feacd377007abf71123bf5c80bd9f669bdd6f8583242186364b"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-13-image.gz",
+      "bytes": 107936,
+      "sha256": "a2db9370ef0fba8eb2c982bbbcb67ff38c8e081b5a30b0ee9e7e157a75466cc9",
+      "rawBytes": 331776,
+      "rawSha256": "95236cb8ee26f0027b42f74115af49fd7f0b95914416e615df35c20937848b60",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/13.nii.gz",
+       "bytes": 195978,
+       "sha256": "eca66e75439c932f97a551cac829a3cd0f94fdae9b6310ff7f8aff5174afcd7a",
+       "float64Sha256": "39c1f7ffb675d889787e0975e48d06a332be04a723c9b06f1014bc8650bed9e3"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/13.nii.gz",
+       "bytes": 2102,
+       "sha256": "a061a1214d862b59224a99e9dde880861b0d691bca439deccf1ce960a898e68b",
+       "otherLabelVoxels": {},
+       "binarySha256": "cf9a6fe3b2de2ec657663dad68b77d6e84d9557a93f5e7076ad8c6d97914c7df"
+      }
+     }
+    },
+    {
+     "phase": 14,
+     "percent": 70,
+     "caption": "70% R–R",
+     "volumeMl": 60.996,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4188,
+       "triangles": 8372,
+       "voxels": 10309,
+       "volumeMl": 60.996,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-14.glb",
+     "bytes": 151920,
+     "sha256": "4d253d9fd502f2a67a6df26c2837bba0ff9b883c2455fb56bca7fead39d1d758",
+     "sections": {
+      "file": "cine-heart/atrial-14-section.gz",
+      "bytes": 9616,
+      "sha256": "a5e853b28b0ec81148035364181a3117f54d09cb9676c230a8c01cd3e7445e66",
+      "rawBytes": 14101,
+      "rawSha256": "5d37a825cd425761790f358250e7f9465701f0ac1f5e93c98d52114090cf4633",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         32,
+         29
+        ],
+        "size": [
+         18,
+         42,
+         34
+        ],
+        "runs": 632,
+        "voxels": 10309,
+        "graySha256": "bc34321e3d3e5a9cb5688e581a2627642a780be8e0993b9aad315fd97ff0a7f2"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-14-image.gz",
+      "bytes": 107517,
+      "sha256": "8498d17ef871d7af5380ab08c931f09d04246ee9f13552e6f2cd6773b6483c85",
+      "rawBytes": 331776,
+      "rawSha256": "d97668f7ba237d92e8308cc65957df11b7038658c9a31c205ef252063db2becc",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/14.nii.gz",
+       "bytes": 195414,
+       "sha256": "4c85aa12d20590be11c5243273f5b7db43642d10358cd6bae70d66d8d9fa595a",
+       "float64Sha256": "ad8475019fdc811503adb89dcd8741f6ea2a5383db5cbc68deb6cb6505c8112b"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/14.nii.gz",
+       "bytes": 2127,
+       "sha256": "fb3e22cc6daf0bd88ac63b6163ba63e470f8277b5dbf1c54fc2bcbc2afb55fe5",
+       "otherLabelVoxels": {},
+       "binarySha256": "11764dcfb443f54e4b493c10e775022bf46bbe82e93b9b17b91392bafeba1e4d"
+      }
+     }
+    },
+    {
+     "phase": 15,
+     "percent": 75,
+     "caption": "75% R–R",
+     "volumeMl": 61.694,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4044,
+       "triangles": 8084,
+       "voxels": 10427,
+       "volumeMl": 61.694,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-15.glb",
+     "bytes": 146736,
+     "sha256": "c7c504673e816034019f9b8c683c6f6b1ba323be98449d6514fed0c075de29e0",
+     "sections": {
+      "file": "cine-heart/atrial-15-section.gz",
+      "bytes": 9478,
+      "sha256": "7a3a73841c3b84c31af621774907c3c0d0f83290f0e13a5ddbcc692468b7ea84",
+      "rawBytes": 14183,
+      "rawSha256": "cc4041dc7d20332aeed9a1b0bb86131f126faad21cd46bea9182b84f3984f129",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         31,
+         29
+        ],
+        "size": [
+         18,
+         43,
+         33
+        ],
+        "runs": 626,
+        "voxels": 10427,
+        "graySha256": "dc1c912e3b0d03dd7c6d559cb3d0d26f5fc2309a7e5d9e534503507af561f264"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-15-image.gz",
+      "bytes": 107108,
+      "sha256": "1f950c85de67cb11e57d42bd49340fced94f7dc4824bca34dadc96848014b709",
+      "rawBytes": 331776,
+      "rawSha256": "415bb5245986bdc3e3fe3a04b9ca64fa3cef4dd4afab6dba5c398fd45216485b",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/15.nii.gz",
+       "bytes": 194632,
+       "sha256": "0c5fbabf071d56b1d7e6f004dea465922946f1b7d00d71f88f8a3f699231c95d",
+       "float64Sha256": "d375600026d445e0498c4e0985fb25ff0e23e08d4bdb8b1f1a94c2cf3d878457"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/15.nii.gz",
+       "bytes": 2112,
+       "sha256": "4c091a72a280a87128242a9af8658188a2ecfba0f8a25855f0e9d44ada84b21b",
+       "otherLabelVoxels": {},
+       "binarySha256": "e9a22027505f1796cbfe332fffd0169e727764b1990457f5df452f4098bc7ae7"
+      }
+     }
+    },
+    {
+     "phase": 16,
+     "percent": 80,
+     "caption": "80% R–R",
+     "volumeMl": 59.748,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 4006,
+       "triangles": 8008,
+       "voxels": 10098,
+       "volumeMl": 59.748,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-16.glb",
+     "bytes": 145368,
+     "sha256": "7993c3f0344d98cdd9b4f32d74b3e21c6dc536ea7f41e726803e20c4a0fbc906",
+     "sections": {
+      "file": "cine-heart/atrial-16-section.gz",
+      "bytes": 9005,
+      "sha256": "9a375516a4388e988d7d9659d49bfc0cf8f1b459eb4db0282e01d7dad3011c15",
+      "rawBytes": 13788,
+      "rawSha256": "275f09db221d01a6d53e8c017906fd3cba9473484819f06dd0bc07cda9ecf039",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         31,
+         29
+        ],
+        "size": [
+         18,
+         43,
+         33
+        ],
+        "runs": 615,
+        "voxels": 10098,
+        "graySha256": "c4166044750667b1a0cfb3a8b3fb856315759fe4f3e222524eb93223f36c3291"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-16-image.gz",
+      "bytes": 106617,
+      "sha256": "db542a263d5cb238f2b4d759dc22874c656f7466b0ae3cc5b45cff351b4d4656",
+      "rawBytes": 331776,
+      "rawSha256": "6c95508dd66a8285f0cbbb5ea2b96a3be68ca27b8a98231b15a880d94c9e2f01",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/16.nii.gz",
+       "bytes": 193435,
+       "sha256": "2497a8c198abd34d6067f429dde12064f15730502080fff0064ede1dd932cd22",
+       "float64Sha256": "05da0ce52f391a96ab8cd9627b744e8e93861353261d2638d9a9e0f0301e87ec"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/16.nii.gz",
+       "bytes": 2089,
+       "sha256": "f766b830bd38e9af5451a00ebb719029a7c394dad8e0224fa3166ddaaec2d3e2",
+       "otherLabelVoxels": {},
+       "binarySha256": "5fdf7d4c15cdbc2a194774ddb7842eedef055359e36cae18854f494015089f08"
+      }
+     }
+    },
+    {
+     "phase": 17,
+     "percent": 85,
+     "caption": "85% R–R",
+     "volumeMl": 56.494,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 3888,
+       "triangles": 7772,
+       "voxels": 9548,
+       "volumeMl": 56.494,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-17.glb",
+     "bytes": 141116,
+     "sha256": "d59db1f068ef88bb47cfd3722506088a357bf4b2b2d2c84c2798cbde9aeb6d77",
+     "sections": {
+      "file": "cine-heart/atrial-17-section.gz",
+      "bytes": 8379,
+      "sha256": "5a17a1aeda597d67531ca4404200bf2828328d9b77e2c5e949440129e2f3ff4a",
+      "rawBytes": 13070,
+      "rawSha256": "5b80383c075ad0758b19f8c413480a2de91a1dd3f7208708dbc2e1ab3d91e721",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         32,
+         29
+        ],
+        "size": [
+         18,
+         41,
+         33
+        ],
+        "runs": 587,
+        "voxels": 9548,
+        "graySha256": "daa4323c8ca1da981262fb8567fafc412d706c9a4181dbdf9e8debda27717d40"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-17-image.gz",
+      "bytes": 105908,
+      "sha256": "1a5de05188eb07d028d0b13f7bf8c5cfd2d95f7f2fd1a9704b5ead8b750d9d7b",
+      "rawBytes": 331776,
+      "rawSha256": "37447602816382f4aecfbb464514e0557339cae205c412c45978c04a67028993",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/17.nii.gz",
+       "bytes": 191903,
+       "sha256": "af4899a35b7192203bf499121bec689ebe46caef9bb18d2a67cb1b2178abbd94",
+       "float64Sha256": "3c1ea9083d4fd49cb992bfdd26227133a56f52d53c4799e478a1313735e2332b"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/17.nii.gz",
+       "bytes": 2060,
+       "sha256": "993d2e8790250bd0c6f221661234faf4af430c68e0ac91a611c224f69801ccc6",
+       "otherLabelVoxels": {},
+       "binarySha256": "c9c01ce9bd37fc066a599b2223ca2ab1351b2c92892dac6a5157e835f072fab1"
+      }
+     }
+    },
+    {
+     "phase": 18,
+     "percent": 90,
+     "caption": "90% R–R",
+     "volumeMl": 46.879,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 3584,
+       "triangles": 7164,
+       "voxels": 7923,
+       "volumeMl": 46.879,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-18.glb",
+     "bytes": 130172,
+     "sha256": "d068e37c14df97bd4949c875bb65a69fcff2e93efa32b25497912171d87f6056",
+     "sections": {
+      "file": "cine-heart/atrial-18-section.gz",
+      "bytes": 6977,
+      "sha256": "2e185119fcecd827a253033cb643315f16aef1088994097d58168f79da80e534",
+      "rawBytes": 11199,
+      "rawSha256": "086e9c056d3d67c610e972aeb640fd35e4ad53fb3a5402d6a9056b49f8166e4f",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         32,
+         29
+        ],
+        "size": [
+         18,
+         41,
+         32
+        ],
+        "runs": 546,
+        "voxels": 7923,
+        "graySha256": "25d1190ddaf48c3856d22503a532fe62492602fc1cd36eaebcd07b8211c4e765"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-18-image.gz",
+      "bytes": 105312,
+      "sha256": "0a22de44ae50f08441efa3cf159db5be7cf2d6163cfdb402a318b482ff4fff58",
+      "rawBytes": 331776,
+      "rawSha256": "a7a86519c17ace0ab74ee43da530e6ee25efe2fcc431d2ef4fc9c6d7990505a4",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/18.nii.gz",
+       "bytes": 190710,
+       "sha256": "5208748525c1e775c8fb05809d8322b4c166ea5fdf59dd39524b662b934b4006",
+       "float64Sha256": "c7f788070f2c41e49733dfef0bf9b7ba917362e819f987573b5f05dcde454912"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/18.nii.gz",
+       "bytes": 1959,
+       "sha256": "ad6fff72fd37a2f028c1bf72ea9c9476c11d092f0f95dbf0b78ac80cc8ceec33",
+       "otherLabelVoxels": {},
+       "binarySha256": "a1af0baa6c95d05f20b04ba5d2071b3c1c7ce2bf866ca1d5c2a5757472980a80"
+      }
+     }
+    },
+    {
+     "phase": 19,
+     "percent": 95,
+     "caption": "95% R–R",
+     "volumeMl": 44.175,
+     "parts": [
+      {
+       "key": "cine-la",
+       "title": "Left atrium",
+       "labels": [
+        1
+       ],
+       "vertices": 3452,
+       "triangles": 6900,
+       "voxels": 7466,
+       "volumeMl": 44.175,
+       "touchesEdge": false
+      }
+     ],
+     "asset": "cine-heart/atrial-19.glb",
+     "bytes": 125420,
+     "sha256": "22e646e61148e05ee22eb063ac7bc23629e6af777ea379de869003a9aa0bf7e2",
+     "sections": {
+      "file": "cine-heart/atrial-19-section.gz",
+      "bytes": 6537,
+      "sha256": "0290220563229a451bc6c35ac8e634d5cabe20c5b7724aef91305ad0ca220ce9",
+      "rawBytes": 10766,
+      "rawSha256": "751b8fc095d731e532019e958e9767e1bf58c487d8d9d6ffdb8faebc298f7192",
+      "parts": [
+       {
+        "key": "cine-la",
+        "labels": [
+         1
+        ],
+        "origin": [
+         9,
+         33,
+         30
+        ],
+        "size": [
+         18,
+         40,
+         30
+        ],
+        "runs": 550,
+        "voxels": 7466,
+        "graySha256": "9a15fbf067a645180d7c9463542c66c5785632b0da0637814b46d53bedad978c"
+       }
+      ],
+      "encoding": "delta-runs-u32-lengths-u16-gray-u8"
+     },
+     "image": {
+      "file": "cine-heart/atrial-19-image.gz",
+      "bytes": 105355,
+      "sha256": "3e5235e2c5206a466be609c6cfe598ca4e90659d71187fe9fcdcdd4d9f4161e9",
+      "rawBytes": 331776,
+      "rawSha256": "86ebd902587574fdaab9d654d71c9a4f16352ecc34705ba3c6854181dd7761cb",
+      "encoding": "imageValues index · uint8"
+     },
+     "inputs": {
+      "images": {
+       "file": "data/train/HLTH01/images/19.nii.gz",
+       "bytes": 191175,
+       "sha256": "165f9ea68bf105462593efb270f0f9e61d51948c482d41b5e3d88b9e527b6ba2",
+       "float64Sha256": "80dd0f967f821d0ee307880869c9345776568cf512d45b669ff2d6de25a001ab"
+      },
+      "segmentations": {
+       "file": "data/train/HLTH01/segmentations/19.nii.gz",
+       "bytes": 1958,
+       "sha256": "ce0262a8a1a261c758123928accb55bc8d1e8ab3b2e00acd11110312cea243f0",
+       "otherLabelVoxels": {},
+       "binarySha256": "1ba47338e2dd6fec720426ca5d061bc67c34f04fa3698ca79360fbc89e247e5d"
+      }
+     }
+    }
+   ],
+   "displayWindow": {
+    "black": 0,
+    "white": 0.6240310077519381,
+    "upperPercentile": 99.5,
+    "scope": "All voxels across all 20 supplied crops"
+   },
+   "imageValues": [
+    0.0,
+    0.0038759689922480624,
+    0.007751937984496125,
+    0.011627906976744188,
+    0.01550387596899225,
+    0.01937984496124031,
+    0.023255813953488375,
+    0.027131782945736437,
+    0.0310077519379845,
+    0.034883720930232565,
+    0.03875968992248062,
+    0.04263565891472869,
+    0.04651162790697675,
+    0.050387596899224806,
+    0.054263565891472874,
+    0.058139534883720936,
+    0.062015503875969,
+    0.06589147286821705,
+    0.06976744186046513,
+    0.07364341085271318,
+    0.07751937984496124,
+    0.08139534883720931,
+    0.08527131782945738,
+    0.08914728682170543,
+    0.0930232558139535,
+    0.09689922480620156,
+    0.10077519379844961,
+    0.1046511627906977,
+    0.10852713178294575,
+    0.1124031007751938,
+    0.11627906976744187,
+    0.12015503875968993,
+    0.124031007751938,
+    0.12790697674418605,
+    0.1317829457364341,
+    0.1356589147286822,
+    0.13953488372093026,
+    0.14341085271317833,
+    0.14728682170542637,
+    0.15116279069767444,
+    0.15503875968992248,
+    0.15891472868217055,
+    0.16279069767441862,
+    0.1666666666666667,
+    0.17054263565891475,
+    0.1744186046511628,
+    0.17829457364341086,
+    0.18217054263565893,
+    0.186046511627907,
+    0.18992248062015504,
+    0.1937984496124031,
+    0.1976744186046512,
+    0.20155038759689922,
+    0.2054263565891473,
+    0.2093023255813954,
+    0.21317829457364343,
+    0.2170542635658915,
+    0.22093023255813957,
+    0.2248062015503876,
+    0.22868217054263568,
+    0.23255813953488375,
+    0.2364341085271318,
+    0.24031007751937986,
+    0.24418604651162792,
+    0.248062015503876,
+    0.2519379844961241,
+    0.2558139534883721,
+    0.25968992248062023,
+    0.2635658914728682,
+    0.2674418604651163,
+    0.2713178294573644,
+    0.2751937984496124,
+    0.2790697674418605,
+    0.2829457364341086,
+    0.28682170542635665,
+    0.29069767441860467,
+    0.29457364341085274,
+    0.2984496124031008,
+    0.3023255813953489,
+    0.30620155038759694,
+    0.31007751937984496,
+    0.3139534883720931,
+    0.3178294573643411,
+    0.32170542635658916,
+    0.32558139534883723,
+    0.3294573643410853,
+    0.3333333333333334,
+    0.33720930232558144,
+    0.3410852713178295,
+    0.3449612403100775,
+    0.3488372093023256,
+    0.3527131782945737,
+    0.35658914728682173,
+    0.3604651162790698,
+    0.36434108527131787,
+    0.36821705426356593,
+    0.372093023255814,
+    0.3759689922480621,
+    0.3798449612403101,
+    0.38372093023255816,
+    0.3875968992248062,
+    0.3914728682170543,
+    0.3953488372093024,
+    0.3992248062015505,
+    0.40310077519379844,
+    0.4069767441860465,
+    0.4108527131782946,
+    0.4147286821705427,
+    0.4186046511627908,
+    0.42248062015503884,
+    0.42635658914728686,
+    0.4302325581395349,
+    0.434108527131783,
+    0.43798449612403106,
+    0.44186046511627913,
+    0.4457364341085272,
+    0.4496124031007752,
+    0.4534883720930233,
+    0.45736434108527135,
+    0.4612403100775194,
+    0.4651162790697675,
+    0.4689922480620155,
+    0.4728682170542636,
+    0.4767441860465117,
+    0.4806201550387597,
+    0.48449612403100784,
+    0.48837209302325585,
+    0.492248062015504,
+    0.496124031007752,
+    0.5,
+    0.5038759689922482,
+    0.5077519379844961,
+    0.5116279069767442,
+    0.5155038759689923,
+    0.5193798449612405,
+    0.5232558139534884,
+    0.5271317829457364,
+    0.5310077519379846,
+    0.5348837209302326,
+    0.5387596899224807,
+    0.5426356589147288,
+    0.5465116279069768,
+    0.5503875968992248,
+    0.5542635658914729,
+    0.558139534883721,
+    0.562015503875969,
+    0.5658914728682172,
+    0.5697674418604651,
+    0.5736434108527133,
+    0.5775193798449613,
+    0.5813953488372093,
+    0.5852713178294574,
+    0.5891472868217055,
+    0.5930232558139535,
+    0.5968992248062016,
+    0.6007751937984497,
+    0.6046511627906977,
+    0.6085271317829458,
+    0.6124031007751939,
+    0.6162790697674418,
+    0.6201550387596899,
+    0.6240310077519381,
+    0.6279069767441862,
+    0.6317829457364342,
+    0.6356589147286822,
+    0.6395348837209304,
+    0.6434108527131783,
+    0.6472868217054264,
+    0.6511627906976745,
+    0.6550387596899225,
+    0.6589147286821706,
+    0.6627906976744187,
+    0.6666666666666669,
+    0.6705426356589148,
+    0.6744186046511629,
+    0.678294573643411,
+    0.682170542635659,
+    0.686046511627907,
+    0.689922480620155,
+    0.6937984496124031,
+    0.6976744186046512,
+    0.7015503875968992,
+    0.7054263565891474,
+    0.7093023255813955,
+    0.7131782945736435,
+    0.7170542635658915,
+    0.7209302325581396,
+    0.7248062015503877,
+    0.7286821705426357,
+    0.7325581395348837,
+    0.7364341085271319,
+    0.7403100775193798,
+    0.744186046511628,
+    0.7480620155038761,
+    0.7519379844961241,
+    0.7558139534883722,
+    0.7596899224806202,
+    0.7635658914728684,
+    0.7674418604651163,
+    0.7713178294573645,
+    0.7751937984496124,
+    0.7790697674418604,
+    0.7829457364341086,
+    0.7868217054263567,
+    0.7906976744186048,
+    0.7945736434108528,
+    0.798449612403101,
+    0.8023255813953489,
+    0.8062015503875969,
+    0.8100775193798451,
+    0.813953488372093,
+    0.8178294573643412,
+    0.8217054263565892,
+    0.8255813953488372,
+    0.8294573643410854,
+    0.8333333333333334,
+    0.8372093023255816,
+    0.8410852713178295,
+    0.8449612403100777,
+    0.8488372093023256,
+    0.8527131782945737,
+    0.8565891472868218,
+    0.8604651162790699,
+    0.8643410852713179,
+    0.868217054263566,
+    0.8720930232558142,
+    0.8759689922480621,
+    0.8798449612403102,
+    0.8837209302325583,
+    0.8875968992248062,
+    0.8914728682170544,
+    0.8953488372093024,
+    0.8992248062015504,
+    0.9031007751937986,
+    0.9069767441860466,
+    0.9108527131782947,
+    0.9147286821705427,
+    0.9186046511627909,
+    0.9224806201550388,
+    0.9263565891472869,
+    0.930232558139535,
+    0.934108527131783,
+    0.937984496124031,
+    0.9418604651162792,
+    0.9457364341085271,
+    0.9496124031007753,
+    0.9534883720930234,
+    0.9612403100775194,
+    0.9651162790697674,
+    0.9689922480620157,
+    0.988372093023256,
+    1.0
+   ],
+   "imageGray": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    8,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    19,
+    21,
+    22,
+    24,
+    25,
+    27,
+    29,
+    30,
+    32,
+    33,
+    35,
+    36,
+    38,
+    40,
+    41,
+    43,
+    44,
+    46,
+    48,
+    49,
+    51,
+    52,
+    54,
+    55,
+    57,
+    59,
+    60,
+    62,
+    63,
+    65,
+    67,
+    68,
+    70,
+    71,
+    73,
+    74,
+    76,
+    78,
+    79,
+    81,
+    82,
+    84,
+    86,
+    87,
+    89,
+    90,
+    92,
+    93,
+    95,
+    97,
+    98,
+    100,
+    101,
+    103,
+    105,
+    106,
+    108,
+    109,
+    111,
+    112,
+    114,
+    116,
+    117,
+    119,
+    120,
+    122,
+    124,
+    125,
+    127,
+    128,
+    130,
+    131,
+    133,
+    135,
+    136,
+    138,
+    139,
+    141,
+    143,
+    144,
+    146,
+    147,
+    149,
+    150,
+    152,
+    154,
+    155,
+    157,
+    158,
+    160,
+    162,
+    163,
+    165,
+    166,
+    168,
+    169,
+    171,
+    173,
+    174,
+    176,
+    177,
+    179,
+    181,
+    182,
+    184,
+    185,
+    187,
+    188,
+    190,
+    192,
+    193,
+    195,
+    196,
+    198,
+    200,
+    201,
+    203,
+    204,
+    206,
+    207,
+    209,
+    211,
+    212,
+    214,
+    215,
+    217,
+    219,
+    220,
+    222,
+    223,
+    225,
+    226,
+    228,
+    230,
+    231,
+    233,
+    234,
+    236,
+    238,
+    239,
+    241,
+    242,
+    244,
+    245,
+    247,
+    249,
+    250,
+    252,
+    253,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ]
+  }
+ ]
+}

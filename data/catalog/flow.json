@@ -1,0 +1,446 @@
+{
+ "sources": {
+  "inlet-flow": {
+   "level": [
+    "organ"
+   ],
+   "license_verified": true,
+   "used_in_atlas": "bundled",
+   "id": "inlet-flow",
+   "name": "Tianai Wang · 4D Flow MRI-based CFD Model Setup",
+   "url": "https://doi.org/10.5281/zenodo.14826188",
+   "version": "2025-02-06 · H-25",
+   "license": "CC BY 4.0",
+   "note": "MRI-derived ascending aortic inflow boundary data, second complete profile interval. No proprietary solver, full volumetric flow or other case transferred."
+  },
+  "cmr-flow": {
+   "level": [
+    "organ"
+   ],
+   "license_verified": true,
+   "used_in_atlas": "bundled",
+   "id": "cmr-flow",
+   "name": "Mahta Haghighat Ghahfarokhi · Automated 4D Flow CMR Segmentation Benchmarking Dataset",
+   "url": "https://doi.org/10.5281/zenodo.23161312",
+   "version": "2026-10-05 · case 20",
+   "license": "CC BY 4.0",
+   "note": "Case 20 velocity magnitudes inside a supplied ROI. The one-voxel padding alignment is an explicit assumption. No anatomical axes, vessel name or clinical diagnosis inferred."
+  }
+ },
+ "upstream": {
+  "inlet-flow": {
+   "case": "H-25",
+   "concept": "https://doi.org/10.5281/zenodo.14826187",
+   "paper": "https://doi.org/10.1371/journal.pcbi.1012467",
+   "relatedMethods": "https://doi.org/10.1016/j.cmpbup.2025.100194",
+   "archive": "https://zenodo.org/records/14826188/files/H-25.zip",
+   "archiveBytes": 111095119,
+   "archiveMd5": "edcdbe5f34b7f8067a38b94183e66665",
+   "ranges": [
+    {
+     "start": 110957987,
+     "end": 111095118,
+     "sha256": "e93a4f290f2d32d7aa6d4471bcd05c33ad7bb736db4a1d09fc883920c85cfa87"
+    }
+   ],
+   "record": "https://doi.org/10.5281/zenodo.14826188",
+   "version": "2025-02-06 · H-25",
+   "license": "CC BY 4.0",
+   "members": [
+    {
+     "file": "H-25/transient_inlet_profile.csv",
+     "bytes": 635730,
+     "sha256": "e431240dd5d4847f51306cf7a2e61991e0ab2f9469939f119b84bd2e3f99d689"
+    }
+   ],
+   "sourceProfiles": 48,
+   "sourceRows": 12191,
+   "selectedIndices": [
+    16,
+    31
+   ],
+   "missing": {
+    "timeS": 1.044625,
+    "xyMm": [
+     13.28125,
+     4.6875
+    ]
+   },
+   "selectedRowsSha256": "63f23ac8ebe99bec3c10e9389f8ab24d9c438088f90bea077f2ece68c220504e"
+  },
+  "cmr-flow": {
+   "case": "20",
+   "concept": "https://doi.org/10.5281/zenodo.23161311",
+   "fieldReference": "https://github.com/JulioSoteloParraguez/4D-Flow-Matlab-Toolbox/blob/fc66923f809e19f06c9be7b4efae907e2376918c/README.md#L18-L29",
+   "archive": "https://zenodo.org/records/23161312/files/data%201-27.zip",
+   "archiveBytes": 5280785452,
+   "archiveMd5": "5a5161ed655d0dc8b7aa6b2488975c75",
+   "ranges": [
+    {
+     "start": 44507,
+     "end": 77794244,
+     "sha256": "b4550fd0d8f8571aee595120b86b0bc837a47a64912ace42a3f3bc871fc5fcb1"
+    },
+    {
+     "start": 5280523308,
+     "end": 5280785451,
+     "sha256": "2a624e1080a543844e695ab0f14f15ebe6e8d7907f427cfb1496c5e13ff19a89"
+    }
+   ],
+   "record": "https://doi.org/10.5281/zenodo.23161312",
+   "version": "2026-10-05 · case 20",
+   "license": "CC BY 4.0",
+   "members": [
+    {
+     "file": "data 1-27/20/Segmentation ROI/SEG.mat",
+     "bytes": 4458,
+     "sha256": "8df6b015c0e2fc3881ff829a16837c56a6905131961a4b26b9443419cada368e"
+    },
+    {
+     "file": "data 1-27/20/Data/data.mat",
+     "bytes": 81131480,
+     "sha256": "e393975ef877c4b56c4cb96637013c6c8d4c39356318ffc9f7578d535ebd9afe"
+    }
+   ],
+   "sourceShape": [
+    96,
+    96,
+    66,
+    20
+   ],
+   "maskShape": [
+    98,
+    98,
+    68
+   ],
+   "maskField": "SEG",
+   "alignment": "Assume one zero voxel of padding at both ends of every SEG axis. The six outer faces are empty. The spatial offset remains unverified.",
+   "trimPerFace": 1,
+   "maskSha256": "f8bb7931be974ed9153cef889003995333a81f5814cab3b01724d8be1a4ec6a7",
+   "sensitivity": {
+    "testedOffsets": 27,
+    "fullMaskOffsets": 18,
+    "peakMeanSpeedRangeCmS": [
+     30.072055713303975,
+     33.49077077198175
+    ]
+   },
+   "selectedValuesSha256": "5f7b72055a9ea4de20675757b761d437541806311d0ce6e5a91b758a1b067902",
+   "dictionary": {
+    "file": "data/flow/cmr-values.f64.gz",
+    "format": "gzip-f64le",
+    "bytes": 7295,
+    "sha256": "03fd6d9e92e2cb1c573dcd1a4efe2143fad4730425b8e9b89ca512ee6066d3c8",
+    "rawBytes": 11256,
+    "rawSha256": "8f9faf43bcce476faca8695a8f3d34b0c00a41e50bf799afb9733c9c08314b6f"
+   },
+   "maxComponentErrorCmS": 1.8863977970795531e-06,
+   "maxSpeedErrorCmS": 2.0731013634645024e-06,
+   "maxCoordinateErrorMm": 7.390976293208951e-06
+  }
+ },
+ "models": [
+  {
+   "id": "inlet-flow",
+   "source": "inlet-flow",
+   "title": "Aortic inlet",
+   "subtitle": "4D flow MRI · H-25",
+   "method": "Researchers sampled a 4D flow MRI plane just above the aortic valve. These velocities supplied the inlet for a simulation. Only that plane is shown.",
+   "timing": "The 16 samples are 44.625 ms apart. The source repeats the same profile three times. This is the complete middle interval.",
+   "measurement": "Speed combines all three components. Mean w is the signed average across samples in source coordinates. It does not measure blood volume per second.",
+   "frameMs": 44.625,
+   "nominalTiming": false,
+   "points": 254,
+   "pitchMm": 1.5625,
+   "positionUnit": "mm",
+   "axes": [
+    "x",
+    "y"
+   ],
+   "components": [
+    "u",
+    "v",
+    "w"
+   ],
+   "speedUnit": "mm/s",
+   "maxSpeed": 986.3561338663739,
+   "maxAbsW": 840.6593,
+   "frames": [
+    {
+     "phase": 0,
+     "meanSpeed": 153.8593063846209,
+     "maxSpeed": 440.0124423574311,
+     "timeS": 1.758625,
+     "meanW": 106.60782516614174
+    },
+    {
+     "phase": 1,
+     "meanSpeed": 291.7193756041421,
+     "maxSpeed": 513.0950305708388,
+     "timeS": 1.80325,
+     "meanW": 227.68884844173226
+    },
+    {
+     "phase": 2,
+     "meanSpeed": 496.13075375834427,
+     "maxSpeed": 801.5973468851068,
+     "timeS": 1.847875,
+     "meanW": 416.5094767322835
+    },
+    {
+     "phase": 3,
+     "meanSpeed": 547.5073014419138,
+     "maxSpeed": 986.3561338663739,
+     "timeS": 1.8925,
+     "meanW": 458.4753818897638
+    },
+    {
+     "phase": 4,
+     "meanSpeed": 462.4874547275833,
+     "maxSpeed": 850.1933692518955,
+     "timeS": 1.937125,
+     "meanW": 381.7830433070866
+    },
+    {
+     "phase": 5,
+     "meanSpeed": 319.8092444007097,
+     "maxSpeed": 673.6720210396344,
+     "timeS": 1.98175,
+     "meanW": 243.36188948582677
+    },
+    {
+     "phase": 6,
+     "meanSpeed": 198.60426307170627,
+     "maxSpeed": 478.2007662330545,
+     "timeS": 2.026375,
+     "meanW": 130.0193239503937
+    },
+    {
+     "phase": 7,
+     "meanSpeed": 133.53481818218793,
+     "maxSpeed": 408.90983953637203,
+     "timeS": 2.071,
+     "meanW": 59.22817130551181
+    },
+    {
+     "phase": 8,
+     "meanSpeed": 113.50406435515818,
+     "maxSpeed": 302.9591760412574,
+     "timeS": 2.115625,
+     "meanW": 37.100168659055115
+    },
+    {
+     "phase": 9,
+     "meanSpeed": 117.52216433807173,
+     "maxSpeed": 312.1556270696604,
+     "timeS": 2.16025,
+     "meanW": 43.84644046062992
+    },
+    {
+     "phase": 10,
+     "meanSpeed": 108.6920183079711,
+     "maxSpeed": 529.0892546334409,
+     "timeS": 2.204875,
+     "meanW": 42.32643740787402
+    },
+    {
+     "phase": 11,
+     "meanSpeed": 95.68280051679912,
+     "maxSpeed": 285.9102852301148,
+     "timeS": 2.2495,
+     "meanW": 37.60202889370078
+    },
+    {
+     "phase": 12,
+     "meanSpeed": 93.23943857867322,
+     "maxSpeed": 802.1107724666276,
+     "timeS": 2.294125,
+     "meanW": 40.24977466614174
+    },
+    {
+     "phase": 13,
+     "meanSpeed": 87.83355772483594,
+     "maxSpeed": 538.9665826783976,
+     "timeS": 2.33875,
+     "meanW": 39.277781822834655
+    },
+    {
+     "phase": 14,
+     "meanSpeed": 85.16552319673715,
+     "maxSpeed": 859.8456611863462,
+     "timeS": 2.383375,
+     "meanW": 34.3082099488189
+    },
+    {
+     "phase": 15,
+     "meanSpeed": 86.94534753299503,
+     "maxSpeed": 384.63329551737974,
+     "timeS": 2.428,
+     "meanW": 44.861698510236224
+    }
+   ],
+   "payload": {
+    "file": "data/flow/inlet.json",
+    "format": "json",
+    "bytes": 125243,
+    "sha256": "f59d33ab8d3854c55c2833355a432a37310c05d15527bc8c73b343a7dba8647a",
+    "rawBytes": 125243,
+    "rawSha256": "f59d33ab8d3854c55c2833355a432a37310c05d15527bc8c73b343a7dba8647a"
+   }
+  },
+  {
+   "id": "cmr-flow",
+   "source": "cmr-flow",
+   "title": "3D blood speed",
+   "subtitle": "4D flow CMR · Case 20",
+   "method": "One fixed region of interest across 20 cardiac phases. We assume one empty layer on each face of the supplied mask is padding. The alignment remains unverified.",
+   "timing": "About 34.09 ms per phase if 20 equal phases span one beat at the recorded 88 bpm. The files give no individual timestamps.",
+   "measurement": "Speed combines three MR velocity components. Positions use the image grid. Anatomical orientation and vessel identity are unconfirmed.",
+   "frameMs": 34.09090909090909,
+   "nominalTiming": true,
+   "heartRateBpm": 88.0,
+   "venc": 135.0,
+   "points": 10578,
+   "positionUnit": "mm",
+   "components": [
+    "MR_PCA_RL",
+    "MR_PCA_AP",
+    "MR_PCA_FH"
+   ],
+   "speedUnit": "cm/s",
+   "grid": {
+    "shape": [
+     96,
+     96,
+     66
+    ],
+    "axes": [
+     "row",
+     "column",
+     "slice"
+    ],
+    "step": [
+     2.08333325386047,
+     2.08333325386047,
+     2.0
+    ],
+    "zero": [
+     0,
+     0,
+     0
+    ]
+   },
+   "maxSpeed": 61.851030004104246,
+   "frames": [
+    {
+     "phase": 0,
+     "meanSpeed": 3.5682179926654443,
+     "maxSpeed": 11.784089187801525
+    },
+    {
+     "phase": 1,
+     "meanSpeed": 3.2111819511418904,
+     "maxSpeed": 11.148268972845665
+    },
+    {
+     "phase": 2,
+     "meanSpeed": 4.82349395594584,
+     "maxSpeed": 15.91467932107274
+    },
+    {
+     "phase": 3,
+     "meanSpeed": 17.804718783385244,
+     "maxSpeed": 30.98583646430562
+    },
+    {
+     "phase": 4,
+     "meanSpeed": 28.539600409949756,
+     "maxSpeed": 47.25429324251753
+    },
+    {
+     "phase": 5,
+     "meanSpeed": 33.49077078331043,
+     "maxSpeed": 60.30948310980338
+    },
+    {
+     "phase": 6,
+     "meanSpeed": 31.410962884830123,
+     "maxSpeed": 61.851030004104246
+    },
+    {
+     "phase": 7,
+     "meanSpeed": 25.479083295858786,
+     "maxSpeed": 53.725089800626144
+    },
+    {
+     "phase": 8,
+     "meanSpeed": 17.158413196684972,
+     "maxSpeed": 40.554797077566654
+    },
+    {
+     "phase": 9,
+     "meanSpeed": 9.458102747461995,
+     "maxSpeed": 30.6469847435446
+    },
+    {
+     "phase": 10,
+     "meanSpeed": 6.414258631926226,
+     "maxSpeed": 23.888227354999888
+    },
+    {
+     "phase": 11,
+     "meanSpeed": 6.679085362900869,
+     "maxSpeed": 21.769702111407234
+    },
+    {
+     "phase": 12,
+     "meanSpeed": 6.062537590998492,
+     "maxSpeed": 20.35566792031876
+    },
+    {
+     "phase": 13,
+     "meanSpeed": 4.850539152805595,
+     "maxSpeed": 17.339374213156468
+    },
+    {
+     "phase": 14,
+     "meanSpeed": 5.587691463585269,
+     "maxSpeed": 17.577675060215928
+    },
+    {
+     "phase": 15,
+     "meanSpeed": 7.346586760167383,
+     "maxSpeed": 22.73403822450203
+    },
+    {
+     "phase": 16,
+     "meanSpeed": 7.7027288397112335,
+     "maxSpeed": 23.599122276803122
+    },
+    {
+     "phase": 17,
+     "meanSpeed": 6.56019715346543,
+     "maxSpeed": 21.393826061243686
+    },
+    {
+     "phase": 18,
+     "meanSpeed": 4.904738350738247,
+     "maxSpeed": 18.554641043636316
+    },
+    {
+     "phase": 19,
+     "meanSpeed": 3.798818961205281,
+     "maxSpeed": 15.220168761278357
+    }
+   ],
+   "payload": {
+    "file": "data/flow/cmr.f32.gz",
+    "format": "gzip-f32le",
+    "bytes": 1037796,
+    "sha256": "f06a30e2abe308fb70931fa1199534fce56509c685a94155cb4b1e37e3fc91a6",
+    "rawBytes": 2665656,
+    "rawSha256": "29da69cce63624ccd9cfe78d791982681c72b91b7057b144dcad27e887293711"
+   }
+  }
+ ]
+}
