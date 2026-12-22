@@ -110,6 +110,7 @@
   grid-area: main;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
 }
@@ -1306,6 +1307,9 @@
   .motion-time {
     margin-inline: 0;
   }
+  .motion-transport {
+    gap: 2px;
+  }
   .motion-transport input {
     min-width: 24px;
   }
@@ -1325,6 +1329,9 @@
     bottom: 6px;
     flex-direction: row;
     transform: none;
+  }
+  .motion-frame-note {
+    bottom: 50px;
   }
   .motion-ruler {
     height: 44px;

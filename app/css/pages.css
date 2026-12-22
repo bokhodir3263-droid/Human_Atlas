@@ -1632,3 +1632,10 @@ body[data-guide] .field-guide {
   height: 100%;
   border: 0;
 }
+
+/* The credit under the body ends before the row of buttons begins, also when their words are long. */
+@media (min-width: 921px) and (max-width: 1120px) {
+  #stage-caption {
+    max-width: calc(50vw - 292px);
+  }
+}

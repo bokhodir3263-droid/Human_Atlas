@@ -1401,3 +1401,12 @@ innervates => nerv bilan taʼminlaydi
 Islet granules => Orolcha donachalari
 HeLa ultrastructure => HeLa ultratuzilmasi
 EM => EM
+
+# Column names of the nerve, vessel and muscle tables
+Nerve => Nerv
+Relationship => Bogʻlanish
+BodyPart => Tana qismi
+BodySubPart => Tana qismining boʻlagi
+NerveID => Nerv IDsi
+BodyPartID => Tana qismi IDsi
+BodySubPartID => Boʻlak IDsi

@@ -86,6 +86,9 @@ if (process.argv.includes('--browser')) {
           const box = e.getBoundingClientRect(), style = getComputedStyle(e);
           if (!box.width || box.bottom < 0 || box.top > innerHeight) return false;
           if (style.textOverflow === 'ellipsis' || e.closest('nav,[role=tree],[role=tablist]')?.scrollWidth > innerWidth) return false;
+          let frame = e.parentElement;
+          while (frame && !/auto|scroll/.test(getComputedStyle(frame).overflowX)) frame = frame.parentElement;
+          if (!frame && e.matches('button, select, a') && box.left < innerWidth && box.right > innerWidth + 1) return true;
           return (e.closest('.top') && (box.right > innerWidth + 1 || box.left < -1)) || (e.childElementCount === 0 && e.scrollWidth > e.clientWidth + 2 && style.display !== 'inline' && style.overflowX !== 'auto');
         })
         .map((e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + e.className),
