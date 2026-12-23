@@ -1217,8 +1217,8 @@ table.entities td.none {
   min-height: 320px;
   margin: 0;
   overflow: hidden;
-  /* The section was photographed on white and is shown whole */
-  background: #fff;
+  /* The ground of the photographs, so the section shows whole and without an edge */
+  background: #f3f3f3;
 }
 .field-guide img {
   position: absolute;
@@ -1247,6 +1247,9 @@ table.entities td.none {
   }
   .field-guide figure {
     min-height: 160px;
+  }
+  .field-guide img {
+    padding-bottom: 52px;
   }
   .field-guide article {
     align-self: start;

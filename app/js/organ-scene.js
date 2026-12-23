@@ -267,7 +267,8 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     cost = cost ? Math.min(took, cost * 1.05 + 0.1) : took;
   }
   const ease = (t) => 1 - (1 - t) ** 3;
-  function place({ target, theta, phi, radius }) {
+  function place({ target, theta, phi, radius, lift: raised = lift }) {
+    if (raised !== lift) aim(raised);
     controls.target.copy(target);
     camera.position.copy(target).add(vec().setFromSphericalCoords(radius, phi, theta));
     const damped = controls.enableDamping;
@@ -292,6 +293,7 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
         theta: from.theta + (to.theta - from.theta) * k,
         phi: from.phi + (to.phi - from.phi) * k,
         radius: from.radius * (to.radius / from.radius) ** k,
+        lift: from.lift + (to.lift - from.lift) * k,
       });
       if (t === 1) glide = null;
     } else if (controls.enableDamping) {
@@ -331,8 +333,8 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
       place(to);
     } else
       glide = {
-        from: { target: controls.target.clone(), theta: at.theta, phi: at.phi, radius: at.radius },
-        to,
+        from: { target: controls.target.clone(), theta: at.theta, phi: at.phi, radius: at.radius, lift },
+        to: { lift, ...to },
         start: performance.now(),
         ms: 420,
       };
@@ -341,7 +343,7 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
   const destination = () => {
     if (glide) return glide.to;
     const { theta, phi, radius } = spherical();
-    return { target: controls.target.clone(), theta, phi, radius };
+    return { target: controls.target.clone(), theta, phi, radius, lift };
   };
   function redraw() {
     if (!covered && !raf) raf = requestAnimationFrame(paint);
@@ -369,15 +371,25 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     resizeCanvas();
     if (current) fit(previous, true);
   });
-  // The ruler, and on phones the credit above it, lie along the lower edge. The model keeps clear of them.
-  let foot = 0;
+  // The ruler, and on phones the credit above it, lie along the lower edge. A model that would reach them
+  // is drawn smaller and raised. Any other model stays in the middle.
+  // On phones the title stands over the picture, and a broad model keeps clear of that too.
+  let foot = 0,
+    lift = 0;
+  function aim(raised) {
+    lift = raised;
+    pointCache = null;
+    const w = canvas.clientWidth || 1,
+      h = canvas.clientHeight || 1;
+    camera.setViewOffset(w, h, 0, lift, w, h);
+  }
   function resizeCanvas() {
     pointCache = null;
     const w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1;
     foot = Math.min(h / 4, phone.matches ? 78 : 28);
     camera.aspect = w / h;
-    camera.setViewOffset(w, h, 0, foot / 2, w, h);
+    aim(Math.min(lift, foot / 2));
     renderer.setSize(w, h, false);
   }
   resizeCanvas();
@@ -664,13 +676,17 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     if (!current && !arriving) return;
     const { theta, phi } = destination();
     fitBox = viewBox.clone();
-    const span = fitBox.getSize(vec());
+    const span = fitBox.getSize(vec()),
+      h = canvas.clientHeight || 1,
+      head = phone.matches && span.x > span.y / 2 ? 48 : 0,
+      reach = Math.max(span.y / (1 - (foot + head) / h), span.x / camera.aspect);
+    const raised = Math.min((foot - head) / 2, Math.max(0, foot - (h * (1 - span.y / reach)) / 2));
     baseDistance =
-      (Math.max(span.y / (1 - foot / (canvas.clientHeight || 1)), span.x / camera.aspect) *
+      (reach *
         (item.model === 'z' && item.parts.length > 500 ? 0.515 : 0.59)) /
         Math.tan((camera.fov * Math.PI) / 360) +
       span.z / 2;
-    moveTo({ target: fitBox.getCenter(vec()), theta, phi, radius: baseDistance * zoomRatio }, instant);
+    moveTo({ target: fitBox.getCenter(vec()), theta, phi, radius: baseDistance * zoomRatio, lift: raised }, instant);
   }
   function setCut(axis, cut, point) {
     clipping = null;
@@ -756,6 +772,12 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
   }
   // The zoom at which everything left by the cut fills the stage from one direction.
   function framing(yaw, pitch) {
+    const h = canvas.clientHeight || 1;
+    // The controls around the picture may just have changed its size.
+    if (Math.abs(camera.aspect - canvas.clientWidth / h) > 0.001) {
+      resizeCanvas();
+      fit(1, true);
+    }
     const box = viewBox.clone();
     for (const k of ['x', 'y', 'z'])
       if (clipping?.normal[k]) box.max[k] = Math.min(box.max[k], clipping.constant);
@@ -769,7 +791,7 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
         .set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z)
         .sub(target)
         .applyMatrix4(view);
-      distance = Math.max(distance, (1.1 * Math.max(Math.abs(p.y), Math.abs(p.x) / camera.aspect)) / tan + p.z);
+      distance = Math.max(distance, (1.1 * Math.max(Math.abs(p.y) / (1 - foot / h), Math.abs(p.x) / camera.aspect)) / tan + p.z);
     }
     return Math.round(Math.max(70, Math.min(190, (100 * baseDistance) / distance)));
   }

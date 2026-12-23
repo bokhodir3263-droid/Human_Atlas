@@ -1404,8 +1404,9 @@
     width: 100%;
     height: min(18vh, 160px);
   }
+  /* The drawing of the rays and the choice of distance, both in view */
   [data-model='eye'] .org-slices {
-    height: min(30vh, 312px);
+    height: 278px;
   }
   .org-studies {
     flex-direction: row;
@@ -1551,6 +1552,17 @@
   }
   .org-readout {
     min-width: 0;
+    margin-right: auto;
+  }
+  /* A slider needs the width of the screen to be set with a finger */
+  .org-phase {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .org-phase input {
+    flex: 1 0 100%;
+    order: -1;
+    height: 28px;
   }
 }
 @media (max-width: 440px) {

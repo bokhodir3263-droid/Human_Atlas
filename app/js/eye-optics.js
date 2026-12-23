@@ -13,21 +13,21 @@ export function createEyeOptics(parent, item, signal) {
     .eye-optics { container-type:inline-size; min-width:0; max-width:730px; color:var(--text); font-size:13px; line-height:1.4; font-variant-numeric:tabular-nums }
     .eye-optics .eo-body { display:grid; align-items:center; gap:8px }
     .eye-optics .eo-chart { color:var(--text); display:block; width:100%; max-width:302px; margin-inline:auto; height:auto; overflow:visible }
-    .eye-optics .eo-chart text { font:13px system-ui,sans-serif; fill:currentColor }
+    .eye-optics .eo-chart text { font:13px var(--font); fill:currentColor }
     .eye-optics .eo-chart .eo-leaders { fill:none; stroke:currentColor; stroke-width:1; opacity:.55 }
-    .eye-optics .eo-controls { min-width:0; display:grid; gap:7px }
-    .eye-optics .eo-options { display:grid; grid-template-columns:1.1fr .86fr 1.2fr; padding:3px; border:1px solid var(--line); border-radius:11px; gap:2px }
-    .eye-optics .eo-options button { background:none; border:none; border-radius:8px; font:inherit; font-weight:500; padding:6px 1px; min-height:38px; color:var(--muted); cursor:pointer }
-    .eye-optics .eo-options button[aria-pressed=true] { background:color-mix(in srgb,var(--accent) 15%, transparent); color:var(--accent); font-weight:650 }
+    .eye-optics .eo-controls { min-width:0; display:grid; gap:8px }
+    .eye-optics .eo-options { display:grid; grid-template-columns:1.1fr .86fr 1.2fr; padding:3px; background:var(--tool); border-radius:var(--r-md); gap:2px }
+    .eye-optics .eo-options button { background:none; border:none; border-radius:var(--r-sm); font:inherit; font-weight:500; padding:6px 1px; min-height:36px; color:var(--muted); cursor:pointer }
+    .eye-optics .eo-options button[aria-pressed=true] { background:var(--panel); color:var(--accent); font-weight:500 }
     .eye-optics .eo-options button:hover { color:var(--text) }
     .eye-optics .eo-options button:focus-visible { outline:2px solid var(--accent); outline-offset:-1px }
     .eye-optics .eo-values { display:flex; justify-content:space-between; gap:7px; flex-wrap:wrap }
-    .eye-optics .eo-values div { display:grid; gap:2px; font-weight:550 }
+    .eye-optics .eo-values div { display:grid; gap:2px; font-weight:500 }
     .eye-optics .eo-values small, .eye-optics .eo-hint { font:inherit; color:var(--muted); font-size:12px }
     .eye-optics .eo-gauge { display:block; position:relative; margin:4px 6px; height:2px; background:var(--line) }
     .eye-optics .eo-gauge::before { content:""; position:absolute; left:50%; top:-7px; height:16px; border-left:2px solid #e78068 }
     .eye-optics .eo-marker { position:absolute; left:50%; top:1px; width:10px; height:10px; background:var(--accent); border-radius:50%; transform:translate(-50%,-50%) }
-    .eye-optics .eo-result { color:var(--accent); font-weight:600 }
+    .eye-optics .eo-result { color:var(--accent); font-weight:500 }
     .eye-optics .eo-scale { display:flex; justify-content:space-between; color:var(--muted); font-size:12px }
     .eye-optics .eo-notes { margin-top:6px; padding-top:6px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; line-height:1.5 }
     .eye-optics .eo-notes summary { cursor:pointer; color:var(--text); min-height:24px }
