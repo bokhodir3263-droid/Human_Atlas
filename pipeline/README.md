@@ -15,6 +15,7 @@ Rebuilds `data/` from the upstream files. Not needed to run the atlas.
 | `build-interiors.mjs [--check]` | `data/catalog/textures.json` and its volumes | `data/catalog/interiors.json`: the starting cut of each photographed specimen and its share of flat blue samples |
 | `render-scan-previews.mjs` | `data/catalog/organ-scans.json`, its volumes, the scan view, Chrome and a local server | `data/scan-previews/` and `data/catalog/scan-previews.json`: one picture per whole organ |
 | `write-preloads.mjs [--check]` | The imports of `app/js/main.js` | The preload block in `app/index.html`. Run it after changing any start import |
+| `build-downloads.mjs [--check]` | Every file in `data/`, the catalogs and `REUSE.toml` | `data/catalog/downloads.json`: the list on the Downloads page with sizes, checksums, licenses and credits. Run it after any change in `data/`. `build-site.mjs` writes a longer list for the website, with the app itself for offline use |
 | `write-credits.mjs` | The catalogs | The generated blocks of `ATTRIBUTION.md` and `data/PROVENANCE.md` |
 | `build-agent.mjs [--check]` | The catalogs, tables and models | `plugins/human-atlas/index/` and `share-alike/`. It calls `build-assets.mjs`, which reads every reusable surface, scan and movement and records its hash, frame, size, credit and license |
 | `make-public-copy.mjs --out <folder> --author <no-reply address>` | The committed files | A copy without the old history, checked for private details and broken links. It sends nothing. See `docs/release.md` |

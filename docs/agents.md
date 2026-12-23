@@ -103,7 +103,7 @@ In a fresh session try "Open the full body. Expand Organs, Thorax and Heart. Hig
 | `atlas_view` | `{"id":"z:all"}` | Open all regional layers, replacing the previous view |
 | `atlas_control` | `{"action":"expand","id":"z:organs"}` | Expand a branch |
 | `atlas_control` | `{"action":"select","id":"z:organs-thorax-heart"}` | Highlight the regional heart in context |
-| `atlas_control` | `{"action":"separate","id":"z:organs-thorax-heart","spread":100}` | Isolate and separate the 15 supplied surfaces |
+| `atlas_control` | `{"action":"separate","id":"z:organs-thorax-heart","spread":100}` | Show only the heart and separate its 15 supplied surfaces |
 | `atlas_control` | `{"action":"hide","id":"part:Left ventricle"}` | Hide an individual part, leaving 14 visible |
 | `atlas_view_state` | `{}` | Check actual visibility, pose, selection, phase and route after manual or automated changes |
 

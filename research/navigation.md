@@ -4,7 +4,7 @@ This note records why the menus look the way they do, what evidence supports eac
 
 ## The structure
 
-Five sections hold 31 pages. The bar at the left names the sections. The contents column beside it lists the pages of the open section, and directly under them stands the list of the open page, such as the anatomy tree, the scans or the layers. Any page is at most two clicks away. A deep link lights up the section and page it belongs to.
+Five sections hold 32 pages. The bar at the left names the sections. The contents column beside it lists the pages of the open section, and directly under them stands the list of the open page, such as the anatomy tree, the scans or the layers. Any page is at most two clicks away. A deep link lights up the section and page it belongs to.
 
 | Section | Contents |
 | --- | --- |
@@ -12,7 +12,7 @@ Five sections hold 31 pages. The bar at the left names the sections. The content
 | Scans | Whole organs, torso CT, brain MRI, head-to-foot CT, CT and MRI slices |
 | Motion | Heartbeat, breathing, shoulder, walking, blood flow, voice, eye focus, ECG, all studies |
 | Tissue to atoms | Tissue units, cells, microscope, molecules, atoms |
-| Library | Guided paths, compare, anatomy index, sources, presentation |
+| Library | Guided paths, compare, anatomy index, sources, downloads, presentation |
 
 The first four sections separate kinds of evidence as well as scale. Reference models, scans, recorded movement and microscopic records come from different people and instruments. The menu does not suggest that they can be overlaid.
 
@@ -29,9 +29,9 @@ These rules answer a report by the owner that a click in one section led to anot
 
 ## The frame of a page
 
-The picture has the window from the contents to the right edge and from the top to the tray. The tray at the lower edge holds the tools. Sources and measurements open beside the picture with **Details**. **[** folds the contents away, **F** gives the whole window to the model and Escape brings everything back. On screens up to 920 px wide the sections stand at the bottom, and the contents open as a sheet.
+The picture has the window from the contents to the panel of the picked part, and from the top to the tray. The tray at the lower edge holds the tools of the page. The camera tools stand on the picture. **[** folds the contents away, **F** gives the whole window to the model and Escape brings everything back. On screens up to 920 px wide the sections stand at the bottom, and the contents open as a sheet.
 
-The share of a 1440 × 900 window that shows the subject was measured on every page before and after the change. For example, the photographed heart went from 45 % to 66 %, the torso scan from 44 % to 65 %, the layer lab from 47 % to 75 % and walking from 40 % to 53 %. Compare went from 45 % to 37 %, because both records now keep their own proportions, and the whole-body page of the body models from 89 % to 75 %, because its layers no longer lie on the model.
+The share of a 1440 × 900 window that shows the subject was measured on every page before and after the frame was redrawn in version 1.14. The panel of the picked part was added later and is not in these numbers. For example, the photographed heart went from 45 % to 66 %, the torso scan from 44 % to 65 %, the layer lab from 47 % to 75 % and walking from 40 % to 53 %. Compare went from 45 % to 37 %, because both records now keep their own proportions, and the whole-body page of the body models from 89 % to 75 %, because its layers no longer lie on the model.
 
 ## Choices and their basis
 
@@ -46,7 +46,27 @@ The share of a 1440 × 900 window that shows the subject was measured on every p
 | A few fixed starting angles beside free rotation | A randomised trial with 146 students compared key views with many views of carpal bones. [Garg and colleagues, Lancet 2001](https://doi.org/10.1016/S0140-6736(00)03649-7) | Relevant to anatomy. One region and one task. |
 | Same order and place of the menus on every page, more than one way to reach a page, controls of at least 24 px, visible focus | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) criteria 3.2.3, 2.4.5, 2.5.8, 2.4.7 and 2.4.11 | A published standard. Conformance of the whole atlas has not been audited. |
 
+## Showing, hiding and keeping
+
+The owner reported on 2026-12-23 that links at the right led away from the model, that hide, show and isolate were hard to understand, and that the picture blurred while it moved. Version 1.15 answers with five changes.
+
+| Change | Basis | Strength for this atlas |
+| --- | --- | --- |
+| A tick box on every row, with a third state for partly shown | [W3C pattern for a checkbox with a mixed state](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | A published pattern. No study of three-state boxes in anatomy software was found. |
+| The state is always on screen: a chip with the number of shown parts, an orange **Only**, a message when nothing is shown | Work on errors that come from an unnoticed mode: [Norman, 1983](https://doi.org/10.1145/2163.358092) and [Sellen, Kurtenbach and Buxton, 1992](https://doi.org/10.1207/s15327051hci0702_1). Changes that are not signalled are easily missed: [Simons and Rensink, 2005](https://doi.org/10.1016/j.tics.2004.11.006) | Moderate. General tasks, not 3D anatomy. |
+| Words instead of lone icons for shown, hidden and faded | Studies of icons and labels: [Wiedenbeck, 1999](https://doi.org/10.1080/014492999119129) and [Isherwood and colleagues, 2007](https://doi.org/10.1518/001872007X200102) | Moderate. |
+| A second colour with one meaning, and never colour alone | Reviews of colour in displays and visual search: [Christ, 1975](https://doi.org/10.1177/001872087501700602) and [Wolfe and Horowitz, 2017](https://doi.org/10.1038/s41562-017-0058). [WCAG 2.2](https://www.w3.org/TR/WCAG22/) criteria 1.4.1, 1.4.3 and 1.4.11 | Moderate, and a published standard. Contrast of the colour roles was calculated for the three themes. |
+| Columns with their own ground and a line between them | Things inside one bounded area are seen as a group: [Palmer, 1992](https://doi.org/10.1016/0010-0285(92)90014-S), [Wagemans and colleagues, 2012](https://doi.org/10.1037/a0029333) | Good for the principle. The exact grounds are a judgement. |
+
+Tools of the picked part stay in its panel. Links to other pages are in one closed list, because a reader who follows a link can lose the place they came from ([Conklin, 1987](https://doi.org/10.1109/MC.1987.1663693)).
+
+Downloads show a percentage, the amount and the time left, a use of progress displays that goes back to [Myers, 1985](https://doi.org/10.1145/317456.317459). A download can pause, survives a closed page and goes on after a lost connection.
+
+The model keeps its full resolution while it turns. Fewer pixels are used only when the computer draws under about 20 frames a second, because slow frames also make a task harder ([Chen and Thropp, 2007](https://doi.org/10.1109/TSMCA.2007.904779), [Claypool and Claypool, 2007](https://doi.org/10.1007/s00530-007-0081-1)). The limit of 20 is a design choice.
+
 ## What was not established
+
+- For the papers in the section above, abstracts and publisher records were used. The standard and the pattern were read in full. No effect size is given here for that reason.
 
 - The search used abstracts, publisher pages and summaries for several of these sources. The full papers by Larson and Czerwinski, Zaphiris, Yee and Garg were not read for this note. Read them before citing an effect size.
 - No source found here fixes the best number of top-level sections, or shows whether an atlas should start from body systems or from regions. The tree offers systems. Regions and nerves offers regions.

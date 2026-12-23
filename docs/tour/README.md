@@ -2,9 +2,9 @@
 
 Every heading opens that view in the [online atlas](https://bokhodir3263-droid.github.io/Human_Atlas/). Playback frames and selections can differ. Use the menu or **All views** to change pages, **/** to search or **?** for keyboard help.
 
-![The start page with the whole body, the anatomy tree and three groups of pictures](start-page.png)
+![The start page with the whole body, the anatomy tree and a panel for the picked part](start-page.png)
 
-The [start page](https://bokhodir3263-droid.github.io/Human_Atlas/app/) shows the whole body beside its anatomy tree. The pictures at the right open organs you can cut, whole-organ scans and recorded movement.
+The [start page](https://bokhodir3263-droid.github.io/Human_Atlas/app/) shows the whole body beside its anatomy tree. Click the body, a row of the tree or an organ at the right. The tools of that part appear in the panel and the model stays open.
 
 ## 1. [Open the photographed heart](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/sio-heart-and-pericardium?spread=100&yaw=42&pitch=19)
 
@@ -14,7 +14,7 @@ Choose Whole to reassemble the six parts. The colors come from frozen tissue. Th
 
 ## 2. [Inspect 24 CT regions](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/organ/ct-heart?spread=72&yaw=38&pitch=-16)
 
-Click a name to highlight it. Use the eye to hide a neighbor. Four labeled planes mark valve boundaries.
+Click a name to highlight it. Clear a tick box to hide a neighbor, or press Only to see one part. Four labeled planes mark valve boundaries.
 
 ![Inspect 24 CT regions](start-ct-heart.png)
 
@@ -60,4 +60,4 @@ The crosshairs start within an automated hippocampus label. Adjust display level
 
 [Interactive tour](https://bokhodir3263-droid.github.io/Human_Atlas/docs/tour/) · [Review checklist](../review/remaining.md) · [Credits and licenses](../../ATTRIBUTION.md)
 
-These nine screenshots were retaken on 23 December 2026 after the redesign, by opening the links above in Chrome. See the [study notes](../../research/README.md) for acquisition methods and limitations.
+These nine screenshots were retaken on 23 December 2026 for version 1.15, by opening the links above in Chrome. See the [study notes](../../research/README.md) for acquisition methods and limitations.
