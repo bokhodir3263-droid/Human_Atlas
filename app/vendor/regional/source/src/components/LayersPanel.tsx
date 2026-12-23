@@ -132,7 +132,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                   onClick={() => onChangeScope(limbView.limb.scopes[side])}
                   aria-pressed={active}
                   className={`rounded px-2 py-1.5 text-xs font-medium capitalize transition-colors ${
-                    active ? 'bg-atlas-ink text-atlas-panel' : 'text-atlas-muted hover:text-atlas-ink'
+                    active ? 'bg-atlas-ochre text-atlas-panel' : 'text-atlas-muted hover:text-atlas-ink'
                   }`}
                 >
                   {side}

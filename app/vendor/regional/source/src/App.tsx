@@ -765,6 +765,7 @@ export default function App() {
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
+            data-layers-toggle
             onClick={() => setDesktopLayersOpen((v) => !v)}
             className="hidden md:inline-flex items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
             title={desktopLayersOpen ? 'Hide layers panel' : 'Show layers panel'}
@@ -1047,7 +1048,7 @@ export default function App() {
                         onClick={() => triggerPreset(preset)}
                         className={`px-2 py-1 rounded transition-colors font-medium ${
                           isActive
-                            ? 'bg-atlas-ink text-atlas-panel shadow-xs'
+                            ? 'bg-atlas-ochre text-atlas-panel'
                             : 'text-atlas-ink/85 hover:bg-atlas-panelSoft hover:text-atlas-ink'
                         }`}
                       >
@@ -1058,7 +1059,7 @@ export default function App() {
                 </div>
 
                 {/* Desktop / tablet keyboard navigation hint */}
-                <div className="hidden sm:flex items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm">
+                <div className="hidden 2xl:flex items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm">
                   <span className="inline-flex items-center gap-1">
                     <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-xs leading-none text-atlas-ink">
                       ←↑↓→
@@ -1104,7 +1105,7 @@ export default function App() {
                     if (mobileSheetSnap === 'peek') setMobileSheetSnap('half');
                   }}
                   className={`px-2.5 py-1 rounded-md text-xs font-medium ${
-                    activeTab === 'facts' ? 'bg-atlas-ink text-atlas-panel' : 'text-atlas-muted bg-atlas-panelSoft'
+                    activeTab === 'facts' ? 'bg-atlas-ochre text-atlas-panel' : 'text-atlas-muted bg-atlas-panelSoft'
                   }`}
                 >
                   Facts
@@ -1118,7 +1119,7 @@ export default function App() {
                     if (mobileSheetSnap === 'peek') setMobileSheetSnap('half');
                   }}
                   className={`px-2.5 py-1 rounded-md text-xs font-medium ${
-                    activeTab === 'nerve-map' ? 'bg-atlas-ochre text-white' : 'text-atlas-muted bg-atlas-panelSoft'
+                    activeTab === 'nerve-map' ? 'bg-atlas-ochre text-atlas-panel' : 'text-atlas-muted bg-atlas-panelSoft'
                   }`}
                 >
                   Nerve map
@@ -1132,7 +1133,7 @@ export default function App() {
                     if (mobileSheetSnap === 'peek') setMobileSheetSnap('half');
                   }}
                   className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1 ${
-                    activeTab === 'quiz' ? 'bg-atlas-teal text-white' : 'text-atlas-muted bg-atlas-panelSoft'
+                    activeTab === 'quiz' ? 'bg-atlas-teal text-atlas-panel' : 'text-atlas-muted bg-atlas-panelSoft'
                   }`}
                 >
                   <span>Quiz</span>

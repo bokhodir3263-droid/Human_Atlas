@@ -1,74 +1,85 @@
-/* Modified for Human Atlas on 2026-12-19 and 2026-12-22. */
+/* Modified for Human Atlas on 2026-12-19, 2026-12-22 and 2026-12-23. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* The atlas ships this file two folders above. Without it the system font is used. */
+@font-face {
+  font-family: 'Jost';
+  src: url('../../fonts/jost.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 /* The three Human Atlas themes, copied from app/css/tokens.css. */
 :root {
   color-scheme: light;
-  --bg: 255 255 255;
-  --panel: 255 255 255;
-  --tool: 244 246 249;
-  --hover: 238 243 250;
-  --active: 230 239 254;
-  --line: 220 226 233;
-  --line-strong: 183 194 208;
-  --text: 22 37 58;
-  --muted: 83 99 121;
-  --accent: 21 95 200;
-  --accent-strong: 14 78 169;
-  --on-accent: 255 255 255;
-  --warn: 125 79 6;
-  --warn-bg: 253 245 228;
-  --bad: 168 47 38;
-  --bad-bg: 252 237 235;
-  --good: 23 107 75;
-  --good-bg: 232 245 239;
-  --canvas: radial-gradient(ellipse at 56% 46%, #fdfefe 0%, #eef2f6 58%, #e8edf3 92%);
+  --bg: 243 246 242;
+  --panel: 249 251 248;
+  --tool: 233 239 234;
+  --hover: 228 236 230;
+  --active: 210 226 216;
+  --line: 211 221 214;
+  --line-strong: 154 173 162;
+  --text: 19 34 28;
+  --muted: 74 94 85;
+  --accent: 13 92 70;
+  --accent-strong: 8 63 48;
+  --on-accent: 247 250 247;
+  --warn: 116 74 5;
+  --warn-bg: 246 237 216;
+  --bad: 159 44 35;
+  --bad-bg: 248 230 226;
+  --good: 26 102 73;
+  --good-bg: 220 236 227;
+  --canvas: linear-gradient(#e4ebe6, #d5e0d9);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234a5e55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
 }
 :root[data-theme='deep'] {
   color-scheme: dark;
-  --bg: 15 26 40;
-  --panel: 20 33 52;
-  --tool: 27 43 66;
-  --hover: 32 51 80;
-  --active: 33 64 106;
-  --line: 44 62 88;
-  --line-strong: 74 96 128;
-  --text: 237 243 253;
-  --muted: 175 190 211;
-  --accent: 139 184 255;
-  --accent-strong: 169 202 255;
-  --on-accent: 12 26 46;
-  --warn: 245 205 141;
-  --warn-bg: 51 40 15;
+  --bg: 15 26 22;
+  --panel: 21 35 30;
+  --tool: 29 47 40;
+  --hover: 34 56 48;
+  --active: 40 73 60;
+  --line: 43 64 55;
+  --line-strong: 78 107 94;
+  --text: 234 242 237;
+  --muted: 169 189 178;
+  --accent: 143 211 180;
+  --accent-strong: 176 227 203;
+  --on-accent: 11 29 22;
+  --warn: 242 204 143;
+  --warn-bg: 51 41 15;
   --bad: 255 179 170;
-  --bad-bg: 58 30 31;
+  --bad-bg: 58 30 28;
   --good: 143 220 184;
-  --good-bg: 18 50 42;
-  --canvas: radial-gradient(ellipse at 56% 46%, #263a54 0%, #18273b 48%, #101b2a 92%);
+  --good-bg: 20 53 42;
+  --canvas: linear-gradient(#24372f, #14211c);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a9bdb2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
 }
 :root[data-theme='ink'] {
   color-scheme: dark;
-  --bg: 23 25 29;
-  --panel: 30 33 38;
-  --tool: 40 44 51;
-  --hover: 48 53 62;
-  --active: 47 63 88;
-  --line: 54 59 68;
-  --line-strong: 86 93 105;
-  --text: 240 242 245;
-  --muted: 179 186 197;
-  --accent: 148 188 248;
-  --accent-strong: 178 207 251;
-  --on-accent: 19 26 36;
+  --bg: 24 25 26;
+  --panel: 31 33 34;
+  --tool: 42 45 46;
+  --hover: 50 54 55;
+  --active: 56 72 63;
+  --line: 56 60 61;
+  --line-strong: 91 97 99;
+  --text: 241 242 241;
+  --muted: 181 187 184;
+  --accent: 161 209 185;
+  --accent-strong: 190 226 207;
+  --on-accent: 20 32 26;
   --warn: 241 203 144;
   --warn-bg: 50 41 18;
   --bad: 255 179 170;
   --bad-bg: 58 32 33;
   --good: 148 216 184;
-  --good-bg: 23 50 42;
-  --canvas: radial-gradient(ellipse at 56% 46%, #383c44 0%, #24272d 52%, #17191d 92%);
+  --good-bg: 27 51 41;
+  --canvas: linear-gradient(#36393a, #212324);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b5bbb8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -84,7 +95,7 @@
   h1,
   h2,
   h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
   :focus-visible {
     outline: 2px solid rgb(var(--accent));
@@ -94,7 +105,8 @@
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    background-image: none;
+    padding-right: 26px !important;
+    background: rgb(var(--panel)) var(--chevron) right 6px center no-repeat !important;
   }
 }
 :root {
@@ -127,15 +139,23 @@
 .parts,
 .subtabs,
 .solo {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.42;
   font-variant-numeric: tabular-nums;
 }
+#root header {
+  height: 52px;
+}
+#root header h1 {
+  font-size: 21px;
+  font-weight: 500;
+}
 #root header button {
   min-height: 32px;
+  border-color: transparent;
   padding-inline: 10px;
-  font-weight: 550;
-  border-radius: 8px;
+  font-weight: 500;
+  border-radius: 4px;
 }
 #root header button:hover {
   color: rgb(var(--accent));
@@ -156,7 +176,28 @@
 .pick-mode {
   white-space: nowrap;
   color: rgb(var(--text));
-  border: 1px solid rgb(var(--line));
+}
+/* Inside the atlas the layers continue the contents column, which covers the corner above them.
+   The atlas sets the width of the column and the height of its list of pages. */
+@media (min-width: 1000px) {
+  :root[data-embedded] #root header {
+    padding-left: calc(var(--rail, 0px) + 24px);
+    border-bottom: 0;
+  }
+  :root[data-embedded] #root header button[data-layers-toggle] {
+    display: none;
+  }
+  :root[data-embedded] aside[aria-label='Layers and search'] {
+    display: var(--layers, flex);
+    width: var(--rail, 304px);
+    margin-top: calc(var(--pages-h, 52px) - 52px);
+    padding: 12px;
+    background: rgb(var(--panel));
+    border-right: 0;
+  }
+  aside[aria-label='Facts, Nerve map, and Quiz sidebar'].w-96 {
+    width: 320px;
+  }
 }
 .pick-mode[aria-pressed='true'] {
   color: rgb(var(--accent));
@@ -179,36 +220,34 @@
   padding: 6px 10px;
   background: rgb(var(--panel));
   border: 1px solid rgb(var(--line));
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .subtabs {
   gap: 2px;
   padding: 3px;
   background: rgb(var(--tool));
   border: 1px solid rgb(var(--line));
-  border-radius: 10px;
+  border-radius: 4px;
 }
 .subtabs button {
   flex: auto;
   min-height: 30px;
   padding: 4px;
-  font-weight: 550;
+  font-weight: 500;
   color: rgb(var(--muted));
-  border-radius: 7px;
+  border-radius: 3px;
 }
 .subtabs button[aria-pressed='true'] {
   color: rgb(var(--accent));
   background: rgb(var(--panel));
-  box-shadow: 0 1px 3px #0615281f;
+  box-shadow: 0 1px 3px #0b1f181f;
 }
 .filters select {
   max-width: 60%;
   min-height: 36px;
   padding: 6px 8px;
-  appearance: auto;
-  background: rgb(var(--panel));
   border: 1px solid rgb(var(--line));
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .parts button {
   display: flex;
@@ -219,7 +258,7 @@
   min-height: 36px;
   padding: 6px 8px;
   text-align: left;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .parts button:hover,
 .solo:hover {
@@ -228,7 +267,7 @@
 }
 .parts small,
 .match-count {
-  font-size: 12px;
+  font-size: 13px;
   color: rgb(var(--muted));
 }
 .match-count {
@@ -238,9 +277,9 @@
   min-height: 24px;
   margin-left: auto;
   padding: 2px 8px;
-  font-weight: 550;
+  font-weight: 500;
   color: rgb(var(--accent));
-  border-radius: 6px;
+  border-radius: 3px;
 }
 .pair-source {
   display: grid;
@@ -252,7 +291,7 @@
 }
 .atlas-links p {
   margin-bottom: 4px;
-  font-weight: 550;
+  font-weight: 500;
   color: rgb(var(--muted));
 }
 .atlas-links div {
@@ -265,7 +304,7 @@
 .profile-link,
 [role='dialog'] a {
   color: rgb(var(--accent));
-  font-weight: 550;
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -288,7 +327,7 @@ aside[aria-label] .text-xs {
   font-size: 13px;
 }
 aside:first-child .text-xs {
-  font-size: 12px;
+  font-size: 13px;
 }
 aside:first-child .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
   margin-top: 4px;
