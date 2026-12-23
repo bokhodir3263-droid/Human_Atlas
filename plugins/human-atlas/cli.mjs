@@ -58,7 +58,8 @@ function read(tool, words) {
     if (kind === 'array') args[key] = [...(args[key] || []), ...value.replace(/^\[|\]$|"/g, '').split(',').map((v) => v.trim())];
     else args[key] = kind === 'string' ? value : Number(value);
   }
-  if (first(tool) === 'template' && free.length) args.template = free.shift();
+  // With --template given, every other word is an id.
+  if (first(tool) === 'template' && !args.template && free.length) args.template = free.shift();
   if (free.length && properties.ids) args.ids = [...(args.ids || []), ...free];
   else if (free.length) args[first(tool)] = free.join(' ');
   return args;

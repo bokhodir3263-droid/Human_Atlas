@@ -62,6 +62,15 @@ async function guides() {
   assert(!about.some((r) => /atlas_/.test(r.stdout)));
   const shown = (await cli('guide', 'print')).stdout.match(/^node .+cli\.mjs export (\S+) --out (\S+) --format stl --up z$/m);
   assert.equal(shown[1], 'organ:sio-left-kidney');
+  // The printed example for a starter runs as it stands, and the short form makes the same project.
+  const starter = about[tools.findIndex((t) => t.name === 'atlas_create')].stdout.match(/^ +node .+cli\.mjs create (organ:gait --template viewer) --out \S+$/m);
+  await Promise.all([starter[1], 'viewer organ:gait'].map((words, i) => cli('create', ...words.split(' '), '--out', 'starter' + i)));
+  const [long, brief] = [0, 1].map((i) => {
+    const folder = path.join(temp, 'starter' + i);
+    return fs.readdirSync(folder, { recursive: true }).filter((f) => fs.statSync(path.join(folder, f)).isFile()).sort().map((f) => f + ' ' + sha(fs.readFileSync(path.join(folder, f))));
+  });
+  assert(long.some((f) => /\.glb /.test(f)) && long.length > 10);
+  assert.deepEqual(long, brief);
   const forms = await Promise.all([
     ['organ:sio-spleen', 'organ:sio-pancreas'],
     ['--ids', 'organ:sio-spleen,organ:sio-pancreas'],
