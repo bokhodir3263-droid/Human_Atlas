@@ -12,7 +12,7 @@ The specimen has the window. Everything else is arranged around it and stays qui
 
 ## Frame
 
-- The bar at the left names the five sections. The contents column lists the pages of a section and, under them, the list of the open page.
+- The bar at the left names the six sections. The contents column lists the pages of a section and, under them, the list of the open page.
 - Opening a section shows its pages and changes nothing else. Only a page changes the page. A link into another section carries its name and leaves a way back to the exact earlier view.
 - Columns have their own ground and a line between them: contents, picture, panel of the picked part, tray. The tray under the picture holds the tools of the page in as few rows as the study needs. The camera tools stand on the picture, at its lower right corner.
 - The panel at the right belongs to the open model. Its tools act on this model. Links to other pages stand in one closed list named **See it on other pages**.

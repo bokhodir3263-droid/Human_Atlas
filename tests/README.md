@@ -17,10 +17,14 @@ Run `node tests/check-regional.mjs` with the repo server on localhost port 8000 
 
 After installing the pinned viewer dependencies, run `node tests/check-teaching.mjs` to check all 72 quiz items, four question types, 49 nerve map entries and six map defaults against the actual compiled graph. This tests reference integrity. Independent scientific review remains pending.
 
+## Organ pages
+
+`node tests/check-organ-pages.mjs` checks that each organ has all five parts, that every source, file and checksum exists, the geometry of a cut, the ECG beats and the reviews. With `--browser` it starts its own server and Chrome, opens every view on a desktop and a phone, answers every quiz, and tries the embedded form and a lesson link. `PART=desktop`, `PART=phone` or `PART=use` runs one third, `ONLY=heart` limits the views and `SHOTS` saves pictures in an existing folder.
+
 ## Reference and agent checks
 
 - `node tests/check-records.mjs` verifies table and gap hashes, record ordering, claim citations, critical nerve targets and coverage arithmetic. Add `--upstream` after fetching the reference sources for a full field comparison.
-- `node tests/check-agent.mjs` verifies the offline plugin, current snapshots, tool protocol, result bounds, identity and review status, plus all ten coordinate entries. No additional packages are needed.
+- `node tests/check-agent.mjs` verifies the offline plugin, current snapshots, tool protocol, result bounds, identity and review status, plus all eleven coordinate entries. No additional packages are needed.
 - `node tests/check-reference.mjs` uses the same Playwright setup and loopback server as the regional tests. It blocks external browser requests, selects a 3D part, checks the source trail, looks up a kidney marker and exercises phone layouts, the coverage browser, hand, foot, brain and thorax. Set `SHOTS` to an existing output directory for screenshots.
 
 ## Downloads and storage
@@ -63,7 +67,7 @@ The data suite also runs `check-running.mjs`, `check-squat.mjs`, `check-ct-atlas
 
 Run `node tests/check-language.mjs` to compare every translated text with the English one, including its numbers. With `--browser` it opens 20 pages in each language at 320, 390, 1024 and 1380 pixels, looks for cut words and tries the language button, filters and search. It starts its own server.
 
-Run `node tests/check-site.mjs` to check the 31 pages and their addresses, the retry after a dropped connection and the scan thumbnails. It also runs with `check-data.mjs`.
+Run `node tests/check-site.mjs` to check the 37 pages and their addresses, the retry after a dropped connection and the scan thumbnails. It also runs with `check-data.mjs`.
 
 Run `node tests/check-navigation.mjs` against the static server to verify the section and page menus, saved routes, pinned pages, focus, keyboard controls and search filters. The new scan and airway data checks are `check-brain-mri.mjs` and `check-airway.mjs`. Both run under `check-data.mjs`.
 

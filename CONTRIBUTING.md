@@ -6,6 +6,10 @@ Human Atlas is far from complete. Corrections, open datasets, code, tests and tr
 
 Open an issue with the record id or a link to the view, what is wrong, and a source for the correct statement. A textbook, a paper or a dataset is fine. If you are an anatomist or a clinician, please say so. Nobody with that training has reviewed the atlas yet, and such reviews help most.
 
+## Check a page as an expert
+
+The [organ pages](https://bokhodir3263-droid.github.io/Human_Atlas/app/#/explore/heart) say on every view whether an expert has checked it. Open a view, choose **Are you an expert? Review it** and fill in the form. English and Uzbek are fine. With your consent your name, your qualification and what you checked stand on that view. [How a review is recorded](research/organ-pages.md#reviews).
+
 ## Add data
 
 1. The license must allow free reuse: CC0, CC BY or equally open. No "non-commercial" and no "no derivatives". Ask in an issue before you prepare share-alike data.

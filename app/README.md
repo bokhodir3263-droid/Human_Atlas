@@ -6,7 +6,8 @@ The atlas itself. Static files, no build step, no server code.
 |---|---|
 | `index.html` | Static entry point, header and side panels |
 | `vendor/regional/` | Separate GPL viewer and corresponding source. See [build notes](vendor/regional/source/README.md). |
-| `js/site-map.mjs` | The one list of five sections and 31 pages. Menus, page titles, search filters and pins are drawn from it. [Reasons](../research/navigation.md) |
+| `js/site-map.mjs` | The one list of six sections and 37 pages. Menus, page titles, search filters and pins are drawn from it. [Reasons](../research/navigation.md) |
+| `js/explore-data.mjs`, `js/explore.js`, `css/explore.css` | One page per organ with five parts. The list of views, then the page itself. `explore-load.js` reads the recordings, `slice.js` and `stage3d.js` draw the cut and the model, `case-view.js`, `live-volume.js`, `rhythm.js`, `walk-signals.js`, `ear-gallery.js` and `practise.js` are the kinds of view, `reviews.js` shows who checked it. [Sources and limits](../research/organ-pages.md) |
 | `js/navigation.js`, `css/navigation.css` | Section bar, page bar, pinned pages, saved views and keyboard help |
 | `js/organ-layout.js` | Tree width and focus |
 | `js/language.js`, `lang/uz.txt` | English and Uzbek. Replaces the English text on its way to the screen. [How to translate](../CONTRIBUTING.md#translate) |

@@ -21,7 +21,7 @@ The audit captures app revision `0b7251c` and plugin 1.11.0. Recheck current dat
 - Thirty photographed soft organs open on their recorded section. **Slice through** moves the cut. The rule for the starting cut is in [build-interiors.mjs](../pipeline/build-interiors.mjs).
 - Nine whole organs from the Human Organ Atlas open as a 3D cut or three slices. They have no labels. See [methods and limits](../research/organ-scans.md).
 - Five recorded shoulder movements show two real bones with calculated angles and distances. See [methods and limits](../research/shoulder.md).
-- Every page uses one design with a light and two dark themes. Five sections hold 32 pages. The regional viewer follows the same colours. See [the menu structure and its evidence](../research/navigation.md).
+- Every page uses one design with a light and two dark themes. Six sections hold 37 pages. The regional viewer follows the same colours. See [the menu structure and its evidence](../research/navigation.md).
 - Seven frozen-specimen models contain flat blue samples in hollow organs. The viewer names them. [What is known](../research/textures.md#flat-blue-areas).
 - The 43-item review above still describes revision `0b7251c`. Items about separable parts, nerves, vessels, registration and expert review remain open.
 

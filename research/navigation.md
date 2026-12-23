@@ -4,17 +4,20 @@ This note records why the menus look the way they do, what evidence supports eac
 
 ## The structure
 
-Five sections hold 32 pages. The bar at the left names the sections. The contents column beside it lists the pages of the open section, and directly under them stands the list of the open page, such as the anatomy tree, the scans or the layers. Any page is at most two clicks away. A deep link lights up the section and page it belongs to.
+Six sections hold 37 pages. The bar at the left names the sections. The contents column beside it lists the pages of the open section, and directly under them stands the list of the open page, such as the anatomy tree, the scans or the layers. Any page is at most two clicks away. A deep link lights up the section and page it belongs to.
 
 | Section | Contents |
 | --- | --- |
+| Organs | One page each for the heart, lungs, spine, inner ear and muscle |
 | Anatomy | Whole body, organs, dissection, regions and nerves, body models, layers |
 | Scans | Whole organs, torso CT, brain MRI, head-to-foot CT, CT and MRI slices |
 | Motion | Heartbeat, breathing, shoulder, walking, blood flow, voice, eye focus, ECG, all studies |
 | Tissue to atoms | Tissue units, cells, microscope, molecules, atoms |
 | Library | Guided paths, compare, anatomy index, sources, downloads, presentation |
 
-The first four sections separate kinds of evidence as well as scale. Reference models, scans, recorded movement and microscopic records come from different people and instruments. The menu does not suggest that they can be overlaid.
+The section Organs was added on 2026-12-23 for people who come with an organ in mind and not with a kind of picture. Each page has the same five parts, Look, Cut, Move, Zoom in and Practise, and opens models, scans and recordings from the other sections inside itself. So a click on an organ page never leaves it. [What the pages hold](organ-pages.md).
+
+The four sections from Anatomy to Tissue to atoms separate kinds of evidence as well as scale. Reference models, scans, recorded movement and microscopic records come from different people and instruments. The menu does not suggest that they can be overlaid.
 
 ## Moving between sections
 

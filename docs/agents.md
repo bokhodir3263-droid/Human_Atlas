@@ -10,7 +10,7 @@ Ask your agent in plain words, for example "Make a game where children put the o
 
 | Tool | Example arguments | Result |
 |---|---|---|
-| `atlas_guide` | `{"task":"game"}` | Steps for a game, procedure, physics, print, imaging, web or data project |
+| `atlas_guide` | `{"task":"game"}` | Steps for a game, procedure, physics, print, imaging, web, lesson or data project |
 | `atlas_create` | `{"template":"procedure","out":"/absolute/path/my-simulation"}` | A working project with models, credits and tests |
 | `atlas_create` | `{"template":"viewer","ids":["organ:gait"],"out":"/absolute/path/walking"}` | A page for any models or movements, with recorded values |
 | `atlas_assets` | `{"query":"kidney"}` | Models you may reuse, with frame, size and license |
@@ -90,7 +90,7 @@ Use a standard [stdio MCP](https://modelcontextprotocol.io/specification/2025-11
 }
 ```
 
-The MCP server uses newline-delimited JSON-RPC. It advertises 15 tools that only read, two that write a project folder you name, two display controls, one prompt per task guide, `atlas://catalog/coverage`, `atlas://catalog/evidence` and `atlas://record/{id}` with a percent-encoded ID. It accepts model IDs and a fixed set of viewer actions. It accepts no shell commands, or external URLs. File names are accepted only as the output folder of an export. A pairing key is removed from the address before sharing. The local server serves a restricted set of public atlas assets from the registered checkout. The host controls any separate web research and any data it sends to its model provider.
+The MCP server uses newline-delimited JSON-RPC. It advertises 16 tools that only read, two that write a project folder you name, two display controls, one prompt per task guide, `atlas://catalog/coverage`, `atlas://catalog/evidence` and `atlas://record/{id}` with a percent-encoded ID. It accepts model IDs and a fixed set of viewer actions. It accepts no shell commands, or external URLs. File names are accepted only as the output folder of an export. A pairing key is removed from the address before sharing. The local server serves a restricted set of public atlas assets from the registered checkout. The host controls any separate web research and any data it sends to its model provider.
 
 ## Operate the anatomy tree
 

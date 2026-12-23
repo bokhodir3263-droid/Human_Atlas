@@ -14,6 +14,10 @@ Human Atlas inson tanasini butun gavdadan bitta atomgacha koʻrsatadi: 3D tana v
 2. **Oʻzingiznikini yarating.** Bitta buyruq papkangizda oʻyin, mashq simulyatsiyasi yoki 3D sahifa ochadi. Buni AI agentga ham topshirsa boʻladi.
 3. **Hissa qoʻshing.** Xatoni ayting, tarjimani toʻgʻrilang, ochiq maʼlumot qoʻshing yoki telefoningizda sinab koʻring. Anatom va shifokorlarning fikri ayniqsa kerak.
 
+## Har bir organga bitta sahifa
+
+[Yurak](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/heart), [oʻpka](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/lung), [umurtqa pogʻonasi](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/spine), [ichki quloq](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/ear) va [mushak](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/muscle). Har bir sahifada bir xil besh qism bor: koʻrish, kesish, harakat, yaqinlashish va mashq. Istalgan koʻrinishni dars havolasiga qoʻshish yoki boshqa saytga joylash mumkin.
+
 ## Oʻz loyihangizda ishlatish
 
 Node.js 18 yoki yangirogʻi kerak, boshqa hech narsa oʻrnatilmaydi.
