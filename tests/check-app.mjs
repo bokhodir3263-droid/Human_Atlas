@@ -174,7 +174,7 @@ await check('BodyParts3D body loads its default groups, names its source, and fe
   if (r[0] !== r[1]) throw new Error(`${r[0]} loaded, ${r[1]} in the groups shown at first`);
   await sleep(1500); if (process.env.ATLAS_SHOT) await page.screenshot({ path: process.env.ATLAS_SHOT });
   const badge = await page.evaluate(() => { const b = document.querySelector('#body-badge'); return b.hidden ? '' : b.textContent; });
-  if (/Isolated/.test(badge)) throw new Error('badge still names a part of the body shown before: ' + badge);
+  if (/Only /.test(badge)) throw new Error('badge still names a part of the body shown before: ' + badge);
   const text = await page.evaluate(() => { window.__atlas.select('FMA7148'); return document.querySelector('#info').innerText; });
   if (!/stomach/i.test(text) || !/FMA:7148/.test(text) || !/Share Alike 2\.1 Japan/.test(text) || !/not one of the two HuBMAP donors/.test(text)) throw new Error('info panel incomplete: ' + text.slice(0, 300));
   const k = await page.evaluate(() => { const a = window.__atlas; const key = Object.keys(a.catalog.nodes).find((x) => a.catalog.nodes[x].p === 'BP3D_muscular_system_neck'); if (a.body.meshes.has(key)) throw new Error('hidden group was loaded up front'); a.select(key); return key; });

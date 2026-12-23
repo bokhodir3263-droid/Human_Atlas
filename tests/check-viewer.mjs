@@ -96,13 +96,22 @@ try {
   assert.equal(manual.selectedId, heart);
   assert.equal(manual.visible, 2695);
   await p.getByLabel('Filter this tree').fill('left ventricle');
-  await p.locator('[data-node="part:Left ventricle"] [data-op=isolate]').click();
+  // “Only” shows one part, says so on its button and on the stage, and a second click brings the rest back.
+  const only = p.locator('[data-node="part:Left ventricle"] .an-only');
+  await only.click();
+  assert.equal(await only.getAttribute('aria-pressed'), 'true');
+  assert.match(await p.locator('.org-state').innerText(), /^Only Left ventricle/);
   assert.equal((await viewer.request(run('view_state'))).state.visible, 1);
   await shot('left-ventricle');
-  await p.getByRole('button', { name: 'Restore all', exact: true }).click();
-  await p.getByRole('button', { name: 'Hide Nerves', exact: true }).click();
+  await p.locator('.org-state').getByRole('button', { name: 'Show all', exact: true }).click();
+  assert.equal((await viewer.request(run('view_state'))).state.visible, 2695);
+  assert(await p.locator('.org-state').isHidden());
+  const nerves = p.getByRole('checkbox', { name: 'Show Nerves', exact: true });
+  await nerves.click();
+  assert.equal(await nerves.getAttribute('aria-checked'), 'false');
   assert.equal((await viewer.request(run('view_state'))).state.visible, 2695 - 578);
-  await p.getByRole('button', { name: 'Show Nerves', exact: true }).click();
+  await nerves.click();
+  assert.equal(await nerves.getAttribute('aria-checked'), 'true');
   await p.getByRole('button', { name: 'Settings', exact: true }).click();
   await p.getByLabel('Theme').selectOption('bright');
   await p.getByLabel('Tree spacing').selectOption('compact');
@@ -148,7 +157,8 @@ try {
   await shot('hra-separated');
   await p.getByLabel('Filter this tree').fill('VH_F_left_ventricle');
   await p.locator('[data-node="body:female:VH_F_left_ventricle"] .an-label').click();
-  await p.getByText('Isolate part', { exact: true }).click();
+  // The panel about the picked part keeps its tools and does not lead to another page by itself.
+  await p.locator('.org-panel').getByRole('group', { name: 'Everything else' }).getByText('Hidden', { exact: true }).click();
   const solo = await viewer.request(run('view_state'));
   assert.equal(solo.state.visible, 1);
   assert(solo.state.only);
@@ -208,9 +218,10 @@ try {
   const rgb = await send({ id: 'organ:sio-heart-and-pericardium', panel: 'sections' });
   assert(rgb.specimenRGB && rgb.sectionVoxels > 0);
   await shot('specimen-heart');
-  await p.getByRole('button', { name: 'Hide pericardium', exact: true }).last().click();
+  const sac = p.getByRole('checkbox', { name: 'Show pericardium', exact: true });
+  await sac.click();
   assert.equal((await viewer.request(run('view_state'))).state.visible, 5);
-  await p.getByRole('button', { name: 'Show pericardium', exact: true }).last().click();
+  await sac.click();
   assert.equal((await viewer.request(run('view_state'))).state.visible, 6);
   await p.getByRole('button', { name: 'Frozen CT' }).click();
   await p.waitForSelector('.org-instruments button[aria-pressed=true]:has-text("Frozen CT")');
@@ -287,7 +298,7 @@ try {
   await shot('mobile-beat');
   await send({ id: 'z:all' });
   await shot('mobile-overview');
-  await p.locator('.org-studies a[href*="breath"]').click();
+  await p.evaluate(() => (location.hash = '#/organ/breath?play=1&displacement=1'));
   await p.waitForSelector('.org-layout[data-model=breath]:not([inert])');
   await p.waitForSelector('.org-play[aria-label=Pause]');
   await p.locator('.org-play').click();

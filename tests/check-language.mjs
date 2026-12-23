@@ -61,7 +61,7 @@ if (process.argv.includes('--browser')) {
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   const base = 'http://127.0.0.1:' + server.address().port + '/app/';
   const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const pages = ['body/bp3d', 'anatomy', 'organ/beat', 'organ/sio-liver', 'organ/gait', 'sections/F/chest', 'scan', 'tissue', 'cell', 'molecule/4HHB', 'microscope/kidney', 'physiology', 'radiology/ct', 'learn/kidney', 'learn/kidney/quiz', 'reference', 'research', 'present'];
+  const pages = ['body/bp3d', 'anatomy', 'organ/beat', 'organ/sio-liver', 'organ/gait', 'sections/F/chest', 'scan', 'tissue', 'cell', 'molecule/4HHB', 'microscope/kidney', 'physiology', 'radiology/ct', 'learn/kidney', 'learn/kidney/quiz', 'reference', 'research', 'present', 'downloads', 'downloads/storage'];
   const open = async (language, width, height) => {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', locale: 'en-US' });
     const p = await context.newPage();

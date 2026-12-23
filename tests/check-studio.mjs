@@ -60,7 +60,7 @@ try {
   );
   await p.click('#modes');
   await shot('mode-chooser');
-  assert.equal(await p.locator('.mode-grid a').count(), 31);
+  assert.equal(await p.locator('.mode-grid a').count(), 32);
   await p.click('[data-mode=dissect]');
   await p.waitForSelector('#cut-axis');
   await p.selectOption('#cut-axis', 'y');

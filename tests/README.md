@@ -23,6 +23,10 @@ After installing the pinned viewer dependencies, run `node tests/check-teaching.
 - `node tests/check-agent.mjs` verifies the offline plugin, current snapshots, tool protocol, result bounds, identity and review status, plus all ten coordinate entries. No additional packages are needed.
 - `node tests/check-reference.mjs` uses the same Playwright setup and loopback server as the regional tests. It blocks external browser requests, selects a 3D part, checks the source trail, looks up a kidney marker and exercises phone layouts, the coverage browser, hand, foot, brain and thorax. Set `SHOTS` to an existing output directory for screenshots.
 
+## Downloads and storage
+
+`node tests/check-downloads.mjs` starts its own server and Chrome. It checks that every data file is in exactly one download, saves a ZIP while the connection breaks four times and compares every file in it, pauses a download and goes on after the page was closed, keeps a study for offline use and opens it with the server gone, replaces a file that has changed, and removes everything again.
+
 ## Exports, starters and licenses
 
 - `node tests/check-kit.mjs` runs seven groups side by side in under a minute. It compares the asset index with the files, recomputes exported surfaces, movements and scan labels in a second way, tries unsafe folders and mixed licenses, runs every example in the guides, packs both npm packages and uses them in an empty project, and creates both starters. `--only=meshes,scan` picks groups. `--browser` also plays both starters in Chrome at desktop and phone width. `SHOTS=<folder>` keeps pictures.
@@ -57,7 +61,7 @@ Run `node tests/check-gait.mjs`, `node tests/check-flow.mjs` and `node tests/che
 
 The data suite also runs `check-running.mjs`, `check-squat.mjs`, `check-ct-atlas.mjs` and `check-scope-heart.mjs`. The browser tests exercise the seven CT groups, boundaries, selection, movement-specific layers, optical playback and opt-in behavior. The clinical video must remain unloaded on initial navigation.
 
-Run `node tests/check-language.mjs` to compare every translated text with the English one, including its numbers. With `--browser` it opens 18 pages in each language at 320, 390, 1024 and 1380 pixels, looks for cut words and tries the language button, filters and search. It starts its own server.
+Run `node tests/check-language.mjs` to compare every translated text with the English one, including its numbers. With `--browser` it opens 20 pages in each language at 320, 390, 1024 and 1380 pixels, looks for cut words and tries the language button, filters and search. It starts its own server.
 
 Run `node tests/check-site.mjs` to check the 31 pages and their addresses, the retry after a dropped connection and the scan thumbnails. It also runs with `check-data.mjs`.
 

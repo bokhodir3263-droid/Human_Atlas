@@ -47,8 +47,8 @@ try {
   await p.locator('.lab-tools button:text("Reset")').click();
   await p.getByRole('searchbox', { name: 'Search this region' }).fill('abductor hallucis');
   await p.locator('.lab-list button').first().click();
-  await p.getByRole('button', { name: 'Isolate', exact: true }).click();
-  await p.waitForSelector('.lab-caption:text("Isolated part")');
+  await p.getByRole('button', { name: 'Show only this', exact: true }).click();
+  await p.waitForSelector('.lab-caption:text("Only the picked part is shown")');
   await shot('isolated');
   await p.locator('.lab-claim').first().click();
   await p.waitForSelector('#check-abductor-hallucis');
