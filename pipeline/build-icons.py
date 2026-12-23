@@ -22,7 +22,7 @@ lucide = dict(arrow='chevron-right', hidden='eye-off', mixed='eye-closed', isola
     parts='shapes', body='person-standing', atom='atom', scan='scan-search', tissue='microscope',
     cell='circle-dot', anatomy='map', play='play', pause='pause', grid='grid-3x3', help='circle-help',
     time='timer', chart='chart-spline', pointer='mouse-pointer-click', exit='arrow-left', motion='activity')
-lucide.update(gait='footprints',voice='audio-lines',inlet='move-up-right',flow='droplet',axis='axis-3d',previous='step-back',loop='refresh-cw',chevron='chevron-down',filter='list-filter',rightPanel='panel-right',controls='sliders-horizontal',selected='check',track='waypoints',cube='rotate-3d',receipt='file-down')
+lucide.update(gait='footprints',voice='audio-lines',inlet='move-up-right',flow='droplet',axis='axis-3d',previous='step-back',loop='refresh-cw',chevron='chevron-down',filter='list-filter',rightPanel='panel-right',controls='sliders-horizontal',selected='check',track='waypoints',cube='rotate-3d',receipt='file-down',download='download',offline='hard-drive-download')
 for key in ['arrow-up','arrow-down','grip-vertical','trash-2','keyboard','panel-left-close','panel-left-open','bookmark','bookmark-check','history','pin','pin-off','clock-3','ruler','zoom-in','zoom-out','view','move-3d','wind']:
     lucide[key]=key
 for key in ['plus', 'minus', 'search', 'eye', 'microscope', 'layers', 'box', 'bone', 'heart', 'circle-play']:

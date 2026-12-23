@@ -2,8 +2,10 @@
    Every other stylesheet reads these names. Three themes share one set of roles.
 
    The ground is the green of an operating theatre. Green is the complement of blood and muscle,
-   so red tissue stands out on it and the eye rests. Red, blue and yellow keep their anatomical
-   meaning and are never used as decoration. */
+   so red tissue stands out on it and the eye rests. The second colour is the orange of iodine,
+   which marks the field on the skin before an operation. Here it marks what you picked and what
+   you hid. Green says where you are and what you can do. Red, blue and yellow keep their
+   anatomical meaning and are never used as decoration. */
 @font-face {
   font-family: 'Jost';
   src: url('../fonts/jost.woff2') format('woff2');
@@ -14,14 +16,14 @@
   color-scheme: light;
 
   /* Surfaces, from the page upward */
-  --bg: #f3f6f2;
-  --board: #dfe8e2;
-  --panel: #f9fbf8;
-  --tool: #e9efea;
-  --hover: #e4ece6;
-  --active: #d2e2d8;
-  --line: #d3ddd6;
-  --line-strong: #9aada2;
+  --bg: #edf2ee;
+  --board: #dae5dd;
+  --panel: #ffffff;
+  --tool: #eef3ef;
+  --hover: #e4ede7;
+  --active: #d2e4da;
+  --line: #c9d6ce;
+  --line-strong: #7a9185;
 
   /* Two text roles and one accent */
   --text: #13221c;
@@ -29,6 +31,12 @@
   --accent: #0d5c46;
   --accent-strong: #083f30;
   --on-accent: #f7faf7;
+
+  /* What is picked, and what differs from the full model */
+  --pick: #a6460a;
+  --pick-bg: #fdeee1;
+  --pick-line: #dd9a68;
+  --on-pick: #ffffff;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234a5e55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
 
   /* The bar with the five sections */
@@ -36,6 +44,7 @@
   --spine-hover: #1b5545;
   --spine-text: #c6dbd0;
   --spine-on: #ffffff;
+  --spine-pick: #ffb27a;
 
   /* Meaning, never decoration */
   --warn: #744a05;
@@ -127,17 +136,22 @@ body[data-theme='deep'] {
   --hover: #223830;
   --active: #28493c;
   --line: #2b4037;
-  --line-strong: #4e6b5e;
+  --line-strong: #63856f;
   --text: #eaf2ed;
   --muted: #a9bdb2;
   --accent: #8fd3b4;
   --accent-strong: #b0e3cb;
   --on-accent: #0b1d16;
+  --pick: #ffb482;
+  --pick-bg: #43291a;
+  --pick-line: #a96b42;
+  --on-pick: #2a1404;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a9bdb2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
   --spine: #0a1511;
   --spine-hover: #1a2c25;
   --spine-text: #a9bdb2;
   --spine-on: #ffffff;
+  --spine-pick: #ffb27a;
   --warn: #f2cc8f;
   --warn-bg: #33290f;
   --bad: #ffb3aa;
@@ -163,17 +177,22 @@ body[data-theme='ink'] {
   --hover: #323637;
   --active: #38483f;
   --line: #383c3d;
-  --line-strong: #5b6163;
+  --line-strong: #747c7e;
   --text: #f1f2f1;
   --muted: #b5bbb8;
   --accent: #a1d1b9;
   --accent-strong: #bee2cf;
   --on-accent: #14201a;
+  --pick: #ffb788;
+  --pick-bg: #452e21;
+  --pick-line: #a86f4b;
+  --on-pick: #2a1507;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b5bbb8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
   --spine: #111213;
   --spine-hover: #26292a;
   --spine-text: #b5bbb8;
   --spine-on: #ffffff;
+  --spine-pick: #ffb27a;
   --warn: #f1cb90;
   --warn-bg: #322912;
   --bad: #ffb3aa;

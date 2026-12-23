@@ -23,7 +23,7 @@ function signature(parts) {
   for (const p of parts) for (const c of p.key + '\0') h = (Math.imul(31, h) + c.charCodeAt(0)) | 0;
   return (h >>> 0).toString(36) + '.';
 }
-export function treeController({ items, item, settings, params, container, refresh, wrapper, signal }) {
+export function treeController({ items, item, settings, params, container, refresh, wrapper, signal, onZoom, onSave, links }) {
   const { root, nodes, keys, leaves } = modelTree(items, item);
   const expanded = new Set();
   const before = [],
@@ -36,7 +36,6 @@ export function treeController({ items, item, settings, params, container, refre
     item.parts.forEach((p, i) => {
       if (parseInt(bits[i >> 2], 16) & (1 << (i % 4))) settings.hidden.add(i);
     });
-    if (settings.hidden.size === item.parts.length) settings.hidden.clear();
   }
   const getParam = (k) => keys.get(params.get(k))?.key || '';
   settings.selected = getParam('part');
@@ -79,22 +78,64 @@ export function treeController({ items, item, settings, params, container, refre
     filter.value = '';
     draw();
   });
-  const all = el('button', { text: 'Restore all', onclick: () => act('reset') });
+  // What is on screen, in words and as a bar, with the two commands that change all of it.
+  const whole = item.parts.length;
+  const meter = el('i');
+  const showAll = el('button', { text: 'Show all', onclick: () => act('showall') });
+  const hideAll = el('button', { text: 'Hide all', onclick: () => act('hideall') });
   const tools = el('div', { class: 'an-search' }, el('label', { html: glyph('search') }, filter), fold);
-  const toolbar = el('div', { class: 'an-meta' }, count, undo, redo, all);
-  container.append(tools, list, toast, toolbar);
-  const dock = el('div', { class: 'an-selection', hidden: true });
+  const state = el(
+    'div',
+    { class: 'an-state' },
+    el('div', { class: 'an-count' }, count, undo, redo),
+    el('div', { class: 'an-meter', 'aria-hidden': 'true' }, meter),
+    el('div', { class: 'an-both' }, showAll, hideAll),
+  );
+  state.hidden = whole < 2;
+  container.append(tools, state, toast, list);
+  // The same state under the title of the model. It is there only while something is left out.
+  const chipText = el('span', { role: 'status' });
+  const chip = el(
+    'div',
+    { class: 'org-state', hidden: true },
+    chipText,
+    el('button', { text: 'Show all', onclick: () => act('showall') }),
+  );
+  const empty = el(
+    'div',
+    { class: 'org-empty', hidden: true },
+    el('strong', { text: 'Nothing is shown' }),
+    el('button', { text: 'Show all', onclick: () => act('showall') }),
+  );
+
+  // The picked part: its name, whether it is shown, and what happens to everything around it.
+  // Each pair of buttons shows the present state, so nothing has to be tried out to be understood.
+  const dock = el('section', { class: 'an-selection', 'aria-label': 'Picked part', hidden: true });
   const crumb = el('div', { class: 'an-crumb' });
   const selectedName = el('strong');
+  const facts = el('p', { class: 'an-facts' });
   const dismiss = tool('Clear selection', 'close', () => act('clear'));
-  const hide = el('button', { onclick: () => act('hide', chosen()) });
-  const solo = el('button', {
-    onclick: () => act(settings.only === chosen()?.key ? 'context' : 'isolate', chosen()),
-  });
-  const separate = el('button', { onclick: () => act('separate', chosen()), text: 'Separate parts' });
-  const original = el('a', { text: 'Open alone' });
-  const summary = el('div', { class: 'an-summary' }, selectedName, dismiss);
-  dock.append(crumb, summary, el('div', { class: 'an-actions' }, hide, solo, separate, original));
+  const pair = (name, ...options) => {
+    const buttons = options.map(([text, op]) => el('button', { text, 'data-do': op, onclick: () => act(op, chosen()) }));
+    return { row: el('div', { class: 'an-pair', role: 'group', 'aria-label': name }, el('span', { text: name }), el('div', {}, ...buttons)), buttons };
+  };
+  const own = pair('This part', ['Shown', 'show'], ['Hidden', 'hide']);
+  const rest = pair('Everything else', ['Faded', 'context'], ['Hidden', 'isolate']);
+  const doing = (text, key, onclick, title) => el('button', { title, onclick }, el('span', { class: 'glyph', html: glyph(key) }), el('span', { text }));
+  const zoomIn = doing('Zoom to it', 'zoom', () => onZoom?.(chosen().indices));
+  const separate = doing('Separate parts', 'separate', () => act('separate', chosen()));
+  const save = doing('Save this part', 'download', () => onSave?.(chosen()), 'Save it as a 3D file (GLB) on your computer');
+  const elsewhere = el('div');
+  const other = el('details', { class: 'an-elsewhere' }, el('summary', {}, 'See it on other pages'), elsewhere);
+  dock.append(
+    crumb,
+    el('div', { class: 'an-summary' }, el('i'), selectedName, dismiss),
+    facts,
+    own.row,
+    rest.row,
+    el('div', { class: 'an-actions' }, zoomIn, separate, save),
+    other,
+  );
   const chosen = () => keys.get(settings.selected);
   function snapshot() {
     const { selected, only, axis, spread, cut, hidden } = settings;
@@ -122,10 +163,12 @@ export function treeController({ items, item, settings, params, container, refre
     const subset = keys.get(settings.only);
     const allowed = subset && new Set(subset.indices);
     settings.visible = item.parts.map((_, i) => (!allowed || allowed.has(i)) && !settings.hidden.has(i));
-    settings.active = new Set(chosen()?.indices || []);
+    // A picked part that is hidden must not fade everything else.
+    settings.active = new Set((chosen()?.indices || []).filter((i) => settings.visible[i]));
     if (settings.visible.filter(Boolean).length < 2) settings.spread = 0;
   }
   const visible = (n) => n.indices.reduce((sum, i) => sum + Number(settings.visible[i]), 0);
+  const shown = () => settings.visible.reduce((sum, v) => sum + Number(v), 0);
   const openTree = () => (phone.matches ? wrapper.classList.add('tree-open') : foldContents(false));
   function explain(message) {
     toast.textContent = message;
@@ -164,8 +207,6 @@ export function treeController({ items, item, settings, params, container, refre
       return;
     }
     if (action === 'hide' && !visible(n)) return;
-    if (action === 'hide' && visible(n) === settings.visible.filter(Boolean).length)
-      throw Error('That would hide the last visible surface. Restore all or show another part first.');
     if (action === 'separate' && n.indices.length < 2)
       throw Error('Only one source surface. Use Cut away to inspect it.');
     remember();
@@ -176,6 +217,17 @@ export function treeController({ items, item, settings, params, container, refre
         settings.hidden.clear();
         filter.value = '';
         break;
+      case 'showall':
+        // The cut and the pick stay. Parts that were pulled apart alone go back together.
+        if (settings.only) settings.spread = 0;
+        settings.only = '';
+        settings.hidden.clear();
+        break;
+      case 'hideall':
+        Object.assign(settings, { selected: '', only: '', spread: 0 });
+        for (let i = 0; i < whole; i++) settings.hidden.add(i);
+        refit = false;
+        break;
       case 'clear':
         settings.selected = '';
         refit = false;
@@ -183,23 +235,30 @@ export function treeController({ items, item, settings, params, container, refre
       case 'context':
         settings.only = '';
         settings.spread = 0;
+        // Everything around it was switched off one by one: bring it back.
+        if (n && visible(n) === shown()) for (let i = 0; i < whole; i++) settings.hidden.delete(i);
         break;
       case 'hide':
         for (const i of n.indices) settings.hidden.add(i);
-        if (chosen()?.indices.every((i) => settings.hidden.has(i))) settings.selected = '';
         refit = false;
         break;
       case 'show':
       case 'select':
         if (!visible(n) || action === 'show') {
+          // Adding a part to “only this” keeps the first one and adds the second. Nothing else appears.
           const scope = keys.get(settings.only);
-          if (scope && (!visible(n) || action === 'show') && !trail(n).includes(scope)) settings.only = '';
+          if (scope && !trail(n).includes(scope)) {
+            const keep = new Set(scope.indices);
+            for (let i = 0; i < whole; i++) if (!keep.has(i)) settings.hidden.add(i);
+            settings.only = '';
+            settings.spread = 0;
+          }
           for (const i of n.indices) settings.hidden.delete(i);
         } else refit = false;
         if (action === 'select') {
           settings.selected = n.key;
           reveal(n);
-        } else if (settings.selected && !visible(chosen())) settings.selected = '';
+        }
         break;
       case 'isolate':
       case 'separate':
@@ -234,6 +293,9 @@ export function treeController({ items, item, settings, params, container, refre
   function handle({ action, id, spread }) {
     const n = id ? nodes.get(id) : root;
     if (!n) throw Error('Outside this tree. Open its parent model first.');
+    // An agent that hides the last part most likely made a mistake. A person can see it and undo it.
+    if (action === 'hide' && visible(n) && visible(n) === shown())
+      throw Error('That would hide the last visible surface. Use showall or show another part first.');
     run(action, n, spread);
   }
   function pick(key) {
@@ -285,11 +347,14 @@ export function treeController({ items, item, settings, params, container, refre
         settings.spread && item.model === 'z' ? color(n.indices[0]) : partColor(item, n.indices[0]);
       const edge = item.model === 'ct-atlas' && !branch && n.entry.parts[0]?.touchesEdge;
       const name = esc(n.title);
+      const checked = !on ? 'false' : num === total ? 'true' : 'mixed';
       html.push(
         '<div class="an-row" role="treeitem" aria-level="' +
           (depth + 1) +
           '" aria-selected="' +
           active +
+          '" aria-checked="' +
+          checked +
           '"' +
           (branch ? ' aria-expanded="' + open + '"' : '') +
           ' data-node="' +
@@ -304,6 +369,19 @@ export function treeController({ items, item, settings, params, container, refre
           (branch
             ? control(open ? 'collapse' : 'expand', open ? 'Collapse' : 'Expand', 'arrow', n)
             : '<span class="an-tie"></span>') +
+          (whole > 1
+            ? '<button class="an-check" role="checkbox" data-op="' +
+              (checked === 'true' ? 'hide' : 'show') +
+              '" aria-checked="' +
+              checked +
+              '" title="' +
+              (checked === 'true' ? 'Shown. Click to hide' : on ? 'Partly shown. Click to show all of it' : 'Hidden. Click to show') +
+              '" aria-label="Show ' +
+              name +
+              '"><i>' +
+              (on ? glyph(checked === 'true' ? 'selected' : 'minus') : '') +
+              '</i></button>'
+            : '') +
           '<button class="an-label" data-op="select" title="' +
           name +
           ' · ' +
@@ -321,19 +399,22 @@ export function treeController({ items, item, settings, params, container, refre
           name +
           '</span>' +
           (branch
-            ? '<small>' + fmt(total) + '</small>'
+            ? '<small>' + (on && num < total ? fmt(num) + ' / ' : '') + fmt(total) + '</small>'
             : edge
               ? '<small aria-label="Partial at scan boundary">edge</small>'
               : '') +
           '</button>' +
-          control(
-            on ? 'hide' : 'show',
-            on ? 'Hide' : 'Show',
-            !on ? 'hidden' : num === total ? 'eye' : 'mixed',
-            n,
-          ) +
-          control(soloed ? 'context' : 'isolate', soloed ? 'Restore context for' : 'Isolate', 'isolate', n) +
-          (total > 1 ? control('separate', 'Separate', 'separate', n) : '<span></span>') +
+          (whole > 1
+            ? '<button class="an-only" data-op="' +
+              (soloed ? 'showall' : 'isolate') +
+              '" title="' +
+              (soloed ? 'Show everything again' : 'Show this and hide everything else') +
+              '" aria-pressed="' +
+              soloed +
+              '" aria-label="Show only ' +
+              name +
+              '">Only</button>'
+            : '') +
           '</div>',
       );
       if (open) for (const child of n.children) render(child, depth + 1);
@@ -365,26 +446,46 @@ export function treeController({ items, item, settings, params, container, refre
       });
     }
     if (target) scroll(target);
-    count.textContent =
-      fmt(settings.visible.filter(Boolean).length) + ' / ' + fmt(item.parts.length) + ' visible';
+    const now = shown();
+    count.textContent = now === whole ? 'All ' + fmt(whole) + ' parts shown' : now ? fmt(now) + ' of ' + fmt(whole) + ' parts shown' : 'Nothing is shown';
+    meter.style.width = (100 * now) / whole + '%';
+    state.classList.toggle('some', now < whole);
+    showAll.disabled = now === whole;
+    hideAll.disabled = !now;
+    const only = keys.get(settings.only);
+    chip.hidden = now === whole || !now;
+    empty.hidden = !!now;
+    chipText.textContent = only && now === only.indices.length ? 'Only ' + only.title : count.textContent;
     undo.disabled = !before.length;
     redo.disabled = !after.length;
     const n = chosen();
     dock.hidden = !n;
+    wrapper.classList.toggle('picked', !!n);
     if (n) {
+      const num = visible(n),
+        total = n.indices.length;
       selectedName.textContent = n.title;
+      dock.style.setProperty('--tone', partColor(item, n.indices[0]));
       crumb.replaceChildren(
         ...trail(n.parent).map((p) =>
-          el('button', { text: p.title, onclick: () => act(p === root ? 'reset' : 'select', p) }),
+          el('button', { text: p.title, onclick: () => act(p === root ? 'clear' : 'select', p) }),
         ),
       );
-      hide.textContent = 'Hide';
-      hide.disabled = visible(n) === settings.visible.filter(Boolean).length;
-      solo.textContent =
-        settings.only === n.key ? 'In context' : n.indices.length === 1 ? 'Isolate part' : 'Isolate';
-      separate.hidden = n.indices.length < 2;
-      original.href = n.entry.route;
-      original.hidden = n === root || n.id.startsWith('surface:');
+      crumb.hidden = !crumb.childElementCount;
+      facts.textContent = total === 1 ? (num ? 'One part · shown' : 'One part · hidden') : num === total ? fmt(total) + ' parts · all shown' : num ? fmt(num) + ' of ' + fmt(total) + ' parts shown' : fmt(total) + ' parts · all hidden';
+      const press = ({ buttons }, ...on) => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(!!on[i])));
+      press(own, num === total, !num);
+      press(rest, num < now, num === now && now > 0);
+      own.row.hidden = whole < 2;
+      rest.row.hidden = whole < 2 || n === root || total === whole;
+      zoomIn.disabled = !num;
+      separate.disabled = num < 2;
+      separate.hidden = total < 2;
+      const more = links?.(n) || [];
+      other.hidden = !more.length;
+      if (elsewhere.dataset.of !== n.id) other.open = false;
+      elsewhere.dataset.of = n.id;
+      elsewhere.replaceChildren(...more);
     }
   }
   filter.oninput = () => {
@@ -466,6 +567,9 @@ export function treeController({ items, item, settings, params, container, refre
     expandedIds: [...expanded].slice(-30),
   });
   return {
+    chip,
+    empty,
+    shown,
     write,
     prepare,
     draw,
@@ -474,6 +578,13 @@ export function treeController({ items, item, settings, params, container, refre
     dock,
     report,
     remember,
+    // The largest branch with one of these names, so a list of organs only offers what this model has.
+    find: (pattern) => [...nodes.values()].filter((n) => pattern.test(n.title)).sort((a, b) => b.indices.length - a.indices.length)[0],
+    // Pick a branch and bring it closer.
+    go(n) {
+      act('select', n);
+      onZoom?.(n.indices);
+    },
     selection: () => chosen()?.title || '',
     reset: () => act('reset'),
   };

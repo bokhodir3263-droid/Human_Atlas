@@ -172,7 +172,9 @@ export function landmarks(b) {
     const p = m.userData.center.clone().project(cam);
     const x = ((p.x + 1) * w) / 2,
       y = ((1 - p.y) * h) / 2,
-      side = i % 2 ? 'left' : 'right';
+      // A name stands on the side of its part, so no line crosses the body. Parts in the middle take turns.
+      middle = Math.abs(x - w / 2) < w * 0.02,
+      side = middle ? (i % 2 ? 'left' : 'right') : x < w / 2 ? 'left' : 'right';
     const base = w > 900 ? Math.max(w * 0.226, w / 2 - 335) : w * 0.04;
     const edge = side === 'right' ? Math.max(base, taken) : base;
     const gap = (side === 'left' ? x : w - x) - edge;

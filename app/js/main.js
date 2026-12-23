@@ -115,11 +115,12 @@ function renderSystems() {
   const ul = $('#systems'); ul.replaceChildren();
   for (const s of catalog.systems) {
     const st = stateOf(s.id);
-    const mk = (v, t, title) => el('button', { class: st === v ? 'on' : '', text: t, title, 'aria-label': sysName(s.id)+' · '+title, 'aria-pressed':String(st===v), onclick: () => setSystem(s.id, v) });
-    ul.append(el('li', { 'data-id': s.id, class: body.systems.get(s.id)?.loaded ? '' : catalog.lazy && st === 'off' ? 'idle' : 'loading', title: catalog.lazy ? `${s.triangles.toLocaleString()} triangles, ${(s.bytes / 1e6).toFixed(1)} MB${body.systems.get(s.id)?.loaded ? '' : ', loaded when first shown'}` : '' },
+    const seen = st !== 'off', name = sysName(s.id);
+    ul.append(el('li', { 'data-id': s.id, class: body.systems.get(s.id)?.loaded ? '' : catalog.lazy && !seen ? 'idle' : 'loading', title: catalog.lazy && !body.systems.get(s.id)?.loaded ? 'Loads when first shown' : '' },
+      el('input', { type: 'checkbox', checked: seen, 'aria-label': 'Show ' + name, title: seen ? 'Shown. Click to hide' : 'Hidden. Click to show', onchange: (e) => setSystem(s.id, e.target.checked ? 'on' : 'off') }),
       el('span', { class: 'dot', style: `background:${sysColor(s.id)}` }),
-      el('button', { class: 'name', text: sysName(s.id), title: 'Inspect this system', onclick: () => {closePanels();select(s.node, { fly: true });} }),
-      el('span', { class: 'state' }, mk('on', '●', 'Solid'), mk('ghost', '◐', 'See-through'), mk('off', '○', 'Hidden'))));
+      el('button', { class: 'name', text: name, title: 'Inspect this system', onclick: () => {closePanels();select(s.node, { fly: true });} }),
+      el('button', { class: 'faded', text: 'Faded', 'aria-label': 'Fade ' + name, 'aria-pressed': String(st === 'ghost'), title: st === 'ghost' ? 'Make it solid' : 'Make it see-through', onclick: () => setSystem(s.id, st === 'ghost' ? 'on' : 'ghost') })));
   }
 }
 
@@ -211,9 +212,8 @@ function renderInfo(name) {
   const crumbs = el('div', { class: 'crumbs' });
   path.slice(0, -1).forEach((p, i) => { if (i) crumbs.append(el('span', { text: '›' })); crumbs.append(el('a', { text: label(p), onclick: () => (i === 0 ? select(null) : select(p)) })); });
   const meshes = body.descendants(name);
-  const tris = meshes.reduce((a, m) => a + (catalog.nodes[m.userData.node]?.t || 0), 0);
   box.append(crumbs, el('div', { class: 'title' + (n.l ? '' : ' raw'), text: label(name) }),
-    el('div', { class: 'idline', html: `${termLink(n.o)} · model part <code>${esc(name)}</code> · ${meshes.length > 1 ? meshes.length + ' parts' : '1 part'} · ${tris.toLocaleString()} triangles in original` }));
+    el('div', { class: 'idline', html: `${termLink(n.o)} · model part <code>${esc(name)}</code> · ${meshes.length > 1 ? meshes.length + ' parts' : '1 part'}` }));
   box.append(isBp3d() ? evidence('model', `BodyParts3D ${catalog.source.version}, a whole-body model by the Database Center for Life Science, Japan.`, 'A separate body: not one of the two HuBMAP donors, and not aligned with them.')
     : evidence('model', `One ${state.sex} donor of the Visible Human Project, from the HuBMAP Human Reference Atlas ${data.tissue.release}.`));
   const overview = meshes.some(m=>m.userData.overview);
@@ -242,20 +242,21 @@ function renderInfo(name) {
     if (n.s) facts.push(`Its table puts this part under several systems: ${n.s.join(', ')}.`);
     if (n.r) facts.push(n.r.length ? `Its table puts this muscle under several body regions: ${n.r.join(', ')}.` : 'Its table puts this muscle under no body region.');
     if (!n.o) facts.push('The id is BodyParts3D\'s own, not an ontology id.');
-    if (n.z) facts.push(`${n.z} of its triangles have two identical corners in the source file. They have no area and are not drawn.`);
     if (facts.length) box.append(el('div', { class: 'note', text: facts.join(' ') }));
   }
   const isolated = body.isolated === name;
   const actions = el('div', { class: 'actions' },
-    el('button', { class: 'btn small accent', text: 'Fly to', onclick: () => body.focus(name) }),
-    el('button', { class: 'btn small', text: isolated ? 'Show the rest' : 'Isolate', onclick: () => { body.isolate(isolated ? null : name); if (!isolated) body.focus(name); renderInfo(name); updateBadge(); saveView(); } }),
+    el('button', { class: 'btn small accent', text: 'Zoom to it', onclick: () => body.focus(name) }),
+    el('button', { class: 'btn small', text: isolated ? 'Show all' : 'Show only this', onclick: () => { body.isolate(isolated ? null : name); if (!isolated) body.focus(name); renderInfo(name); updateBadge(); saveView(); } }),
     el('button', { class: 'btn small', text: 'Hide', title: 'Hide this part to see what is under it', onclick: () => { body.hide(name); select(null); } }));
   if (path.length > 2) actions.append(el('button', { class: 'btn small', text: 'Up one level', onclick: () => select(n.p) }));
-  if (!isBp3d() && data.scans) for (const sc of data.scans.scans.filter((x) => x.organId === n.o && !x.within).slice(0, 1)) actions.append(el('a', { class: 'btn small', href: `#/scan/${sc.id}`, title: `A measured scan of another person's ${sc.organ} (donor ${sc.donor.id}). Different specimen, same anatomy: linked by the organ only.`, text: `Measured scan: ${sc.organ} of another donor` }));
-  for (const t of tissuesFor(name)) actions.append(el('a', { class: 'btn small', href: `#/tissue/${t.id}`, title: `Illustration of typical tissue, linked by the organ id ${t.organId} only. Not made from this donor.`, text: `Tissue drawing: ${shortTitle(t).replace(/ for .*/, '')}` }));
-  actions.prepend(el('a',{class:'btn small accent',href:'#/organ/'+state.sex+'/'+encodeURIComponent(name),text:'Open in isolation'}));
-  crumbs.nextElementSibling.after(actions);
-  relatedViews(actions,n,name);
+  const elsewhere = el('div', { class: 'elsewhere' });
+  elsewhere.append(el('a', { class: 'btn small', href: '#/organ/' + state.sex + '/' + encodeURIComponent(name), text: 'Open alone' }));
+  if (!isBp3d() && data.scans) for (const sc of data.scans.scans.filter((x) => x.organId === n.o && !x.within).slice(0, 1)) elsewhere.append(el('a', { class: 'btn small', href: `#/scan/${sc.id}`, title: `A measured scan of another person's ${sc.organ} (donor ${sc.donor.id}). Different specimen, same anatomy: linked by the organ only.`, text: `Measured scan: ${sc.organ} of another donor` }));
+  for (const t of tissuesFor(name)) elsewhere.append(el('a', { class: 'btn small', href: `#/tissue/${t.id}`, title: `Illustration of typical tissue, linked by the organ id ${t.organId} only. Not made from this donor.`, text: `Tissue drawing: ${shortTitle(t).replace(/ for .*/, '')}` }));
+  relatedViews(elsewhere, n, name);
+  // Links leave this page, so they stand apart from the tools of the part.
+  crumbs.nextElementSibling.after(actions, el('details', { class: 'more' }, el('summary', { text: 'See it on other pages' }), elsewhere));
   const kids = body.children(name);
   if (kids.length) {
     const ul = el('ul', { class: 'kids' });
@@ -293,7 +294,7 @@ function sourceBlock(page, missingFile) {
 function updateBadge() {
   const b = $('#body-badge'); const parts = [];
   if (body?.explode > 0) parts.push('Pulled apart: positions are not anatomical');
-  if (body?.isolated) parts.push('Isolated: ' + label(body.isolated));
+  if (body?.isolated) parts.push('Only ' + label(body.isolated));
   if (body?.hidden.size) parts.push(body.hidden.size + ' hidden');
   if (body?.cutState) parts.push('Cut open: parts beyond the plane are not drawn');
   b.hidden = !parts.length; b.textContent = parts.join(' · ');

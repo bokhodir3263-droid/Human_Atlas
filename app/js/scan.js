@@ -64,7 +64,11 @@ export class ScanView {
           if (!it.surfaceLevel) { worker.terminate(); resolve(kept); return; }
           find(it.surfaceLevel).then((first) => resolve({ ...kept, first }));
         }
-        else if (!signal.aborted) this.loading.querySelector('span').textContent = `Loading ${mb(data.progress * it.bytes)} of ${mb(it.bytes)}`;
+        else if (!signal.aborted) {
+          this.loading.querySelector('span').textContent = `Loading ${mb(data.progress * it.bytes)} of ${mb(it.bytes)}`;
+          const bar = this.loading.querySelector('.bar i');
+          if (bar) bar.style.width = Math.round(100 * data.progress) + '%';
+        }
       };
       worker.postMessage({ url: new URL(this.dataUrl + it.file, location.href).href, item: { size: it.size, bytes: it.bytes, encoding: it.encoding, surfaceLevel: it.surfaceLevel } });
     });

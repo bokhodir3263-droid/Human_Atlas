@@ -7,7 +7,9 @@ import { phone } from './shell.js';
 import { motionRecords, motionId } from './motion-records.mjs';
 import { landmarks } from './organ-landmarks.js';
 import { player } from './organ-player.js';
-import { startShelf, studyTools } from './organ-studies.js';
+import { studyTools } from './organ-studies.js';
+import { organPanel, otherPages } from './organ-panel.js';
+import { writeSurfaces, saveFile, fileName, size } from './save-part.js';
 import { icon } from './icons.js';
 import { scanFor } from './scan-views.mjs';
 import { el } from './ui.js';
@@ -217,7 +219,7 @@ function chooser(items, signal, initial = 'All models') {
 // Specimens that open on their photographed section, from the interiors catalog.
 const opened = new Set();
 const directory = new WeakMap();
-async function buildDirectory(ctx, signal) {
+export async function buildDirectory(ctx, signal) {
   if (directory.has(ctx)) return directory.get(ctx);
   const [catalogs, interiors, sources, manifest] = await Promise.all([
     Promise.all(studyCatalogs.map(organCatalog)),
@@ -341,11 +343,7 @@ export async function organs(page, parts, signal, ctx) {
   const title = group('heading', name, el('span', { text: item.subtitle }));
   const swap = btn('Browse models', () => chooser(items, signal), { class: 'org-browse' });
   swap.prepend(icon('library'));
-  const copied = (key, text) => {
-    saveButton.replaceChildren(icon(key));
-    saveButton.title = text;
-    saveButton.setAttribute('aria-label', text);
-  };
+  const copied = (key, text) => saveButton.replaceChildren(icon(key), el('span', { text }));
   const saveButton = btn('', async () => {
     sync();
     try {
@@ -354,10 +352,33 @@ export async function organs(page, parts, signal, ctx) {
     } catch {
       copied('selected', 'Link in address bar');
     }
-    setTimeout(() => copied('link', 'Copy view'), 2200);
+    setTimeout(() => copied('link', 'Copy link'), 2200);
   });
-  saveButton.className = 'org-copy';
-  copied('link', 'Copy view');
+  saveButton.title = 'Copy a link that opens exactly this view';
+  copied('link', 'Copy link');
+  // A 3D file of the shown parts, or of the picked one, made on this computer.
+  const license = id === 'bodyparts3d' ? 'CC BY-SA 2.1 Japan' : src.license;
+  const kept = el('p', { class: 'org-kept', role: 'status', hidden: true });
+  function save(node) {
+    const list = scene.surfaces(node ? node.indices : item.parts.map((_, i) => i));
+    kept.hidden = false;
+    if (!list.length) {
+      kept.textContent = 'Nothing is shown, so there is nothing to save.';
+      return;
+    }
+    const title = node ? node.title : item.title,
+      part = list.length < item.parts.length && !node ? title + ' selection' : title;
+    const blob = writeSurfaces(list, {
+      title: part,
+      copyright: [src.name, src.version, license, src.url, 'Changed for Human Atlas'].filter(Boolean).join(' · '),
+      notes: 'Metres, in the frame of the source. An educational reference, not for diagnosis, treatment or planning.' + (overview ? ' Simplified overview geometry.' : ''),
+    });
+    const name = fileName(part) + '.glb';
+    saveFile(blob, name);
+    kept.textContent = 'Saved ' + name + ' · ' + size(blob.size) + ' · ' + license + '. Keep the credit inside the file.';
+  }
+  const fileButton = btn(multi ? 'Save what is shown' : 'Save 3D file', () => save(), { title: 'Save it as a 3D file (GLB) on your computer' });
+  fileButton.prepend(icon('download'));
   const status = el('div', { class: 'org-status', role: 'status', text: 'Loading source surfaces…' });
   const note = el('div', { class: 'org-note' });
   const stage = group('stage', canvas, status, note);
@@ -366,7 +387,7 @@ export async function organs(page, parts, signal, ctx) {
   const toggle = btn('Tree');
   toggle.prepend(icon('tree'));
   toggle.className = 'org-tree-toggle';
-  const actions = group('actions', swap, saveButton);
+  const actions = group('actions', swap);
   if (item.source === 'sio') swap.before(dissectionButton(signal));
   const head = group('head', title, actions);
   stage.append(head);
@@ -390,14 +411,17 @@ export async function organs(page, parts, signal, ctx) {
     const ancestor = items.find((m) => m.id === item.parent);
     if (ancestor) sidebar.append(link('← ' + ancestor.title, ancestor.route));
   }
-  const stageControls = group('toolbar');
+  // The camera has a place of its own on the picture. The tray below changes the model.
+  const keys = group('keys'),
+    stageControls = group('toolbar', keys);
   const lights = group('controls');
-  const middle = group('middle', stage);
-  const tray = group('tray', group('line', toggle, lights, stageControls), study);
+  const right = group('right');
+  const middle = group('middle', stage, right);
+  const tray = group('tray', group('line', toggle, lights), study);
   tray.classList.add('tray');
   const source = group(
     'source',
-    link(credit + ' · ' + (id === 'bodyparts3d' ? 'CC BY-SA 2.1 Japan' : src.license), src.url),
+    link(credit + ' · ' + license, src.url),
   );
   stage.append(source);
   const wrapper = group('layout', middle, tray, sidebar);
@@ -413,23 +437,21 @@ export async function organs(page, parts, signal, ctx) {
     refresh,
     wrapper,
     signal,
+    onZoom: (indices) => scene.zoomTo(indices),
+    onSave: save,
+    links: sourceChoice ? otherPages({ items, item, isZ, overview }) : null,
   });
-  if (item.id === 'z:all') {
-    middle.append(startShelf(signal, opened.size, () => chooser(items, signal, 'Open inside')));
-    source.prepend(
-      el('span', {
-        class: 'org-image-credit',
-        text: 'Pictures · VOXEL-MAN, Human Organ Atlas and each study · CC BY 4.0',
-      }),
-    );
-  }
+  if (multi) right.append(organPanel({ tree, body: !!sourceChoice, buttons: [saveButton, fileButton, kept] }));
+  else actions.append(saveButton, fileButton);
   const shade = el('button', {
     class: 'an-shade',
     'aria-label': 'Return to model',
     onclick: () => wrapper.classList.remove('tree-open'),
   });
   wrapper.append(shade);
-  stage.append(tree.dock);
+  title.append(tree.chip);
+  stage.append(tree.empty);
+  if (!multi) stage.append(kept);
   page.replaceChildren(wrapper);
   const spot = group('spot', el('span'));
   spot.hidden = true;
@@ -463,6 +485,7 @@ export async function organs(page, parts, signal, ctx) {
     }
     if (settings.selected) q.set('part', settings.selected);
     if (settings.only) q.set('only', settings.only);
+    if (settings.selected && scene.close()) q.set('near', '1');
     sequence?.write(q);
     tools?.write(q);
     if (document.querySelector('.org-flow[open]')) q.set('flow', '1');
@@ -479,6 +502,9 @@ export async function organs(page, parts, signal, ctx) {
       if (item.model === 'cine-heart' || v !== (k === 'zoom' ? 100 : 0)) q.set(k, v);
     if (inside?.open && !paired && !q.size) q.set('view', 'surface');
     history.replaceState(null, '', item.route + (q.size ? '?' + q : ''));
+    try {
+      sessionStorage.setItem('atlas.model', JSON.stringify({ id: item.id, part: settings.selected }));
+    } catch {}
   }
   const whole = btn('Whole', () => {
     tree.reset();
@@ -619,9 +645,9 @@ export async function organs(page, parts, signal, ctx) {
       rotate(...action);
     }
   };
-  stageControls.append(
-    tool('Zoom out', 'minus', () => rotate(0, 0, 1 / 1.25)),
+  keys.append(
     tool('Zoom in', 'plus', () => rotate(0, 0, 1.25)),
+    tool('Zoom out', 'minus', () => rotate(0, 0, 1 / 1.25)),
     tool('Turn left', 'left', () => rotate(-30)),
     tool('Turn right', 'right', () => rotate(30)),
     btn('Fit', () => {
@@ -647,9 +673,10 @@ export async function organs(page, parts, signal, ctx) {
     },
   );
   rotation.append(el('option', { value: 'custom', disabled: true, text: 'Custom' }));
-  stageControls.lastElementChild.prepend(icon('fit'));
-  stageControls.append(rotation);
-  arrangeExplorer({ wrapper, toggle, toolbar: stageControls, signal });
+  keys.lastElementChild.prepend(icon('fit'));
+  stageControls.prepend(rotation);
+  stage.append(stageControls);
+  arrangeExplorer({ wrapper, toggle, toolbar: keys, signal });
   // Three hints for the first visit. They leave with the first drag and do not come back.
   if (!localStorage.getItem('atlas.hints')) {
     const directions = group(
@@ -736,16 +763,12 @@ export async function organs(page, parts, signal, ctx) {
     );
   const variants = group('variants');
   let coverButton;
-  const classification = el('small', {
-    class: 'org-quality',
-    text: 'Model · ' + fmt(item.parts.reduce((n, p) => n + (p.triangles || 0), 0)) + ' triangles',
-  });
   if (overview) {
-    classification.textContent = 'Navigation geometry · open a smaller branch for originals';
+    source.prepend(el('small', { class: 'org-quality', text: 'Simplified for the overview · open a smaller branch for full detail' }));
     details.prepend(el('p', { text: ctx.data.detail.method }));
   }
-  if (item.frames || isZ) classification.hidden = true;
-  source.prepend(classification);
+  // Triangles, volumes and file sizes of the open model are on the page Manage storage.
+  details.append(link('Size, triangles and volume', '#/downloads/storage'));
   if (item.assembly) {
     details.append(
       el('p', {
@@ -890,7 +913,7 @@ export async function organs(page, parts, signal, ctx) {
     params,
     signal,
     stage,
-    middle,
+    middle: right,
     column: study,
     caption: source,
     refresh,
@@ -911,7 +934,7 @@ export async function organs(page, parts, signal, ctx) {
     tree.draw();
     pins?.display();
     for (const [b, on] of [
-      [whole, !settings.spread && !settings.axis && !settings.only && !settings.hidden.size],
+      [whole, !settings.spread && !settings.axis],
       [apart, !!settings.spread],
       [cut, !!settings.axis],
     ])
@@ -941,9 +964,6 @@ export async function organs(page, parts, signal, ctx) {
             : label.touchesEdge
               ? 'Partial at scan edge'
               : '',
-          label.voxels > 1
-            ? 'Mask · ' + label.volumeMl.toLocaleString('en', { maximumFractionDigits: 2 }) + ' mL'
-            : '',
         ]
           .filter(Boolean)
           .join(' · ')
@@ -968,7 +988,6 @@ export async function organs(page, parts, signal, ctx) {
                 ? 'Geometric section'
                 : 'Surface cut'
         : '',
-      settings.only ? 'Isolated' : '',
     ]
       .filter(Boolean)
       .join(' · ');
@@ -1010,6 +1029,8 @@ export async function organs(page, parts, signal, ctx) {
     settings.voxel = scene.inside(settings.active);
     refresh(false);
   }
+  // A link to a part that was brought closer opens at that part.
+  if (settings.active.size && params.get('near') === '1') scene.zoomTo([...settings.active], true);
   const oblique = item.model === 'cine-heart' && !settings.axis;
   settings.reveal = false;
   if (openInside) face(settings.axis, true);

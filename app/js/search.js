@@ -86,7 +86,7 @@ export function bindSearch(data, state, bodies, closePanels) {
           if(m.assembly)continue;
           const named = m.frames?.[0].parts || m.parts;
           if (named?.length > 1)
-            for (const p of named) add(p.title, 'Isolated · ' + m.subtitle, '#/organ/' + m.id + '/' + p.key);
+            for (const p of named) add(p.title, 'Open alone · ' + m.subtitle, '#/organ/' + m.id + '/' + p.key);
         }
         if (document.activeElement === input && input.value) run();
       })

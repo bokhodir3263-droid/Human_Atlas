@@ -214,6 +214,13 @@ kbd {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
 }
+.btn.accent:disabled,
+.btn.accent:disabled:hover {
+  color: var(--muted);
+  background: var(--tool);
+  border-color: var(--line-strong);
+  opacity: 1;
+}
 .btn .glyph {
   width: 16px;
   height: 16px;
@@ -268,7 +275,8 @@ input:is([type='text'], [type='search'], [type='number']):hover {
 }
 .tools,
 .row,
-.actions {
+.actions,
+.elsewhere {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -276,7 +284,8 @@ input:is([type='text'], [type='search'], [type='number']):hover {
   min-width: 0;
 }
 .actions,
-.row {
+.row,
+.elsewhere {
   margin: 12px 0;
 }
 .tools label {
@@ -373,6 +382,7 @@ main::before {
   inset: 0 auto 0 0;
   width: var(--rail);
   background: var(--panel);
+  border-right: 1px solid var(--line);
 }
 .view {
   position: absolute;
@@ -427,14 +437,7 @@ main::before {
   left: calc(-1 * var(--rail));
   width: var(--rail);
   padding: 16px 20px 24px;
-}
-.panel.left::before,
-.org-sidebar::before {
-  content: '';
-  display: block;
-  height: 1px;
-  margin-bottom: 16px;
-  background: var(--line);
+  border-right: 1px solid var(--line);
 }
 :is(.folded, .immersed) .panel.left {
   display: none;
@@ -566,6 +569,12 @@ small.hint {
 .mol-list li.on,
 .legend li.on {
   background: var(--active);
+}
+/* A picked part is orange everywhere. The open scan or molecule is a place, so it stays green. */
+.legend li.on {
+  color: var(--pick);
+  background: var(--pick-bg);
+  box-shadow: inset 3px 0 var(--pick);
 }
 .mol-list small,
 .legend small {
@@ -946,9 +955,6 @@ dialog table {
     border-radius: var(--r-xl) var(--r-xl) 0 0;
     box-shadow: 0 -8px 32px #0b1f182e;
   }
-  .panel.left::before {
-    display: none;
-  }
   body[data-panel='left'] .panel.left,
   body[data-panel='right'] .panel.right {
     display: block;
@@ -1032,8 +1038,7 @@ dialog table {
   }
 }
 
-/* The tool tray under every model: one line of plain tools on the ground of the page.
-   Groups are parted by a hairline, never by boxes. */
+/* The tool tray under every model, on a ground of its own. Tools that belong together share a frame. */
 .tray {
   z-index: 4;
   display: flex;
@@ -1043,7 +1048,7 @@ dialog table {
   min-height: var(--tray);
   padding: 4px 12px;
   font-size: var(--t-sm);
-  background: var(--panel);
+  background: var(--tool);
   border-top: 1px solid var(--line);
 }
 .tray :is(button, summary) {

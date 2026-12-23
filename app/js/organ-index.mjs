@@ -222,7 +222,9 @@ export function regionalTree(manifest, parts) {
   const byName = new Map(manifest.structures.map((m) => [m.originalName, m]));
   const entries = new Map();
   const groups = new Map();
-  const pretty = (s) => s.replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase());
+  // The manifest names three regions by two words without “and”.
+  const joined = { 'head-neck': 'Head and neck', 'back-spine': 'Back and spine', 'abdomen-pelvis': 'Abdomen and pelvis' };
+  const pretty = (s) => joined[s] || s.replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase());
   function branch(key, title, parent) {
     if (!groups.has(key))
       groups.set(key, {

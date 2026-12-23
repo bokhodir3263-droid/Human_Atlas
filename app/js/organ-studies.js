@@ -129,87 +129,6 @@ export function studyDialog(signal) {
   box.onclose = () => box.remove();
   box.showModal();
 }
-const scanThumb = (id) =>
-  el('img', {
-    src: new URL('../../data/scan-previews/' + id + '.webp', import.meta.url).href,
-    alt: '',
-    width: 80,
-    height: 80,
-  });
-const shelf = {
-  open: [
-    ['sio-heart-and-pericardium', 'Heart'],
-    ['sio-lungs', 'Lungs'],
-    ['sio-liver', 'Liver'],
-    ['sio-stomach', 'Stomach'],
-    ['sio-left-kidney', 'Kidney'],
-    ['sio-pancreas', 'Pancreas'],
-  ],
-  scans: [
-    ['brain-ladaf-2021-17', 'Brain'],
-    ['heart-s-20-28', 'Heart'],
-    ['lung-ladaf-2020-27', 'Lung'],
-    ['liver-ladaf-2020-27', 'Liver'],
-    ['spleen-ladaf-2022-16', 'Spleen'],
-    ['eye-ladaf-2024-39', 'Eye'],
-  ],
-  motion: [
-    ['beat', 'Heartbeat', 'Ten phases of gated CT · Duke CVIT'],
-    ['breath', 'Breathing', 'Eleven states from 4D MRI · Duetschler et al.'],
-    ['shoulder', 'Shoulder', 'Five recorded arm movements'],
-    ['gait', 'Walking', 'Muscle paths and ground forces'],
-    ['cmr-flow', 'Blood flow', 'Measured blood speed from 4D flow MRI'],
-    ['eye', 'Eye focus', 'Optical model · illustrative timing'],
-  ],
-};
-// The start page. Three groups lead to everything that can be opened, scanned or played.
-export function startShelf(signal, openCount, openModels) {
-  const group = (title, more, links) =>
-    el('section', {}, el('h2', {}, title, more), div('shelf', ...links));
-  const all = (text, label, onclick) => el('button', { 'aria-label': label, onclick, text });
-  return el(
-    'nav',
-    { class: 'org-studies', 'aria-label': 'Organs, scans and motion' },
-    group(
-      'Open organs',
-      all('All ' + openCount, 'All open organs', openModels),
-      shelf.open.map(([id, name]) =>
-        el(
-          'a',
-          { href: '#/organ/' + id, title: name + ' · Photographed inside · VOXEL-MAN · CC BY 4.0' },
-          thumb(id),
-          name,
-        ),
-      ),
-    ),
-    group(
-      'Whole-organ scans',
-      el('a', { href: '#/scan', 'aria-label': 'All whole-organ scans', text: 'All scans' }),
-      shelf.scans.map(([id, name]) =>
-        el(
-          'a',
-          { href: '#/scan/' + id, title: name + ' · Synchrotron scan · Human Organ Atlas · CC BY 4.0' },
-          scanThumb(id),
-          name,
-        ),
-      ),
-    ),
-    group(
-      'In motion',
-      all('All studies', 'All motion studies', () => studyDialog(signal)),
-      shelf.motion.map(([id, name, title]) =>
-        el(
-          'a',
-          { href: '#/organ/' + id + '?play=1', title, 'aria-label': 'Play ' + name.toLowerCase() },
-          thumb(id),
-          icon('circle-play'),
-          name,
-        ),
-      ),
-    ),
-  );
-}
-
 // The cross-sections belong to the currently loaded source. Preserve anisotropic
 // spacing, top-left orientation and indices. Never slice a different case.
 export function studyTools({
@@ -358,7 +277,7 @@ export function studyTools({
       planes.set(k, { canvas, button, text, name });
     }
   }
-  if (!breath) middle.append(panel);
+  if (!breath) middle.prepend(panel);
   if (open && supportsSections && !settings.axis) {
     settings.axis = 'z';
     settings.cut = 50;

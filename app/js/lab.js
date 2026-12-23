@@ -170,7 +170,7 @@ export async function lab(page, parts, signal) {
     for (const b of layers.children) b.setAttribute('aria-pressed', String(!isolated && active.has(b.value)));
     for (const b of list.children) b.setAttribute('aria-pressed', String(b.value === selected?.originalName));
     tip.textContent = isolated
-      ? 'Isolated part'
+      ? 'Only the picked part is shown'
       : ghost && selected
         ? 'Surroundings faded'
         : 'Drag to orbit · pinch or scroll to zoom';
@@ -206,7 +206,7 @@ export async function lab(page, parts, signal) {
     if (r) {
       const actions = group(
         'lab-actions',
-        button(isolated ? 'Show context' : 'Isolate', () => {
+        button(isolated ? 'Show all' : 'Show only this', () => {
           isolated = !isolated;
           ghost = false;
           update();

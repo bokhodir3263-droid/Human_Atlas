@@ -100,9 +100,15 @@
   color: var(--accent);
   background: var(--hover);
 }
-:is(.ref-results, .lab-list) button[aria-pressed='true'] {
+.ref-results button[aria-pressed='true'] {
   color: var(--accent);
   background: var(--active);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.lab-list button[aria-pressed='true'] {
+  color: var(--pick);
+  background: var(--pick-bg);
+  box-shadow: inset 3px 0 var(--pick);
 }
 .ref-results .ref-more {
   font-weight: 500;
