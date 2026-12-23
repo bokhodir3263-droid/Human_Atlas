@@ -15,6 +15,7 @@ import { reloadOnce } from './steady-fetch.mjs';
 import { language, languages, setLanguage, toEnglish, plain, translateFrame } from './language.js';
 import { setupGuides, leaveSequence, syncGuide, learn, present, saveCurrent, research } from './guides.js';
 import { closePanels } from './workspace.js';
+import { openControls } from './shell.js';
 const $ = (s) => document.querySelector(s);
 export const extraLevels = [
   'organ',
@@ -112,9 +113,8 @@ function modeSelector() {
             if (id === 'dissect' && ctx.state.level === 'body') {
               // Keep the current selection. A second hash navigation could race the first cut.
               event.preventDefault();
-              document.body.classList.remove('wide');
               $('#dissect').click();
-              document.body.dataset.panel = 'left';
+              openControls();
             }
           },
         },
@@ -144,6 +144,14 @@ function modeSelector() {
     'div',
     { class: 'tools' },
     save,
+    el('button', {
+      class: 'btn',
+      text: 'Saved views',
+      onclick: () => {
+        dialog.close();
+        navigation.saved();
+      },
+    }),
     el('button', {
       class: 'btn',
       text: 'Sources',
@@ -339,7 +347,7 @@ function settings() {
     'theme',
     [
       ['bright', 'Light'],
-      ['deep', 'Dark blue'],
+      ['deep', 'Dark green'],
       ['ink', 'Dark gray'],
     ],
     'bright',
@@ -424,12 +432,6 @@ function applyLabels(v) {
 }
 function setupBody() {
   const stage = $('#view-body .stage');
-  const panel = (side, tab) => {
-    if (tab) $('#' + tab).click();
-    document.body.classList.remove('wide');
-    $('#dock [data-action=expand]').textContent = 'Expand';
-    document.body.dataset.panel = side;
-  };
   $('#body-controls .dismiss').onclick = closePanels;
   const intro = el(
     'div',
@@ -438,15 +440,6 @@ function setupBody() {
     el('small', { class: 'idline', id: 'specimen' }),
     el('p', { id: 'hint', text: 'Drag to rotate, scroll to zoom. Select a structure to look inside.' }),
   );
-  const buttons = el('div', { class: 'stage-tools' });
-  for (const [key, name, action] of [
-    ['layer', 'Layers', () => panel('left', 'layers')],
-    ['dissect', 'Cut and separate', () => panel('left', 'dissect')],
-    ['inspect', 'Details', () => panel('right')],
-  ]) {
-    buttons.append(el('button', { onclick: action, 'data-open': key }, icon(key), name));
-  }
-  intro.append(buttons);
   const presets = el('div', { class: 'presets' }, el('h2', { text: 'Quick views' }));
   for (const [name, pattern] of [
     ['Overview', null],
@@ -482,18 +475,7 @@ function setupBody() {
     });
     presets.append(item);
   }
-  const quick = choice(
-    'Anatomy preset',
-    [['', 'Quick views'], ...[...presets.querySelectorAll('button')].map((b, i) => [i, b.textContent])],
-    '',
-    (i) => {
-      if (i !== '') presets.querySelectorAll('button')[+i].click();
-      quick.value = '';
-    },
-  );
-  $('#system-panel').prepend(
-    quick,
-  );
+  $('#dock').prepend(presets);
   const guides = el(
     'div',
     { class: 'onstage-guides' },
@@ -546,16 +528,13 @@ function setupBody() {
   );
   stage.append(
     intro,
-    presets,
     guides,
     locator,
-    el('div', { id: 'body-scale', title: 'Approximate scale at the camera target plane · model units' }),
-    el('button', { class: 'phone-learn', text: 'Guided paths', onclick: () => (location.hash = '#/learn') }),
   );
   $('#dock [data-action=study]').addEventListener('click', () =>
     queueMicrotask(() => keep('labels', $('#labels').classList.contains('study') ? 'study' : 'on')),
   );
-  for (const b of [intro, presets, guides, $('.phone-learn')])
+  for (const b of [intro, guides])
     b.addEventListener('pointerdown', (e) => e.stopPropagation());
   $('#btn-all').addEventListener('click', () =>
     presets.querySelectorAll('button').forEach((b) => b.removeAttribute('aria-pressed')),
@@ -607,7 +586,6 @@ export function setupStudio(context) {
   $('#language').onclick = () => setLanguage(code);
   navigation = setupNavigation({ modal, modeSelector });
   $('#search-button').replaceChildren(icon('search'));
-  $('.search').append(el('kbd', { text: navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K' }));
   document.body.dataset.treeClick = preference('treeClick', 'highlight');
   document.body.dataset.treeDensity = preference('treeDensity', 'normal');
   $('.brand').onclick = () => {
@@ -734,7 +712,21 @@ function regional(page, [, id, encoded]) {
   params.set('embedded', '1');
   const src = 'vendor/regional/index.html?' + params;
   const viewer = el('iframe', { src, title: 'Regional anatomy, nerve maps and practice', id: 'regional' });
-  viewer.addEventListener('load', () => translateFrame(viewer));
+  // The layers of the viewer stand in the contents column, so it is told how much room there is.
+  const contents = $('.contents');
+  const fit = () => {
+    const root = viewer.contentDocument?.documentElement;
+    if (!root) return;
+    root.dataset.embedded = '';
+    root.style.setProperty('--rail', contents.offsetWidth + 'px');
+    root.style.setProperty('--pages-h', contents.offsetHeight + 'px');
+    root.style.setProperty('--layers', contents.offsetWidth ? 'flex' : 'none');
+  };
+  viewer.addEventListener('load', () => {
+    fit();
+    new ResizeObserver(fit).observe(contents);
+    translateFrame(viewer);
+  });
   page.replaceChildren(el('h1', { class: 'spoken', text: 'Regions and nerves' }), viewer);
 }
 

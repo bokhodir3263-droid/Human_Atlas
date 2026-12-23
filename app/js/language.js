@@ -39,7 +39,7 @@ export function setLanguage(code) {
 }
 
 const number = /\d(?:[\d.,]*\d)?/g,
-  attributes = ['title', 'aria-label', 'aria-description', 'placeholder', 'alt'];
+  attributes = ['title', 'aria-label', 'aria-description', 'placeholder', 'alt', 'data-goes'];
 
 // The same word with any of the apostrophes people type, or none.
 export const plain = (s) => s.toLowerCase().replace(/[ʻʼ‘’'`]/g, '').trim();

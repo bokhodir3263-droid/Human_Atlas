@@ -1,12 +1,15 @@
-// The header: five sections, the pages of the open section, pinned pages and saved views.
+// The way around the atlas: five sections, the pages of each, pinned pages and saved views.
+//
+// Looking through a section never leaves the page you are on. A page opens only when it is chosen,
+// a link into another section says so beforehand, and the way back stays in view afterwards.
 // Pins are user preferences. Only local atlas fragment routes are ever saved.
 import { el } from './ui.js';
 import { icon } from './icons.js';
 import { studyDialog } from './organ-studies.js';
 import { sections, sectionById, pages, pageById, locate } from './site-map.mjs';
+import { phone, isFolded, fold, setupShell, typing } from './shell.js';
 
 const $ = (s) => document.querySelector(s);
-const phone = matchMedia('(max-width: 920px)');
 const MAX_PINS = 5;
 
 // "All studies" opens a list. The fallback route keeps open-in-new-tab and copy-link useful.
@@ -40,11 +43,12 @@ const persist = (key, list) => {
 };
 let pins = [...new Set(readList('shortcuts').filter((k) => pageById.has(k)))].slice(0, MAX_PINS);
 let active = 'organ';
+const here = () => pageById.get(active).section;
 // A page can remember where you were: the selected body part, or the open molecule.
 const latest = new Map();
 export function setPageLink(id, href) {
   latest.set(id, href);
-  for (const a of document.querySelectorAll(`.top [data-page="${id}"]`)) a.href = href;
+  for (const a of document.querySelectorAll(`:is(.contents, .section-menu) [data-page="${id}"]`)) a.href = href;
 }
 export const pageHref = (id) => latest.get(id) || '#/' + pageById.get(id).route;
 export const pinnedPages = () => pins.map((id) => pageById.get(id));
@@ -60,81 +64,136 @@ function pageLink(page, detail) {
       title: detail ? null : page.note,
       'aria-current': page.id === active ? 'page' : null,
     },
-    detail ? icon(page.glyph) : null,
+    icon(page.glyph),
     detail
       ? el('span', {}, el('b', { text: page.title }), el('small', { text: page.note }))
-      : page.title,
+      : el('b', { text: page.title }),
   );
   collectionLink(a, page.id);
   return a;
 }
+
+// The contents column lists the pages of the section you are in. The list of the open page,
+// such as the anatomy tree or the scans, stands directly under it.
 let drawn;
 function drawPages() {
-  const { section } = pageById.get(active);
-  for (const a of $('.top .levels').children) {
-    const on = a.dataset.section === section;
-    a.classList.toggle('on', on);
-    if (on) a.setAttribute('aria-current', 'true');
-    else a.removeAttribute('aria-current');
+  const section = here(),
+    { title } = sectionById.get(section);
+  for (const tab of $('.levels').children) {
+    const on = tab.dataset.section === section;
+    tab.classList.toggle('on', on);
+    if (on) tab.setAttribute('aria-current', 'true');
+    else tab.removeAttribute('aria-current');
   }
-  const bar = $('.page-bar');
+  $('#here').textContent = pageById.get(active).title;
+  const box = $('.contents');
   const key = section + pins.join();
   if (drawn === key) {
-    for (const a of bar.querySelectorAll('.pages a'))
+    for (const a of box.querySelectorAll('[data-page]'))
       if (a.dataset.page === active) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
-  } else {
-    drawn = key;
-    const list = pages.filter((p) => p.section === section && p.bar);
-    bar.replaceChildren(
+    return;
+  }
+  drawn = key;
+  box.replaceChildren(
+    el(
+      'div',
+      { class: 'contents-head' },
+      el('h2', { text: title }),
+      Object.assign(tool('panel-left-close', 'Hide the contents', () => fold(true)), {
+        id: 'fold',
+        title: 'Hide the contents ( [ )',
+      }),
+    ),
+    el(
+      'nav',
+      { class: 'pages', 'aria-label': title + ' pages' },
+      ...pages.filter((p) => p.section === section && p.bar).map((p) => pageLink(p)),
+    ),
+  );
+  if (pins.length)
+    box.append(
       el(
         'nav',
-        { class: 'pages', 'aria-label': sectionById.get(section).title + ' pages' },
-        ...list.map((p) => pageLink(p)),
+        { class: 'pins', 'aria-label': 'Pinned pages' },
+        el('h3', {}, icon('pin'), 'Pinned'),
+        ...pins.map((id) => pageLink(pageById.get(id))),
       ),
     );
-    if (pins.length)
-      bar.append(
-        el(
-          'nav',
-          { class: 'pins', 'aria-label': 'Pinned pages' },
-          icon('pin'),
-          ...pins.map((id) => pageLink(pageById.get(id))),
-        ),
-      );
-  }
-  bar.querySelector('.pages [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-}
-export function markSection(level, parts) {
-  closeMenu();
-  active = locate(level, parts);
-  drawPages();
-  return pageById.get(active);
 }
 
-// On small screens a section opens the list of its pages instead of its first page.
+// The way back after a link led into another section. It reopens the exact earlier view.
+let left = null,
+  chosen = false;
+function comeFrom(from) {
+  left = from;
+  const back = $('#return');
+  back.hidden = !from;
+  document.body.classList.toggle('came-from', !!from);
+  if (!from) return;
+  back.href = from.hash;
+  back.title = 'Back to ' + from.title;
+  back.replaceChildren(icon('arrow'), el('span', { text: 'Back to ' + from.title }));
+}
+let before = '';
+export function markSection(level, parts) {
+  closeMenu();
+  const was = pageById.get(active),
+    first = !drawn;
+  active = locate(level, parts);
+  const now = pageById.get(active);
+  if (left && left.hash === location.hash) comeFrom(null);
+  else if (!first && was.section !== now.section)
+    comeFrom(chosen || !before || before === location.hash ? null : { hash: before, title: was.title });
+  else if (chosen) comeFrom(null);
+  chosen = false;
+  drawPages();
+  return now;
+}
+
+// The pages of any section, over the contents column. On phones it is a sheet above the sections.
 let menu;
 function closeMenu(refocus) {
   if (!menu) return;
   const { box, tab } = menu;
   menu = null;
   box.remove();
+  document.body.classList.remove('browsing');
   tab.setAttribute('aria-expanded', 'false');
   if (refocus) tab.focus();
 }
 function openMenu(tab) {
   const same = menu?.tab === tab;
   closeMenu();
-  if (same) return;
+  // The column already shows the pages of this section.
+  if (same || (tab.dataset.section === here() && !phone.matches && !isFolded())) return;
   const { id, title } = sectionById.get(tab.dataset.section);
   const list = el(
-    'nav',
-    { id: 'section-menu', class: 'section-menu', 'aria-label': title + ' pages' },
+    'div',
+    { class: 'pages' },
     ...pages.filter((p) => p.section === id && p.bar).map((p) => pageLink(p, true)),
   );
-  const box = el('div', { class: 'section-sheet', onclick: (e) => e.target === box && closeMenu(true) }, list);
+  const nav = el(
+    'nav',
+    { id: 'section-menu', class: 'section-menu', 'aria-label': title + ' pages' },
+    el('div', { class: 'contents-head' }, el('h2', { text: title }), tool('close', 'Close the list', () => closeMenu(true))),
+    list,
+  );
+  if (id !== here())
+    nav.append(
+      el(
+        'p',
+        { class: 'still-open' },
+        'Still open: ',
+        el('button', { type: 'button', text: pageById.get(active).title, onclick: () => closeMenu(true) }),
+      ),
+    );
+  const box = el('div', { class: 'section-sheet', onclick: (e) => e.target === box && closeMenu(true) }, nav);
   // Choosing the page that is already open changes no address, so close here too.
-  list.addEventListener('click', (e) => e.target.closest('a') && closeMenu());
+  list.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) closeMenu();
+  });
   box.addEventListener('keydown', (e) => {
     const links = [...list.children];
     const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
@@ -146,11 +205,33 @@ function openMenu(tab) {
       links[(links.indexOf(document.activeElement) + step + links.length) % links.length].focus();
     }
   });
-  $('.top').append(box);
+  $('.top').after(box);
+  document.body.classList.add('browsing');
   menu = { box, tab };
   tab.setAttribute('aria-expanded', 'true');
   (list.querySelector('[aria-current]') || list.firstChild).focus({ preventScroll: true });
 }
+
+// A link that leaves the section carries the name of the section it opens.
+function nameDestinations() {
+  const main = $('main');
+  const name = (a) => {
+    const parts = a.getAttribute('href').replace(/^#\/?/, '').split('/');
+    const home = main.contains(a) && here();
+    const to = pageById.get(locate(parts[0].split('?')[0], parts))?.section;
+    if (to && to !== home) a.dataset.goes = sectionById.get(to).title;
+    else delete a.dataset.goes;
+  };
+  new MutationObserver((changes) => {
+    for (const c of changes)
+      for (const n of c.addedNodes) {
+        if (n.nodeType !== 1) continue;
+        if (n.matches('a[href^="#/"]')) name(n);
+        for (const a of n.querySelectorAll('a[href^="#/"]')) name(a);
+      }
+  }).observe(main, { childList: true, subtree: true });
+}
+
 function topics(dialog) {
   const contents = el('div', { class: 'atlas-topics' });
   const list = el('div', { class: 'shortcut-basket' });
@@ -158,8 +239,8 @@ function topics(dialog) {
   const msg = el('div', { role: 'status', class: 'nav-note' });
   function update() {
     msg.textContent = pins.length
-      ? `${pins.length} of ${MAX_PINS} pinned. They come first in All views and beside the page tabs on wide screens.`
-      : 'Pin up to five pages. They come first in All views and beside the page tabs on wide screens.';
+      ? `${pins.length} of ${MAX_PINS} pinned. They come first in All views and stand under the pages of each section.`
+      : 'Pin up to five pages. They come first in All views and stand under the pages of each section.';
     list.replaceChildren();
     all.replaceChildren();
     pins.forEach((k, i) => {
@@ -366,57 +447,56 @@ async function savedViews(modal) {
   };
 }
 export function setupNavigation({ modal, modeSelector }) {
-  const nav = $('.top .levels');
-  for (const { id, title, short, glyph, note } of sections) {
-    const first = pages.find((p) => p.section === id);
-    const tab = el(
-      'a',
-      {
-        href: '#/' + first.route,
-        'data-section': id,
-        title: note,
-        onclick: (e) => {
-          if (!phone.matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          openMenu(tab);
+  setupShell();
+  const nav = $('.levels');
+  for (const { id, title, short, glyph, note } of sections)
+    nav.append(
+      el(
+        'button',
+        {
+          type: 'button',
+          'data-section': id,
+          title: note,
+          'aria-label': title,
+          'aria-expanded': 'false',
+          'aria-controls': 'section-menu',
+          onclick: (e) => openMenu(e.currentTarget),
         },
-      },
-      icon(glyph),
-      el('b', { class: short ? 'long' : null, text: title }),
-      short ? el('b', { class: 'short', 'aria-hidden': 'true', text: short }) : null,
+        icon(glyph),
+        el('b', { text: short || title }),
+      ),
     );
-    nav.querySelector(`[data-section="${id}"]`).replaceWith(tab);
-  }
-  const mode = () => {
-    closeMenu();
-    for (const tab of nav.children)
-      for (const [k, v] of [
-        ['aria-haspopup', 'true'],
-        ['aria-expanded', 'false'],
-      ])
-        if (phone.matches) tab.setAttribute(k, v);
-        else tab.removeAttribute(k);
-  };
-  phone.addEventListener('change', mode);
-  mode();
-  drawPages();
+  $('#here').onclick = () => openMenu(nav.querySelector('.on') || nav.firstChild);
+  phone.addEventListener('change', () => closeMenu());
+  document.addEventListener('atlas-frame', () => closeMenu());
+  window.addEventListener('hashchange', (e) => (before = new URL(e.oldURL).hash));
+  // A page picked from a list is a decision, so no way back is offered. Links on a page do get one.
+  document.addEventListener(
+    'click',
+    (e) => {
+      const a = e.target.closest('a[href^="#/"]');
+      if (!a) return;
+      chosen = !!a.closest('.contents, .section-menu, .brand, .nav-modes, .nav-views, #return');
+      setTimeout(() => (chosen = false), 400);
+    },
+    true,
+  );
+  nameDestinations();
+  const show = tool('panel-left-open', 'Show the contents', () => fold(false));
+  show.id = 'unfold';
+  show.title = 'Show the contents ( [ )';
+  nav.before(show);
   const saved = tool('bookmark', 'Saved views', () => savedViews(modal));
   saved.id = 'saved-views';
   saved.setAttribute('aria-haspopup', 'dialog');
-  $('#preferences').before(saved);
+  $('#language').before(saved);
   $('#preferences').setAttribute('aria-haspopup', 'dialog');
   document.addEventListener('keydown', (e) => {
-    if (
-      e.defaultPrevented ||
-      e.ctrlKey ||
-      e.metaKey ||
-      e.altKey ||
-      e.target.closest('input,select,textarea,[contenteditable]') ||
-      $('dialog[open]')
-    )
-      return;
+    if (typing(e)) return;
     if (e.key === '?') shortcuts();
+    else if (e.key === '[' && !phone.matches) fold(!isFolded());
     else if (e.key === 'm' && e.target === document.body) modeSelector();
+    else if (e.key === 'Escape' && menu) closeMenu(true);
     else return;
     e.preventDefault();
   });
@@ -425,7 +505,7 @@ export function setupNavigation({ modal, modeSelector }) {
     for (const [action, key] of [
       ['Search the atlas', '/'],
       ['All views (outside controls)', 'M'],
-      ['Toggle anatomy tree', '['],
+      ['Hide or show the contents', '['],
       ['Focus 3D view', 'F'],
       ['Rotate a focused model', '← ↑ ↓ →'],
       ['Zoom a focused model', '+  −'],
@@ -438,6 +518,7 @@ export function setupNavigation({ modal, modeSelector }) {
     modal('Keyboard shortcuts', keys);
   }
   return {
+    saved: () => savedViews(modal),
     customize: () => {
       const box = modal('Pinned pages', el('div'));
       box.classList.add('nav-custom');

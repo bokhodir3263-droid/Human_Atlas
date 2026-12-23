@@ -4,6 +4,7 @@ import {kidneyExplorer} from './cells.js';
 import { bindSearch } from './search.js';
 import { setPageLink } from './navigation.js';
 import { workspace, landmarks, explore, closePanels } from './workspace.js';
+import { openControls, settleDetails, focusView } from './shell.js';
 // Human Atlas: routing, body level UI, search, guided journey.
 import { BodyView } from './body.js';
 import { TissueView, shortTitle } from './tissue.js';
@@ -197,7 +198,7 @@ async function copyViewLink() {
 function renderInfo(name) {
   const box = $('#info'); box.replaceChildren(el('button',{class:'dismiss',text:'×','aria-label':'Close inspector',onclick:closePanels})); box.scrollTop=0;
   describeBody(catalog,name?labelFull(name):null);
-  if(state.level==='body' && name && innerWidth>980 && !document.body.classList.contains('wide') && !document.body.dataset.guide && document.body.dataset.panel!=='left')document.body.dataset.panel='right';
+  if(state.level==='body') settleDetails(name && !document.body.dataset.guide);
   if(!name && document.body.dataset.panel==='right') closePanels();
   if (!name) {
     const page = unitedPage();
@@ -456,7 +457,9 @@ async function route() {
     const parts = location.hash.replace(/^#\/?/, '').split('/').map(v=>{try{return decodeURIComponent(v)}catch{return ''}});
     const level = LEVELS.includes(parts[0]) ? parts[0] : 'body';
     state.level = level;
-    if(level!=='body') { clearTimeout(viewTimer); document.body.classList.remove('wide'); $('#dock [data-action=expand]').textContent='Expand'; }
+    if(level!=='body') clearTimeout(viewTimer);
+    focusView(false);
+    settleDetails(level==='molecule' ? parts[2] : level==='tissue' ? parts[2] : level==='body' && state.selected);
     if(level!=='molecule')molecule.stop();
     if(level!=='scan')scan.stop();
     document.body.dataset.level=level; tooltip.hidden = true; $('#search-results').hidden = true;
@@ -464,7 +467,7 @@ async function route() {
     if (body) body.active = level === 'body';
     showStudio(level,parts);
     if (level === 'body') {
-      if(parts.includes('dissect')){$('#dissect').click();document.body.dataset.panel='left'}
+      if(parts.includes('dissect')){$('#dissect').click();openControls()}
       // #/body/<sex>/<part>/@<camera>: every piece is optional from the right
       if (BODIES.includes(parts[1])) state.sex = parts[1];
       const camPart = parts.slice(2).find((p) => p.startsWith('@'));

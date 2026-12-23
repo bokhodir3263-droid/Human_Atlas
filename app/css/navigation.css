@@ -1,164 +1,410 @@
-/* Header, page bar, section sheet, search, the All views dialog and the other navigation dialogs. */
+/* The frame: the bar with the five sections, the contents column, search and the navigation dialogs. */
+
+/* The bar */
 .top {
-  position: relative;
+  position: fixed;
   z-index: 20;
-  display: grid;
-  grid-template: 56px 40px / auto minmax(0, 1fr) auto;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: clamp(16px, 2.4vw, 40px);
-  height: var(--top);
-  padding: 0 var(--edge);
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  width: var(--spine-w);
+  padding: 8px 6px;
+  color: var(--spine-text);
+  background: var(--spine);
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 700 18px/1.1 var(--font);
-  letter-spacing: -0.045em;
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--spine-on);
+  border-radius: 50%;
 }
 .brand:hover {
-  color: var(--text);
+  color: var(--spine-on);
+  background: var(--spine-hover);
 }
-.brand svg {
-  color: var(--accent);
+#here {
+  display: none;
+}
+.top :focus-visible {
+  outline-color: var(--spine-on);
+}
+.top > button,
+.top-tools > button,
+.search #search-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: inherit;
+  border-radius: var(--r-lg);
+}
+.top > button:hover,
+.top-tools > button:hover,
+.search:not(.searching) #search-button:hover {
+  color: var(--spine-on);
+  background: var(--spine-hover);
+}
+.top .glyph {
+  width: 20px;
+  height: 20px;
+}
+.top > #unfold {
+  display: none;
 }
 .levels {
   display: flex;
-  gap: 4px;
-  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff24;
 }
-.levels a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 12px;
-  color: var(--muted);
-  text-decoration: none;
-  white-space: nowrap;
-  border-radius: var(--r-md);
+.levels button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 100%;
+  padding: 9px 0 7px;
+  line-height: 1.2;
+  border-radius: var(--r-lg);
 }
 .levels b {
-  font: 600 var(--t-md) / 1.2 var(--font);
-  letter-spacing: -0.01em;
+  font-size: var(--t-xs);
+  font-weight: 400;
 }
-.levels .short {
-  display: none;
+.levels button:hover {
+  color: var(--spine-on);
+  background: var(--spine-hover);
 }
-.levels a:hover {
-  color: var(--text);
-  background: var(--hover);
-}
-.levels a.on {
+/* The section you are in opens into the contents beside it, like the tab of a folder */
+.levels .on,
+.levels .on:hover {
   color: var(--accent);
-  background: var(--active);
+  background: var(--panel);
+}
+.levels .on {
+  width: calc(100% + 6px);
+  padding-right: 6px;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+.levels .on b {
+  font-weight: 500;
+}
+body:is(.folded, .immersed) .levels .on {
+  width: 100%;
+  padding-right: 0;
+  border-radius: var(--r-lg);
+}
+/* A section you are only looking through */
+.levels button[aria-expanded='true']:not(.on) {
+  color: var(--spine-on);
+  box-shadow: inset 0 0 0 1.5px var(--spine-text);
 }
 .top-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  min-width: 0;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  margin-top: auto;
 }
-.top-tools > button {
-  display: inline-flex;
+.top-tools > #modes {
+  margin: 0;
+}
+
+/* The contents column */
+.contents {
+  position: fixed;
+  z-index: 12;
+  top: 0;
+  left: var(--spine-w);
+  display: flex;
+  flex-direction: column;
+  width: var(--rail);
+  max-height: 100%;
+  padding: 0 12px 8px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  background: var(--panel);
+}
+.contents-head {
+  display: flex;
+  flex: none;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 36px;
-  height: 36px;
-  padding: 0 8px;
-  font-size: var(--t-sm);
-  font-weight: 600;
-  white-space: nowrap;
+  justify-content: space-between;
+  height: var(--head);
+  padding-left: 8px;
+}
+.contents-head h2 {
+  font-size: var(--t-xl);
+  font-weight: 500;
+}
+.contents-head button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--muted);
   border-radius: var(--r-md);
 }
-.top-tools > button:hover {
+.contents-head button:hover {
   color: var(--accent);
   background: var(--hover);
 }
-#modes {
-  padding: 0 12px;
-  margin: 0 4px;
-  border: 1px solid var(--line);
+.pages {
+  display: grid;
+  gap: 1px;
 }
-#modes .glyph {
-  width: 16px;
-  height: 16px;
-}
-
-/* The pages of the open section */
-.page-bar {
-  grid-column: 1 / -1;
-  align-self: stretch;
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  min-width: 0;
-}
-.pages,
-.pins {
-  display: flex;
-  gap: 24px;
-  min-width: 0;
-  overflow: auto hidden;
-  scrollbar-width: none;
-}
-.page-bar a {
+.pages a,
+.pins a {
   display: flex;
   align-items: center;
-  flex: none;
-  padding: 0;
-  font-size: var(--t-sm);
-  font-weight: 550;
-  color: var(--muted);
-  text-decoration: none;
-  white-space: nowrap;
-  border: solid transparent;
-  border-width: 2px 0;
-}
-.page-bar a:hover {
+  gap: 10px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 3px 8px;
+  line-height: 1.35;
   color: var(--text);
-}
-.pages a[aria-current] {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-.page-bar a:focus-visible {
-  outline-offset: -2px;
-}
-.pins {
-  align-items: stretch;
-  flex: none;
-  max-width: 44%;
-  gap: 16px;
-}
-.pins > .glyph {
-  align-self: center;
-  width: 14px;
-  height: 14px;
-  color: var(--muted);
-}
-.pins a[aria-current] {
-  color: var(--accent);
-}
-
-/* Search opens as one panel over the page */
-.search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: clamp(180px, 17vw, 264px);
-  height: 36px;
-  background: var(--tool);
-  border: 1px solid var(--line);
+  text-decoration: none;
   border-radius: var(--r-md);
 }
+.pages .glyph,
+.pins .glyph {
+  color: var(--muted);
+}
+.pages b,
+.pins b {
+  font-weight: 400;
+}
+:is(.pages, .pins) a:hover {
+  background: var(--hover);
+}
+:is(.pages, .pins) a[aria-current] {
+  background: var(--active);
+}
+:is(.pages, .pins) a[aria-current] b {
+  font-weight: 500;
+}
+:is(.pages, .pins) a[aria-current] .glyph {
+  color: var(--accent);
+}
+.pins {
+  display: grid;
+  gap: 1px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.pins h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 8px 4px;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--muted);
+}
+.pins h3 .glyph {
+  width: 14px;
+  height: 14px;
+}
+.folded .contents,
+.immersed .contents {
+  display: none;
+}
+
+/* The way back into the section you came from */
+#return {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: var(--spine-w);
+  width: var(--rail);
+  height: 40px;
+  padding: 0 16px;
+  overflow: hidden;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+#return:hover {
+  background: var(--accent-strong);
+}
+#return .glyph {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+}
+#return span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.came-from .contents {
+  padding-top: 40px;
+}
+.folded #return {
+  top: auto;
+  bottom: calc(var(--tray) + 44px);
+  left: calc(var(--spine-w) + 16px);
+  width: auto;
+  max-width: 320px;
+  height: 36px;
+  border-radius: var(--r-md);
+}
+.immersed #return {
+  display: none;
+}
+
+/* The pages of another section, laid over the column. The page behind stays as it is. */
+.section-sheet {
+  position: fixed;
+  z-index: 18;
+  top: 0;
+  bottom: 0;
+  left: var(--spine-w);
+  width: var(--rail);
+}
+.section-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.section-menu .pages {
+  gap: 2px;
+}
+.section-menu .pages a {
+  align-items: flex-start;
+  padding-block: 7px;
+}
+.section-menu .pages .glyph {
+  margin-top: 1px;
+}
+.section-menu :is(b, small) {
+  display: block;
+}
+.section-menu b {
+  font-weight: 500;
+}
+.section-menu small {
+  line-height: 1.35;
+  color: var(--muted);
+}
+.still-open {
+  margin: auto 0 0;
+  padding: 12px 8px 0;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.still-open button {
+  padding: 4px 0;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.folded .section-sheet {
+  width: auto;
+  right: 0;
+}
+.folded .section-menu {
+  width: 304px;
+  box-shadow: var(--shadow-high);
+}
+
+/* The edge of the column can be dragged */
+.tree-divider {
+  position: absolute;
+  z-index: 13;
+  inset-block: 0;
+  left: var(--rail);
+  display: grid;
+  place-items: center;
+  width: 9px;
+  cursor: col-resize;
+  transform: translateX(-50%);
+  touch-action: none;
+}
+.tree-divider::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 4px;
+  width: 1px;
+  background: var(--line);
+}
+.tree-divider .glyph {
+  position: relative;
+  width: 11px;
+  height: 28px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  opacity: 0;
+}
+:is(.tree-divider:hover, .tree-divider:focus-visible, .resizing .tree-divider)::before {
+  background: var(--accent);
+}
+:is(.tree-divider:hover, .tree-divider:focus-visible, .resizing .tree-divider) .glyph {
+  opacity: 1;
+}
+.tree-divider:focus-visible {
+  outline: none;
+}
+:is(.folded, .immersed) .tree-divider {
+  display: none;
+}
+.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+.folded .top > #unfold {
+  display: grid;
+}
+.immersed .top {
+  display: none;
+}
+body.immersed {
+  --spine-w: 0px;
+  --rail: 0px;
+}
+
+/* A link that opens another section names it */
+.btn[data-goes]::after,
+.goes [data-goes]::after {
+  content: attr(data-goes);
+  padding-left: 8px;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--muted);
+  border-left: 1px solid var(--line-strong);
+}
+.btn.accent[data-goes]::after {
+  color: inherit;
+  border-color: currentColor;
+}
+
+/* Search is one button until it opens as a panel over the page */
 .search input[type='search'] {
   flex: 1;
   min-width: 0;
@@ -170,27 +416,21 @@
   outline: none;
   appearance: none;
 }
-.search #search-button {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 34px;
-  padding: 0;
-  color: var(--muted);
+.search:not(.searching) input[type='search'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
-.search #search-button:hover {
-  color: var(--accent);
-}
-.search kbd {
-  margin-right: 6px;
-}
-.search:not(.searching) :is(.search-close, .search-scopes, .search-stat) {
+.search:not(.searching) :is(.search-close, .search-scopes, .search-stat, .search-results, kbd) {
   display: none;
 }
 .search.searching {
   position: fixed;
   z-index: 60;
   top: min(12dvh, 104px);
+  color: var(--text);
   left: 50%;
   transform: translateX(-50%);
   display: grid;
@@ -215,6 +455,7 @@
 }
 .search.searching #search-button {
   width: 48px;
+  background: none;
   color: var(--accent);
 }
 .search-close {
@@ -241,7 +482,7 @@
   min-height: 30px;
   padding: 4px 10px;
   font-size: var(--t-sm);
-  font-weight: 550;
+  font-weight: 500;
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -271,9 +512,6 @@
   list-style: none;
   border-top: 1px solid var(--line);
 }
-.search:not(.searching) .search-results {
-  display: none;
-}
 .search-results li {
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr) minmax(96px, 42%);
@@ -281,7 +519,7 @@
   gap: 2px 12px;
   min-height: 40px;
   padding: 8px 12px;
-  font-weight: 550;
+  font-weight: 500;
   line-height: 1.35;
   overflow-wrap: anywhere;
   border-radius: var(--r-md);
@@ -367,11 +605,11 @@
 }
 .nav-note button {
   padding: 0 4px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent);
 }
 
-/* All views: every page, grouped the way the header groups them */
+/* All views: every page, grouped the way the bar groups them */
 .studio-modal.nav-modes {
   /* Keep the query in place when the number of results changes */
   margin-block-start: max(4dvh, 50dvh - 400px);
@@ -416,8 +654,7 @@
 .mode-grid .pinned small {
   display: none;
 }
-.mode-grid a,
-.section-menu a {
+.mode-grid a {
   display: flex;
   gap: 12px;
   padding: 8px;
@@ -425,34 +662,27 @@
   text-decoration: none;
   border-radius: var(--r-md);
 }
-.mode-grid a .glyph,
-.section-menu a .glyph {
+.mode-grid a .glyph {
   margin-top: 1px;
   color: var(--muted);
 }
-.mode-grid :is(b, small),
-.section-menu :is(b, small) {
+.mode-grid :is(b, small) {
   display: block;
 }
-.mode-grid b,
-.section-menu b {
-  font-weight: 600;
+.mode-grid b {
+  font-weight: 500;
   line-height: 1.4;
 }
-.mode-grid small,
-.section-menu small {
+.mode-grid small {
   line-height: 1.4;
   color: var(--muted);
 }
 .mode-grid a:hover,
-.section-menu a:hover,
-.section-menu a[aria-current],
 .nav-modes:has(.mode-search input:focus) .filtered section:not([hidden]):first-of-type a:first-of-type {
   color: var(--accent);
   background: var(--active);
 }
-.mode-grid a:hover .glyph,
-.section-menu a:is(:hover, [aria-current]) .glyph {
+.mode-grid a:hover .glyph {
   color: var(--accent);
 }
 .nav-modes .tools button:first-child {
@@ -584,119 +814,160 @@
   text-align: center;
 }
 
-/* On small screens a section opens this sheet instead of its first page */
-.section-sheet {
-  position: fixed;
-  z-index: 30;
-  inset: var(--top) 0 0;
-  background: var(--scrim);
-}
-.section-menu {
-  max-height: calc(100% - 48px);
-  padding: 8px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-  border-radius: 0 0 var(--r-xl) var(--r-xl);
-  box-shadow: var(--shadow-high);
-}
-.section-menu a {
-  min-height: 48px;
-}
-
 @media (max-width: 1240px) {
   .mode-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .pins {
-    display: none;
-  }
 }
-@media (max-width: 1300px) {
-  .search {
-    width: 144px;
-  }
-  .search kbd {
-    display: none;
-  }
-  .levels a {
-    padding: 0 10px;
-  }
-  .levels a .glyph {
-    display: none;
-  }
-}
-@media (max-width: 1060px) and (min-width: 921px) {
-  .brand-name {
-    display: none;
-  }
-  .top {
-    column-gap: 12px;
-  }
+@media (max-height: 640px) and (min-width: 921px) {
   .levels {
-    gap: 0;
+    margin-top: 4px;
+    padding-top: 4px;
   }
-  .levels a {
-    padding: 0 9px;
+  .levels button {
+    padding: 5px 0 3px;
+  }
+  .top-tools > button,
+  .search #search-button {
+    height: 34px;
   }
 }
+
+/* Phones and small tablets: a strip with the page name above, the sections within reach of the thumb */
 @media (max-width: 920px) {
   .top {
-    grid-template: 50px 44px / auto minmax(0, 1fr);
-    padding: 0 12px;
-  }
-  .page-bar {
-    display: none;
-  }
-  .levels {
-    grid-area: 2 / 1 / 3 / -1;
-    align-self: stretch;
-  }
-  .levels a {
-    position: relative;
-    flex: 1 1 auto;
-    justify-content: center;
-    height: 36px;
+    inset: 0 0 auto;
+    flex-direction: row;
+    gap: 2px;
+    width: auto;
+    height: var(--strip);
     padding: 0 6px;
   }
-  .levels a[aria-expanded='true'] {
-    color: var(--accent);
-    background: var(--active);
+  .brand {
+    order: -2;
+    flex: none;
+    width: 40px;
+    height: 40px;
   }
-  .search {
-    width: min(264px, 34vw);
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .top > #here {
+    display: block;
+    flex: 1;
+    width: 0;
+    order: -1;
+    padding: 0 4px;
+    overflow: hidden;
+    font-size: var(--t-lg);
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--spine-on);
+  }
+  .top > #unfold,
+  .folded .top > #unfold,
+  .folded .top #return {
+    display: none;
+  }
+  .top-tools {
+    display: flex;
+    margin: 0;
+  }
+  .levels,
+  body:is(.folded, .immersed) .levels {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    flex-direction: row;
+    gap: 0;
+    width: auto;
+    height: var(--tabs);
+    margin: 0;
+    padding: 0 4px env(safe-area-inset-bottom);
+    background: var(--spine);
+    border: 0;
+  }
+  .levels button,
+  .levels .on,
+  body:is(.folded, .immersed) .levels .on {
+    flex: 1 1 0;
+    align-content: center;
+    width: auto;
+    min-width: 0;
+    margin: 4px 0;
+    padding: 0;
+    border-radius: var(--r-lg);
+  }
+  .levels .on,
+  .levels .on:hover {
+    color: var(--spine-on);
+    background: var(--spine-hover);
+  }
+  .levels button[aria-expanded='true'],
+  .levels button[aria-expanded='true']:not(.on) {
+    color: var(--accent);
+    background: var(--panel);
+    box-shadow: none;
+  }
+  .contents,
+  .tree-divider {
+    display: none;
+  }
+  .section-sheet,
+  .folded .section-sheet {
+    display: flex;
+    align-items: flex-end;
+    right: 0;
+    bottom: var(--tabs);
+    width: auto;
+    background: var(--scrim);
+  }
+  .section-menu,
+  .folded .section-menu {
+    width: 100%;
+    height: auto;
+    max-height: calc(100% - var(--strip));
+    border: 0;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    box-shadow: none;
+  }
+  .section-menu .pages a {
+    min-height: 48px;
+  }
+  /* The way back takes the place of the mark, so it is always on screen */
+  .came-from .brand {
+    display: none;
+  }
+  #return,
+  .came-from.folded .top #return {
+    position: static;
+    display: grid;
+    place-items: center;
+    order: -2;
+    flex: none;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--r-lg);
+    color: var(--accent);
+    background: var(--panel);
+  }
+  #return span:last-child {
+    display: none;
+  }
+  .came-from .contents {
+    padding-top: 0;
+  }
+  .immersed .levels {
+    display: none;
   }
   .mode-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 561px) and (max-width: 920px) {
-  .levels a .glyph {
-    display: inline-flex;
-  }
-}
 @media (max-width: 680px) {
-  .levels .long {
-    display: none;
-  }
-  .levels .short {
-    display: inline;
-  }
-  .search:not(.searching) {
-    width: 36px;
-    border-color: transparent;
-    background: none;
-  }
-  .search:not(.searching) input[type='search'] {
-    position: absolute;
-    width: 1px;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .search:not(.searching) #search-button {
-    color: var(--text);
-  }
   .search.searching {
     top: max(8px, env(safe-area-inset-top));
     max-height: 84dvh;
@@ -707,10 +978,6 @@
   .search-results small {
     grid-column: 2;
     text-align: left;
-  }
-  #modes {
-    padding: 0 10px;
-    margin: 0;
   }
   .mode-grid,
   .mode-grid.filtered {
@@ -730,32 +997,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 430px) {
-  .top-tools {
-    gap: 0;
-  }
-  #modes {
-    padding: 0 8px;
-  }
-  #modes .glyph {
+/* Language and saved views are also in Settings and All views, so a narrow strip can drop them */
+@media (max-width: 480px) {
+  .top-tools > :is(#saved-views, #language) {
     display: none;
-  }
-}
-@media (max-width: 400px) {
-  .levels {
-    gap: 0;
-  }
-  .levels a {
-    padding: 0 2px;
-  }
-  .levels b {
-    font-size: var(--t-sm);
   }
 }
 @media (max-width: 370px) {
-  .brand-name {
-    display: none;
-  }
   .shortcut-options {
     grid-template-columns: minmax(0, 1fr);
   }

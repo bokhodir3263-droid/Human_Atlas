@@ -62,3 +62,7 @@ export function pageHead(title, about, ...actions) {
 // The same information at the top of a side list.
 export const paneHead = (title, about) =>
   el('div', { class: 'pane-head' }, el('h1', { text: title }), el('p', { text: about }));
+
+// How a picture is made, one click away from its tools.
+export const drawn = (text) =>
+  el('details', { class: 'drawn' }, el('summary', { text: 'How it is drawn' }), el('p', { text }));

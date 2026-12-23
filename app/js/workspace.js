@@ -1,7 +1,9 @@
 import { el } from './ui.js';
+import { icon } from './icons.js';
+import { ruler } from './ruler.js';
+import { phone, isFocused, focusView, detailsButton } from './shell.js';
 const $ = (s) => document.querySelector(s);
 const layerStudy = () => $('#labels').classList.contains('study');
-const narrow = matchMedia('(max-width: 980px)');
 export const closePanels = () => {
   document.body.removeAttribute('data-panel');
 };
@@ -12,7 +14,19 @@ export function workspace(state, getBody, getTissue) {
   };
   $('#open-tools').onclick = () => panel('left');
   $('#open-info').onclick = $('#selection').onclick = () => panel('right');
-  for (const stage of document.querySelectorAll('.stage')) stage.addEventListener('pointerdown', closePanels);
+  for (const stage of document.querySelectorAll('.stage')) {
+    stage.addEventListener('pointerdown', closePanels);
+    stage.append(detailsButton(stage.parentNode.querySelector('.panel.right')));
+  }
+  for (const [action, key] of Object.entries({
+    out: 'zoom-out',
+    in: 'zoom-in',
+    left: 'undo',
+    right: 'redo',
+    home: 'fit',
+    expand: 'expand',
+  }))
+    $('#dock [data-action=' + action + ']').replaceChildren(icon(key));
   const tabs = (dissect) => {
     $('#cut-panel').hidden = !dissect;
     $('#system-panel').hidden = dissect;
@@ -37,15 +51,16 @@ export function workspace(state, getBody, getTissue) {
     $('#btn-reset').click();
   };
   $('#dock').onclick = (e) => {
-    const b = getBody();
-    if (!b?.catalog) return;
-    const key = e.target.dataset.action;
+    const b = getBody(),
+      pressed = e.target.closest('[data-action]');
+    if (!b?.catalog || !pressed) return;
+    const key = pressed.dataset.action;
     if (key === 'in' || key === 'out') b.nudge(0, 0, key === 'in' ? 0.8 : 1.25);
     if (key === 'left' || key === 'right') b.nudge(key === 'left' ? -Math.PI / 6 : Math.PI / 6, 0);
     if (key === 'home') $('#btn-reset').click();
     if (key === 'study') {
       const active = layerStudy();
-      e.target.setAttribute('aria-pressed', String(!active));
+      pressed.setAttribute('aria-pressed', String(!active));
       $('#labels').classList.toggle('study', !active);
       $('#labels').hidden = false;
       $('#dock [data-action=labels]').setAttribute('aria-pressed', 'true');
@@ -60,14 +75,11 @@ export function workspace(state, getBody, getTissue) {
     }
     if (key === 'labels') {
       const off = ($('#labels').hidden = !$('#labels').hidden);
-      e.target.setAttribute('aria-pressed', !off);
+      pressed.setAttribute('aria-pressed', !off);
       b.dirty = true;
       localStorage.setItem('atlas.labels', off ? 'off' : 'on');
     }
-    if (key === 'expand') {
-      const full = document.body.classList.toggle('wide');
-      e.target.textContent = full ? 'Exit' : 'Expand';
-    }
+    if (key === 'expand') focusView(!isFocused());
   };
   // Keep controls and accessible keyboard activation working for dynamically built lists.
   const refresh = () => {
@@ -97,7 +109,16 @@ export function workspace(state, getBody, getTissue) {
   };
   const observer = new MutationObserver(refresh);
   observer.observe($('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-  narrow.onchange = () => {
+  document.addEventListener('atlas-frame', () => {
+    const on = isFocused(),
+      name = on ? 'Leave focus' : 'Focus the model';
+    const b = $('#dock [data-action=expand]');
+    b.setAttribute('aria-pressed', String(on));
+    b.title = name + ' (F)';
+    b.setAttribute('aria-label', name);
+    b.replaceChildren(icon(on ? 'shrink' : 'expand'));
+  });
+  phone.onchange = () => {
     closePanels();
     getTissue()?.svg && getTissue().fit();
   };
@@ -112,22 +133,15 @@ export function workspace(state, getBody, getTissue) {
 
 // Project the actual visible mesh centers onto the front overview only.
 // Omit crowded labels and all annotations during dissection or camera motion.
+let measure;
 export function landmarks(b) {
   const layer = $('#labels');
-  const bar = $('#body-scale');
-  if (bar && b.canvas.clientHeight && b.catalog?.units === 'metre') {
-    const px =
-      b.canvas.clientHeight /
-      (2 * Math.tan((b.camera.fov * Math.PI) / 360) * b.camera.position.distanceTo(b.controls.target));
-    const distance =
-      [1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005].find((d) => px * d <= 115) || 0.0001;
-    bar.style.width = distance * px + 'px';
-    bar.textContent =
-      distance >= 0.01
-        ? Number((distance * 100).toFixed(1)) + ' cm'
-        : Number((distance * 1000).toFixed(1)) + ' mm';
-    bar.hidden = !!b.explode;
-  }
+  measure ??= ruler($('#view-body .stage'));
+  measure(
+    b.canvas.clientHeight /
+      (2 * Math.tan((b.camera.fov * Math.PI) / 360) * b.camera.position.distanceTo(b.controls.target)),
+    b.catalog?.units === 'metre' && !b.explode,
+  );
   if (layer.hidden) return;
   const cam = b.camera,
     forward = cam.position.clone().sub(b.controls.target).normalize();
@@ -148,6 +162,9 @@ export function landmarks(b) {
       : ['trachea', 'femur_L', 'patella_R', 'tibia_L'].map(
           (k) => 'VH_' + (b.sex === 'male' ? 'M' : 'F') + '_' + k,
         );
+  // The guided paths stand at the right, so a name ends before them.
+  const guides = $('.onstage-guides'),
+    taken = guides?.offsetWidth ? w - guides.offsetLeft + 20 : 0;
   const points = [];
   keys.forEach((key, i) => {
     const m = b.meshes.get(key);
@@ -156,7 +173,8 @@ export function landmarks(b) {
     const x = ((p.x + 1) * w) / 2,
       y = ((1 - p.y) * h) / 2,
       side = i % 2 ? 'left' : 'right';
-    const edge = w > 980 ? Math.max(w * 0.226, w / 2 - 335) : w * 0.04;
+    const base = w > 900 ? Math.max(w * 0.226, w / 2 - 335) : w * 0.04;
+    const edge = side === 'right' ? Math.max(base, taken) : base;
     const gap = (side === 'left' ? x : w - x) - edge;
     if (
       gap < Math.max(104, b.catalog.nodes[key].l.length * (w < 630 ? 5.1 : 6.5) + 28) ||

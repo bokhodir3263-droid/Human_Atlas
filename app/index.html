@@ -15,6 +15,15 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="A scanned human brain, cut open, beside the name Human Atlas">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    // A stylesheet that is dropped on the way is asked for once more.
+    addEventListener('error', ({ target: link }) => {
+      if (link.rel !== 'stylesheet' || link.dataset.again) return;
+      link.dataset.again = '1';
+      link.href += '?again';
+    }, true);
+  </script>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/jost.woff2">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/navigation.css">
@@ -46,6 +55,7 @@
   <link rel="modulepreload" href="js/motion-records.mjs">
   <link rel="modulepreload" href="js/eye-optics.js">
   <link rel="modulepreload" href="js/site-map.mjs">
+  <link rel="modulepreload" href="js/shell.js">
   <link rel="modulepreload" href="js/sections.js">
   <link rel="modulepreload" href="js/steady-fetch.mjs">
   <link rel="modulepreload" href="js/field.js">
@@ -56,6 +66,7 @@
   <link rel="modulepreload" href="js/language.js">
   <link rel="modulepreload" href="js/guides.js">
   <link rel="modulepreload" href="js/workspace.js">
+  <link rel="modulepreload" href="js/ruler.js">
   <link rel="modulepreload" href="js/cells.js">
   <link rel="modulepreload" href="js/search.js">
   <link rel="modulepreload" href="js/tissue.js">
@@ -96,31 +107,26 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#/organ/regional/all" aria-label="Human Atlas, start">
-      <svg viewBox="0 0 38 38" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="19" cy="19" r="17"/><circle cx="19" cy="10" r="2.5"/><path d="M5 14Q19 18 33 14M10 32L19 19L28 32M19 15V21M6 10L19 18L32 10M15 35L19 20L23 35"/></svg>
-      <span class="brand-name">Human Atlas</span>
+    <a class="brand" href="#/organ/regional/all" aria-label="Human Atlas, start" title="Human Atlas">
+      <svg viewBox="0 0 38 38" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="19" cy="19" r="17"/><circle cx="19" cy="10" r="2.5"/><path d="M5 14Q19 18 33 14M10 32L19 19L28 32M19 15V21M6 10L19 18L32 10M15 35L19 20L23 35"/></svg>
     </a>
-    <nav class="levels" aria-label="Sections">
-      <a href="#/organ/regional/all" data-section="anatomy"><b>Anatomy</b></a>
-      <a href="#/scan" data-section="scans"><b>Scans</b></a>
-      <a href="#/organ/beat?play=1" data-section="motion"><b>Motion</b></a>
-      <a href="#/tissue" data-section="micro"><b>Tissue to atoms</b></a>
-      <a href="#/learn/kidney" data-section="library"><b>Library</b></a>
-    </nav>
+    <a id="return" hidden></a>
+    <button id="here" type="button" aria-controls="section-menu"></button>
+    <div class="search">
+      <button type="button" id="search-button" title="Search (⌘ K or Ctrl K)" aria-label="Search" aria-controls="search-results"></button>
+      <input id="search" type="search" placeholder="Search" role="combobox" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list" autocomplete="off" aria-label="Search the atlas">
+      <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+    </div>
+    <nav class="levels" aria-label="Sections"></nav>
     <div class="top-tools">
-      <div class="search">
-        <button type="button" id="search-button" title="Search (⌘ K or Ctrl K)" aria-label="Search" aria-controls="search-results"></button>
-        <input id="search" type="search" placeholder="Search" role="combobox" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list" autocomplete="off" aria-label="Search the atlas">
-        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
-      </div>
-      <button id="modes" type="button" aria-haspopup="dialog" title="Every page, grouped (M)"><span>All views</span></button>
+      <button id="modes" type="button" aria-haspopup="dialog" title="All views (M)" aria-label="All views"></button>
       <button id="btn-tour" hidden>Guided tour</button>
       <button id="btn-sources" hidden>Sources</button>
       <button id="language" type="button" translate="no"></button>
       <button id="preferences" type="button" title="Settings" aria-label="Settings"></button>
     </div>
-    <div class="page-bar"></div>
   </header>
+  <aside class="contents" aria-label="Contents"></aside>
 
   <main>
     <!-- BODY -->
@@ -163,15 +169,15 @@
         <canvas id="body-canvas" tabindex="0" role="img" aria-label="3D model of the human body. With the keyboard: arrow keys turn it, plus and minus zoom. Parts can be chosen by name in the list of organ systems and in the search box."></canvas>
         <div id="labels"></div>
         <div id="stage-caption"></div>
-        <div id="dock" role="group" aria-label="View controls">
+        <div id="dock" class="tray" role="group" aria-label="View controls">
           <button data-action="out" aria-label="Zoom out" title="Zoom out">−</button>
           <button data-action="in" aria-label="Zoom in" title="Zoom in">+</button>
           <button data-action="left" title="Rotate left" aria-label="Rotate left">↶</button>
           <button data-action="right" title="Rotate right" aria-label="Rotate right">↷</button>
-          <button data-action="home" title="Reset camera">Fit</button>
+          <button data-action="home" title="Reset camera" aria-label="Reset camera">Fit</button>
           <button data-action="labels" aria-pressed="true">Labels</button>
           <button data-action="study" aria-pressed="false" title="Recall the front landmarks and reveal their names">Study</button>
-          <button data-action="expand" title="Toggle wide view">Expand</button>
+          <button data-action="expand" title="Focus the model (F)" aria-label="Focus the model" aria-pressed="false">Expand</button>
         </div>
         <div id="body-loading" class="loading"><div class="bar"><i></i></div><span>Loading models…</span></div>
         <div id="body-badge" class="badge" hidden></div>

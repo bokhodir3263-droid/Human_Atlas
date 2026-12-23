@@ -36,18 +36,16 @@ h4 {
   overflow-wrap: anywhere;
 }
 h1 {
-  font: 650 var(--t-2xl) / 1.2 var(--font);
-  letter-spacing: -0.03em;
+  font: 500 var(--t-2xl) / 1.2 var(--font);
 }
 h2 {
-  font: 650 var(--t-xl) / 1.25 var(--font);
-  letter-spacing: -0.02em;
+  font: 500 var(--t-xl) / 1.25 var(--font);
 }
 h3 {
-  font: 620 var(--t-md) / 1.4 var(--font);
+  font: 500 var(--t-md) / 1.4 var(--font);
 }
 h4 {
-  font: 620 var(--t-sm) / 1.4 var(--font);
+  font: 500 var(--t-sm) / 1.4 var(--font);
 }
 p {
   margin: 0 0 12px;
@@ -55,7 +53,14 @@ p {
 }
 b,
 strong {
-  font-weight: 620;
+  font-weight: 500;
+}
+/* Everything the user can type or read off keeps its figures in columns */
+input,
+output,
+table,
+time {
+  font-variant-numeric: tabular-nums;
 }
 a {
   color: var(--accent);
@@ -93,8 +98,40 @@ input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
+/* A thin track with a needle, like the slide of a caliper */
 input[type='range'] {
+  height: 24px;
+  margin: 0;
+  background: none;
   cursor: pointer;
+  appearance: none;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line-strong);
+}
+input[type='range']::-moz-range-track {
+  height: 2px;
+  background: var(--line-strong);
+}
+input[type='range']::-webkit-slider-thumb {
+  width: 8px;
+  height: 18px;
+  margin-top: -8px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 2px;
+  appearance: none;
+}
+input[type='range']::-moz-range-thumb {
+  width: 8px;
+  height: 18px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 2px;
+}
+input[type='range']:disabled {
+  opacity: 0.45;
 }
 img {
   max-width: 100%;
@@ -120,7 +157,7 @@ small {
   font-size: var(--t-xs);
 }
 kbd {
-  font: 550 var(--t-xs) / 1.3 var(--font);
+  font: 500 var(--t-xs) / 1.3 var(--font);
   padding: 2px 6px;
   color: var(--muted);
   border: 1px solid var(--line);
@@ -136,13 +173,13 @@ kbd {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 6px 12px;
-  font: 550 var(--t-sm) / 1.3 var(--font);
+  min-height: 34px;
+  padding: 5px 12px;
+  font: 500 var(--t-sm) / 1.3 var(--font);
   color: var(--text);
   text-decoration: none;
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-md);
   cursor: pointer;
   transition:
@@ -151,8 +188,8 @@ kbd {
     color var(--fast) var(--ease);
 }
 .btn.small {
-  min-height: 32px;
-  padding: 4px 10px;
+  min-height: 30px;
+  padding: 3px 10px;
 }
 .btn:hover {
   background: var(--hover);
@@ -186,19 +223,44 @@ input[type='text'],
 input[type='search'],
 input[type='number'],
 input:not([type]) {
-  min-height: 36px;
+  min-height: 34px;
   min-width: 0;
-  padding: 6px 12px;
-  font: 450 var(--t-md) / 1.3 var(--font);
+  padding: 5px 10px;
+  font: 400 var(--t-md) / 1.3 var(--font);
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
 }
 select {
   width: 100%;
-  padding-right: 8px;
+  padding-right: 28px;
   text-overflow: ellipsis;
   cursor: pointer;
+  background: var(--panel) var(--chevron) right 7px center no-repeat;
+  appearance: none;
+}
+input[type='checkbox'] {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  appearance: none;
+}
+input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  inset: 2px 4px 4px;
+  border: solid var(--on-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
 }
 select:hover,
 input:is([type='text'], [type='search'], [type='number']):hover {
@@ -238,29 +300,33 @@ input:is([type='text'], [type='search'], [type='number']):hover {
 /* One choice out of a few, side by side */
 .seg {
   display: flex;
-  gap: 2px;
-  padding: 3px;
-  background: var(--tool);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
 .seg button {
   flex: 1 1 auto;
-  min-height: 32px;
-  padding: 4px 8px;
-  font: 550 var(--t-sm) / 1.3 var(--font);
-  color: var(--muted);
+  min-height: 30px;
+  padding: 3px 10px;
+  font: 400 var(--t-sm) / 1.3 var(--font);
+  color: var(--text);
   white-space: nowrap;
-  border-radius: 7px;
+}
+.seg button + button {
+  border-left: 1px solid var(--line);
 }
 .seg button:hover {
-  color: var(--accent);
+  background: var(--hover);
 }
 .seg button.on,
 .seg button[aria-pressed='true'] {
-  color: var(--accent);
-  background: var(--panel);
-  box-shadow: 0 1px 3px #0615281f;
+  font-weight: 500;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.seg button:focus-visible {
+  outline-offset: -3px;
 }
 .tabs {
   display: flex;
@@ -270,7 +336,7 @@ input:is([type='text'], [type='search'], [type='number']):hover {
 .tabs :is(a, button) {
   padding: 8px 0;
   margin-bottom: -1px;
-  font: 550 var(--t-sm) / 1.4 var(--font);
+  font: 500 var(--t-sm) / 1.4 var(--font);
   color: var(--muted);
   text-decoration: none;
   border-bottom: 2px solid transparent;
@@ -297,12 +363,20 @@ input:is([type='text'], [type='search'], [type='number']):hover {
 
 /* Views, stages and the two side panels */
 main {
-  position: relative;
-  height: calc(100% - var(--top));
+  position: fixed;
+  inset: 0 0 0 var(--spine-w);
+}
+/* The column under the contents. Pages with a list of their own put it here. */
+main::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  background: var(--panel);
 }
 .view {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 var(--rail);
   display: flex;
 }
 .split {
@@ -338,24 +412,43 @@ main {
   text-align: center;
   color: var(--muted);
 }
+/* The left panel continues the contents column. The right one stands beside the stage when asked. */
 .panel {
-  width: var(--side);
-  flex: none;
-  padding: 20px;
+  position: absolute;
+  z-index: 3;
   overflow: auto;
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
   background: var(--panel);
-  border-right: 1px solid var(--line);
+}
+.panel.left {
+  top: var(--pages-h, 0px);
+  bottom: 0;
+  left: calc(-1 * var(--rail));
+  width: var(--rail);
+  padding: 16px 20px 24px;
+}
+.panel.left::before,
+.org-sidebar::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-bottom: 16px;
+  background: var(--line);
+}
+:is(.folded, .immersed) .panel.left {
+  display: none;
 }
 .panel.right {
-  border-right: 0;
+  position: relative;
+  flex: none;
+  width: var(--side);
+  padding: 16px 20px 24px;
   border-left: 1px solid var(--line);
 }
 .panel h1,
 .title {
-  font: 650 var(--t-xl) / 1.25 var(--font);
-  letter-spacing: -0.025em;
+  font: 500 var(--t-xl) / 1.25 var(--font);
   color: var(--text);
 }
 .panel h3 {
@@ -405,7 +498,7 @@ small.hint {
   place-items: center;
   width: 32px;
   height: 32px;
-  margin: -4px -6px 4px 8px;
+  margin: -4px -8px 4px 8px;
   padding: 0;
   font-size: 22px;
   line-height: 1;
@@ -439,7 +532,7 @@ small.hint {
   gap: 6px;
   margin-bottom: 12px;
   font-size: var(--t-sm);
-  font-weight: 550;
+  font-weight: 500;
   text-decoration: none;
 }
 .back:hover {
@@ -472,7 +565,6 @@ small.hint {
 }
 .mol-list li.on,
 .legend li.on {
-  color: var(--accent);
   background: var(--active);
 }
 .mol-list small,
@@ -480,7 +572,7 @@ small.hint {
   color: var(--muted);
 }
 .mol-list b {
-  font-weight: 550;
+  font-weight: 500;
 }
 .mol-list small {
   display: block;
@@ -602,7 +694,7 @@ summary {
   cursor: pointer;
   color: var(--accent);
   font-size: var(--t-sm);
-  font-weight: 550;
+  font-weight: 500;
 }
 details.more {
   margin-top: 12px;
@@ -638,14 +730,14 @@ th {
 }
 th {
   color: var(--muted);
-  font-weight: 550;
+  font-weight: 500;
 }
 
 /* Pages that scroll: one left edge, one header, one width */
 .grid-wrap {
   flex: 1;
   min-width: 0;
-  padding: 24px var(--edge) 64px;
+  padding: 20px var(--edge) 64px;
   overflow: auto;
   background: var(--bg);
 }
@@ -704,7 +796,6 @@ th {
 a.card:hover {
   color: var(--text);
   border-color: var(--accent);
-  box-shadow: var(--shadow);
 }
 .card .k,
 .card .m {
@@ -714,9 +805,8 @@ a.card:hover {
 }
 .card .t {
   font-size: var(--t-lg);
-  font-weight: 620;
+  font-weight: 500;
   line-height: 1.35;
-  letter-spacing: -0.015em;
 }
 a.card:hover .t {
   color: var(--accent);
@@ -834,43 +924,53 @@ dialog table {
   border-top: 1px solid var(--line);
 }
 
-/* On phones and small tablets the two side panels become one sheet, opened from the bottom bar */
+/* On phones both panels are sheets, opened from the bar above the sections */
 #mobile-bar {
   display: none;
 }
-@media (max-width: 980px) {
-  body:not(.grid-open) main {
-    height: calc(100% - var(--top) - 52px - env(safe-area-inset-bottom));
+@media (max-width: 920px) {
+  main {
+    inset: var(--strip) 0 var(--tabs);
   }
-  .panel,
+  .panel.left,
   .panel.right {
-    display: none;
     position: absolute;
+    display: none;
     z-index: 8;
     inset: auto 0 0;
     width: 100%;
-    max-height: 68%;
+    max-height: 72%;
+    padding: 16px;
     border: 0;
     border-top: 1px solid var(--line);
     border-radius: var(--r-xl) var(--r-xl) 0 0;
-    box-shadow: 0 -12px 40px #0f1f3a29;
+    box-shadow: 0 -8px 32px #0b1f182e;
+  }
+  .panel.left::before {
+    display: none;
   }
   body[data-panel='left'] .panel.left,
   body[data-panel='right'] .panel.right {
     display: block;
   }
+  body:not(.grid-open) :is(#view-body, #view-scan, #view-tissue, #view-molecule) {
+    bottom: 48px;
+  }
   #mobile-bar:not([hidden]) {
+    position: fixed;
+    z-index: 9;
+    inset: auto 0 var(--tabs);
     display: flex;
     align-items: center;
-    height: calc(52px + env(safe-area-inset-bottom));
-    padding: 0 8px env(safe-area-inset-bottom);
+    height: 48px;
+    padding: 0 8px;
     background: var(--panel);
     border-top: 1px solid var(--line);
   }
   #mobile-bar button {
-    height: 40px;
+    height: 36px;
     padding: 0 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--accent);
     border-radius: var(--r-md);
   }
@@ -889,7 +989,7 @@ dialog table {
 }
 @media (max-width: 680px) {
   :root {
-    --t-2xl: 22px;
+    --t-2xl: 24px;
   }
   .grid-wrap {
     padding: 16px 16px 48px;
@@ -929,5 +1029,305 @@ dialog table {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* The tool tray under every model: one line of plain tools on the ground of the page.
+   Groups are parted by a hairline, never by boxes. */
+.tray {
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  min-height: var(--tray);
+  padding: 4px 12px;
+  font-size: var(--t-sm);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.tray :is(button, summary) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font: 400 var(--t-sm) / 1.3 var(--font);
+  color: var(--text);
+  white-space: nowrap;
+  border-radius: var(--r-md);
+}
+.tray button:enabled:hover {
+  background: var(--hover);
+}
+.tray button:disabled {
+  opacity: 0.4;
+}
+.tray button[aria-pressed='true'] {
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--active);
+}
+.tray .glyph {
+  width: 18px;
+  height: 18px;
+}
+.tray select {
+  width: auto;
+  min-height: 32px;
+  padding: 2px 26px 2px 8px;
+  font-size: var(--t-sm);
+  border-color: transparent;
+}
+.tray select:hover {
+  background-color: var(--hover);
+}
+
+/* The measured edge a model stands on */
+.ruler {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  width: 100%;
+  height: 28px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Opens the panel with sources, measurements and links */
+.details-toggle {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 12px 4px 10px;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+.details-toggle:hover {
+  background: var(--hover);
+}
+.details-toggle[aria-expanded='true'] {
+  color: var(--accent);
+  background: var(--active);
+  border-color: transparent;
+}
+body:not(.details) .panel.right {
+  display: none;
+}
+.immersed :is(.details-toggle, .panel.right) {
+  display: none;
+}
+@media (max-width: 920px) {
+  .details-toggle {
+    display: none;
+  }
+  .tray {
+    gap: 0 4px;
+    padding-inline: 8px;
+  }
+}
+
+/* A page that is one instrument: a title line, the picture from edge to edge, then its tray.
+   Its settings continue the contents column, like the lists of the 3D pages. */
+.studio-page:has(> .work, > .lab-grid) {
+  padding: 0;
+  overflow: hidden;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--panel);
+}
+.work-head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: var(--head);
+  padding: 6px 16px 6px 24px;
+}
+.work-head h1 {
+  font-size: var(--t-xl);
+}
+.work-head > div:first-child:not(.seg) {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-width: 0;
+}
+.work-head > div:first-child h1 {
+  flex: none;
+  max-width: 100%;
+}
+.work-head p {
+  margin: 0;
+  font-size: var(--t-sm);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.page-side {
+  position: absolute;
+  z-index: 3;
+  top: var(--pages-h, 0px);
+  bottom: 0;
+  left: calc(-1 * var(--rail));
+  width: var(--rail);
+  padding: 0 20px 20px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  background: var(--panel);
+}
+.page-side::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 -8px 16px;
+  background: var(--line);
+}
+:is(.folded, .immersed) .page-side {
+  display: none;
+}
+.page-side h2,
+.panel.left h3 {
+  margin: 16px 0 4px;
+  font: 400 var(--t-sm) / 1.4 var(--font);
+  color: var(--muted);
+}
+.page-side select {
+  width: 100%;
+}
+.page-side p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* The name of what is shown, on the picture itself */
+.stage-title {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 24px;
+  max-width: min(440px, 56%);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+  color: var(--muted);
+  pointer-events: none;
+}
+.stage-title h1 {
+  margin-bottom: 4px;
+  font-size: var(--t-2xl);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.tray label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--muted);
+}
+.tray small {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.tray > :is(small, .drawn):last-child {
+  margin-left: auto;
+}
+.tray .accent,
+.tray .accent:enabled:hover {
+  font-weight: 500;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.tray .accent:enabled:hover {
+  background: var(--accent-strong);
+}
+.tray .seg {
+  margin-left: -4px;
+}
+
+/* Notes on how a picture is made open upwards from the tray */
+.drawn {
+  position: relative;
+}
+.drawn summary {
+  list-style: none;
+}
+.drawn summary::-webkit-details-marker {
+  display: none;
+}
+.drawn[open] summary {
+  color: var(--accent);
+  background: var(--active);
+}
+.drawn p {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: min(400px, 88vw);
+  margin: 0;
+  padding: 16px;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-high);
+}
+@media (max-width: 1240px) {
+  .work-head > div:first-child p {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  .studio-page:has(> .work, > .lab-grid) {
+    overflow: hidden auto;
+  }
+  .work {
+    height: auto;
+    min-height: 100%;
+  }
+  .work-head {
+    padding: 8px 16px;
+  }
+  /* In the flow of the page here, below the picture it belongs to */
+  .page-side,
+  :is(.folded, .immersed) .page-side {
+    position: static;
+    display: block;
+    width: auto;
+    padding: 12px 16px 32px;
+    overflow: visible;
+  }
+  .page-side::before {
+    display: none;
+  }
+  .stage-title {
+    left: 16px;
+    max-width: 72%;
+  }
+  .stage-title h1 {
+    font-size: var(--t-lg);
+  }
+  .tray > small {
+    display: none;
   }
 }
