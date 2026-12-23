@@ -109,7 +109,7 @@ async function reader(root, parts, signal, catalog, status) {
   const windowLabel = tag('', 'ct-wl');
   const depths = tag('', 'ct-coverage');
   const nativeLabel = tag('', 'ct-native');
-  const wrap = el('div', { class: 'ct-work' });
+  const wrap = el('div', { class: 'work ct-work' });
   const mode = choice(
     'CT series',
     [
@@ -184,16 +184,18 @@ async function reader(root, parts, signal, catalog, status) {
   });
   const head = el(
     'div',
-    { class: 'ct-head' },
+    { class: 'work-head ct-head' },
     el('h1', { text: 'Head-to-foot CT' }),
-    mode,
     bar,
     el('div', { class: 'tools' }, zoomButton, hairButton, reset),
   );
-  const tools = el(
-    'div',
-    { class: 'ct-tools' },
+  const side = el(
+    'aside',
+    { class: 'page-side ct-side' },
+    mode,
+    el('h2', { text: 'Region' }),
     jumpsBar,
+    el('h2', { text: 'Contrast' }),
     el(
       'div',
       { class: 'ct-range', title: 'Width sets how many CT values span black to white. Level sets the middle value.' },
@@ -209,7 +211,7 @@ async function reader(root, parts, signal, catalog, status) {
     rel: 'noopener',
     text: 'Visible Human · NLM / Iowa · CC0 ↗',
   });
-  const foot = el('div', { class: 'ct-foot' }, current, nativeLabel, depths, source);
+  const foot = el('div', { class: 'tray ct-foot' }, current, nativeLabel, depths, source);
   const details = el(
     'div',
     { class: 'ct-notes' },
@@ -224,7 +226,8 @@ async function reader(root, parts, signal, catalog, status) {
       link('Brain MRI', '#/radiology/mr'),
     ),
   );
-  wrap.append(head, tools, wall, foot, details);
+  side.append(details);
+  wrap.append(head, side, wall, foot);
   root.replaceChildren(wrap, status);
   let expanded = -1;
   function solo(index) {
@@ -392,7 +395,7 @@ async function reader(root, parts, signal, catalog, status) {
       const div = full ? 1 : factor,
         w = 512 / div,
         h = v === 2 ? depth : w;
-      const pixelsPerUnit = zoom * Math.min(well.clientWidth / size[u], well.clientHeight / size[v]);
+      const pixelsPerUnit = zoom * Math.min((well.clientWidth - 16) / size[u], (well.clientHeight - 16) / size[v]);
       image.style.width = size[u] * pixelsPerUnit + 'px';
       image.style.height = size[v] * pixelsPerUnit + 'px';
       const fu = (at[u] + 0.5) / size[u],

@@ -2,10 +2,12 @@ import { toEnglish } from './language.js';
 import { dissectionButton } from './dissection.js';
 import { probeGrid, parseVoxel, indices, dimensions } from './scan-probe.mjs';
 import { arrangeExplorer } from './organ-layout.js';
+import { ruler } from './ruler.js';
+import { phone } from './shell.js';
 import { motionRecords, motionId } from './motion-records.mjs';
 import { landmarks } from './organ-landmarks.js';
 import { player } from './organ-player.js';
-import { startShelf, studyTools, studyButton } from './organ-studies.js';
+import { startShelf, studyTools } from './organ-studies.js';
 import { icon } from './icons.js';
 import { scanFor } from './scan-views.mjs';
 import { el } from './ui.js';
@@ -339,101 +341,66 @@ export async function organs(page, parts, signal, ctx) {
   const title = group('heading', name, el('span', { text: item.subtitle }));
   const swap = btn('Browse models', () => chooser(items, signal), { class: 'org-browse' });
   swap.prepend(icon('library'));
-  const saveButton = btn('Copy view', async () => {
+  const copied = (key, text) => {
+    saveButton.replaceChildren(icon(key));
+    saveButton.title = text;
+    saveButton.setAttribute('aria-label', text);
+  };
+  const saveButton = btn('', async () => {
     sync();
     try {
       await navigator.clipboard.writeText(location.href);
-      saveButton.textContent = 'Copied';
+      copied('selected', 'Copied');
     } catch {
-      saveButton.textContent = 'Link in address bar';
+      copied('selected', 'Link in address bar');
     }
-    setTimeout(() => saveButton.replaceChildren(el('span', { html: glyph('link') }), 'Copy view'), 2200);
+    setTimeout(() => copied('link', 'Copy view'), 2200);
   });
+  saveButton.className = 'org-copy';
+  copied('link', 'Copy view');
   const status = el('div', { class: 'org-status', role: 'status', text: 'Loading source surfaces…' });
   const note = el('div', { class: 'org-note' });
   const stage = group('stage', canvas, status, note);
-  const column = group('column');
-  const toggle = tool('Anatomy tree', 'tree', () => {
-    if (innerWidth <= 790) wrapper.classList.toggle('tree-open');
-    else wrapper.classList.toggle('folded');
-  });
-  const head = group('head', toggle, title, swap, saveButton);
-  if (item.frames) head.insertBefore(studyButton(signal), swap);
-  if (item.source === 'sio' || item.id === 'z:all') head.insertBefore(dissectionButton(signal), swap);
-  if (item.id !== 'z:all') {
-    head.insertBefore(
-      el(
-        'a',
-        {
-          href: '#/organ/regional/all',
-          class: 'org-home',
-          title: 'Return to whole body',
-          'aria-label': 'Return to whole body',
-        },
-        icon('torso'),
-        el('span', { text: 'Whole body' }),
-      ),
-      title,
-    );
-  }
-  saveButton.prepend(el('span', { html: glyph('link') }));
+  // Tools that belong to this one recording stand in the second line of the tray.
+  const study = group('study');
+  const toggle = btn('Tree');
+  toggle.prepend(icon('tree'));
+  toggle.className = 'org-tree-toggle';
+  const actions = group('actions', swap, saveButton);
+  if (item.source === 'sio') swap.before(dissectionButton(signal));
+  const head = group('head', title, actions);
+  stage.append(head);
   const sidebar = group('sidebar');
-  const sourceChoice = choice(
-    'Reference model',
-    [
-      ['regional/all', 'Z-Anatomy · Whole body'],
-      ['ct-atlas', 'Torso CT · 109 labels'],
-      ['brain-mri', 'Brain MRI · 193 labels'],
-      ['sio-set-chest', 'Chest · Frozen specimen'],
-      ['sio-set-abdomen', 'Abdomen · Frozen specimen'],
-      ['female/VH_F', 'HRA · Female'],
-      ['male/VH_M', 'HRA · Male'],
-      ['bp3d/BodyParts3D', 'BodyParts3D'],
-      ['ct-heart', 'Heart · CT regions'],
-      ['beat', 'Heartbeat · Gated CT'],
-      ['breath', 'Breathing · 4D MRI'],
-      ['eye', 'Eye · Focus model'],
-      ...Object.entries(motionRecords)
-        .filter(([, entry]) => !entry.parent)
-        .map(([id, entry]) => [id, entry.title + ' · ' + entry.type]),
-      ['cine-heart', 'Left atrium · Cine MRI'],
-      ['ct-breath', 'Breathing chest · 4D CT'],
-      ['sio-heart-and-pericardium', 'Heart · VOXEL-MAN'],
-      ['sio-lungs', 'Lungs · VOXEL-MAN'],
-      ['sio-stomach', 'Stomach · VOXEL-MAN'],
-      ['other', 'Browse all models…'],
-    ],
-    item.route.slice(8),
-    (v) => {
-      if (v === 'other') {
-        chooser(items, signal);
-        sourceChoice.value = item.route.slice(8);
-      } else location.hash = '#/organ/' + v;
-    },
-  );
-  if (!sourceChoice.value && item.assembly) {
-    sourceChoice.prepend(el('option', { value: item.route.slice(8), text: 'Dissection · ' + item.title }));
-    sourceChoice.value = item.route.slice(8);
-  }
-  if (!sourceChoice.value) {
-    sourceChoice.prepend(el('option', { value: item.route.slice(8), text: item.subtitle }));
-    sourceChoice.value = item.route.slice(8);
-  }
+  // The four whole bodies stand side by side. Every other model is found through Browse models.
+  const bodies = [
+    ['regional/all', 'Z-Anatomy'],
+    ['female/VH_F', 'HRA · Female'],
+    ['male/VH_M', 'HRA · Male'],
+    ['bp3d/BodyParts3D', 'BodyParts3D'],
+  ];
+  const here = item.route.slice(8);
+  const sourceChoice =
+    bodies.some(([route]) => route === here) &&
+    choice('Reference model', bodies, here, (v) => (location.hash = '#/organ/' + v));
   const closeTree = tool('Close anatomy tree', 'close', () => wrapper.classList.remove('tree-open'));
   const treeHeading = group('treehead', el('h2', { text: 'Anatomy tree' }), closeTree);
-  sidebar.append(treeHeading, sourceChoice);
+  sidebar.append(treeHeading);
+  if (sourceChoice) sidebar.append(sourceChoice);
   if (item.parent) {
     const ancestor = items.find((m) => m.id === item.parent);
     if (ancestor) sidebar.append(link('← ' + ancestor.title, ancestor.route));
   }
   const stageControls = group('toolbar');
   const lights = group('controls');
-  const middle = group('middle', stage, lights, stageControls);
+  const middle = group('middle', stage);
+  const tray = group('tray', group('line', toggle, lights, stageControls), study);
+  tray.classList.add('tray');
   const source = group(
     'source',
     link(credit + ' · ' + (id === 'bodyparts3d' ? 'CC BY-SA 2.1 Japan' : src.license), src.url),
   );
-  const wrapper = group('layout', head, middle, column, source, sidebar);
+  stage.append(source);
+  const wrapper = group('layout', middle, tray, sidebar);
   wrapper.dataset.model = item.model;
   if (item.frames) wrapper.classList.add('animated');
   if (item.id === 'z:all') wrapper.classList.add('overview');
@@ -462,21 +429,16 @@ export async function organs(page, parts, signal, ctx) {
     onclick: () => wrapper.classList.remove('tree-open'),
   });
   wrapper.append(shade);
-  const phone = matchMedia('(max-width:790px)');
-  function placeDock() {
-    if (phone.matches) middle.append(tree.dock);
-    else sidebar.querySelector('.an-meta').before(tree.dock);
-  }
-  placeDock();
-  phone.addEventListener('change', placeDock, { signal });
-  toggle.className = 'org-tree-toggle';
+  stage.append(tree.dock);
   page.replaceChildren(wrapper);
   const spot = group('spot', el('span'));
   spot.hidden = true;
   stage.append(spot);
   const pins = item.id === 'z:all' ? landmarks(stage, head, settings, params, tree.pick, sync, signal) : null;
-  const scene = organScene(canvas, item, signal, tree.pick, sync, (point, points) => {
+  const measure = ruler(stage);
+  const scene = organScene(canvas, item, signal, tree.pick, sync, (point, points, scale) => {
     pins?.render(points);
+    measure(scale);
     spot.hidden = !point || Math.abs(point.x) > 1 || Math.abs(point.y) > 0.94 || Math.abs(point.z) > 1;
     if (spot.hidden) return;
     spot.style.left = (point.x + 1) * 50 + '%';
@@ -687,14 +649,26 @@ export async function organs(page, parts, signal, ctx) {
   rotation.append(el('option', { value: 'custom', disabled: true, text: 'Custom' }));
   stageControls.lastElementChild.prepend(icon('fit'));
   stageControls.append(rotation);
-  arrangeExplorer({ wrapper, sidebar, toggle, toolbar: stageControls, signal });
-  const directions = group(
-    'directions',
-    el('span', {}, icon('drag'), 'Drag to orbit'),
-    el('span', {}, icon('zoom'), 'Scroll to zoom'),
-    el('span', {}, icon('pick'), 'Click to inspect'),
-  );
-  stage.append(directions);
+  arrangeExplorer({ wrapper, toggle, toolbar: stageControls, signal });
+  // Three hints for the first visit. They leave with the first drag and do not come back.
+  if (!localStorage.getItem('atlas.hints')) {
+    const directions = group(
+      'directions',
+      el('span', {}, icon('drag'), 'Drag to orbit'),
+      el('span', {}, icon('zoom'), 'Scroll to zoom'),
+      el('span', {}, icon('pick'), 'Click to inspect'),
+    );
+    stage.append(directions);
+    for (const type of ['pointerdown', 'wheel'])
+      canvas.addEventListener(
+        type,
+        () => {
+          directions.remove();
+          localStorage.setItem('atlas.hints', 'seen');
+        },
+        { once: true, passive: true, signal },
+      );
+  }
   const details = el(
     'details',
     { class: 'org-details' },
@@ -830,7 +804,6 @@ export async function organs(page, parts, signal, ctx) {
         coverButton = switchCover;
       }
     }
-    column.append(variants);
     if (item.case) {
       const options = (count, prefix, pad) =>
         Array.from({ length: count }, (_, i) => {
@@ -840,21 +813,23 @@ export async function organs(page, parts, signal, ctx) {
       const go = (c, o) => {
         location.hash = '#/organ/mitral-' + c + '-' + o;
       };
-      column.append(
+      study.append(
         group(
           'observers',
           choice('CT case', options(10, 'Case', 2), item.case, (c) => go(c, item.observer)),
           choice('Observer', options(3, 'Observer', 1), item.observer, (o) => go(item.case, o)),
         ),
-        el('small', {
+      );
+      title.append(
+        el('p', {
           text: 'Compare three segmentations of the same open valve. These cases are independent of the heart models.',
         }),
       );
       details.append(link('Observer variability study', 'https://doi.org/10.1007/s11548-019-02012-1'));
     }
     if (id === 'kcl-heart')
-      column.append(
-        el('small', {
+      title.append(
+        el('p', {
           text: 'The four valve planes mark model boundaries. For valve tissue, open Mitral valve.',
         }),
       );
@@ -868,11 +843,9 @@ export async function organs(page, parts, signal, ctx) {
     );
     for (const a of variants.children)
       if (a.hash.split('?')[0] === item.route) a.setAttribute('aria-current', 'page');
-    column.append(variants);
   }
   if (item.model === 'eye') {
     variants.append(link('Measured pupil response', '#/organ/pupil?frame=100'));
-    column.append(variants);
   }
   // The mitral valve, atrium and beating studies share the heart references above.
   const scan = scanFor(item.title);
@@ -882,23 +855,19 @@ export async function organs(page, parts, signal, ctx) {
     a.prepend(icon('scan'));
     a.title = 'Cut open a real organ in 3D. It comes from a different donor.';
     variants.prepend(a);
-    column.append(variants);
   }
   const contents = interiorOf(item);
   title.append(el('span', { class: 'org-inside', 'data-kind': contents.kind, text: contents.text, title: contents.detail }));
   cut.title = contents.cut;
-  // Long carousels would hide the active reference and actions on phones.
-  if (variants.querySelectorAll('a').length > 3) {
-    const references = Array.from(variants.querySelectorAll('a'));
-    const menu = choice(
-      ['breath', 'ct-breath', 'sio-lungs'].includes(item.model) ? 'Lung study' : 'Heart study',
-      [['', 'Related studies…'], ...references.map((a) => [a.hash, a.textContent])],
-      references.find((a) => a.hasAttribute('aria-current'))?.hash || '',
-      (value) => {
-        if (value) location.hash = value;
-      },
-    );
-    variants.prepend(menu);
+  if (variants.childElementCount) {
+    const related = el('details', { class: 'org-related' }, el('summary', {}, 'Related', icon('chevron')), variants);
+    const shut = (e) => {
+      if (e.type === 'keydown' ? e.key === 'Escape' : !related.contains(e.target)) related.open = false;
+    };
+    document.addEventListener('pointerdown', shut, { signal });
+    related.addEventListener('keydown', shut);
+    variants.addEventListener('click', () => (related.open = false));
+    actions.prepend(related);
   }
   const more = btn('Source & limits', () => {
     const box = el('dialog', { class: 'org-picker', 'aria-label': 'Source and limits' });
@@ -914,8 +883,21 @@ export async function organs(page, parts, signal, ctx) {
   });
   more.prepend(icon('inspect'));
   source.append(more);
-  tools = studyTools({ item, scene, settings, params, signal, stage, middle, column, refresh, sync, turn });
-  if (coverButton) column.querySelector('.org-instruments')?.append(coverButton);
+  tools = studyTools({
+    item,
+    scene,
+    settings,
+    params,
+    signal,
+    stage,
+    middle,
+    column: study,
+    caption: source,
+    refresh,
+    sync,
+    turn,
+  });
+  if (coverButton) study.querySelector('.org-instruments')?.append(coverButton);
   const selectedScanLabel = () =>
     item.sections &&
     (item.parts.length === 1 ? item.parts[0] : item.parts.find((p) => p.key === settings.selected));
@@ -1001,7 +983,7 @@ export async function organs(page, parts, signal, ctx) {
       initial: index,
       scene,
       signal,
-      parent: middle,
+      parent: study,
       params,
       sync,
       status,
@@ -1011,7 +993,7 @@ export async function organs(page, parts, signal, ctx) {
         tools?.show(index);
       },
     });
-  if (!column.childElementCount) column.hidden = true;
+  study.hidden = !study.childElementCount;
   wrapper.inert = true;
   await scene.load(index, (done, total) => {
     if (total > 1) status.textContent = 'Loading ' + done + ' of ' + total + ' files…';

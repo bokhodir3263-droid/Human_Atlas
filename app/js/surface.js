@@ -7,10 +7,10 @@ export function surface(host, item, mask, label, count) {
   const stage = el('div', { class: 'mask-stage' });
   const title = el('b', { text: label + ' · source segmentation' });
   const status = el('p', { text: 'Building voxel boundary…', role: 'status' });
-  const fit = el('button', { class: 'btn', text: 'Fit' });
-  const rotate = el('button', { class: 'btn', text: 'Turn 45°' });
+  const fit = el('button', { type: 'button', text: 'Fit' });
+  const rotate = el('button', { type: 'button', text: 'Turn 45°' });
   const scale = el('output', { class: 'coords' });
-  host.replaceChildren(title, stage, status, el('div', { class: 'tools' }, fit, rotate, scale));
+  host.replaceChildren(stage, el('div', { class: 'tray' }, title, fit, rotate, scale, status));
   let clean;
   worker.onerror = () => {
     status.textContent = 'Boundary unavailable. The source mask is available in sections.';

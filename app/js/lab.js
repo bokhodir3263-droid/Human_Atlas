@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { el } from './ui.js';
 import { local } from './reference.js';
+import { detailsButton, settleDetails } from './shell.js';
 const colors = {
   bones: '#e7d3b0',
   ligaments: '#8cc2b9',
@@ -63,24 +64,24 @@ export async function lab(page, parts, signal) {
     ...Object.entries(regions).map(([value, text]) => el('option', { value, text })),
   );
   select.value = region;
-  const rail = group('lab-rail'),
-    inspector = group('lab-info'),
+  const rail = el('aside', { class: 'page-side lab-rail' }),
+    inspector = el('aside', { class: 'lab-info', id: 'lab-info' }),
     list = group('lab-list'),
     layers = group('lab-layers');
   const search = el('input', { type: 'search', placeholder: 'Find a part…', 'aria-label': 'Search this region' });
   const status = el('output', { 'aria-live': 'polite', text: 'Reading model…' }),
     draw = group('lab-render'),
     tip = el('span', { class: 'lab-caption' });
-  const viewer = group('lab-view', draw, tip, status),
-    toolbar = group('lab-tools');
+  const viewer = group('lab-view', draw),
+    toolbar = group('tray lab-tools');
   const grid = group('lab-grid', rail, viewer, inspector);
   const title = el(
     'div',
     { class: 'lab-title' },
-    el('h1', { text: 'Layers' }),
-    el('small', { text: entries.length + ' parts of one reference model. Turn layers off to see deeper.' }),
     select,
+    el('small', { text: entries.length + ' parts of one reference model. Turn layers off to see deeper.' }),
   );
+  const name = el('div', { class: 'stage-title' }, el('h1', { text: regions[region] }), tip);
   const credit = el('a', {
     text: 'Z-Anatomy · CC BY-SA 4.0 ↗',
     href: 'https://github.com/Z-Anatomy/Models-of-human-anatomy/tree/4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97',
@@ -89,7 +90,7 @@ export async function lab(page, parts, signal) {
   });
   page.append(grid);
   rail.append(title, layers, search, list);
-  viewer.append(toolbar);
+  viewer.append(name, detailsButton(inspector), toolbar);
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(32, 1, 0.0001, 40);
   let renderer,
@@ -183,7 +184,8 @@ export async function lab(page, parts, signal) {
     history.replaceState(null, '', '#/lab/' + region + (r ? '/' + encodeURIComponent(r.originalName) : ''));
     info();
     update();
-    if (viaList && r && matchMedia('(max-width: 850px)').matches) viewer.scrollIntoView({ block: 'start' });
+    settleDetails(r);
+    if (viaList && r && matchMedia('(max-width: 920px)').matches) viewer.scrollIntoView({ block: 'start' });
   }
   function info() {
     const r = selected,
@@ -330,7 +332,9 @@ export async function lab(page, parts, signal) {
     button(foot ? 'Sole' : 'Front', () => fit(foot ? 'sole' : 'front')),
     button('Side', () => fit('side')),
     button('Top', () => fit('top')),
+    status,
   );
+  settleDetails(selected);
   filter();
   info();
   update();

@@ -3,7 +3,7 @@
 import { projection } from './volume.js';
 import { scanModel } from './scan-volume.js';
 import { scanOpening } from './scan-views.mjs';
-import { el, esc, doiLink, evidence, paneHead } from './ui.js';
+import { el, esc, doiLink, evidence } from './ui.js';
 
 const PLANES = [
   // name, horizontal axis, vertical axis, axis the slider moves along
@@ -22,7 +22,7 @@ export class ScanView {
 
   renderList(activeId) {
     const s = this.data.scans;
-    this.list.replaceChildren(paneHead('Whole-organ scans', 'X-ray scans of donated organs. Turn one, cut it open or step through its slices.'));
+    this.list.replaceChildren();
     const group = (title, scans, hint) => {
       if (!scans.length) return;
       const ul = el('ul', { class: 'mol-list' });
@@ -36,11 +36,11 @@ export class ScanView {
   }
 
   row(it, activeId) {
-    return (el('li', { class: it.id === activeId ? 'on' : '', tabindex: '0', role: 'button',
+    return (el('li', { class: it.id === activeId ? 'on' : '', title: it.whole ? 'Donor ' + it.donor.id : null, tabindex: '0', role: 'button',
       onclick: () => { location.hash = `#/scan/${it.id}`; }, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = `#/scan/${it.id}`; } } },
       it.whole ? el('img', { src: `${this.dataUrl}scan-previews/${it.id}.webp`, alt: '', width: 48, height: 48, loading: 'lazy' }) : null,
       el('span', {}, el('b', { text: it.whole ? it.organ[0].toUpperCase() + it.organ.slice(1) : it.title }),
-        el('small', { text: it.whole ? `Donor ${it.donor.id} · ${fmtLen(it.voxelMicrometres[0])} detail · ${mb(it.bytes)}` : `${it.size.join(' × ')} voxels · ${mb(it.bytes)}` }))));
+        el('small', { text: it.whole ? `${fmtLen(it.voxelMicrometres[0]).replace(' ', '\u00a0')} detail · ${mb(it.bytes).replace(' ', '\u00a0')}` : `${it.size.join(' × ')} voxels · ${mb(it.bytes)}` }))));
   }
 
   // One worker per request reads, unpacks and checks the file away from the page.
@@ -120,7 +120,7 @@ export class ScanView {
       for (const k of [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000]) if (k <= widthUm / 3) bar = k;
       const scale = el('div', { class: 'scalebar', style: `width:${(bar / widthUm) * 100}%`, title: 'Scale bar, from the voxel size given by the dataset' }, el('span', { text: fmtLen(bar) }));
       const box = inner ? el('div', { class: 'within', title: `Position of the ${fmtLen(inner.piece.voxelMicrometres[0])} piece` }) : null;
-      const img = el('div', { class: 'plane-img', tabindex: '0', style: `aspect-ratio:${W}/${H};width:min(100%,calc(62vh*${W}/${H}))` }, canvas, lineH, lineV, box, scale);
+      const img = el('div', { class: 'plane-img', tabindex: '0', style: `aspect-ratio:${W}/${H};width:min(100%,calc((100dvh - 236px)*${W}/${H}))` }, canvas, lineH, lineV, box, scale);
       const slider = el('input', { type: 'range', min: '0', max: String(N - 1), step: '1', 'aria-label': `Position along ${it.axes[p.n]}` });
       const cap = el('figcaption');
       slider.addEventListener('input', () => { this.pos[p.n] = +slider.value; this.draw(); });
@@ -167,14 +167,14 @@ export class ScanView {
       if (action === 'play' || action === 'pause') model?.play(action === 'play');
       return { id: 'scan:' + it.id, volume: true, parts: 0, title: it.title, route: location.hash, source: it.doi, license: it.license, voxelMicrometres: it.voxelMicrometres, voxels: it.size, view: mode === 'model' ? '3D cut' : mode === 'volume' ? '3D projection' : 'three slices', position: this.pos, rendered: true, ...model?.report() };
     };
-    const share = el('button', { class: 'btn', type: 'button', text: 'Copy link', onclick: async () => {
+    const share = el('button', { type: 'button', text: 'Copy link', onclick: async () => {
       const tail = mode === 'model' ? '/model,' + model?.state() : mode === 'volume' ? '/volume,' + Array.from(volume.querySelectorAll('input'), (e) => e.value).join(',') : '';
       history.replaceState(null, '', '#/scan/' + it.id + '/' + this.pos.join(',') + tail);
       try { await navigator.clipboard.writeText(location.href); share.textContent = 'Copied'; }
       catch { share.textContent = 'Link in address bar'; }
       setTimeout(() => (share.textContent = 'Copy link'), 2500);
     } });
-    this.host.prepend(el('div', { class: 'scan-tools' }, el('div', { class: 'seg', role: 'group', 'aria-label': 'Scan view' }, ...Object.values(tabs)), share));
+    this.host.prepend(el('div', { class: 'work-head scan-tools' }, el('h1', { text: it.whole ? it.organ[0].toUpperCase() + it.organ.slice(1) : it.title }), el('div', { class: 'seg', role: 'group', 'aria-label': 'Scan view' }, ...Object.values(tabs)), share));
     this.host.append(volume);
     this.draw();
   }

@@ -1,102 +1,62 @@
 /* Head-to-foot CT: three linked planes in one measured workspace. */
-#view-sections .studio-page {
-  position: relative;
-  padding: 0;
-}
 .ct-work {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 600px;
   font-size: var(--t-sm);
   font-variant-numeric: tabular-nums;
 }
-.ct-head,
-.ct-tools,
-.ct-foot,
-.ct-notes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 10px var(--edge);
-}
-.ct-head {
-  padding-bottom: 0;
-}
 .ct-head h1 {
-  font-size: var(--t-xl);
-}
-.ct-head select {
-  width: auto;
+  margin-right: 8px;
 }
 .ct-head > .tools {
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
 }
 .ct-head > .tools button,
-.ct-pane-top button {
-  min-height: 32px;
-  padding: 4px 10px;
-  font-size: var(--t-sm);
-  font-weight: 550;
-  border-radius: var(--r-md);
-}
-:is(.ct-head > .tools, .ct-pane-top) button:hover {
-  color: var(--accent);
-  background: var(--hover);
-}
-:is(.ct-head > .tools, .ct-pane-top) button[aria-pressed='true'] {
-  color: var(--accent);
-  background: var(--active);
-}
-.ct-window {
-  flex: 0 1 auto;
-}
-.ct-jumps {
-  display: flex;
-  gap: 2px;
-  min-width: 0;
-  margin-left: -10px;
-  overflow: auto hidden;
-  scrollbar-width: none;
-}
+.ct-pane-top button,
 .ct-jumps button {
   flex: none;
   min-height: 32px;
   padding: 4px 10px;
   font-size: var(--t-sm);
-  font-weight: 550;
-  color: var(--muted);
   border-radius: var(--r-md);
 }
-.ct-jumps button:hover {
+:is(.ct-head > .tools, .ct-pane-top, .ct-jumps) button:hover {
   color: var(--accent);
   background: var(--hover);
 }
-.ct-jumps button[aria-pressed='true'] {
+:is(.ct-head > .tools, .ct-pane-top, .ct-jumps) button[aria-pressed='true'] {
+  font-weight: 500;
   color: var(--accent);
   background: var(--active);
 }
+.ct-jumps {
+  display: grid;
+  margin-inline: -10px;
+}
+.ct-jumps button {
+  text-align: left;
+}
 .ct-range {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  margin-left: auto;
+  display: grid;
+  gap: 4px;
   color: var(--muted);
 }
 .ct-range label {
-  display: flex;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
+  min-height: 32px;
 }
-.ct-range input {
-  width: clamp(72px, 8vw, 136px);
+.ct-notes {
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
 }
-.ct-wl {
-  min-width: 104px;
-  text-align: right;
+.ct-notes div {
+  display: grid;
+  justify-items: start;
+  margin-top: 8px;
 }
 .ct-wall {
   flex: 1;
@@ -105,7 +65,7 @@
   gap: 1px;
   min-height: 0;
   background: var(--line);
-  border-block: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 .ct-wall.solo {
   grid-template-columns: minmax(0, 1fr) !important;
@@ -122,11 +82,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px 6px 14px;
+  min-height: 40px;
+  padding: 4px 8px 4px 16px;
 }
 .ct-pane h2 {
   font-size: var(--t-md);
-  letter-spacing: 0;
 }
 .ct-pane-top output {
   margin-right: auto;
@@ -183,7 +143,7 @@
 }
 .ct-axis {
   position: absolute;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--well-text);
   text-shadow: 0 0 3px #000;
   pointer-events: none;
@@ -199,10 +159,10 @@
 .axis1 {
   right: 10px;
 }
+/* Up and down stand at the side, clear of the head and the feet */
 .axis2,
 .axis3 {
-  left: 50%;
-  transform: translateX(-50%);
+  right: 10px;
 }
 .axis2 {
   top: 8px;
@@ -211,7 +171,7 @@
   bottom: 8px;
 }
 .ct-meta {
-  padding: 6px 12px 0;
+  padding: 4px 12px 0;
   font-size: var(--t-xs);
   text-align: center;
   color: var(--muted);
@@ -220,7 +180,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px 8px;
+  padding: 0 4px 4px;
 }
 .ct-scrub button {
   flex: none;
@@ -228,7 +188,6 @@
   height: 32px;
   padding: 0;
   font-size: 18px;
-  border: 1px solid var(--line);
   border-radius: var(--r-md);
 }
 .ct-scrub button:hover {
@@ -240,11 +199,14 @@
   width: 0;
   min-width: 24px;
 }
+.ct-foot {
+  gap: 0 20px;
+}
 .ct-foot a {
   margin-left: auto;
 }
 .ct-voxel {
-  font-weight: 600;
+  font-weight: 500;
   white-space: pre;
 }
 .ct-native {
@@ -252,17 +214,6 @@
 }
 .ct-coverage {
   color: var(--muted);
-}
-.ct-notes {
-  justify-content: space-between;
-  padding-top: 0;
-  font-size: var(--t-xs);
-  color: var(--muted);
-}
-.ct-notes div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
 }
 .ct-status {
   position: absolute;
@@ -282,57 +233,69 @@
   max-width: 90%;
   pointer-events: none;
 }
-@media (max-width: 980px) {
-  .ct-work {
-    min-height: 700px;
-  }
+@media (max-width: 1240px) {
   .ct-wall {
     grid-template-columns: 1.25fr 1fr 1fr;
   }
-  /* The slice number takes a row of its own in every pane, so the pictures stay level. */
+  /* Every pane keeps two rows, the name with the slice and then the buttons, so the pictures stay level. */
   .ct-pane-top {
     flex-wrap: wrap;
     row-gap: 0;
   }
-  .ct-pane h2 {
-    margin-right: auto;
-  }
   .ct-pane-top output {
-    flex-basis: 100%;
-    order: 1;
+    flex: 1 1 calc(100% - 88px);
   }
-  .ct-range {
-    margin-left: 0;
+  .ct-pane-top button:first-of-type {
+    margin-left: -10px;
   }
 }
-@media (max-width: 760px) {
-  .ct-work {
-    height: auto;
-    min-height: 100%;
-  }
-  .ct-head,
-  .ct-tools,
-  .ct-foot,
-  .ct-notes {
-    padding-inline: 16px;
-  }
-  .ct-head h1,
-  .ct-window,
-  .ct-range {
-    width: 100%;
-  }
+@media (max-width: 920px) {
   .ct-window {
     overflow: auto hidden;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .ct-head > .tools {
+    margin-left: -10px;
+  }
+  /* The series and the regions stay above the pictures. The notes go below them. */
+  .page-side.ct-side,
+  :is(.folded, .immersed) .page-side.ct-side {
+    display: contents;
+  }
+  .ct-side > select {
+    width: auto;
+    margin: 0 16px 4px;
+  }
+  .ct-side h2 {
+    display: none;
+  }
+  .ct-jumps {
+    display: flex;
+    margin: 0 6px 4px;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+  .ct-range {
+    display: flex;
+    gap: 16px;
+    padding: 0 16px 8px;
   }
   .ct-range label {
     flex: 1;
-  }
-  .ct-range input {
-    flex: 1;
-    width: 48px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
   }
   .ct-wl {
-    min-width: 0;
+    display: none;
+  }
+  .ct-notes {
+    order: 2;
+    margin: 0;
+    padding: 12px 16px 32px;
+  }
+  .ct-foot {
+    order: 1;
   }
   .ct-wall:not(.solo) {
     grid-template: minmax(320px, 48svh) minmax(344px, 50svh) / repeat(2, minmax(0, 1fr));
@@ -356,12 +319,7 @@
     min-height: 40px;
     padding-inline: 6px;
   }
-  .ct-foot a,
-  .ct-coverage {
-    width: 100%;
-    margin: 0;
-  }
-  .ct-notes {
-    padding-bottom: 32px;
+  .ct-foot a {
+    margin-left: 0;
   }
 }

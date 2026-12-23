@@ -1,5 +1,5 @@
 // Molecule level: measured structures from the RCSB Protein Data Bank, drawn with 3Dmol.js.
-import { el, esc, doiLink, evidence, paneHead } from './ui.js';
+import { el, esc, doiLink, evidence } from './ui.js';
 
 let lib = null;
 function load3Dmol() {
@@ -27,6 +27,51 @@ export class MoleculeView {
     this.rep = 'ribbon';
     this.spin = false;
     this.cache = new Map();
+    // The name on the picture and the tray under it stay while the list and the structure change.
+    this.name = el('div', { class: 'stage-title' });
+    this.styles = el(
+      'div',
+      { class: 'seg', role: 'group', 'aria-label': 'Display style' },
+      ...REPS.map(([k, t]) =>
+        el('button', {
+          type: 'button',
+          value: k,
+          'aria-pressed': String(this.rep === k),
+          text: t,
+          onclick: () => {
+            this.rep = k;
+            this.mark();
+            if (this.loaded === this.id) {
+              this.renderInfo(this.data.molecules.items.find((it) => it.id === this.id));
+              this.inspect(...this.picks.map((a) => a.serial));
+            }
+          },
+        }),
+      ),
+    );
+    const turn = el('input', {
+      type: 'checkbox',
+      onchange: (e) => {
+        this.spin = e.target.checked;
+        this.viewer?.spin(this.spin ? 'y' : false, 0.5);
+      },
+    });
+    host.after(
+      this.name,
+      el(
+        'div',
+        { class: 'tray' },
+        this.styles,
+        el('label', { class: 'check' }, turn, ' Turn slowly'),
+        el('small', { text: 'Drag to turn · scroll or pinch to zoom · click an atom to identify it' }),
+      ),
+    );
+  }
+
+  // Around a chosen atom the ribbon gives way to its neighbours, so no style is marked as shown.
+  mark() {
+    for (const b of this.styles.children)
+      b.setAttribute('aria-pressed', String(b.value === this.rep && !(this.rep === 'ribbon' && this.picks?.length)));
   }
 
   renderList(activeId) {
@@ -68,42 +113,6 @@ export class MoleculeView {
     section(
       'Shape example, not human',
       m.items.filter((x) => x.set === 'shape'),
-    );
-    this.list.prepend(
-      paneHead('Molecules', 'Structures measured by experiment, from the Protein Data Bank.'),
-      el(
-        'div',
-        { class: 'seg', role: 'group', 'aria-label': 'Display style' },
-        ...REPS.map(([k, t]) =>
-          el('button', {
-            type: 'button',
-            value: k,
-            'aria-pressed': String(this.rep === k),
-            text: t,
-            onclick: () => {
-              this.rep = k;
-              this.renderList(this.id);
-              if (this.loaded === this.id) {
-                this.renderInfo(this.data.molecules.items.find((it) => it.id === this.id));
-                this.inspect(...this.picks.map((a) => a.serial));
-              }
-            },
-          }),
-        ),
-      ),
-      el(
-        'label',
-        { class: 'check row' },
-        el('input', {
-          type: 'checkbox',
-          checked: this.spin ? '' : null,
-          onchange: (e) => {
-            this.spin = e.target.checked;
-            this.viewer?.spin(this.spin ? 'y' : false, 0.5);
-          },
-        }),
-        document.createTextNode(' Turn slowly'),
-      ),
     );
     this.list.append(
       el('p', {
@@ -166,7 +175,6 @@ export class MoleculeView {
       if (!this.viewer)
 {
         this.viewer = $3Dmol.createViewer(this.host, { backgroundColor: this.ground(), antialias: true });
-        this.host.append(el('p', { class: 'stage-hint', text: 'Drag to turn · scroll or pinch to zoom · click an atom to identify it' }));
         document.addEventListener('atlas-theme', () => {
           this.viewer.setBackgroundColor(this.ground());
           this.viewer.render();
@@ -204,9 +212,7 @@ export class MoleculeView {
     this.picks = [serial, second].filter(Boolean).map((s) => this.atoms.get(+s));
     if (this.picks.some((a) => !a)) this.picks = [];
     this.measuring = false;
-    // Around a chosen atom the ribbon gives way to its neighbours, so no style is marked as shown.
-    for (const b of this.list.querySelectorAll('.seg button'))
-      b.setAttribute('aria-pressed', String(b.value === this.rep && !(this.rep === 'ribbon' && this.picks.length)));
+    this.mark();
     const url = '#/molecule/' + this.id;
     const anchor = this.id === '4HHB' ? [4431, 'Heme iron'] : this.id === '4NEF' ? [494, 'ASN 68 · Cα'] : null;
     const label = (a) => [a.chain, a.resn, a.resi + (a.icode?.trim() || ''), a.atom].join(' ');
@@ -385,6 +391,10 @@ export class MoleculeView {
 
   renderInfo(it) {
     const m = this.data.molecules;
+    this.name.replaceChildren(
+      el('h1', { text: it.name }),
+      el('span', { text: `PDB ${it.id} · ${it.method.toLowerCase()} · ${it.resolution}` }),
+    );
     this.info.replaceChildren(
       ...[
         el('h2', { class: 'title raw', text: it.name }),

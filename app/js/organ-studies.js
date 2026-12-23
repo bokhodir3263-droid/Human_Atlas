@@ -62,7 +62,7 @@ export function studyDestinations() {
   ];
 }
 
-export function studyButton(signal, all = false) {
+export function studyButton(signal) {
   return el(
     'button',
     {
@@ -71,8 +71,8 @@ export function studyButton(signal, all = false) {
       title: 'All motion studies',
       onclick: () => studyDialog(signal),
     },
-    icon(all ? 'grid' : 'motion'),
-    el('span', { text: all ? 'All studies' : 'Motion' }),
+    icon('grid'),
+    el('span', { text: 'All studies' }),
   );
 }
 export function studyDialog(signal) {
@@ -221,6 +221,7 @@ export function studyTools({
   stage,
   middle,
   column,
+  caption,
   refresh,
   sync,
   turn,
@@ -311,7 +312,7 @@ export function studyTools({
   const grid = probeGrid(item);
   const lens = grid && sectionLens({ big, title, full, params, settings, sync });
   const probe = grid && scanTools({ item, grid, row, full, label, settings, refresh, setOpen, scene, lens });
-  row.append(label);
+  caption.prepend(label);
   if (breath) row.append(el('span', { class: 'org-scale', hidden: true }, '0', el('i'), '26 mm'));
   column.append(row);
   let open = !!settings.voxel || enlarged || params.get(key) === '1' || (settings.ct && !settings.axis),

@@ -6,6 +6,7 @@ import { contours } from './contour-sections.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { phone } from './shell.js';
 import { specimenTextures, prefetchSpecimen } from './specimen-textures.js';
 
 // Display colours distinguish neighbouring surfaces. They are not tissue measurements.
@@ -252,7 +253,15 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
       cursor.style.left = canvas.offsetLeft + (0.5 + p.x / 2) * canvas.clientWidth + 'px';
       cursor.style.top = canvas.offsetTop + (0.5 - p.y / 2) * canvas.clientHeight + 'px';
     } else cursor.hidden = true;
-    mark(anchor && !clipping && !spread ? anchor.clone().project(camera) : null, landmarks());
+    mark(
+      anchor && !clipping && !spread ? anchor.clone().project(camera) : null,
+      landmarks(),
+      // Pixels per metre at the depth of the camera target. Separated parts have no common scale.
+      spread
+        ? 0
+        : canvas.clientHeight /
+            (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.distanceTo(controls.target)),
+    );
     // Follow the quickest recent frame, so one slow frame while loading does not count.
     const took = performance.now() - began;
     cost = cost ? Math.min(took, cost * 1.05 + 0.1) : took;
@@ -360,12 +369,15 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     resizeCanvas();
     if (current) fit(previous, true);
   });
+  // The ruler, and on phones the credit above it, lie along the lower edge. The model keeps clear of them.
+  let foot = 0;
   function resizeCanvas() {
     pointCache = null;
     const w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1;
+    foot = Math.min(h / 4, phone.matches ? 78 : 28);
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    camera.setViewOffset(w, h, 0, foot / 2, w, h);
     renderer.setSize(w, h, false);
   }
   resizeCanvas();
@@ -654,7 +666,7 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     fitBox = viewBox.clone();
     const span = fitBox.getSize(vec());
     baseDistance =
-      (Math.max(span.y, span.x / camera.aspect) *
+      (Math.max(span.y / (1 - foot / (canvas.clientHeight || 1)), span.x / camera.aspect) *
         (item.model === 'z' && item.parts.length > 500 ? 0.515 : 0.59)) /
         Math.tan((camera.fov * Math.PI) / 360) +
       span.z / 2;

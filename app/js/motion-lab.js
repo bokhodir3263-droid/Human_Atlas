@@ -14,6 +14,8 @@ import {
   heldSample,
 } from './motion-records.mjs';
 import { choice } from './field.js';
+import { focusButton } from './organ-layout.js';
+import { isFocused, focusView } from './shell.js';
 const row = (cls, ...children) => el('div', { class: 'motion-' + cls }, ...children);
 const button = (title, key, onclick, text = '') =>
   el('button', { 'aria-label': title, title, onclick }, icon(key), text ? el('span', { text }) : null);
@@ -63,7 +65,7 @@ function footageNotice(page, id, signal, m, source) {
       row('notice-actions', reveal, alternative),
       failure,
       citation,
-      studyButton(signal, true),
+      studyButton(signal),
     ),
   );
   page.replaceChildren(section);
@@ -140,17 +142,10 @@ export async function motionLab(page, id, signal, consent = false) {
     ready = false,
     anchorFrame,
     anchorTime,
-    loop = params.get('repeat') !== '0',
-    focused = params.has('focus');
+    loop = params.get('repeat') !== '0';
   const stage = row('stage');
   const stateLabel = el('span', { role: 'status', text: 'Loading data…' });
   const title = el('h1', { text: spec.title });
-  const back = el(
-    'a',
-    { href: '#/organ/regional/all', title: 'Return to whole body', 'aria-label': 'Return to whole body' },
-    icon('torso'),
-    el('span', { text: 'Whole body' }),
-  );
   const status = row('intro', title, stateLabel);
   const copy = button('Copy study link', 'link', async () => {
     sync();
@@ -163,11 +158,8 @@ export async function motionLab(page, id, signal, consent = false) {
     }
   });
   const layout = el('section', { class: 'motion-lab', 'data-study': id });
-  const focus = button('Focus view', 'expand', () => {
-    focused = !focused;
-    arrange();
-    sync();
-  });
+  const focus = focusButton(signal);
+  document.addEventListener('atlas-frame', () => sync(), { signal });
   const options = button('Study settings', 'controls', () => {
     layout.classList.toggle('options');
     arrange();
@@ -196,7 +188,7 @@ export async function motionLab(page, id, signal, consent = false) {
     );
   // A lone recording has nothing to switch to. "All studies" sits in the page bar.
   tabs.hidden = tabs.childElementCount < 2;
-  const head = row('head', back, status, tabs, copy, focus, options);
+  const head = row('head', status, tabs, copy, focus, options);
   const plot = row('plot-shell'),
     player = row('transport');
   const side = el('aside', { class: 'motion-side', 'aria-label': 'Study controls' });
@@ -213,7 +205,7 @@ export async function motionLab(page, id, signal, consent = false) {
   const foot = row('footer', cite, info);
   const main = row('main', stage, plot, player);
   const layoutStatus = el('output', { class: 'motion-message', hidden: true });
-  layout.append(head, main, foot, scrim, side, layoutStatus);
+  layout.append(head, main, scrim, side, layoutStatus);
   layout.inert = true;
   page.replaceChildren(layout);
   let messageTimer;
@@ -226,9 +218,6 @@ export async function motionLab(page, id, signal, consent = false) {
     }, 3200);
   }
   function arrange() {
-    layout.classList.toggle('focused', focused);
-    focus.setAttribute('aria-pressed', String(focused));
-    focus.replaceChildren(icon(focused ? 'shrink' : 'expand'));
     options.setAttribute('aria-expanded', String(layout.classList.contains('options')));
   }
   const context = {
@@ -369,7 +358,8 @@ export async function motionLab(page, id, signal, consent = false) {
       sync();
     },
   );
-  player.append(prev, play, next, row('time', timing, counter), slider, repeat, speeds);
+  player.append(prev, play, next, row('time', timing, counter), slider, repeat, speeds, foot);
+  player.classList.add('tray');
   const textFor = (i) =>
     m.captureFps
       ? '≈ ' + (frameTime(m, i) * 1000).toFixed(2) + ' ms'
@@ -416,7 +406,7 @@ export async function motionLab(page, id, signal, consent = false) {
     });
     if (playing) q.set('play', '1');
     if (!loop) q.set('repeat', '0');
-    if (focused) q.set('focus', '1');
+    if (isFocused()) q.set('focus', '1');
     if (view) for (const [key, value] of Object.entries(view.pose())) q.set(key, value);
     engine.write?.(q);
     const url = '#/organ/' + id + '?' + q;
@@ -506,8 +496,9 @@ export async function motionLab(page, id, signal, consent = false) {
   document.addEventListener(
     'keydown',
     (e) => {
-      if (e.key === 'Escape' && layout.classList.contains('options')) {
+      if (e.key === 'Escape' && (isFocused() || layout.classList.contains('options'))) {
         layout.classList.remove('options');
+        focusView(false);
         arrange();
         return;
       }
@@ -520,6 +511,7 @@ export async function motionLab(page, id, signal, consent = false) {
       )
         return;
       if (e.key === ' ') toggle();
+      else if (e.key.toLowerCase() === 'f') focusView(!isFocused());
       else if (e.key === 'ArrowRight') seek((index + 1) % (last + 1));
       else if (e.key === 'ArrowLeft') seek((index + last) % (last + 1));
       else return;
@@ -552,6 +544,7 @@ export async function motionLab(page, id, signal, consent = false) {
   changes();
   layout.inert = false;
   layout.dataset.ready = 'true';
+  if (params.has('focus')) focusView(true);
   if (params.get('play') === '1') await start();
   return async (command) => {
     signal.throwIfAborted();

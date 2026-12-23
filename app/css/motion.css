@@ -1,10 +1,10 @@
-/* Recorded movement and flow: stage, chart, transport, layer switches and attribution. */
+/* Recorded movement and flow. The recording takes the width of the page, the chart stands under it,
+   the tray plays it, and the layers of the study stand in the contents column. */
 .motion-lab {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) var(--side);
-  grid-template-areas: 'head head' 'main side' 'foot side';
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
   min-height: 440px;
@@ -17,9 +17,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 6px 10px;
-  font: 550 var(--t-sm) / 1.3 var(--font);
+  min-height: 34px;
+  padding: 5px 10px;
+  font: 500 var(--t-sm) / 1.3 var(--font);
   color: var(--text);
   text-decoration: none;
   border: 1px solid transparent;
@@ -37,36 +37,37 @@
   color: var(--accent);
   background: var(--active);
 }
-.motion-lab .glyph {
-  width: 16px;
-  height: 16px;
+.motion-lab .glyph,
+.motion-lab .glyph svg {
+  width: 18px;
+  height: 18px;
 }
 
-/* Title and actions */
+/* Title and actions on one line */
 .motion-head {
-  grid-area: head;
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--line);
-}
-.motion-lab .motion-head > :is(a, button) {
-  border-color: var(--line);
+  gap: 2px;
+  min-height: var(--head);
+  padding: 0 16px 0 24px;
 }
 .motion-intro {
+  display: flex;
   flex: 1;
+  align-items: baseline;
+  gap: 12px;
   min-width: 0;
-  margin-left: 4px;
 }
 .motion-intro h1 {
+  flex: none;
+  max-width: 100%;
   overflow: hidden;
   font-size: var(--t-xl);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .motion-intro span {
-  display: block;
   overflow: hidden;
   font-size: var(--t-sm);
   color: var(--muted);
@@ -75,29 +76,27 @@
 }
 .motion-tabs {
   display: flex;
-  gap: 2px;
-  margin-right: 8px;
-  padding: 3px;
-  background: var(--tool);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  align-self: stretch;
+  gap: 4px;
+  margin-right: 12px;
 }
 .motion-lab .motion-tabs a {
-  min-height: 30px;
-  padding: 0 12px;
+  min-height: 0;
+  padding: 0 10px;
+  font-weight: 400;
   color: var(--muted);
   white-space: nowrap;
-  border: 0;
-  border-radius: 7px;
+  border: solid transparent;
+  border-width: 3px 0;
+  border-radius: 0;
 }
 .motion-lab .motion-tabs a:hover {
-  color: var(--accent);
   background: none;
 }
 .motion-lab .motion-tabs a[aria-current] {
-  color: var(--accent);
-  background: var(--panel);
-  box-shadow: 0 1px 3px #0615281f;
+  font-weight: 500;
+  color: var(--text);
+  border-bottom-color: var(--accent);
 }
 .motion-head > button:last-child,
 .motion-shade,
@@ -107,8 +106,8 @@
 
 /* Recording */
 .motion-main {
-  grid-area: main;
   display: grid;
+  flex: 1;
   grid-template-rows: minmax(0, 1fr) auto auto;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
@@ -137,20 +136,17 @@
 .motion-camera {
   position: absolute;
   top: 50%;
-  left: 24px;
+  left: 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 4px;
-  background: #0e1b2be6;
-  border: 1px solid var(--well-line);
-  border-radius: var(--r-lg);
   transform: translateY(-50%);
 }
 .motion-lab .motion-camera button {
   min-width: 36px;
+  min-height: 36px;
   padding: 0;
-  color: var(--well-text);
+  color: var(--well-muted);
 }
 .motion-lab .motion-camera button:enabled:hover {
   color: #fff;
@@ -199,7 +195,7 @@
   position: absolute;
   padding: 4px 10px;
   font-size: var(--t-sm);
-  background: #0c1929e6;
+  background: #10201af0;
   border-radius: var(--r-sm);
   transform: translate(40px, -50%);
   pointer-events: none;
@@ -243,7 +239,7 @@
   max-width: 64%;
   margin-left: -10px;
   font-size: var(--t-md);
-  font-weight: 620;
+  font-weight: 500;
 }
 .motion-signal span:not(.glyph),
 .motion-method small {
@@ -334,16 +330,16 @@
 
 /* Playback */
 .motion-transport {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 24px 12px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
 }
 .motion-time {
   display: grid;
+  flex: none;
   min-width: 76px;
   margin-inline: 8px;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 .motion-time small {
   color: var(--muted);
@@ -356,41 +352,39 @@
   flex: 1;
   width: 100%;
   min-width: 32px;
-  margin: 0;
 }
 .motion-lab .motion-play {
   flex: none;
-  width: 44px;
-  height: 44px;
+  min-width: 56px;
   color: var(--on-accent);
   background: var(--accent);
-  border-radius: 50%;
 }
 .motion-lab .motion-play:enabled:hover {
   color: var(--on-accent);
   background: var(--accent-strong);
 }
-.motion-play .glyph {
-  width: 20px;
-  height: 20px;
+.motion-play .glyph svg {
+  fill: currentColor;
 }
 .motion-transport select {
   flex: none;
-  width: auto;
 }
 .motion-footer {
-  grid-area: foot;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 4px 14px;
-  border-top: 1px solid var(--line);
+  gap: 2px;
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
 }
 .motion-lab .motion-footer :is(a, button) {
-  min-height: 28px;
+  max-width: 232px;
+  padding-inline: 8px;
+  overflow: hidden;
   font-size: var(--t-xs);
+  font-weight: 400;
   color: var(--muted);
+  white-space: nowrap;
 }
 .motion-lab .motion-footer :is(a, button):hover {
   color: var(--accent);
@@ -398,12 +392,26 @@
 
 /* Layers, signals and study controls */
 .motion-side {
-  grid-area: side;
-  min-width: 0;
-  padding: 20px;
+  position: absolute;
+  z-index: 3;
+  top: var(--pages-h, 0px);
+  bottom: 0;
+  left: calc(-1 * var(--rail));
+  width: var(--rail);
+  padding: 0 20px 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+.motion-side::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 -12px 12px;
+  background: var(--line);
+}
+:is(.folded, .immersed) .motion-side {
+  display: none;
 }
 .motion-side-head,
 .motion-filter {
@@ -414,17 +422,19 @@
   margin-bottom: 8px;
 }
 .motion-side-head:not(:first-child) {
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 .motion-side-head h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: var(--t-lg);
+  font-size: var(--t-md);
 }
-.motion-side-head h2 .glyph,
+.motion-side-head h2 .glyph {
+  display: none;
+}
 .motion-lab .motion-side-head button {
   color: var(--accent);
 }
@@ -441,7 +451,8 @@
   gap: 12px;
   width: calc(100% + 16px);
   margin-inline: -8px;
-  padding: 8px;
+  padding: 5px 8px;
+  font-weight: 400;
   text-align: left;
 }
 .motion-toggle > span:not(.glyph),
@@ -451,7 +462,7 @@
 }
 .motion-toggle strong,
 .motion-results strong {
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.45;
 }
 .motion-toggle small,
@@ -459,6 +470,15 @@
   font-weight: 400;
   line-height: 1.4;
   color: var(--muted);
+}
+/* The full help of a layer is its tooltip. Touch screens show it under the name. */
+@media (min-width: 921px) {
+  .motion-toggle small {
+    display: none;
+  }
+}
+.motion-toggle strong {
+  font-weight: 400;
 }
 .motion-toggle .glyph {
   color: var(--muted);
@@ -514,15 +534,18 @@
   background: var(--text);
   border-radius: var(--r-md);
 }
-.motion-lab.focused {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'head' 'main' 'foot';
-}
-.motion-lab.focused :is(.motion-side, .motion-plot-shell) {
+.immersed :is(.motion-head > :not(.org-focus), .motion-plot-shell) {
   display: none;
 }
-.motion-lab.focused .motion-main {
-  grid-template-rows: minmax(0, 1fr) auto;
+.immersed .motion-head {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  min-height: 0;
+  padding: 12px;
+}
+.immersed .motion-head .org-focus {
+  color: var(--well-text);
 }
 .motion-picker .org-study-title {
   margin-bottom: 16px;
@@ -571,11 +594,11 @@
 .flow-scale i {
   width: 104px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 .flow-scale strong {
   grid-column: 1 / -1;
-  font-weight: 550;
+  font-weight: 500;
   text-align: right;
 }
 .flow-panel,
@@ -603,7 +626,7 @@
 }
 .flow-panel output {
   font-size: var(--t-lg);
-  font-weight: 620;
+  font-weight: 500;
 }
 .flow-probe {
   display: grid;
@@ -641,7 +664,7 @@
 /* Voice film */
 .motion-stage:has(.voice-field) {
   container-type: size;
-  background: var(--well);
+  background: #000;
 }
 .voice-field {
   position: absolute;
@@ -660,7 +683,7 @@
 .voice-roi {
   position: absolute;
   border: 1.5px solid #67ffda;
-  box-shadow: 0 0 0 1px #10283f95;
+  box-shadow: 0 0 0 1px #0c221995;
   pointer-events: none;
 }
 .voice-data strong {
@@ -677,7 +700,7 @@
   top: 12px;
   left: 12px;
   color: #fff;
-  background: #0a152de6;
+  background: #10201af0;
 }
 
 /* Foot loads during walking */
@@ -702,7 +725,7 @@
   background: var(--well-active);
 }
 .motion-footing :is(strong, small, b) {
-  font-weight: 550;
+  font-weight: 500;
   text-align: right;
   white-space: nowrap;
 }
@@ -712,8 +735,8 @@
 .motion-footing i {
   width: 100%;
   height: 6px;
-  background: #49627b80;
-  border-radius: 3px;
+  background: #5b756980;
+  border-radius: 1px;
 }
 .motion-footing i::before {
   content: '';
@@ -721,7 +744,7 @@
   width: var(--load);
   height: 100%;
   background: #ff8367;
-  border-radius: 3px;
+  border-radius: 1px;
 }
 .motion-footing button:last-child i::before {
   background: var(--mark-cool);
@@ -729,7 +752,7 @@
 
 /* Clinical footage opens only after a choice */
 .motion-lab.motion-notice {
-  grid-template: auto / minmax(0, 1fr);
+  display: grid;
   place-items: safe center;
   padding: clamp(20px, 4vw, 56px);
   overflow: auto;
@@ -801,13 +824,13 @@
   aspect-ratio: 1;
   background: var(--well-bar);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px #5ea9c689, 0 0 0 7px #1c3b51, 0 0 0 8px #5ea9c659;
+  box-shadow: 0 0 0 1px #7fb89d89, 0 0 0 7px #1f3b30, 0 0 0 8px #7fb89d59;
 }
 .pupil-dial::before {
   content: '';
   position: absolute;
   inset: -15px;
-  background: repeating-conic-gradient(#a8d7ea80 0 0.45deg, transparent 0.45deg 5deg);
+  background: repeating-conic-gradient(#b5dccb80 0 0.45deg, transparent 0.45deg 5deg);
   border-radius: 50%;
   mask: radial-gradient(circle closest-side, transparent calc(100% - 5px), black calc(100% - 4px));
 }
@@ -819,7 +842,7 @@
 }
 .pupil-area {
   width: 100%;
-  background: #040d19;
+  background: #050d0a;
   border: 2px solid #74dfd0;
 }
 .pupil-ring {
@@ -834,8 +857,7 @@
 }
 .pupil-label b {
   display: block;
-  font: 620 clamp(22px, 3.7cqw, 44px) / 1.1 var(--font);
-  letter-spacing: -0.03em;
+  font: 500 clamp(22px, 3.7cqw, 44px) / 1.1 var(--font);
   color: var(--well-text);
 }
 .pupil-reference {
@@ -857,8 +879,7 @@
   min-width: 0;
 }
 .pupil-readout > strong {
-  font: 620 clamp(16px, 2.2cqw, 26px) / 1.25 var(--font);
-  letter-spacing: -0.02em;
+  font: 500 clamp(16px, 2.2cqw, 26px) / 1.25 var(--font);
 }
 .pupil-readout span,
 .pupil-label-state {
@@ -873,7 +894,7 @@
   margin: 4px 0 clamp(4px, 3cqh, 16px);
 }
 .pupil-difference span:first-child {
-  font: 600 clamp(16px, 2cqw, 24px) / 1.3 var(--font);
+  font: 500 clamp(16px, 2cqw, 24px) / 1.3 var(--font);
   color: #74dfd0;
 }
 .pupil-graph {
@@ -995,7 +1016,7 @@
 .motion-key .shoulder-scale i {
   width: 72px;
   background: linear-gradient(90deg, #0b3cc4, #5b9cf0, #f5e7ce);
-  border-radius: 4px;
+  border-radius: 2px;
 }
 .shoulder-top {
   position: absolute;
@@ -1022,7 +1043,7 @@
   padding: 6px 12px;
   font-size: var(--t-xs);
   color: var(--well-text);
-  background: #0e1b2be6;
+  background: #10201af0;
   border-color: var(--well-line);
 }
 .motion-lab .shoulder-readout button:enabled:hover {
@@ -1097,25 +1118,14 @@
   min-height: 60px;
 }
 
-@media (max-width: 1100px) {
-  .motion-lab {
-    --side: 272px;
-  }
-  .motion-head {
-    padding: 10px 16px;
-  }
-  .motion-lab .motion-tabs a {
-    padding: 0 8px;
-  }
-  .motion-tabs .glyph {
+@media (max-width: 1240px) {
+  .motion-tabs .glyph,
+  .motion-lab .motion-footer .glyph + span,
+  .motion-footer a:not(:hover) .glyph {
     display: none;
   }
 }
-@media (max-width: 910px) {
-  .motion-lab {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'head' 'main' 'foot';
-  }
+@media (max-width: 920px) {
   .motion-lab .motion-head > button:last-child,
   .motion-side-head button[aria-label='Dismiss controls'] {
     display: inline-flex !important;
@@ -1124,17 +1134,22 @@
     display: none;
   }
   .motion-lab.options .motion-side {
-    position: absolute;
-    z-index: 5;
-    inset: 0 0 0 auto;
+    position: fixed;
+    z-index: 21;
+    inset: auto 0 0;
     display: block;
-    width: min(356px, 91vw);
-    background: var(--panel);
+    width: auto;
+    max-height: 78dvh;
+    padding: 0 20px calc(16px + env(safe-area-inset-bottom));
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
     box-shadow: var(--shadow-high);
   }
+  .motion-side::before {
+    display: none;
+  }
   .motion-lab.options .motion-shade {
-    position: absolute;
-    z-index: 4;
+    position: fixed;
+    z-index: 20;
     inset: 0;
     display: block !important;
     background: var(--scrim);
@@ -1143,26 +1158,24 @@
   .motion-side-head:first-child {
     position: sticky;
     z-index: 1;
-    top: -20px;
-    padding: 8px 0;
+    top: 0;
+    padding: 12px 0 8px;
     background: var(--panel);
   }
 }
 @media (max-width: 750px) {
   .motion-head {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
-    gap: 6px;
-    padding: 8px 12px;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    gap: 0 2px;
+    min-height: 44px;
+    padding: 0 8px 0 16px;
   }
   .motion-lab .motion-head > :is(a, button) {
     padding: 0 9px;
   }
-  .motion-lab .motion-head > a span:not(.glyph) {
-    display: none;
-  }
   .motion-intro h1 {
-    font-size: 18px;
+    font-size: var(--t-lg);
   }
   .motion-intro span {
     display: none;
@@ -1176,11 +1189,10 @@
   }
   .motion-lab .motion-tabs a {
     flex: 1 0 auto;
-    min-height: 32px;
+    min-height: 36px;
   }
   .motion-camera {
-    left: 12px;
-    padding: 2px;
+    left: 4px;
   }
   .motion-lab .motion-camera button {
     min-width: 32px;
@@ -1231,15 +1243,11 @@
     gap: 0;
   }
   .motion-transport {
-    gap: 4px;
-    padding: 6px 12px 8px;
+    flex-wrap: wrap;
+    gap: 0 2px;
   }
   .motion-lab .motion-transport button:not(.motion-play) {
     padding: 0 8px;
-  }
-  .motion-lab .motion-play {
-    width: 40px;
-    height: 40px;
   }
   .motion-time {
     min-width: 60px;
@@ -1248,13 +1256,22 @@
   .motion-transport select {
     padding-inline: 4px;
   }
-  .motion-footer {
-    padding: 2px 4px;
+  .motion-transport input {
+    flex: 1 1 60px;
+    width: 60px;
   }
-  .motion-lab .motion-footer a {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
+  .motion-footer {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .motion-lab .motion-footer :is(a, button) {
+    min-height: 28px;
+  }
+  .motion-lab .motion-footer .glyph + span {
+    display: inline;
   }
   .flow-caption,
   .flow-scale {

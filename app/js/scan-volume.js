@@ -3,7 +3,7 @@
 // form a shaded surface. Loose pieces and the scan container can be hidden. Both are viewing
 // settings. They do not separate tissues and change no stored value.
 import * as THREE from 'three';
-import { el } from './ui.js';
+import { el, drawn } from './ui.js';
 import { scanOpening } from './scan-views.mjs';
 
 const AXES = ['x', 'y', 'z'];
@@ -225,7 +225,6 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
   const axes = AXES.map((axis) =>
     el('button', {
       type: 'button',
-      class: 'btn small',
       text: axis,
       'data-axis': axis,
       'aria-label': 'Cut along file axis ' + axis,
@@ -245,7 +244,7 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
   }
   const play = el('button', {
     type: 'button',
-    class: 'btn small accent',
+    class: 'accent',
     text: 'Slice through',
     'aria-pressed': 'false',
     onclick: () => {
@@ -314,16 +313,20 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
   };
   host.replaceChildren(
     stage,
-    caption,
-    el('div', { class: 'scan-cut' }, el('span', { text: 'Cut along' }), ...axes, play),
-    cut.node,
-    level.node,
-    el('label', { class: 'scan-all' }, every, loose),
-    ...(view.note ? [el('p', { class: 'hint scan-note', text: view.note })] : []),
-    el('p', {
-      class: 'hint',
-      text: 'Drag to turn, scroll or pinch to zoom. Voxels at or above the display level are drawn. The level starts at the value that best splits this scan into two gray groups. It marks no tissue boundary. Loose pieces, such as the scan container, are hidden until you tick the box. The shading color is chosen by the atlas.',
-    }),
+    el(
+      'div',
+      { class: 'tray scan-cut' },
+      play,
+      el('div', { class: 'scan-axes', role: 'group', 'aria-label': 'Cut along' }, el('span', { text: 'Cut along' }), ...axes),
+      cut.node,
+      level.node,
+      el('label', { class: 'check scan-all' }, every, loose),
+      caption,
+      ...(view.note ? [el('small', { class: 'scan-note', text: view.note })] : []),
+      drawn(
+ 'Drag to turn, scroll or pinch to zoom. Voxels at or above the display level are drawn. The level starts at the value that best splits this scan into two gray groups. It marks no tissue boundary. Loose pieces, such as the scan container, are hidden until you tick the box. The shading color is chosen by the atlas.',
+      ),
+    ),
   );
   const watch = new ResizeObserver(moving);
   watch.observe(stage);

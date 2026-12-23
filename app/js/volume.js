@@ -1,7 +1,7 @@
 // Orthographic maximum intensity projection of the original 8-bit scan.
 // Coordinates are the file axes. No interpolation, inferred anatomy or segmentation.
 import * as THREE from 'three';
-import { el } from './ui.js';
+import { el, drawn } from './ui.js';
 
 export function projection(host, item, bytes, view) {
   const renderer = new THREE.WebGLRenderer({ antialias: false });
@@ -93,13 +93,16 @@ export function projection(host, item, bytes, view) {
   renderer.setSize(pixels, pixels, false);
   host.replaceChildren(
     canvas,
-    caption,
-    el('label', { text: 'Rotation' }, angle),
-    el('label', { text: 'Depth limit' }, depth),
-    el('p', {
-      class: 'hint',
-      text: 'Each pixel shows the brightest sampled voxel on its ray. Different depths overlap. Return to slices for calibrated positions and scale.',
-    }),
+    el(
+      'div',
+      { class: 'tray' },
+      el('label', { text: 'Rotation' }, angle),
+      el('label', { text: 'Depth limit' }, depth),
+      caption,
+      drawn(
+        'Each pixel shows the brightest sampled voxel on its ray. Different depths overlap. Return to slices for calibrated positions and scale.',
+      ),
+    ),
   );
   render();
   return () => {

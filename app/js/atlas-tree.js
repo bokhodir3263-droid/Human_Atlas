@@ -5,6 +5,7 @@ import { partColor, color } from './organ-scene.js';
 
 import { glyph } from './icons.js';
 export { glyph };
+import { phone, fold as foldContents } from './shell.js';
 export const tool = (name, k, onclick) =>
   el('button', { 'aria-label': name, title: name, html: glyph(k), onclick });
 const clean = (s) =>
@@ -125,6 +126,7 @@ export function treeController({ items, item, settings, params, container, refre
     if (settings.visible.filter(Boolean).length < 2) settings.spread = 0;
   }
   const visible = (n) => n.indices.reduce((sum, i) => sum + Number(settings.visible[i]), 0);
+  const openTree = () => (phone.matches ? wrapper.classList.add('tree-open') : foldContents(false));
   function explain(message) {
     toast.textContent = message;
     toast.hidden = !message;
@@ -148,8 +150,7 @@ export function treeController({ items, item, settings, params, container, refre
           }
         else expanded.add(n.id);
       } else expanded.delete(n.id);
-      wrapper.classList.remove('folded');
-      wrapper.classList.add('tree-open');
+      openTree();
       draw(n);
       return;
     }

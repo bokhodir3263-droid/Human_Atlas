@@ -8,6 +8,7 @@ const cache = new Map();
 const maxBytes = 32 * 1024 * 1024;
 const external = (name, url) => el('a', { text: name, href: url, target: '_blank', rel: 'noopener' });
 const button = (text, onclick) => el('button', { class: 'btn', text, onclick });
+const tool = (text, onclick, props) => el('button', { type: 'button', text, onclick, ...props });
 const slider = (name, min, max, value) => el('input', { type: 'range', min, max, value, 'aria-label': name });
 const pretty = (key) => ({ er: 'Endoplasmic reticulum', mito: 'Mitochondria' })[key] || key.replaceAll('_', ' ');
 const clamp = (x, max) => Math.max(0, Math.min(max, x));
@@ -47,20 +48,19 @@ function credit(it) {
     'footer',
     { class: 'credit-line' },
     external(it.source, it.url),
-    ' · ',
     it.license === 'CC BY 4.0'
       ? external(it.license, 'https://creativecommons.org/licenses/by/4.0/')
       : external(it.license, 'https://opendatacommons.org/licenses/pddl/'),
   );
-  if (it.image) line.append(' · ', external('Original image', it.image));
-  if (it.antibody) line.append(' · ', external('Science (2015)', 'https://doi.org/10.1126/science.1260419'));
+  if (it.image) line.append(external('Original image', it.image));
+  if (it.antibody) line.append(external('Science (2015)', 'https://doi.org/10.1126/science.1260419'));
   if (it.method)
     line.append(
       el('details', {}, el('summary', { text: 'Preparation and limits' }), el('p', { text: it.method })),
     );
   return line;
 }
-function slide(host, it, id, signal) {
+function slide(host, side, it, id, signal) {
   const img = el('img', {
     src: new URL(it.file, base),
     alt: it.antibody
@@ -75,14 +75,19 @@ function slide(host, it, id, signal) {
     'div',
     { class: 'slide-frame', tabindex: 0, 'aria-label': 'Zoom with + and −. Pan with arrows.' },
     img,
+  );
+  const tray = el(
+    'div',
+    { class: 'tray' },
     el(
       'div',
-      { class: 'zoom-tools', role: 'group', 'aria-label': 'Image zoom', onpointerdown: (e) => e.stopPropagation() },
+      { class: 'zoom-tools', role: 'group', 'aria-label': 'Image zoom' },
       step('Zoom out', '−', () => k / 1.5),
       out,
       step('Zoom in', '+', () => k * 1.5),
       step('Fit the whole image', 'Fit', () => 1),
     ),
+    el('small', { text: 'Drag to move · scroll or pinch to zoom' }),
   );
   let x = 0,
     y = 0,
@@ -152,9 +157,9 @@ function slide(host, it, id, signal) {
       it.antibody +
       '. Use the stain as tissue evidence. Individual cells are unassigned.'
     : 'Figure 1 · Panel b follows a pancreatic islet. Panel c compares granules across cells and donors. Find the β-cell column. Scale bars belong to individual panels.';
-  host.append(
-    frame,
-    el('p', { class: 'reader-note', text: note }),
+  host.append(frame, tray);
+  side.append(
+    el('p', { text: note }),
     el('a', {
       class: 'more-link',
       href: '#/molecule/' + it.related,
@@ -162,7 +167,7 @@ function slide(host, it, id, signal) {
     }),
   );
 }
-async function volume(host, it, id, requestMask, signal) {
+async function volume(host, side, it, id, requestMask, signal) {
   const N = it.size.reduce((a, b) => a * b),
     [nx, ny] = it.size;
   const values = new Uint8Array(await fetchData(it.file, signal, N));
@@ -188,9 +193,9 @@ async function volume(host, it, id, requestMask, signal) {
   const slice = slider('Section', 0, it.size[2] - 1, p[2]),
     contrast = slider('Contrast', 50, 400, 100);
   const status = el('span', { role: 'status' });
-  const shape = button('3D mask', () => {
+  const shape = tool('3D mask', () => {
     if (!mask || destroy) return;
-    slices.hidden = true;
+    showSlices(false);
     volumeHost.hidden = false;
     shape.hidden = true;
     volumeHost.classList.add('surface');
@@ -311,7 +316,7 @@ async function volume(host, it, id, requestMask, signal) {
       draw();
     },
   );
-  const selectors = el('div', { class: 'tools' }, planeMenu);
+  const selectors = el('div', { class: 'reader-set' });
   if (keys.length) {
     const start =
       requestMask === 'none'
@@ -333,7 +338,7 @@ async function volume(host, it, id, requestMask, signal) {
         }
         selectMask(value);
       }),
-      el('label', {}, overlay, ' Mask'),
+      el('label', { class: 'check' }, overlay, ' Mask'),
       status,
     );
     selectMask(start);
@@ -364,35 +369,32 @@ async function volume(host, it, id, requestMask, signal) {
   obs.observe(frame);
   const volumeHost = el('div', { class: 'projection', hidden: true });
   let destroy;
-  const slices = el(
-    'div',
-    { class: 'image-sections' },
-    selectors,
-    frame,
-    coordinates,
-    el('div', { class: 'tools' }, el('label', {}, 'Section', slice), el('label', {}, 'Contrast', contrast)),
-  );
-  const toggle = button('3D projection', () => {
+  const steps = el('div', { class: 'reader-steps' }, planeMenu, el('label', {}, 'Section', slice), coordinates);
+  const showSlices = (on) => {
+    frame.hidden = steps.hidden = !on;
+    contrast.disabled = !on;
+  };
+  const toggle = tool('3D projection', () => {
     if (destroy) {
       destroy();
       destroy = null;
       volumeHost.classList.remove('surface');
       shape.hidden = !keys.length;
-      slices.hidden = false;
+      showSlices(true);
       volumeHost.hidden = true;
       toggle.textContent = '3D projection';
       draw();
       return;
     }
     try {
-      slices.hidden = true;
+      showSlices(false);
       volumeHost.hidden = false;
       shape.hidden = true;
       destroy = projection(volumeHost, { size: it.size, voxelMicrometres: it.spacing, zUp: reverse }, values);
       toggle.textContent = 'Back to sections';
     } catch {
       volumeHost.hidden = true;
-      slices.hidden = false;
+      showSlices(true);
       shape.hidden = !keys.length;
       toggle.textContent = 'WebGL unavailable';
       toggle.disabled = true;
@@ -406,16 +408,11 @@ async function volume(host, it, id, requestMask, signal) {
     },
     { once: true },
   );
-  host.append(
-    slices,
-    volumeHost,
-    el(
-      'div',
-      { class: 'tools' },
-      shape,
-      toggle,
-      el('small', { text: sizes(it.size) + ' voxels · ' + sizes(it.spacing) + ' ' + it.units + ' pitch' }),
-    ),
+  selectors.append(el('label', {}, 'Contrast', contrast));
+  host.append(frame, volumeHost, el('div', { class: 'tray' }, steps, shape, toggle));
+  side.append(
+    selectors,
+    el('small', { text: sizes(it.size) + ' voxels · ' + sizes(it.spacing) + ' ' + it.units + ' pitch' }),
     el('p', {
       text:
         (reverse ? 'Closest RAS axes. +X points right, +Y anterior and +Z superior. ' : 'File axes. ') +
@@ -426,7 +423,7 @@ async function volume(host, it, id, requestMask, signal) {
   draw();
 }
 const LEFT = 52; // Room for the millivolt labels
-async function ecg(host, it, signal) {
+async function ecg(host, side, it, signal) {
   const raw = new DataView(await fetchData(it.file, signal, 24000));
   if (signal.aborted) return;
   const canvas = el('canvas', {
@@ -507,13 +504,13 @@ async function ecg(host, it, signal) {
     paint();
     raf = requestAnimationFrame(tick);
   }
-  const play = button('Play', () => {
+  const play = tool('Play', () => {
     running = !running;
     play.textContent = running ? 'Pause' : 'Play';
     last = 0;
     if (running) raf = requestAnimationFrame(tick);
     else cancelAnimationFrame(raf);
-  });
+  }, { class: 'accent' });
   canvas.onclick = (e) => {
     time.value = clamp(Math.round(((e.offsetX - LEFT) * 1000) / (canvas.clientWidth - LEFT - 18)), 999);
     time.oninput();
@@ -524,7 +521,7 @@ async function ecg(host, it, signal) {
   };
   const leads = el('div', { class: 'lead-switch', role: 'group', 'aria-label': 'ECG lead' });
   it.leads.forEach((l, i) => {
-    const b = button(l, () => {
+    const b = tool(l, () => {
       lead = i;
       for (const other of leads.children) other.setAttribute('aria-pressed', String(other === b));
       paint();
@@ -544,12 +541,10 @@ async function ecg(host, it, signal) {
     { once: true },
   );
   host.append(
-    leads,
     el('div', { class: 'trace' }, canvas),
-    output,
     el(
       'div',
-      { class: 'tools' },
+      { class: 'tray' },
       play,
       time,
       choice(
@@ -563,7 +558,12 @@ async function ecg(host, it, signal) {
         '1',
         (s) => (speed = +s),
       ),
+      output,
     ),
+  );
+  side.append(
+    el('h2', { text: 'Lead' }),
+    leads,
     el('p', {
       text: 'Ten seconds of recorded electrical signals · 100 samples/s per lead · 1,000 counts/mV. Select a time to read the original sample. Separate participant. No diagnostic interpretation.',
     }),
@@ -572,20 +572,24 @@ async function ecg(host, it, signal) {
 }
 export function reader(host, id, field, signal, mask) {
   const it = field.slides[id] || field.volumes[id] || field.ecg;
+  // Alone on a page the settings stand in the contents column. In a comparison they stay under their picture.
+  const alone = !host.closest('#view-compare');
   const body = el('div', { class: 'instrument' });
+  const side = el('aside', { class: 'reader-side' + (alone ? ' page-side' : '') });
   const pending = el('div', { text: 'Opening local record…', class: 'pending' });
-  host.append(pending, body, credit(it));
+  host.append(pending, body, side);
   Promise.resolve()
     .then(() => {
       if (signal.aborted) return;
-      if (it.leads) return ecg(body, it, signal);
-      if (it.size) return volume(body, it, id, mask, signal);
-      return slide(body, it, id, signal);
+      if (it.leads) return ecg(body, side, it, signal);
+      if (it.size) return volume(body, side, it, id, mask, signal);
+      return slide(body, side, it, id, signal);
     })
     .then(() => pending.remove())
     .catch((e) => {
       if (!signal.aborted) pending.textContent = 'Unable to open the record. ' + e.message;
-    });
+    })
+    .finally(() => side.append(credit(it)));
 }
 export const labelOf = (it) => it.title + (it.marker ? ' · ' + it.marker : '');
 export function fieldPage(root, level, parts, field, signal) {
@@ -626,9 +630,13 @@ export function fieldPage(root, level, parts, field, signal) {
     physiology: 'A recorded heart signal from one participant, lead by lead.',
     compare: 'Two records next to each other. Each keeps its own specimen, units and zoom. They are not aligned.',
   }[level];
-  root.append(pageHead(compare ? 'Compare' : labelOf(items[A]), about, ...actions));
+  const head = pageHead(compare ? 'Compare' : labelOf(items[A]), about, ...actions);
   const desk = el('div', { class: 'desk' });
-  root.append(desk);
+  if (compare) root.append(head, desk);
+  else {
+    head.className = 'work-head';
+    root.append(el('div', { class: 'work' }, head, desk));
+  }
   for (const [i, id] of (compare ? [A, B] : [A]).entries()) {
     const pane = el('article', { class: 'reader' });
     desk.append(pane);
