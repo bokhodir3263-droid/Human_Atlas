@@ -16,6 +16,8 @@
   <meta property="og:image:alt" content="A scanned human brain, cut open, beside the name Human Atlas">
   <meta name="twitter:card" content="summary_large_image">
   <script>
+    // ?embed=1 shows one view without the navigation, for frames on this and on other sites.
+    if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
     // A stylesheet that is dropped on the way is asked for once more.
     addEventListener('error', ({ target: link }) => {
       if (link.rel !== 'stylesheet' || link.dataset.again) return;
@@ -33,6 +35,7 @@
   <link rel="stylesheet" href="css/organ.css">
   <link rel="stylesheet" href="css/dissection.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/explore.css">
   <script type="importmap">
   {
     "imports": {
@@ -55,6 +58,7 @@
   <link rel="modulepreload" href="js/motion-records.mjs">
   <link rel="modulepreload" href="js/eye-optics.js">
   <link rel="modulepreload" href="js/site-map.mjs">
+  <link rel="modulepreload" href="js/explore-data.mjs">
   <link rel="modulepreload" href="js/shell.js">
   <link rel="modulepreload" href="js/sections.js">
   <link rel="modulepreload" href="js/steady-fetch.mjs">
@@ -105,6 +109,9 @@
           link.href = href;
           document.head.append(link);
         }
+    // The organ pages have their own set.
+    if (location.hash.startsWith('#/explore'))
+      for (const href of ["js/explore.js","js/explore-load.js","js/volume-plane.mjs","js/explore-share.js","js/reviews.js","js/review-key.mjs"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
   </script>
   <!-- /preloads -->
 </head>
@@ -231,7 +238,7 @@
 
   <div id="tour" class="tour" hidden>
     <div class="tour-text"><small id="tour-step"></small><span id="tour-trail" class="tour-trail" aria-label="Steps of the journey"></span><b id="tour-title"></b><p id="tour-body"></p><em id="tour-rel" hidden></em><cite id="tour-src"></cite><span id="tour-links" class="tour-links"></span></div>
-    <div class="tour-nav"><button id="tour-prev" class="btn small">Back</button><button id="tour-next" class="btn small accent">Next</button><button id="tour-end" class="btn small">End</button></div>
+    <div class="tour-nav"><button id="tour-prev" class="btn small">Previous</button><button id="tour-next" class="btn small accent">Next</button><button id="tour-end" class="btn small">End</button></div>
   </div>
 
   <dialog id="sources">

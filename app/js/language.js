@@ -157,6 +157,8 @@ export function watch(doc, translate) {
 }
 
 let ready, now;
+// For words drawn on a canvas, which the page cannot replace on its own
+export const say = (text) => now?.(text) || text;
 export const toEnglish = (typed) => (now ? now.english(typed) : typed);
 // The regional viewer is a page of its own inside a frame and gets the same treatment.
 export async function translateFrame(frame) {

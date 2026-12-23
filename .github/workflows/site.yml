@@ -21,6 +21,7 @@ jobs:
       - run: node tests/check-licenses.mjs
       - run: node tests/check-links.mjs
       - run: node tests/check-language.mjs
+      - run: node tests/check-organ-pages.mjs
       - run: node pipeline/write-preloads.mjs --check
       - run: node pipeline/build-downloads.mjs --check
   publish:

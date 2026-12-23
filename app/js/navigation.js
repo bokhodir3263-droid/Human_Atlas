@@ -1,4 +1,4 @@
-// The way around the atlas: five sections, the pages of each, pinned pages and saved views.
+// The way around the atlas: six sections, the pages of each, pinned pages and saved views.
 //
 // Looking through a section never leaves the page you are on. A page opens only when it is chosen,
 // a link into another section says so beforehand, and the way back stays in view afterwards.
@@ -405,10 +405,10 @@ async function savedViews(modal) {
   let label = view?.querySelector('.org-heading h1, .motion-intro h1, h1, .title')?.textContent.trim();
   let route = location.hash;
   try {
-    if (document.body.dataset.level === 'organ') {
+    if (['organ', 'explore'].includes(document.body.dataset.level)) {
       const read = await view.querySelector('.studio-page').viewerReady;
       const state = await read();
-      route = state.route;
+      route = state.route || route;
       label = state.title || label;
       if (state.study && Number.isInteger(state.frame)) label += ' · Frame ' + (state.frame + 1);
       else if (state.selectedId) label = view.querySelector('.an-summary strong')?.textContent || label;

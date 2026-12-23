@@ -32,6 +32,7 @@ export function graph(entry, seen = new Set()) {
 }
 const base = graph('js/main.js');
 const organ = graph('js/organ.js').filter((f) => !base.includes(f));
+const explore = graph('js/explore.js').filter((f) => !base.includes(f));
 const catalog = (names) => names.map((n) => '../data/catalog/' + n + '.json');
 const start = catalog(['organs', 'terms', 'tissue', 'molecules', 'cells', 'molecule-files', 'detail', 'field', 'regional', 'scans', 'markers', 'journey', 'organ-scans']);
 const { studyCatalogs } = await import('../app/js/organ-index.mjs');
@@ -54,6 +55,9 @@ const block = [
           link.href = href;
           document.head.append(link);
         }
+    // The organ pages have their own set.
+    if (location.hash.startsWith('#/explore'))
+      for (const href of ${JSON.stringify(explore)}) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
   </script>`,
   '<!-- /preloads -->',
 ].join('\n  ');
@@ -67,5 +71,5 @@ if (process.argv.includes('--check')) {
   console.log('Preloads match ' + (base.length + organ.length) + ' modules');
 } else {
   writeFileSync(page, next);
-  console.log(base.length + ' start modules, ' + organ.length + ' organ modules');
+  console.log(base.length + ' start modules, ' + organ.length + ' organ modules, ' + explore.length + ' modules of the organ pages');
 }

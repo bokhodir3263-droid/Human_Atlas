@@ -1307,6 +1307,52 @@ table.entities td.none {
 .deck-row {
   grid-template-columns: 24px minmax(0, 1fr) minmax(160px, 34%) auto;
 }
+.deck-words {
+  display: grid;
+  gap: 6px;
+}
+.deck-words textarea {
+  width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--t-sm);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  resize: vertical;
+}
+.deck-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 16px;
+}
+.deck-share input {
+  width: 220px;
+}
+.deck-share [role='status'] {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.lesson-steps {
+  display: grid;
+  gap: 16px;
+  max-width: 76ch;
+  padding-left: 24px;
+}
+.lesson-steps li::marker {
+  color: var(--muted);
+}
+.lesson-steps a {
+  color: var(--accent);
+}
+.lesson-steps p {
+  margin: 4px 0 0;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
 .deck-row > span:first-child {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1330,7 +1376,7 @@ table.entities td.none {
     grid-template-columns: minmax(0, 1fr) auto;
   }
   .records article > div:first-child,
-  .deck-row > :is(a, input, .tools) {
+  .deck-row > :is(a, .deck-words, .tools) {
     grid-column: 1 / -1;
   }
   .deck-row > span:first-child {

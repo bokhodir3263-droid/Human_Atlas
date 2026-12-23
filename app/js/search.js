@@ -5,6 +5,7 @@ import { el } from './ui.js';
 import { shortTitle } from './tissue.js';
 import { sections, sectionById, pageById, locate } from './site-map.mjs';
 
+import { allViews, viewTerms } from './explore-data.mjs';
 import { organCatalog, studyAliases, studyCatalogs } from './organ-index.mjs';
 
 const sectionName = (s) => s.short || s.title;
@@ -76,6 +77,7 @@ export function bindSearch(data, state, bodies, closePanels) {
     run();
   };
   trigger.onclick = open;
+  for (const v of allViews) add(v.title, 'Organ page · ' + v.organTitle, v.address, [v.organTitle + ' ' + v.title, ...(viewTerms[v.key] || []), ...(v.kind === 'quiz' ? ['quiz', 'test'] : [])]);
   for (const [id, s] of Object.entries(motionRecords))
     add(s.title, 'Motion · ' + s.subtitle, '#/organ/' + id, s.terms);
   for (const catalog of studyCatalogs)

@@ -148,16 +148,22 @@ function get(key, fallback) {
   }
 }
 const saveKey = 'presentation.v1';
+// Only addresses of this atlas, with their settings. A lesson can never lead to another site.
 const valid = (path) =>
   typeof path === 'string' &&
   path.length < 16384 &&
-  /^(lab|reference|anatomy|sections|body|scan|tissue|cell|molecule|microscope|radiology|physiology|compare|research)(\/[-a-zA-Z0-9._,%@]+)*$/.test(
+  /^(explore|organ|lab|reference|anatomy|sections|body|scan|tissue|cell|molecule|microscope|radiology|physiology|compare|research)(\/[-a-zA-Z0-9._,%@]+)*(\?[-a-zA-Z0-9._,%@=&+~*:]*)?$/.test(
     path,
   );
+const steps = (list) =>
+  list
+    .filter((s) => Array.isArray(s) && valid(s[0]) && typeof s[1] === 'string')
+    .slice(0, 50)
+    .map(([path, title, note]) => [path, title.slice(0, 90), ...(typeof note === 'string' && note ? [note.slice(0, 600)] : [])]);
 function deck() {
   const saved = get(saveKey, null);
   return Array.isArray(saved)
-    ? saved.filter((s) => Array.isArray(s) && valid(s[0]) && typeof s[1] === 'string').slice(0, 50)
+    ? steps(saved)
     : [
         ['body/bp3d', 'BodyParts3D'],
         ['radiology/ct/liver', 'Liver in CT'],
@@ -168,6 +174,31 @@ function deck() {
 }
 function currentPath() {
   return location.hash.slice(2);
+}
+// A lesson travels inside its link, so it needs no account and no server.
+const pack = (lesson) => {
+  const bytes = new TextEncoder().encode(JSON.stringify([1, lesson.name, lesson.steps]));
+  return btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+export const lessonLink = (lesson) => '#/present/lesson/' + pack(lesson);
+export function readLesson(code) {
+  try {
+    const raw = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    const [version, name, list] = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, (c) => c.charCodeAt(0))));
+    const good = version === 1 && Array.isArray(list) ? steps(list) : [];
+    return good.length ? { name: String(name || 'Lesson').slice(0, 90), steps: good } : null;
+  } catch {
+    return null;
+  }
+}
+export function addStep(step) {
+  const d = deck();
+  if (d.some((s) => s[0] === step[0])) return 'Already in presentation';
+  if (d.length >= 50) return 'Presentation full · 50 views';
+  const [good] = steps([step]);
+  if (!good) return 'Open an atlas view first';
+  set(saveKey, [...d, good]);
+  return 'Added to presentation';
 }
 let session = null,
   timer,
@@ -258,7 +289,7 @@ function showStep() {
       preview,
     );
   }
-  const prev = btn('Back', () => {
+  const prev = btn('Previous', () => {
     session.index--;
     showStep();
   });
@@ -321,7 +352,8 @@ function showStep() {
 export function syncGuide() {
   if (!session) return;
   const [expected] = session.steps[session.index];
-  if (currentPath() !== expected) stop();
+  // Turning a cut or picking a part changes the settings behind the question mark, not the step.
+  if (currentPath().split('?')[0] !== expected.split('?')[0]) stop();
 }
 export function guideStart(id = 'kidney', index = 0) {
   if (!Object.hasOwn(guidePaths, id)) return;
@@ -371,6 +403,7 @@ const pageName = (path) => {
 };
 export function present(root, parts) {
   const d = deck();
+  if (parts[1] === 'lesson') return openLesson(root, parts[2], d);
   if (parts[1] === 'play' && d.length) {
     play({ steps: d, name: 'Presentation' });
     return;
@@ -399,6 +432,7 @@ export function present(root, parts) {
       interval,
       run,
     ),
+    lessonTools(d),
   );
   if (!d.length) root.append(el('a', { class: 'btn', href: '#/body', text: 'Explore the body' }));
   d.forEach(([path, title], i) => {
@@ -423,12 +457,23 @@ export function present(root, parts) {
     down.disabled = i === d.length - 1;
     up.setAttribute('aria-label', 'Move up');
     down.setAttribute('aria-label', 'Move down');
+    const note = el('textarea', {
+      rows: 2,
+      maxlength: 600,
+      placeholder: 'What to say here',
+      'aria-label': 'Note for step ' + (i + 1),
+      onchange: (e) => {
+        d[i] = [d[i][0], d[i][1], ...(e.target.value.trim() ? [e.target.value.trim()] : [])];
+        set(saveKey, d);
+      },
+    });
+    note.value = d[i][2] || '';
     root.append(
       el(
         'div',
         { class: 'deck-row' },
         el('span', { text: String(i + 1) }),
-        input,
+        el('div', { class: 'deck-words' }, input, note),
         el('a', { href: '#/' + path }, pageName(path), el('small', { text: path })),
         el(
           'div',
@@ -443,6 +488,61 @@ export function present(root, parts) {
       ),
     );
   });
+}
+// Sharing a sequence: a link that holds the whole lesson, or a file.
+function lessonTools(d) {
+  const status = el('span', { role: 'status' });
+  const name = el('input', { type: 'text', maxlength: 90, value: get('lesson.name', ''), placeholder: 'Name of the lesson', 'aria-label': 'Name of the lesson', onchange: (e) => set('lesson.name', e.target.value.trim()) });
+  const lesson = () => ({ name: name.value.trim() || 'Lesson', steps: d });
+  const share = btn('Copy lesson link', async () => {
+    const link = location.href.split('#')[0] + lessonLink(lesson());
+    try {
+      await navigator.clipboard.writeText(link);
+      status.textContent = 'Copied. Anyone with the link can open the lesson.';
+    } catch {
+      status.textContent = 'This browser did not allow copying. Save the lesson as a file instead.';
+    }
+  });
+  const save = btn('Save as file', () => {
+    const { name, steps } = lesson();
+    const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ humanAtlasLesson: 1, name, steps }, null, 1)], { type: 'application/json' })), download: 'human-atlas-lesson.json' });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  const file = el('input', {
+    type: 'file',
+    accept: '.json,application/json',
+    hidden: '',
+    onchange: async () => {
+      try {
+        const read = JSON.parse(await file.files[0].text()),
+          good = read.humanAtlasLesson === 1 && Array.isArray(read.steps) ? steps(read.steps) : [];
+        if (!good.length) throw Error();
+        location.hash = lessonLink({ name: String(read.name || 'Lesson'), steps: good }).slice(1);
+      } catch {
+        status.textContent = 'This file holds no lesson of the atlas.';
+      }
+    },
+  });
+  share.disabled = save.disabled = !d.length;
+  return el('div', { class: 'deck-share' }, name, share, save, btn('Open a file', () => file.click()), file, status);
+}
+// A lesson from a link is shown first. It replaces nothing until that is asked for.
+function openLesson(root, code, d) {
+  const lesson = readLesson(code || '');
+  if (!lesson) {
+    root.append(pageHead('This lesson link is not complete', 'Copy the whole link again, from its first to its last character.', el('a', { class: 'btn', href: '#/present', text: 'Your presentation' })));
+    return;
+  }
+  const keepIt = btn('Copy into my presentation', () => {
+    const known = new Set(d.map((s) => s[0]));
+    set(saveKey, [...d, ...lesson.steps.filter((s) => !known.has(s[0]))].slice(0, 50));
+    location.hash = '#/present';
+  });
+  root.append(
+    pageHead(lesson.name, 'A lesson of ' + lesson.steps.length + ' views.', keepIt, btn('Start', () => play({ steps: lesson.steps, name: lesson.name }), true)),
+    el('ol', { class: 'lesson-steps' }, ...lesson.steps.map(([path, title, note]) => el('li', {}, el('a', { href: '#/' + path }, el('b', { text: title })), note ? el('p', { text: note }) : null))),
+  );
 }
 export function learn(root, parts) {
   const id = Object.hasOwn(guidePaths, parts[1]) ? parts[1] : 'kidney';

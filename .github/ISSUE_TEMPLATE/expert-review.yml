@@ -1,0 +1,57 @@
+name: Expert review · Mutaxassis tekshiruvi
+description: You are an anatomist, clinician or scientist and have checked a page. English or Uzbek is fine.
+labels: [review]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page · Sahifa
+      description: The part of the address after "#/", for example explore/heart/cut/probe
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result · Natija
+      options:
+        - Correct as it stands · Hammasi toʻgʻri
+        - Correct after the changes below · Quyidagi tuzatishlardan keyin toʻgʻri
+        - Not correct · Notoʻgʻri
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What did you check? · Nimani tekshirdingiz?
+      description: For example the names of the parts, the outlines on the scan, or the short texts.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes, each with a source · Tuzatishlar va ularning manbasi
+  - type: input
+    id: name
+    attributes:
+      label: Name to show with the review · Koʻrsatiladigan ism
+      description: This will be public. Leave it out if you do not want to be named. A review without a name is read but not shown.
+  - type: input
+    id: qualification
+    attributes:
+      label: Qualification and workplace · Mutaxassisligingiz va ish joyingiz
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Public page that shows who you are · Siz haqingizdagi ochiq sahifa
+      description: For example a university page or an ORCID record.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission · Ruxsat
+      options:
+        - label: My name, qualification, link and the date may be shown on the page · Ism, mutaxassislik, havola va sana sahifada koʻrsatilishi mumkin
+  - type: markdown
+    attributes:
+      value: Never post scans or records of a patient. · Bemor skanerlari yoki maʼlumotlarini joylamang.

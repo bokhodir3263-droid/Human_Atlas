@@ -77,7 +77,8 @@ export const typing = (e) =>
   document.querySelector('dialog[open]');
 
 export function setupShell() {
-  if (read('folded')) body.classList.add('folded');
+  // Inside another page there is no room for the contents.
+  if (read('folded') || root.classList.contains('embed')) body.classList.add('folded');
   body.classList.toggle('details', kept);
   // The list of the open page starts where the list of pages ends.
   const contents = document.querySelector('.contents');

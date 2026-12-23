@@ -19,6 +19,7 @@ import { openControls } from './shell.js';
 import { downloadButton } from './downloads.js';
 const $ = (s) => document.querySelector(s);
 export const extraLevels = [
+  'explore',
   'organ',
   'anatomy',
   'lab',
@@ -633,7 +634,7 @@ export function showStudio(level, parts) {
     sectionById.get(current.section).title,
     'Human Atlas',
   ].join(' · ');
-  keep('recent', current.id);
+  if (!document.documentElement.classList.contains('embed')) keep('recent', current.id);
   for (const v of extraLevels)
     if (v !== 'anatomy' || level !== 'anatomy') $('#view-' + v + ' .studio-page').replaceChildren();
   if (!extraLevels.includes(level)) return;
@@ -660,6 +661,21 @@ export function showStudio(level, parts) {
             el('a', { class: 'btn', href: '#/organ/regional/all', text: 'Back to the whole body' }),
           ),
         ),
+      );
+    });
+    return;
+  }
+  if (level === 'explore') {
+    page.textContent = 'Opening atlas…';
+    page.viewerReady = import('./explore.js').then((m) => {
+      signal.throwIfAborted();
+      return m.explore(page, parts, signal, ctx);
+    });
+    page.viewerReady.catch((e) => {
+      if (signal.aborted || reloadOnce(e)) return;
+      const place = page.querySelector('.ex-body') || page;
+      place.replaceChildren(
+        el('div', { class: 'load-fault' }, el('h2', { text: 'This view did not open' }), el('p', { text: e.message }), el('button', { class: 'btn accent', text: 'Try again', onclick: () => location.reload() })),
       );
     });
     return;

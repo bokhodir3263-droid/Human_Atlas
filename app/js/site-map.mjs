@@ -1,9 +1,12 @@
+import { organList, organs } from './explore-data.mjs';
+
 // The one list of sections and pages. The section bar, the page bar, "All views",
 // the launch setting, page titles and pinned pages are all drawn from it.
 //
 // Every page sits one level below its section, so each is at most two clicks away.
 // The reasons and their sources are in research/navigation.md.
 export const sections = [
+  ['organs', 'Organs', 'heartOrgan', 'One page per organ: look, cut, move, zoom in and practise'],
   ['anatomy', 'Anatomy', 'tree', 'Whole body, organs and dissection'],
   ['scans', 'Scans', 'scan', 'Real CT, MRI and synchrotron data'],
   ['motion', 'Motion', 'motion', 'Recorded movement, flow and signals'],
@@ -13,8 +16,10 @@ export const sections = [
 
 // id, section, title, glyph, route, what the page is for
 export const pages = [
+  ...organList.map((o) => ['explore-' + o.id, 'organs', o.title, o.glyph, 'explore/' + o.id, o.note]),
+
   ['organ', 'anatomy', 'Whole body', 'tree', 'organ/regional/all', 'Show, hide and separate every part in a tree'],
-  ['heart', 'anatomy', 'Organs', 'heartOrgan', 'organ/sio-heart-and-pericardium', 'Open one organ and cut through its recorded tissue'],
+  ['heart', 'anatomy', 'Organ models', 'organs', 'organ/sio-heart-and-pericardium', 'Open one organ and cut through its recorded tissue'],
   ['specimen', 'anatomy', 'Dissection', 'camera', 'organ/sio-set-heart', 'Compare frozen tissue and CT in 16 regions'],
   ['anatomy', 'anatomy', 'Regions and nerves', 'nerves', 'anatomy', 'Trace nerves, inspect attachments and practise'],
   ['body', 'anatomy', 'Body models', 'body', 'body/bp3d', 'Explore three separate whole-body models'],
@@ -64,6 +69,7 @@ const movement = {
 // Which page an address belongs to. Deep links light up the page they came from.
 export function locate(level, parts = []) {
   const name = (parts[1] || '').split('?')[0];
+  if (level === 'explore') return 'explore-' + (Object.hasOwn(organs, name) ? name : 'heart');
   if (level === 'molecule' && parts[2]) return 'atom';
   if (level !== 'organ') return pageById.has(level) ? level : 'organ';
   if (name === 'ct-atlas') return 'torso';

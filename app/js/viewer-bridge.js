@@ -5,7 +5,7 @@ export function pairing() {
   const [path, query] = location.hash.split('?');
   const params = new URLSearchParams(query);
   const key = params.get('pair');
-  if (key && /^[0-9a-f]{64}$/.test(key) && /^#\/(organ|scan)\//.test(path)) {
+  if (key && /^[0-9a-f]{64}$/.test(key) && /^#\/(organ|scan|explore)\//.test(path)) {
     params.delete('pair');
     history.replaceState(null, '', path + (params.size ? '?' + params : ''));
     sessionStorage.setItem('atlas.viewer', key);
@@ -33,19 +33,19 @@ export async function follow(key, route, scan) {
     if (!command.seq) continue;
     try {
       if (command.route) {
-        if (!/^#\/(organ|scan)\//.test(command.route)) throw Error('Invalid model.');
+        if (!/^#\/(organ|scan|explore)\//.test(command.route)) throw Error('Invalid model.');
         if (location.hash !== command.route) {
           history.replaceState(null, '', command.route);
           await route();
         }
       }
       const { level } = document.body.dataset;
-      if (!['organ', 'scan'].includes(level))
+      if (!['organ', 'scan', 'explore'].includes(level))
         throw Error('This tab is outside Organs. Open another model.');
       const read =
         level === 'scan'
           ? scan.control
-          : await document.querySelector('#view-organ .studio-page').viewerReady;
+          : await document.querySelector('#view-' + level + ' .studio-page').viewerReady;
       ack = { seq: command.seq, state: await read(command.control) };
     } catch (e) {
       ack = { seq: command.seq, error: e.message };

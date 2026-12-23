@@ -927,6 +927,13 @@ body.immersed {
     padding: 0;
     border-radius: var(--r-lg);
   }
+  /* Six sections share the width of the smallest phones. */
+  @media (width <= 360px) {
+    .levels button b {
+      font-size: 11.5px;
+      letter-spacing: -0.02em;
+    }
+  }
   .levels .on,
   .levels .on:hover {
     color: var(--spine-on);

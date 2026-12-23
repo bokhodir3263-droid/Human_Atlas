@@ -123,7 +123,7 @@ try {
   await button('Unpin Tissue units').click();
   await button('Move Microscope up').click();
   await button('Done').click();
-  assert.equal(await p.locator('.levels button:visible').count(), 5);
+  assert.equal(await p.locator('.levels button:visible').count(), 6);
   assert.deepEqual(await p.locator('.pins a').allInnerTexts(), ['Microscope', 'Walking']);
   // Looking into another section must leave the open page alone until a page is chosen.
   const open = p.url();
