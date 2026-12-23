@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { listDownloads } from './lib/downloads.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.resolve(process.argv[2] || '_site');
 const limit = 1e9;
@@ -35,6 +36,8 @@ for (const { native } of Object.values(sections.records))
 const version = process.env.GITHUB_SHA || 'main';
 sections.slabs = `https://raw.githubusercontent.com/${name}/${version}/data/sections/`;
 fs.writeFileSync(catalog, JSON.stringify(sections));
+// Here the list of downloads also holds the app, so a visitor can keep a working copy without internet.
+fs.writeFileSync(path.join(out, 'data/catalog/downloads.json'), JSON.stringify(listDownloads(root, { from: out, site: true, slabs: sections.slabs })));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 if (bytes > limit) throw Error('The site has ' + Math.round(bytes / 1e6) + ' MB, which is over the limit of GitHub Pages');
 console.log(Math.round(bytes / 1e6) + ' MB in ' + out + ', ' + Math.round(left / 1e6) + ' MB of CT slabs stay in the repository');

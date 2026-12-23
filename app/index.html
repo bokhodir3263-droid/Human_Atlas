@@ -67,6 +67,8 @@
   <link rel="modulepreload" href="js/guides.js">
   <link rel="modulepreload" href="js/workspace.js">
   <link rel="modulepreload" href="js/ruler.js">
+  <link rel="modulepreload" href="js/downloads.js">
+  <link rel="modulepreload" href="js/save-part.js">
   <link rel="modulepreload" href="js/cells.js">
   <link rel="modulepreload" href="js/search.js">
   <link rel="modulepreload" href="js/tissue.js">
@@ -75,6 +77,7 @@
   <link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
   <link rel="modulepreload" href="vendor/three/addons/utils/BufferGeometryUtils.js">
   <link rel="modulepreload" href="vendor/three/addons/loaders/DRACOLoader.js">
+  <link rel="modulepreload" href="js/sharp.js">
   <link rel="modulepreload" href="js/molecule.js">
   <link rel="modulepreload" href="js/scan.js">
   <link rel="modulepreload" href="js/scan-volume.js">
@@ -95,7 +98,7 @@
   <script>
     // The default view and every organ link share one more set of files.
     if (!location.hash || location.hash.startsWith('#/organ'))
-      for (const [rel, list] of [['modulepreload', ["js/organ.js","js/dissection.js","js/organ-layout.js","js/organ-landmarks.js","js/organ-player.js","js/atlas-tree.js","js/organ-scene.js","js/contour-sections.js","js/specimen-textures.js","js/valve-flow.js"]], ['preload', ["../data/catalog/specimens.json","../data/catalog/respiration.json","../data/catalog/eye.json","../data/catalog/cine-heart.json","../data/catalog/breath-images.json","../data/catalog/ct-atlas.json","../data/catalog/brain-mri.json","../data/catalog/assemblies.json","../data/catalog/interiors.json","../data/catalog/body-female.json","../data/catalog/body-male.json","../data/catalog/body-bp3d.json","../research/sources.json","vendor/regional/source/src/data/generated/body-manifest.json"]]])
+      for (const [rel, list] of [['modulepreload', ["js/organ.js","js/dissection.js","js/organ-layout.js","js/organ-landmarks.js","js/organ-player.js","js/organ-panel.js","js/atlas-tree.js","js/organ-scene.js","js/contour-sections.js","js/specimen-textures.js","js/valve-flow.js"]], ['preload', ["../data/catalog/specimens.json","../data/catalog/respiration.json","../data/catalog/eye.json","../data/catalog/cine-heart.json","../data/catalog/breath-images.json","../data/catalog/ct-atlas.json","../data/catalog/brain-mri.json","../data/catalog/assemblies.json","../data/catalog/interiors.json","../data/catalog/body-female.json","../data/catalog/body-male.json","../data/catalog/body-bp3d.json","../research/sources.json","vendor/regional/source/src/data/generated/body-manifest.json"]]])
         for (const href of list) {
           const link = Object.assign(document.createElement('link'), { rel });
           if (rel === 'preload') Object.assign(link, { as: 'fetch', crossOrigin: 'anonymous' });

@@ -16,6 +16,7 @@ import { language, languages, setLanguage, toEnglish, plain, translateFrame } fr
 import { setupGuides, leaveSequence, syncGuide, learn, present, saveCurrent, research } from './guides.js';
 import { closePanels } from './workspace.js';
 import { openControls } from './shell.js';
+import { downloadButton } from './downloads.js';
 const $ = (s) => document.querySelector(s);
 export const extraLevels = [
   'organ',
@@ -30,6 +31,7 @@ export const extraLevels = [
   'learn',
   'present',
   'research',
+  'downloads',
 ];
 import { icon } from './icons.js';
 import { motionRecords, motionId } from './motion-records.mjs';
@@ -283,11 +285,11 @@ function settings() {
     'organ',
   );
   row(
-    'Tree selection',
+    'Click on a tree row',
     'treeClick',
     [
-      ['highlight', 'Highlight in context'],
-      ['isolate', 'Isolate on click'],
+      ['highlight', 'Highlight that part'],
+      ['isolate', 'Show only that part'],
     ],
     'highlight',
     (v) => (document.body.dataset.treeClick = v),
@@ -398,6 +400,7 @@ function settings() {
         icon('keyboard'),
         'Keyboard shortcuts',
       ),
+      el('a', { class: 'btn', href: '#/downloads/storage' }, icon('offline'), 'Manage storage'),
       el('button', { class: 'btn accent', text: 'Done', onclick: () => box.close() }),
     ),
   );
@@ -549,7 +552,7 @@ export function describeBody(catalog, label) {
   $('#subject').title = label || 'Whole body';
   $('#specimen').textContent = bp ? 'BodyParts3D 3.0' : 'HuBMAP, ' + catalog.sex + ' donor';
   $('#hint').textContent = label
-    ? 'Inspect the source, isolate this part or choose another view.'
+    ? 'Read its source, show only this part or hide it.'
     : 'Drag to rotate, scroll to zoom. Select a structure to look inside.';
   $('#stage-caption').textContent =
     (bp
@@ -580,6 +583,7 @@ export function setupStudio(context) {
   $('#modes').onclick = modeSelector;
   $('#preferences').append(icon('settings'));
   $('#preferences').onclick = settings;
+  $('#modes').after(downloadButton());
   const [code, name] = languages.find(([id]) => id !== language);
   $('#language').textContent = code.toUpperCase();
   for (const [k, v] of Object.entries({ title: name, 'aria-label': name, lang: code })) $('#language').setAttribute(k, v);
@@ -660,17 +664,19 @@ export function showStudio(level, parts) {
     });
     return;
   }
-  if (level === 'lab' || level === 'reference') {
+  if (level === 'lab' || level === 'reference' || level === 'downloads') {
     page.textContent = 'Opening atlas…';
     const load =
       level === 'lab'
         ? import('./lab.js').then((m) => m.lab)
-        : import('./reference.js').then((m) => m.reader);
+        : level === 'reference'
+          ? import('./reference.js').then((m) => m.reader)
+          : import('./downloads-page.js').then((m) => m.downloads);
     load
       .then((show) => {
         if (!signal.aborted) {
           page.replaceChildren();
-          return show(page, parts, signal);
+          return show(page, parts, signal, ctx);
         }
       })
       .catch((e) => {

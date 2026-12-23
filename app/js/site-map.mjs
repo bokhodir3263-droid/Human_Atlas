@@ -22,7 +22,7 @@ export const pages = [
   ['dissect', 'anatomy', 'Cut a body model', 'dissect', 'body/bp3d/dissect', 'Cut a model or pull its parts apart', { bar: false }],
 
   ['scan', 'scans', 'Whole organs', 'scan', 'scan', 'Cut open nine scanned organs and one kidney up close'],
-  ['torso', 'scans', 'Torso CT', 'torso', 'organ/ct-atlas?sections=1', 'Isolate 109 labels in three linked planes'],
+  ['torso', 'scans', 'Torso CT', 'torso', 'organ/ct-atlas?sections=1', 'Show any of 109 labelled parts in three linked planes'],
   ['brain', 'scans', 'Brain MRI', 'brain', 'organ/brain-mri?sections=1', 'Explore 193 automated brain labels'],
   ['sections', 'scans', 'Head-to-foot CT', 'sections', 'sections/F/chest', 'Follow one point through three planes'],
   ['radiology', 'scans', 'CT and MRI slices', 'radiology', 'radiology/ct', 'Step through slices with 66 outlined structures'],
@@ -47,6 +47,7 @@ export const pages = [
   ['compare', 'library', 'Compare', 'compare', 'compare/pancreas/islet', 'Put two independent records side by side'],
   ['reference', 'library', 'Anatomy index', 'reference', 'reference', 'Search tables of parts, nerves and cell markers'],
   ['research', 'library', 'Sources', 'research', 'research', 'Every source, licence, file and checksum'],
+  ['downloads', 'library', 'Downloads', 'download', 'downloads', 'Save models, scans and tables, or keep them offline'],
   ['present', 'library', 'Presentation', 'present', 'present', 'Arrange saved views and play them'],
 ].map(([id, section, title, glyph, route, note, extra]) => ({ id, section, title, glyph, route, note, bar: true, ...extra }));
 
