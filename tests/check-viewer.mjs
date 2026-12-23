@@ -42,6 +42,10 @@ const shot = async (name) => {
 try {
   assert.deepEqual(await viewer.request(run('view_state')), { connected: false });
   await assert.rejects(() => control('reset'));
+  // An organ page opens like a model and says what it shows.
+  const page = await send({ id: 'page:heart/cut/probe' });
+  assert(page.ready && page.route.startsWith('#/explore/heart/cut/probe') && page.cut.areas);
+  await assert.rejects(() => control('expand', 'z:organs'));
   const full = await send({ id: 'z:all' });
   assert.equal(full.visible, 2695);
   assert.equal(full.triangles, 2097889);

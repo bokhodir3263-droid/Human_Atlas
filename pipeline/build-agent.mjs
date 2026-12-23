@@ -1,6 +1,7 @@
 // Standalone metadata and coordinate index. No executable dependencies or mesh files.
 import { probeGrid, dimensions } from '../app/js/scan-probe.mjs';
 import { scanOpening } from '../app/js/scan-views.mjs';
+import { allViews, organs, viewTerms } from '../app/js/explore-data.mjs';
 import fs from 'node:fs';
 import {
   motionRecords,
@@ -567,6 +568,34 @@ for (const c of review.claims) {
       links,
       caveat: review.method,
     }),
+  );
+}
+// The organ pages. A view that shows an earlier study keeps the status of that study.
+const known = new Map(data.map((r) => [r.id, r]));
+for (const v of allViews) {
+  const shown = v.route && known.get(v.route.split('?')[0].replace('/', ':'));
+  const credit = shown ? shown.source : v.credit?.[0];
+  data.push(
+    record(
+      'page:' + v.key,
+      organs[v.organ].title + ' · ' + v.title,
+      'page',
+      shown ? shown.status : v.kind === 'gap' ? 'unresolved' : credit && v.kind !== 'quiz' ? 'measured' : 'draft',
+      'explore/' + v.key,
+      ...[credit || { name: 'Human Atlas contributors', url: 'https://github.com/bokhodir3263-droid/Human_Atlas', license: 'CC BY 4.0' }],
+      {
+        organ: v.organ,
+        section: v.part,
+        about: v.about,
+        aliases: [...(viewTerms[v.key] || []), v.kind === 'quiz' ? 'practice question quiz' : '', v.kind === 'ladder' ? 'scales zoom steps' : ''].filter(Boolean),
+        links: [...(shown ? [shown.id] : []), ...(v.steps || []).map((s) => s.route?.split('?')[0].replace('molecule/', 'pdb:')).filter((id) => known.has(id))],
+        ...(v.steps ? { steps: v.steps.map((s) => ({ size: s.size, title: s.title, note: s.note })), missing: v.gap } : {}),
+        caveat:
+          v.kind === 'rhythm'
+            ? 'The ECG recordings are measured. The path of the signal beside them is a drawing. No expert has reviewed the page.'
+            : 'Short texts were written for the atlas. An expert review is recorded in data/catalog/reviews.json when there is one.',
+      },
+    ),
   );
 }
 const signals = {};

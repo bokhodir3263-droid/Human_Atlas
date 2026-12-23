@@ -167,7 +167,9 @@ export function createViewer(launch = launchBrowser) {
           !ack.state ||
           (ack.state.contentNotice === true && ['organ:scope-heart', 'organ:airway'].includes(ack.state.id)
             ? false
-            : ack.state.volume
+            : ack.state.page
+              ? !ack.state.ready
+              : ack.state.volume
               ? !ack.state.rendered
               : ack.state.study
               ? !Number.isInteger(ack.state.frame) ||
@@ -179,7 +181,7 @@ export function createViewer(launch = launchBrowser) {
                     : !ack.state.triangles)
               : !ack.state.visible || !ack.state.triangles) ||
           (plan.simulation && !ack.state.flow) ||
-          (plan.id && (plan.id !== ack.state.id || plan.surfaces !== ack.state.parts))
+          (plan.id && (plan.id !== ack.state.id || (!plan.page && plan.surfaces !== ack.state.parts)))
         )
           finish(Error('The viewer did not confirm the requested display.'));
         else

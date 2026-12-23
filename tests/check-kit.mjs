@@ -86,7 +86,7 @@ async function guides() {
     await assert.rejects(cli(...args), (e) => message.test(e.stderr));
   assert((await call('assets', { query: 'skeleton' })).movements.some((m) => m.id === 'organ:gait'));
   const list = await call('guide', {});
-  assert.deepEqual(list.guides.map((g) => g.task).sort(), ['data', 'game', 'imaging', 'physics', 'print', 'procedure', 'web']);
+  assert.deepEqual(list.guides.map((g) => g.task).sort(), ['data', 'game', 'imaging', 'lesson', 'physics', 'print', 'procedure', 'web']);
   for (const g of list.guides) assert(g.title && g.when.length > 20 && (await call('guide', { task: g.task })).guide.length > 500);
   console.log('Guides:', ids, 'ids and', calls, 'example calls work');
 }

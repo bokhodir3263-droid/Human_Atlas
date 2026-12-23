@@ -5,7 +5,7 @@ description: Build something with real human anatomy, such as an anatomy game, q
 
 # Build with Human Atlas
 
-1. Call `atlas_guide` with the closest task: `game`, `procedure`, `physics`, `print`, `imaging`, `web` or `data`. Follow it. It names ids, commands and limits.
+1. Call `atlas_guide` with the closest task: `game`, `procedure`, `physics`, `print`, `imaging`, `web`, `lesson` or `data`. Follow it. It names ids, commands and limits.
 2. For anything on a web page, call `atlas_create` first and change the working project it writes. `game` and `procedure` are complete examples. `viewer` takes the ids you choose, plays recorded movement and shows its values. Give an absolute output folder that does not exist yet.
 3. Otherwise find models with `atlas_assets` and take them with `atlas_export`. Read `notes` in the reply and tell the person what they say.
 4. Run the project. Run its test with `node --test`. Look at it before you call it done.

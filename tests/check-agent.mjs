@@ -30,7 +30,7 @@ for (const [id, f] of Object.entries(json(root + 'data/catalog/molecule-files.js
     checked++;
   }
 }
-assert.equal(checked, 58312);
+assert.equal(checked, 60631);
 assert.equal(
   run('view', { id: 'organ:eye', target: 'near', phase: 6.25 }).route,
   '#/organ/eye?phase=6.25&rays=1&target=near',
@@ -53,7 +53,24 @@ for (const args of [
   assert.throws(() => run('view', args));
 assert.equal(run('view', { id: 'organ:sio-lungs', panel: 'ct' }).route, '#/organ/sio-lungs?sections=1&ct=1');
 assert.throws(() => run('view', { id: 'organ:beat', panel: 'ct' }));
-assert.equal(coverage.records, 22549);
+assert.equal(coverage.records, 22607);
+// The organ pages: 57 views, each with a source, a status and a way to open it.
+assert.equal(coverage.kinds.page, 57);
+const probePage = run('get', { id: 'page:heart/cut/probe' });
+assert.equal((probePage.item || probePage).status, 'measured');
+assert.equal(run('search', { query: 'slipped disc', kind: 'page' }).items.length, 3);
+assert(run('search', { query: 'heart', limit: 5 }).items.every((r) => r.kind !== 'page'));
+assert.equal(run('view', { id: 'page:spine/cut/compare' }).route, '#/explore/spine/cut/compare');
+assert.throws(() => run('view', { id: 'page:spine/cut/compare', phase: 2 }));
+{
+  const lesson = run('lesson', { title: 'Ritm “1”', ids: ['page:heart/move/rhythm', 'organ:gait', 'pdb:6JXT'] });
+  const [version, name, steps] = JSON.parse(Buffer.from(lesson.route.split('/').at(-1), 'base64url'));
+  assert.equal(version, 1);
+  assert.equal(name, 'Ritm “1”');
+  assert.deepEqual(steps.map((s) => s[0]), ['explore/heart/move/rhythm', 'organ/gait', 'molecule/6JXT']);
+  assert(lesson.steps.every((s) => s.embed.includes('?embed=1#/')));
+  assert.throws(() => run('lesson', { title: 'x', ids: ['check:heel-pad', 'no:such'] }));
+}
 assert.equal(coverage.kinds.row, 14174);
 assert.equal(coverage.viewer.models, 6979);
 assert.equal(coverage.viewer.multipart, 638);
@@ -359,7 +376,7 @@ const out = child.stdout
 assert.equal(out.length, 11);
 assert.equal(out[0].error.code, -32700);
 assert.equal(out[1].result.protocolVersion, '2025-11-25');
-assert.equal(tools.length, 19);
+assert.equal(tools.length, 20);
 assert.deepEqual(
   out[2].result.tools.filter((t) => !t.annotations.readOnlyHint).map((t) => t.name),
   ['atlas_control', 'atlas_view', 'atlas_export', 'atlas_create'],

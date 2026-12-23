@@ -131,6 +131,8 @@ const project = {
     'app/js/motion-lab.js',
     'app/js/organ-scene.js',
     'app/js/reference.js',
+    'app/js/explore.js',
+    'app/js/explore-data.mjs',
     'app/vendor/regional/source/',
   ],
   data: [
@@ -524,6 +526,7 @@ const ui = {
   from: { type: 'string', maxLength: 520, description: 'Start as x,y,z in millimetres or a part id.' },
   to: { type: 'string', maxLength: 520, description: 'End as x,y,z in millimetres or a part id.' },
   within: { type: 'number', minimum: 0, maximum: 100, description: 'Also list parts this close to the line, in mm. Default 10.' },
+  title: { type: 'string', minLength: 1, maxLength: 90, description: 'Name of the lesson.' },
   template: { type: 'string', enum: ['game', 'procedure', 'viewer'], description: 'Starter project to create.' },
 };
 const filters = ['status', 'table', 'limit', 'offset'];
@@ -653,7 +656,7 @@ const specs = {
     [],
   ],
   view: [
-    'Open or update a dedicated local Human Atlas 3D tab. Requires a model id from atlas_models. Each call replaces the view. For motion studies use frame, metric and layers. Set spread to 100 for separated parts. Whole-organ scans take axis, cut, yaw, pitch and zoom. Use panel sections for matched planes, ct for frozen CT, rays for schematic eye optics. Returns actual renderer state.',
+    'Open or update a dedicated local Human Atlas 3D tab. Requires a model id from atlas_models. Each call replaces the view. For motion studies use frame, metric and layers. Set spread to 100 for separated parts. Whole-organ scans take axis, cut, yaw, pitch and zoom. A page id such as page:spine/cut/compare opens that view of an organ page. Use panel sections for matched planes, ct for frozen CT, rays for schematic eye optics. Returns actual renderer state.',
     [
       'id',
       'spread',
@@ -743,12 +746,37 @@ const specs = {
     ['template', 'out', 'ids', 'triangles', 'shareAlike'],
     ['template', 'out'],
   ],
+  lesson: [
+    'Put atlas views into one lesson link that needs no account, and get the code that shows each view on another website. Use page ids such as page:heart/cut/probe, or any record with a view.',
+    ['title', 'ids'],
+    ['title', 'ids'],
+  ],
   sources: [
     'List source licenses and versioned table DOIs. Filter by keyword or table slug.',
     ['query', 'table', 'limit', 'offset'],
     [],
   ],
 };
+// The address of the published atlas. A lesson works the same on any copy that is served.
+const site = 'https://bokhodir3263-droid.github.io/Human_Atlas/app/';
+function lesson({ title, ids }) {
+  if (ids.length > 50) throw Error('A lesson holds at most 50 views.');
+  const steps = ids.map((id) => {
+    const r = get(id);
+    if (!/^#\/(explore|organ|scan|body|lab|tissue|cell|molecule|microscope|radiology|sections|physiology|anatomy|reference)\//.test(r.route || '')) throw Error('This record has no view to show: ' + id);
+    return { id, title: r.title.slice(0, 90), route: r.route, status: r.status, note: (r.about || '').slice(0, 600) };
+  });
+  // The same packing as in app/js/guides.js: everything is inside the link, nothing is stored.
+  const code = Buffer.from(JSON.stringify([1, title, steps.map((s) => [s.route.slice(2), s.title, ...(s.note ? [s.note] : [])])])).toString('base64url');
+  const route = '#/present/lesson/' + code;
+  return {
+    title,
+    link: site + route,
+    route,
+    steps: steps.map((s) => ({ ...s, embed: '<iframe src="' + site + '?embed=1' + s.route.replace(/&/g, '&amp;') + '" title="' + s.title.replace(/[<>"&]/g, '') + ' · Human Atlas" width="100%" height="560" style="border:0" loading="lazy"></iframe>' })),
+    caveat: 'Check the status of each step. Draft steps have no expert review. The source and license stay visible in every embedded view and must not be covered.',
+  };
+}
 const kitTools = ['assets', 'export', 'path', 'create'];
 export const tools = Object.entries(specs).map(([name, [description, fields, required]]) => ({
   name: 'atlas_' + name,
@@ -808,6 +836,7 @@ export function run(name, args = {}) {
   }
   // tools.mjs finishes these. They read or write files outside the index.
   if (kitTools.includes(name)) return { kit: name, args };
+  if (name === 'lesson') return lesson(args);
   if (name === 'atoms') return atoms(args);
   if (name === 'signals') return signals(args);
   if (name === 'tree') return tree(args);
@@ -965,6 +994,7 @@ export function run(name, args = {}) {
       a - b ||
       Number(y.kind === 'check') - Number(x.kind === 'check') ||
       Number(x.status === 'draft') - Number(y.status === 'draft') ||
+      Number(x.kind === 'page') - Number(y.kind === 'page') ||
       x.title.length - y.title.length ||
       x.id.localeCompare(y.id, 'en'),
   );
@@ -1006,6 +1036,10 @@ function scanPlan(item, args) {
 }
 function plan(args) {
   const item = get(args.id);
+  if (item.kind === 'page') {
+    if (Object.keys(args).length > 1) throw Error('An organ page takes no display settings. Its address does, see the guide lesson.');
+    return { id: item.id, route: item.route, page: true, source: item.source, caveat: item.caveat };
+  }
   if (item.volume) return scanPlan(item, args);
   if (item.study) return recordingPlan(item, args);
   if (labFields.some((k) => args[k] !== undefined)) throw Error('Use a recording for this control.');
