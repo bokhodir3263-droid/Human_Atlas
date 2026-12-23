@@ -205,7 +205,7 @@ SPDX-License-Identifier = "CC0-1.0"
 
 # Whole organ scans.
 [[annotations]]
-path = ["data/scan/*.gz", "data/scan-previews/*.webp"]
+path = ["data/scan/*.gz", "data/scan/*.u8", "data/scan-previews/*.webp"]
 precedence = "override"
 SPDX-FileCopyrightText = "Human Organ Atlas, ESRF and UCL, donors and DOIs in data/catalog/organ-scans.json"
 SPDX-License-Identifier = "CC-BY-4.0"

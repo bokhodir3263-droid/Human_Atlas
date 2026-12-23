@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { licenses } from '../pipeline/lib/licenses.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url)),
   read = (p) => fs.readFileSync(root + p),
@@ -11,28 +12,7 @@ const root = fileURLToPath(new URL('../', import.meta.url)),
 const git = (...a) => execFileSync('git', a, { cwd: root, maxBuffer: 1e8, encoding: 'utf8' }).split('\0').filter(Boolean);
 const files = [...new Set(git('ls-files', '-z', '--cached', '--others', '--exclude-standard'))].filter((f) => fs.existsSync(root + f) && !f.startsWith('.claude/'));
 
-// The few lines of TOML that REUSE.toml uses.
-const rules = read('REUSE.toml')
-  .toString()
-  .split('[[annotations]]')
-  .slice(1)
-  .map((block) => {
-    const value = (key) => block.match(new RegExp('^' + key + ' = (\\[[^\\]]*\\]|"[^"]*")', 'm'))?.[1];
-    const strings = (s) => [...s.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-    const paths = strings(value('path')),
-      [license] = strings(value('SPDX-License-Identifier')),
-      [owner] = strings(value('SPDX-FileCopyrightText'));
-    assert(paths.length && license && owner && value('precedence') === '"override"');
-    const patterns = paths.map(
-      (p) => new RegExp('^' + p.split(/(\*\*|\*)/).map((x) => (x === '**' ? '.*' : x === '*' ? '[^/]*' : x.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$'),
-    );
-    return { paths, patterns, license, owner, used: paths.map(() => 0) };
-  });
-const licenseOf = (file) => {
-  let found;
-  for (const r of rules) for (const p of r.patterns) if (p.test(file)) found = r;
-  return found?.license;
-};
+const { rules, licenseOf } = licenses(root);
 const table = read('LICENSES/README.md').toString();
 const count = {};
 for (const f of files) {
@@ -41,7 +21,7 @@ for (const f of files) {
   assert(id, 'No license for ' + f);
   count[id] = (count[id] || 0) + 1;
   // Data never falls through to the rule for our own code.
-  if (f.startsWith('data/') && /\.(glb|gz|bin|webp|png|jpg|svg|pdb|mp4)$/.test(f)) assert(rules.slice(1).some((r) => r.patterns.some((p) => p.test(f))), 'Data without its own license: ' + f);
+  if (f.startsWith('data/') && /\.(glb|gz|bin|u8|webp|png|jpg|svg|pdb|mp4)$/.test(f)) assert(rules.slice(1).some((r) => r.patterns.some((p) => p.test(f))), 'Data without its own license: ' + f);
   // The atlas promises commercial use and changes for every file.
   assert(!/-N[CD]\b/.test(id), f);
 }
