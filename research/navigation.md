@@ -1,10 +1,10 @@
 # How the atlas is organised
 
-This note records why the menus look the way they do, what evidence supports each choice and what remains a judgement. It was written on 2026-12-22. The structure itself is one list in [site-map.mjs](../app/js/site-map.mjs). The section bar, page bar, All views, pinned pages, launch setting and page titles are drawn from it.
+This note records why the menus look the way they do, what evidence supports each choice and what remains a judgement. It was written on 2026-12-22 and changed on 2026-12-23, when the frame of the atlas was redrawn. The structure itself is one list in [site-map.mjs](../app/js/site-map.mjs). The section bar, the contents column, All views, pinned pages, launch setting and page titles are drawn from it.
 
 ## The structure
 
-Five sections hold 31 pages. The section bar and the pages of the current section stay visible, so any page is at most two clicks away. A deep link lights up the section and page it belongs to.
+Five sections hold 31 pages. The bar at the left names the sections. The contents column beside it lists the pages of the open section, and directly under them stands the list of the open page, such as the anatomy tree, the scans or the layers. Any page is at most two clicks away. A deep link lights up the section and page it belongs to.
 
 | Section | Contents |
 | --- | --- |
@@ -15,6 +15,23 @@ Five sections hold 31 pages. The section bar and the pages of the current sectio
 | Library | Guided paths, compare, anatomy index, sources, presentation |
 
 The first four sections separate kinds of evidence as well as scale. Reference models, scans, recorded movement and microscopic records come from different people and instruments. The menu does not suggest that they can be overlaid.
+
+## Moving between sections
+
+Opening a section shows its pages over the contents column and leaves the open page alone. Only a page changes the page. Four rules follow from this.
+
+1. A section never opens a page by itself. The list names the page that is **still open**, and that name closes the list.
+2. A link inside a page that leads into another section carries the name of that section.
+3. After such a link, **Back to** and the name of the earlier page stand above the contents. It reopens the exact earlier view, with its camera and selection.
+4. A page chosen from a list is a decision, so no way back is offered for it.
+
+These rules answer a report by the owner that a click in one section led to another one without warning. They are a judgement and have not been tested with other people.
+
+## The frame of a page
+
+The picture has the window from the contents to the right edge and from the top to the tray. The tray at the lower edge holds the tools. Sources and measurements open beside the picture with **Details**. **[** folds the contents away, **F** gives the whole window to the model and Escape brings everything back. On screens up to 920 px wide the sections stand at the bottom, and the contents open as a sheet.
+
+The share of a 1440 × 900 window that shows the subject was measured on every page before and after the change. For example, the photographed heart went from 45 % to 66 %, the torso scan from 44 % to 65 %, the layer lab from 47 % to 75 % and walking from 40 % to 53 %. Compare went from 45 % to 37 %, because both records now keep their own proportions, and the whole-body page of the body models from 89 % to 75 %, because its layers no longer lie on the model.
 
 ## Choices and their basis
 
@@ -37,6 +54,8 @@ The first four sections separate kinds of evidence as well as scale. Reference m
 
 ## The shared appearance
 
+The light theme takes its greens from the cloth of an operating theatre, a ground on which red and brown tissue stands out. The typeface is [Jost](https://github.com/indestructible-type/Jost). The ruler along the lower edge of an organ or a body is the mark of the atlas and a working scale. It holds at the middle of the model, and nearer parts look larger.
+
 One [token file](../app/css/tokens.css) sets every colour, text size, corner and shadow for three themes. Organs and bodies you can turn stand on the ground of the chosen theme, including the ones coloured from photographs. Scan planes, films and tracked movement sit in a dark well in every theme, because their gray values are read against black. Stained tissue and published figures keep the white they were made on. The background does not say how a view was made. Its caption and source line do.
 
-On screens narrower than 1090 px the 3D view keeps a height of at least 232 px and the page scrolls when a study needs more room. The height is a design choice, not a published threshold. `tests/check-studies.mjs` requires at least 200 px at each width it opens.
+On screens up to 920 px wide the 3D view keeps a height of at least 280 px and the page scrolls when a study needs more room. The height is a design choice, not a published threshold. `tests/check-studies.mjs` requires at least 200 px at each width it opens.

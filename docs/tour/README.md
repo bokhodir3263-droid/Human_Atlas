@@ -60,4 +60,4 @@ The crosshairs start within an automated hippocampus label. Adjust display level
 
 [Interactive tour](https://bokhodir3263-droid.github.io/Human_Atlas/docs/tour/) · [Review checklist](../review/remaining.md) · [Credits and licenses](../../ATTRIBUTION.md)
 
-These nine screenshots were retaken on 22 December 2026 after the redesign, by opening the links above in Chrome. See the [study notes](../../research/README.md) for acquisition methods and limitations.
+These nine screenshots were retaken on 23 December 2026 after the redesign, by opening the links above in Chrome. See the [study notes](../../research/README.md) for acquisition methods and limitations.

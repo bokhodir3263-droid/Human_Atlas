@@ -24,8 +24,8 @@ For a game, a simulation, a 3D print, a lesson or an analysis, start with `node 
 
 | Task | Start here |
 |---|---|
-| Launch and navigation | `index.html`, `app/index.html`, `app/js/main.js`, `app/js/studio.js`, `app/js/navigation.js`, `app/js/site-map.mjs`, [menu structure](research/navigation.md) |
-| Colours, type and shared controls | `app/css/tokens.css` for the three themes, `app/css/base.css`. Use the tokens in new styles |
+| Launch and navigation | `index.html`, `app/index.html`, `app/js/main.js`, `app/js/studio.js`, `app/js/navigation.js`, `app/js/shell.js`, `app/js/site-map.mjs`, [menu structure](research/navigation.md) |
+| Colours, type and shared controls | `app/css/tokens.css` for the three themes, `app/css/base.css` for the tray, page side and details, `app/fonts/`. Use the tokens in new styles |
 | Measured planes and dissection | `app/js/dissection.js`, `organ-studies.js`, `scan-tools.js`, `scan-probe.mjs`, `specimen-textures.js`, [grid conventions](research/scan-probe.md) |
 | Movement, blood velocity and optical studies | `app/js/motion-records.mjs`, `motion-lab.js`, `shoulder.js`, `motion-chart.js`, `motion-scene.js`, `gait.js`, [evidence by study](research/README.md#evidence-by-study) |
 | Tree, isolated organs and viewer control | `app/js/atlas-tree.js`, `organ-index.mjs`, `organ-scene.js`, `organ.js`, `viewer-bridge.js`, `plugins/human-atlas/viewer.mjs` |

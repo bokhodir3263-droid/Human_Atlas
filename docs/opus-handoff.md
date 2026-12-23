@@ -25,6 +25,12 @@ The audit captures app revision `0b7251c` and plugin 1.11.0. Recheck current dat
 - Seven frozen-specimen models contain flat blue samples in hollow organs. The viewer names them. [What is known](../research/textures.md#flat-blue-areas).
 - The 43-item review above still describes revision `0b7251c`. Items about separable parts, nerves, vessels, registration and expert review remain open.
 
+## Added on 23 December 2026
+
+- The atlas has a new frame. The sections stand in a bar at the left, the pages and the list of the open page in one contents column, and the tools in one tray under the picture. See [the reasons and the measured change](../research/navigation.md#the-frame-of-a-page).
+- Opening a section no longer changes the page. Links into another section name it and leave a way back.
+- The interface uses the typeface Jost, packed by [build-font.mjs](../pipeline/build-font.mjs).
+
 ## Suggested first task
 
 The owner wants to open any organ and see its interior. Start with [the model inventory](review/organ-models.csv). Of 223 top-level organ entries, 192 have a single surface. The 31 multipart entries include 16 regional sets and repeat anatomy. The [5,873 mapping issues](review/mapping-gaps.csv) describe reference links and identifiers. They cannot establish how many organs are missing.
