@@ -268,6 +268,21 @@ Each catalog records byte counts and digests. [Motion previews](catalog/motion-p
 
 [Organ previews](catalog/organ-previews.json) bind the CT image to the ordered list of geometry hashes. [Motion previews](catalog/motion-previews.json) bind each biomechanics image to the movement file and bone geometry. The two OpenSim notices match the walking notice byte for byte. [Terms and credits](../ATTRIBUTION.md#torso-running-squatting-and-cardiac-video).
 
+## Organ pages
+
+[organ-pages.json](catalog/organ-pages.json) lists the 62 packed files with byte counts and digests before and after compression. [fetch-organ-pages.py](../pipeline/fetch-organ-pages.py) names every source file and checks it against the CRC-32 or size its archive gives. [organ-pages.json](../pipeline/organ-pages.json) names the chosen patients and recordings. [Sources, changes and limits](../research/organ-pages.md) and [credits](../ATTRIBUTION.md#organ-pages).
+
+| Files | Source | Derivation |
+|---|---|---|
+| `organ-pages/spine-*` | SPIDER, Zenodo 8009680, gradings 10159224 | T1, T2 and masks of 12 patients on one grid, 8 bit. Meshes from the masks, moved by at most 0.1 mm when packed |
+| `organ-pages/ear*` | Zenodo 3355272 | CT, micro-CT and labels of F07. Surfaces of 20 ears in cochlear coordinates |
+| `organ-pages/muscle-*` | Zenodo 5873883 | Two blocks averaged to 0.06 µm with labels and meshes |
+| `organ-pages/cell*` | jrc_hela-2, scale levels s3 and s4 | Eight surfaces and one inverted section |
+| `organ-pages/ecg-rhythms.gz` | PTB-XL 1.0.3 | Ten recordings, 16 bit, unchanged |
+| `organ-pages/walking-muscles.gz` | Zenodo 6655815 | Mean and quarters of three groups, 13 muscles, 200 points |
+
+[reviews.json](catalog/reviews.json) holds signed reviews by experts. It is empty.
+
 ## Brain and airway
 
 - [brain-mri.json](catalog/brain-mri.json) records checksums of the CHUV 2.1 FreeSurfer archive, selected MRI and label grids and derived files. [Methods](../research/brain-mri.md) cover orientation, masking, exact intensities and 193 surface checks. The thumbnail uses the same set of ordered surface digests.

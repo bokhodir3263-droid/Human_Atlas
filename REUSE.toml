@@ -189,6 +189,43 @@ precedence = "override"
 SPDX-FileCopyrightText = "ylem, https://commons.wikimedia.org/wiki/File:030608_Pupil.jpg"
 SPDX-License-Identifier = "LicenseRef-Public-Domain"
 
+# Recordings of the organ pages. research/organ-pages.md lists what was changed.
+[[annotations]]
+path = ["data/organ-pages/spine-*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2023 Jasper W. van der Graaf and colleagues, SPIDER, https://doi.org/10.5281/zenodo.8009680"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["data/organ-pages/ear*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2019 Wilhelm Wimmer and colleagues, https://doi.org/10.5281/zenodo.3355272"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["data/organ-pages/muscle-*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2019 Brian J. Caffrey and colleagues, https://doi.org/10.5281/zenodo.5873883"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["data/organ-pages/cell*"]
+precedence = "override"
+SPDX-FileCopyrightText = "FIB-SEM Technology Group and CellMap Project Team, HHMI Janelia, https://doi.org/10.25378/janelia.13114211"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["data/organ-pages/ecg-rhythms.gz"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022 Patrick Wagner and colleagues, PTB-XL 1.0.3, https://doi.org/10.13026/kfzx-aw45"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["data/organ-pages/walking-muscles.gz"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022 Alessandro Santuz and colleagues, https://doi.org/10.5281/zenodo.6655815"
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Protein Data Bank entries.
 [[annotations]]
 path = ["data/molecule/*.pdb"]

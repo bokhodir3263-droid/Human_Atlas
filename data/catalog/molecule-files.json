@@ -70,6 +70,13 @@
    "sha256": "df42f1506792f191b957227b061360652adcf6f813eb69d9ec553067ea584670",
    "from": "https://files.rcsb.org/download/1BNA.pdb",
    "fetched": "2026-12-18"
+  },
+  "6JXT": {
+   "file": "molecule/6JXT.pdb",
+   "bytes": 224937,
+   "sha256": "3602a7683cfea5810ee68d64239ee9d64009853d1d24a7ff34d5f8a5a8c81029",
+   "from": "https://files.rcsb.org/download/6JXT.pdb",
+   "fetched": "2026-12-23"
   }
  }
 }

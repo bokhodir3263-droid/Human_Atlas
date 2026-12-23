@@ -190,3 +190,14 @@ The [16 registered views](dissection.md) reuse the same donor and existing mesh 
 ## Navigation
 
 - The [menu structure](navigation.md) rests on general usability studies and one anatomy trial. Test it with people who learn or teach anatomy.
+
+## Organ pages
+
+Written on 2026-12-23 for the [pages of the heart, lungs, spine, ear and muscle](organ-pages.md).
+
+- **Texts that need a source or an expert.** The [list](organ-pages.md#waiting-for-a-source-or-an-expert) names them. The steps of atrial fibrillation, first-degree block and complete block matter most, because people learn from them.
+- **Recordings not found under an open license.** Single vertebrae moving, the inner ear moving, ultrasound clips of the heart, gray CT of a beating heart with labels, a human heart muscle cell, human hair cells and cells of a human disc.
+- **Vessel in the blood flow view.** The source outlines one volume and does not name the vessel. The page says that it is unknown.
+- **Spine gradings.** One radiologist graded the discs. A second reading would show how much two readers differ.
+- **Three ears without a surface.** F12, T03 and T08 have label volumes at the source. Surfaces could be computed from them.
+- **Quizzes.** Nobody has tested yet whether people learn from them.
