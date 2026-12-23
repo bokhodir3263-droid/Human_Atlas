@@ -38,7 +38,8 @@ try {
   await p.goto(base + '#/lab/left-foot');
   await loaded();
   await shot('lab');
-  await p.locator('.lab-render canvas').click({ position: { x: 310, y: 320 } });
+  // The middle of the picture always lies on the model
+  await p.locator('.lab-render canvas').click();
   await p.waitForSelector('.lab-info .lab-actions');
   await p.locator('.lab-tools button:text("Reset")').click();
   await p.locator('.lab-layers [value=bones]').click();

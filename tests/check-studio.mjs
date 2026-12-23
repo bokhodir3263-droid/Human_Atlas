@@ -34,7 +34,7 @@ try {
   };
   async function shot(name) {
     const over = await p.evaluate(() =>
-      [...document.querySelectorAll('.view:not([hidden]) .studio-page,.top,.view:not([hidden]) .reader')]
+      [...document.querySelectorAll('.top,.view:not([hidden]) .studio-page,.view:not([hidden]) .reader')]
         .filter((e) => e.scrollWidth > e.clientWidth + 4)
         .map((e) => [e.className, e.clientWidth, e.scrollWidth]),
     );
@@ -67,7 +67,6 @@ try {
   await wait(() => window.__atlas.body.cutState?.axis === 'y');
   await shot('dissection');
   await p.click('#clear-cut');
-  await p.click('#body-controls .dismiss');
   await p.click('.presets button:has-text("Muscles")');
   await wait(
     () => [...window.__atlas.body.systems.values()].filter((s) => s.state === 'on' && s.loaded).length === 6,

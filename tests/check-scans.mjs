@@ -92,7 +92,8 @@ try {
     await page.waitForTimeout(180);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await shot(id + '-phone');
-    await page.getByRole('button', { name: 'All motion studies' }).click();
+    await page.locator('.levels [data-section=motion]').click();
+    await page.locator('#section-menu a[data-page=motion]').click();
     await page.getByRole('dialog', { name: 'All motion studies' }).waitFor();
     await shot('list');
     await page.keyboard.press('Escape');

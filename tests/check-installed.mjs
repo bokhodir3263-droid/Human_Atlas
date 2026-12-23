@@ -54,7 +54,7 @@ try {
   assert.equal(assembled.sectionZoom, 2);
   assert.deepEqual(assembled.displayRange, [12, 150]);
   assert.equal(assembled.visible, 14);
-  const mainCanvas = page.locator('.org-stage > canvas');
+  const mainCanvas = page.locator('.org-stage > canvas:not(.ruler)');
   assert(!(await mainCanvas.isVisible()));
   const hidden = await request('control', { action: 'hide', id: 'organ:sio-set-chest:group-lungs' });
   assert.equal(hidden.visible, 12);

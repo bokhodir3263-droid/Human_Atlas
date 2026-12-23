@@ -194,7 +194,7 @@ try {
           .map((e) => [e.className, e.scrollWidth, e.clientWidth]),
       );
       if (issues.length) console.log('Overflow', id, width, issues);
-      const box = await page.locator('.org-stage > canvas').boundingBox();
+      const box = await page.locator('.org-stage > canvas:not(.ruler)').boundingBox();
       if (box?.height < 200 || !box) console.log('Small canvas', id, width, box?.height);
       if (width === 390 || width === 320) await shot('study-' + id + '-' + width);
       if (id === 'beat' || id === 'sio-lungs') {

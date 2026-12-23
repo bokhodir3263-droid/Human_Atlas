@@ -34,12 +34,17 @@ async function layout(width, height) {
   const issues = await p.evaluate(() =>
     [
       ...document.querySelectorAll(
-        '.top,.levels,.section-menu,dialog[open],.org-layout,.org-middle,.org-toolbar,.search-results:not([hidden]),.motion-head,.top-tools',
+        '.top,.levels,.contents,.section-menu,dialog[open],.org-layout,.org-middle,.org-toolbar,.tray,.search-results:not([hidden]),.motion-head,.top-tools',
       ),
     ]
       .filter((e) => {
         const b = e.getBoundingClientRect();
-        return b.width > 0 && (b.left < -1 || b.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 3);
+        // On wide windows the open section reaches into the contents beside the bar.
+        const reaches = innerWidth > 920 && e.matches('.levels');
+        return (
+          b.width > 0 &&
+          (b.left < -1 || b.right > innerWidth + 1 || (!reaches && e.scrollWidth > e.clientWidth + 3))
+        );
       })
       .map((e) => [e.className, e.clientWidth, e.scrollWidth]),
   );
@@ -48,17 +53,24 @@ async function layout(width, height) {
 try {
   await openModel('ct-heart?spread=36&yaw=-15');
   const initial = await state();
-  const grip = p.getByRole('separator', { name: 'Resize anatomy tree' });
+  const grip = p.getByRole('separator', { name: 'Resize the contents' });
   await grip.focus();
   await key('Shift+ArrowRight');
-  assert.equal(await grip.getAttribute('aria-valuenow'), '400');
+  assert.equal(await grip.getAttribute('aria-valuenow'), '320');
+  // Focus leaves the model alone in the window, Escape brings the lists back.
+  const stage = async () => (await p.locator('.org-stage').boundingBox()).width;
+  const beside = await stage();
   await key('F');
-  await p.waitForSelector('.org-layout.immersed');
+  await p.waitForSelector('body.immersed');
+  assert(await p.locator('.contents').isHidden());
+  assert((await stage()) > beside + 300);
   await key('Escape');
-  await p.waitForSelector('.org-layout:not(.immersed)');
+  await p.waitForSelector('body:not(.immersed)');
   await key('[');
   assert(await p.locator('.org-sidebar').isHidden());
-  await key('[');
+  assert(await p.locator('.contents').isHidden());
+  await button('Show the contents').click();
+  assert(await p.locator('.org-sidebar').isVisible());
   await button('Saved views').click();
   await p.getByLabel('View name').fill('A closer look');
   await button('Save view').click();
@@ -93,7 +105,7 @@ try {
   await query('');
   await p.click('[data-mode=specimen]');
   await p.waitForFunction(() => location.hash.startsWith('#/organ/sio-set-heart'));
-  await p.waitForSelector('.page-bar a[data-page=specimen][aria-current=page]');
+  await p.waitForSelector('.contents a[data-page=specimen][aria-current=page]');
   assert.equal(await p.locator('dialog[open]').count(), 0);
   await p.goBack();
   await p.waitForSelector('.org-layout[data-model="ct-heart"]:not([inert])');
@@ -111,11 +123,40 @@ try {
   await button('Unpin Tissue units').click();
   await button('Move Microscope up').click();
   await button('Done').click();
-  assert.equal(await p.locator('.levels a:visible').count(), 5);
+  assert.equal(await p.locator('.levels button:visible').count(), 5);
   assert.deepEqual(await p.locator('.pins a').allInnerTexts(), ['Microscope', 'Walking']);
-  await p.locator('.levels a[data-section=motion]').click();
-  await p.waitForSelector('.page-bar a[data-page=beat][aria-current=page]');
-  await p.locator('.page-bar .pages a[data-page=motion]').click();
+  // Looking into another section must leave the open page alone until a page is chosen.
+  const open = p.url();
+  await p.locator('.levels [data-section=motion]').click();
+  await p.waitForSelector('#section-menu a[data-page=beat]');
+  assert.equal(p.url(), open);
+  assert(await p.locator('.org-stage').isVisible());
+  await shot('section');
+  await p.locator('#section-menu .still-open button').click();
+  assert.equal(await p.locator('#section-menu').count(), 0);
+  assert.equal(p.url(), open);
+  await p.locator('.levels [data-section=motion]').click();
+  await p.locator('#section-menu a[data-page=beat]').click();
+  await p.waitForSelector('.contents a[data-page=beat][aria-current=page]');
+  assert(await p.locator('#return').isHidden());
+  // A link inside a page that leads into another section offers the way back to the same view.
+  await p.waitForSelector('.org-layout:not([inert])');
+  const from = await p.evaluate(() => location.hash);
+  await p.evaluate(() => {
+    const a = Object.assign(document.createElement('a'), { href: '#/research', textContent: 'Research' });
+    a.id = 'leave';
+    document.querySelector('#view-organ').append(a);
+  });
+  await p.waitForSelector('#leave[data-goes]');
+  await p.evaluate(() => document.querySelector('#leave').click());
+  await p.waitForSelector('.records article');
+  assert(await p.locator('#return').isVisible());
+  await shot('return');
+  await p.locator('#return').click();
+  await p.waitForSelector('.org-layout:not([inert])');
+  assert.equal(await p.evaluate(() => location.hash), from);
+  assert(await p.locator('#return').isHidden());
+  await p.locator('.contents .pages a[data-page=motion]').click();
   await shot('motion');
   await p.locator('.org-study-dialog a[href*="organ/running"]').click();
   await p.waitForSelector('.motion-lab[data-ready]');
@@ -128,7 +169,7 @@ try {
   assert.equal(reopened.yaw, initial.yaw);
   await p.reload();
   await p.waitForSelector('.org-layout:not([inert])');
-  assert.equal(await grip.getAttribute('aria-valuenow'), '400');
+  assert.equal(await grip.getAttribute('aria-valuenow'), '320');
   assert.deepEqual(await p.locator('.pins a').allInnerTexts(), ['Microscope', 'Walking']);
   await button('Saved views').click();
   await button('Remove A closer look').click();
@@ -184,18 +225,18 @@ try {
   await p.waitForSelector('.nav-help');
   await key('Escape');
   assert.deepEqual(errors, []);
-  // Drop one script once, first an early one, then one that opens later. The page must recover alone.
-  for (const file of ['js/navigation.js', 'js/organ.js']) {
+  // Drop one file once, first an early script, then one that opens later, then a stylesheet. The page must recover alone.
+  for (const file of ['js/navigation.js', 'js/organ.js', 'css/organ.css']) {
     const q = await browser.newPage();
     let dropped = 0;
-    await q.route('**/app/' + file, (r) => (dropped++ ? r.continue() : r.abort('connectionreset')));
+    await q.route('**/app/' + file + '*', (r) => (dropped++ ? r.continue() : r.abort('connectionreset')));
     await q.goto(base + '/app/#/organ/ct-heart');
     await q.waitForSelector('.org-layout:not([inert])', { timeout: 40000 });
     assert(dropped >= 2, file + ' was not requested again');
     await q.close();
   }
   console.log(
-    'Navigation, preferences, shortcuts, saved routes, focus, scope filters and 320–1440 px layouts passed.',
+    'Navigation, sections, the way back, preferences, shortcuts, saved routes, focus, scope filters and 320–1440 px layouts passed.',
   );
 } finally {
   await browser.close();

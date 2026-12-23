@@ -71,7 +71,7 @@ try {
   assert.equal(brain.voxel.distanceMm, 5);
   assert.equal(brain.studyPanel, 'sections');
   assert.equal(brain.enlarged, true);
-  const sceneCanvas = page.locator('.org-stage > canvas');
+  const sceneCanvas = page.locator('.org-stage > canvas:not(.ruler)');
   assert.equal(await sceneCanvas.count(), 1);
   assert.equal(await sceneCanvas.isVisible(), false);
   assert(!brain.route.includes('cut='));

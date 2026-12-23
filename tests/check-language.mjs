@@ -128,7 +128,7 @@ if (process.argv.includes('--browser')) {
           if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1 && !a.closest('.search')?.contains(b)) found.push(name(a) + ' and ' + name(b));
         }
       const wide = items.filter((e) => e.getBoundingClientRect().right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 2 && e.tagName !== 'INPUT' && getComputedStyle(e).display !== 'inline');
-      return [...found.map((f) => f + ' overlap'), ...wide.filter((e) => !e.closest('.page-bar')).map((e) => name(e) + ' does not fit')];
+      return [...found.map((f) => f + ' overlap'), ...wide.map((e) => name(e) + ' does not fit')];
     });
   async function header() {
     const widths = [320, 360, 390, 414, 480, 560, 640, 700, 768, 860, 921, 980, 1024, 1100, 1220, 1280, 1380, 1440, 1600];
@@ -170,12 +170,10 @@ if (process.argv.includes('--browser')) {
     await menu.count();
     await show(p, 'organ/sio-liver');
     // Search takes words in the chosen language and names in English.
-    for (const [typed, hash] of [['yurak', /heart/i], ['buyrak', /kidney/i], ['liver', /liver/i]]) {
+    for (const [typed, name] of [['yurak', 'yurak'], ['buyrak', 'buyrak'], ['liver', 'jigar']]) {
       await p.keyboard.press('/');
-      await p.waitForSelector('#search:visible, input[type=search]:visible');
-      const input = p.locator('#search input:visible, input[type=search]:visible').first();
-      await input.fill(typed);
-      await p.waitForFunction((find) => [...document.querySelectorAll('a[href]')].some((a) => a.checkVisibility() && new RegExp(find, 'i').test(a.href)), hash.source);
+      await p.locator('#search').fill(typed);
+      await p.waitForFunction((name) => document.querySelector('#search-results li')?.innerText.toLowerCase().includes(name), name);
       await p.keyboard.press('Escape');
     }
     await p.click('#language');
@@ -185,7 +183,8 @@ if (process.argv.includes('--browser')) {
   }
   try {
     const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
-    const jobs = only === 'header' ? [header] : [use, header, ...sizes.map((size) => () => layout(size))];
+    const parts = { use: [use], header: [header], layout: sizes.map((size) => () => layout(size)) };
+    const jobs = [...(parts[only] || Object.values(parts).flat())];
     const work = async () => {
       for (let job; (job = jobs.shift()); ) await job().catch((e) => failures.push(e.message.split('\n').slice(0, 3).join(' ')));
     };

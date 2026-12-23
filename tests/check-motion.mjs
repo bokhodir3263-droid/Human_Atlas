@@ -133,7 +133,7 @@ try {
   assert.equal(s.comparison.metric, 'knee_angle_l');
   assert.equal(s.value, 6.845517);
   await layouts('gait');
-  await p.locator('.page-bar a[data-page=motion]').click();
+  await p.locator('.contents a[data-page=motion]').click();
   assert.equal(await p.locator('.org-study-dialog a').count(), 15);
   await shot('list');
   await p.keyboard.press('Escape');
@@ -163,9 +163,9 @@ try {
   assert.equal(emg.visible, 0);
   assert.equal(emg.measuredMarkers, 41);
   assert.equal(emg.pose.yaw, -30);
-  await button('Focus view').click();
+  await button('Focus 3D view').click();
   assert(!(await p.locator('.motion-chart').isVisible()));
-  await button('Focus view').click();
+  await button('Leave focus').click();
   await button('Study methods and limitations').click();
   assert.match(await p.locator('.motion-info').innerText(), /30.8 mm/);
   await p.keyboard.press('Escape');

@@ -126,7 +126,7 @@ try {
   assert.equal(first.visible, 24);
   assert.equal(first.triangles, 409900);
   await shot('ct-whole');
-  const box = await p.locator('.org-stage canvas').boundingBox();
+  const box = await p.locator('.org-stage > canvas:not(.ruler)').boundingBox();
   await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   assert((await viewer.request(run('view_state'))).state.selectedId.startsWith('organ:ct-heart:'));
   await control('clear');

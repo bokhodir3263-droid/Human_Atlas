@@ -69,7 +69,7 @@ try {
         );
       }
       return {
-        cover: document.querySelector('.org-stage > canvas').style.visibility,
+        cover: document.querySelector('.org-stage > canvas:not(.ruler)').style.visibility,
         medianUpdateMs: median(times),
         medianFrameMs: median(laps),
         totalMs: +totalMs.toFixed(1),
