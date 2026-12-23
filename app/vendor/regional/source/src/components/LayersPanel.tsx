@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Search, Undo2, X } from 'lucide-react';
+import { ChevronDown, MapPin, RotateCcw, Search, Undo2, X } from 'lucide-react';
 import { MANIFEST, isMeshInScope, getLayerCountsForScope, searchStructures } from '../lib/anatomyGraph';
 import { getLimbView, keepSide } from '../lib/limbViews';
 import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
@@ -24,7 +24,7 @@ interface LayersPanelProps {
 
 const LAYER_META: Array<{ id: LayerId; label: string; dotColor: string }> = [
   { id: 'bones', label: 'Bones', dotColor: '#C8BA9D' },
-  { id: 'ligaments', label: 'Ligaments & joints', dotColor: '#ABA08A' },
+  { id: 'ligaments', label: 'Ligaments, joints', dotColor: '#ABA08A' },
   { id: 'cartilage', label: 'Cartilage', dotColor: '#9DBAC6' },
   { id: 'muscles', label: 'Muscles', dotColor: '#B05B5C' },
   { id: 'arteries', label: 'Arteries', dotColor: '#C53644' },
@@ -290,36 +290,27 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                     className="rounded-md border border-atlas-border/80 bg-atlas-panel px-2.5 py-1.5 space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onToggleLayer(id)}
-                        aria-pressed={on}
-                        className="flex items-center gap-2 text-xs font-medium text-atlas-ink hover:text-atlas-ochreLink min-w-0"
-                      >
+                      <label className="flex items-center gap-2 text-xs font-medium text-atlas-ink hover:text-atlas-ochreLink min-w-0 cursor-pointer">
+                        <input type="checkbox" checked={on} onChange={() => onToggleLayer(id)} aria-label={`Show ${label}`} />
                         <span
                           className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10"
                           style={{ backgroundColor: dotColor, opacity: on ? 1 : 0.3 }}
                         />
-                        <span className={`truncate ${on ? '' : 'line-through text-atlas-muted'}`}>{label}</span>
-                        <span className="text-xs font-mono text-atlas-muted shrink-0">({count})</span>
-                      </button>
+                        <span className={`truncate ${on ? '' : 'text-atlas-muted'}`} title={label}>
+                          {label}
+                        </span>
+                        <span className="text-xs font-mono text-atlas-muted shrink-0">{count}</span>
+                      </label>
                       <button
                         type="button"
                         className="solo"
                         onClick={() =>
                           onSolo(Object.values(visibleLayers).filter(Boolean).length === 1 && on ? null : id)
                         }
-                        aria-label={`Only ${label}`}
+                        aria-label={`Show only ${label}`}
+                        aria-pressed={Object.values(visibleLayers).filter(Boolean).length === 1 && on}
                       >
-                        {Object.values(visibleLayers).filter(Boolean).length === 1 && on ? 'All' : 'Only'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onToggleLayer(id)}
-                        aria-label={`${on ? 'Hide' : 'Show'} ${label}`}
-                        className="text-atlas-muted hover:text-atlas-ink p-0.5 shrink-0"
-                      >
-                        {on ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                        Only
                       </button>
                     </div>
 

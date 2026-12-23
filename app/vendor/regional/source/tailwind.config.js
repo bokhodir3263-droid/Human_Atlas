@@ -20,6 +20,7 @@ export default {
           ochre: role('accent'),
           ochreLink: role('accent'),
           teal: role('accent'),
+          pick: role('pick'),
           // Tissue colours name a structure, so they are the same in every theme.
           artery: '#C53644',
           vein: '#2F65AA',

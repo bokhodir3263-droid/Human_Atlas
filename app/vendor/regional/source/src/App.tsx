@@ -3,7 +3,6 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Crosshair,
   Info,
   Layers,
   Loader2,
@@ -968,15 +967,15 @@ export default function App() {
 
             {/* Isolate Mode Active Banner */}
             {isolated && highlight.hasFocus && !quizVisual.active && (
-              <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm">
-                <Crosshair className="w-3.5 h-3.5 text-atlas-ochre" />
-                <span className="font-medium">Isolated</span>
+              <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-pick/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm">
+                <span className="h-2.5 w-2.5 rounded-full bg-atlas-pick" />
+                <span className="font-medium">Only the picked part is shown</span>
                 <button
                   type="button"
                   onClick={() => setIsolated(false)}
                   className="text-atlas-ochreLink underline underline-offset-2 hover:text-atlas-ink"
                 >
-                  Restore all
+                  Show all
                 </button>
               </div>
             )}

@@ -4,12 +4,9 @@ import {
   BookOpen,
   ChevronDown,
   ChevronRight,
-  Crosshair,
-  EyeOff,
   Focus,
   Link2,
   MapPin,
-  RotateCcw,
 } from 'lucide-react';
 import {
   getStructureForMesh,
@@ -284,6 +281,21 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
   );
 
   // Fallback for additional Z-Anatomy meshes outside the 261 curated MRCS records
+  const several = groupSize > 1 ? ` (${groupSize})` : '';
+  const partActions = (
+    <div className="part-actions" role="group" aria-label="This part">
+      <button type="button" onClick={onToggleIsolate} aria-pressed={isolated}>
+        {isolated ? 'Show all' : `Show only this${several}`}
+      </button>
+      <button type="button" onClick={onHideCurrent} title="H">
+        {`Hide${several}`}
+      </button>
+      <button type="button" onClick={onClearSelection}>
+        Clear
+      </button>
+    </div>
+  );
+
   if (!record && selectedRawMeshName) {
     const info = getMeshInfo(selectedRawMeshName);
     const unknown = selectedRawMeshName.includes('?');
@@ -300,45 +312,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             <h2 className="text-xl font-serif font-semibold text-atlas-ink leading-snug mt-0.5">{displayName}</h2>
             <p className="text-xs font-mono text-atlas-muted mt-0.5">{selectedRawMeshName}</p>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
-            <button
-              type="button"
-              onClick={onToggleIsolate}
-              aria-pressed={isolated}
-              className={`p-1.5 rounded border text-xs ${
-                isolated
-                  ? 'border-atlas-ochre bg-amber-50 text-atlas-ochreLink'
-                  : 'border-atlas-border text-atlas-muted hover:text-atlas-ink'
-              }`}
-              title={
-                isolated ? 'Exit isolate' : groupSize > 1 ? `Isolate ${groupSize} structures` : 'Isolate structure'
-              }
-              aria-label={
-                isolated ? 'Exit isolate' : groupSize > 1 ? `Isolate ${groupSize} structures` : 'Isolate structure'
-              }
-            >
-              <Crosshair className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onHideCurrent}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-              title={groupSize > 1 ? `Hide ${groupSize} structures (H)` : 'Hide structure (H)'}
-              aria-label={groupSize > 1 ? `Hide ${groupSize} structures` : 'Hide structure'}
-            >
-              <EyeOff className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onClearSelection}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-              title="Clear selection"
-              aria-label="Clear selection"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          </div>
         </div>
+        {partActions}
 
         <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-3.5 text-xs text-atlas-muted leading-relaxed">
           {unknown && (
@@ -363,7 +338,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           {info?.sideStatus === 'paired' && (
             <p className="mb-2">Side inferred from its named counterpart and checked against its coordinates.</p>
           )}
-          Selected as a single part. Hiding or isolating it affects this mesh alone.
+          Selected as a single part. Hiding it, or showing only it, affects this mesh alone.
           {getStructureForMesh(selectedRawMeshName) && (
             <button
               className="profile-link"
@@ -430,50 +405,11 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
               {rec.type} · {regionName}
             </span>
           </div>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={onToggleIsolate}
-              aria-pressed={isolated}
-              className={`p-1.5 rounded border transition-colors ${
-                isolated
-                  ? 'border-atlas-ochre bg-amber-50 text-atlas-ochreLink'
-                  : 'border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre'
-              }`}
-              title={
-                isolated
-                  ? 'Exit isolate view'
-                  : `Isolate ${groupSize > 1 ? `${groupSize} structures` : rec.name} and linked structures`
-              }
-              aria-label={
-                isolated ? 'Exit isolate view' : `Isolate ${groupSize > 1 ? `${groupSize} structures` : rec.name}`
-              }
-            >
-              <Crosshair className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onHideCurrent}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-              title={`Hide ${groupSize > 1 ? `${groupSize} structures` : rec.name} (H)`}
-              aria-label={`Hide ${groupSize > 1 ? `${groupSize} structures` : rec.name}`}
-            >
-              <EyeOff className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onClearSelection}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-              title="Clear selection"
-              aria-label="Clear selection"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          </div>
         </div>
 
         <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
         {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
+        {partActions}
 
         {rec.type !== 'muscle' && <AtlasLinks id={rec.id} />}
         {/* Primary nerve subtitle for muscles */}

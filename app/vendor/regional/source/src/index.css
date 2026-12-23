@@ -14,18 +14,22 @@
 /* The three Human Atlas themes, copied from app/css/tokens.css. */
 :root {
   color-scheme: light;
-  --bg: 243 246 242;
-  --panel: 249 251 248;
-  --tool: 233 239 234;
-  --hover: 228 236 230;
-  --active: 210 226 216;
-  --line: 211 221 214;
-  --line-strong: 154 173 162;
+  --bg: 237 242 238;
+  --panel: 255 255 255;
+  --tool: 238 243 239;
+  --hover: 228 237 231;
+  --active: 210 228 218;
+  --line: 201 214 206;
+  --line-strong: 122 145 133;
   --text: 19 34 28;
   --muted: 74 94 85;
   --accent: 13 92 70;
   --accent-strong: 8 63 48;
   --on-accent: 247 250 247;
+  --pick: 166 70 10;
+  --pick-bg: 253 238 225;
+  --pick-line: 221 154 104;
+  --on-pick: 255 255 255;
   --warn: 116 74 5;
   --warn-bg: 246 237 216;
   --bad: 159 44 35;
@@ -43,12 +47,16 @@
   --hover: 34 56 48;
   --active: 40 73 60;
   --line: 43 64 55;
-  --line-strong: 78 107 94;
+  --line-strong: 99 133 111;
   --text: 234 242 237;
   --muted: 169 189 178;
   --accent: 143 211 180;
   --accent-strong: 176 227 203;
   --on-accent: 11 29 22;
+  --pick: 255 180 130;
+  --pick-bg: 67 41 26;
+  --pick-line: 169 107 66;
+  --on-pick: 42 20 4;
   --warn: 242 204 143;
   --warn-bg: 51 41 15;
   --bad: 255 179 170;
@@ -66,12 +74,16 @@
   --hover: 50 54 55;
   --active: 56 72 63;
   --line: 56 60 61;
-  --line-strong: 91 97 99;
+  --line-strong: 116 124 126;
   --text: 241 242 241;
   --muted: 181 187 184;
   --accent: 161 209 185;
   --accent-strong: 190 226 207;
   --on-accent: 20 32 26;
+  --pick: 255 183 136;
+  --pick-bg: 69 46 33;
+  --pick-line: 168 111 75;
+  --on-pick: 42 21 7;
   --warn: 241 203 144;
   --warn-bg: 50 41 18;
   --bad: 255 179 170;
@@ -273,12 +285,39 @@
 .match-count {
   padding: 10px 8px 6px;
 }
+.part-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.part-actions button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgb(var(--panel));
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 4px;
+}
+.part-actions button:hover {
+  color: rgb(var(--accent));
+  border-color: rgb(var(--accent));
+}
+.part-actions button[aria-pressed='true'],
+.solo[aria-pressed='true'],
+.solo[aria-pressed='true']:hover {
+  color: rgb(var(--on-pick));
+  background: rgb(var(--pick));
+  border-color: rgb(var(--pick));
+}
 .solo {
   min-height: 24px;
   margin-left: auto;
   padding: 2px 8px;
   font-weight: 500;
   color: rgb(var(--accent));
+  border: 1px solid rgb(var(--line-strong));
   border-radius: 3px;
 }
 .pair-source {
@@ -322,6 +361,11 @@
 input[type='range'],
 input[type='checkbox'] {
   accent-color: rgb(var(--accent));
+}
+input[type='checkbox'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 aside[aria-label] .text-xs {
   font-size: 13px;

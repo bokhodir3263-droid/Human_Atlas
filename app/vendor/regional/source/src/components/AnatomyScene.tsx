@@ -1585,7 +1585,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   return (
     <div className="w-full h-full relative atlas-canvas-bg touch-none select-none overflow-hidden">
       <Canvas frameloop="demand"
-        dpr={[1, window.innerWidth < 900 ? 1.25 : 1.6]}
+        dpr={[1, window.innerWidth < 900 ? 1.6 : 2]}
         camera={{ fov: 36, near: 0.002, far: 30, position: [0.1, 1.15, 2.7] }}
         gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
         onPointerMissed={(e) => {
