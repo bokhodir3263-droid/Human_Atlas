@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { phone } from './shell.js';
+import { keepSharp } from './sharp.js';
 import { specimenTextures, prefetchSpecimen } from './specimen-textures.js';
 
 // Display colours distinguish neighbouring surfaces. They are not tissue measurements.
@@ -104,7 +105,7 @@ function spreadTargets(meshes) {
 
 export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  const sharp = keepSharp(renderer);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(32, 1, 0.0001, 50);
   camera.position.z = 1;
@@ -131,17 +132,15 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     glide = null;
     // Damping draws every frame. Skip it where one frame already takes too long.
     controls.enableDamping = !still() && cost < 8;
-    if (item.parts.length > 250) {
-      renderer.setPixelRatio(1);
-      redraw();
-    }
+    dragging = true;
+    sharp.resume();
+    redraw();
   });
   controls.addEventListener('end', () => {
-    if (item.parts.length > 250) {
-      renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-      redraw();
-    }
+    dragging = false;
+    if (sharp.rest()) redraw();
   });
+  let dragging = false;
   let iris;
   const frames = new Map(),
     draco = new DRACOLoader();
@@ -240,6 +239,7 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
       return;
     }
     const began = performance.now();
+    if (dragging) sharp.frame(began);
     advance(began);
     const near = Math.max(0.000005, camera.position.distanceTo(controls.target) * 0.008);
     if (camera.near !== near) {
@@ -367,9 +367,12 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     redraw();
   });
   const resize = new ResizeObserver(() => {
-    const previous = baseDistance && destination().radius / baseDistance;
+    const previous = baseDistance && destination().radius / baseDistance,
+      was = close && { ...close, ratio: destination().radius / close.radius };
     resizeCanvas();
     if (current) fit(previous, true);
+    // A part that was brought closer stays in the middle when the stage changes its size.
+    if (current && was) zoomTo(was.indices, true, was.ratio);
   });
   // The ruler, and on phones the credit above it, lie along the lower edge. A model that would reach them
   // is drawn smaller and raised. Any other model stays in the middle.
@@ -672,8 +675,15 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     }
     anchor = selection.isEmpty() ? null : selection.getCenter(vec());
   }
+  let close = null;
   function fit(zoomRatio = 1, instant = false) {
+    // With nothing shown the camera stays where it is.
     if (!current && !arriving) return;
+    close = null;
+    if (viewBox.isEmpty()) {
+      if (baseDistance) return;
+      for (const m of current) viewBox.union(m.geometry.boundingBox);
+    }
     const { theta, phi } = destination();
     fitBox = viewBox.clone();
     const span = fitBox.getSize(vec()),
@@ -770,6 +780,18 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
       instant,
     );
   }
+  // Bring some of the shown parts closer without hiding the others.
+  function zoomTo(indices, instant = false, ratio = 1) {
+    const box = new T.Box3();
+    for (const i of indices)
+      if (current[i].visible) box.union(current[i].geometry.boundingBox.clone().translate(spread ? current[i].userData.delta.clone().multiplyScalar(spread / 100) : vec()));
+    if (box.isEmpty()) return;
+    const ball = box.getBoundingSphere(new T.Sphere()),
+      { theta, phi } = destination(),
+      half = Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect);
+    close = { indices, radius: Math.max(0.002, (1.15 * ball.radius) / half) };
+    moveTo({ target: ball.center, theta, phi, radius: close.radius * ratio, lift: 0 }, instant);
+  }
   // The zoom at which everything left by the cut fills the stage from one direction.
   function framing(yaw, pitch) {
     const h = canvas.clientHeight || 1;
@@ -828,6 +850,13 @@ export function organScene(canvas, item, signal, onPick, onOrbit, mark) {
     slices: () => current.section.slices?.() || [],
     settle,
     framing,
+    zoomTo,
+    close: () => !!close,
+    // Shown surfaces in the frame of the source, in metres, for a file of their own.
+    surfaces: (indices) =>
+      indices
+        .filter((i) => visible[i])
+        .map((i) => ({ part: item.parts[i], color: partColor(item, i), geometry: current[i].geometry })),
     section: () => current.section.report(),
     inside: (selection) => current.section.inside?.(new Set([...selection].map((i) => item.parts[i].key))),
   };

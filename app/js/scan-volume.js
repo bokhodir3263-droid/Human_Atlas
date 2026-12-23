@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { el, drawn } from './ui.js';
 import { scanOpening } from './scan-views.mjs';
+import { keepSharp } from './sharp.js';
 
 const AXES = ['x', 'y', 'z'];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -134,11 +135,14 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
   }
 
   let timer, frame, playing;
-  function paint(ratio) {
+  const held = new THREE.Vector2();
+  function paint(moves) {
     const { width, height } = stage.getBoundingClientRect();
     if (!width || !height) return;
-    renderer.setPixelRatio(ratio);
-    renderer.setSize(width, height, false);
+    if (moves) sharp.frame();
+    else sharp.rest();
+    const { x, y } = renderer.getSize(held);
+    if (x !== width || y !== height) renderer.setSize(width, height, false);
     const axis = AXES.indexOf(view.axis);
     // Columns: screen right, screen up and depth in file axes. Screen down follows file z, as in
     // the slices. Right, up and depth form a left-handed set, so one column is negated to show
@@ -168,12 +172,16 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
     renderer.render(scene, camera);
     host.dataset.ready = '1';
   }
-  const full = Math.min(devicePixelRatio || 1, 1.75);
+  // Every pixel looks through the whole scan, so a slow computer may go below one pixel per point here.
+  const sharp = keepSharp(renderer, 2, 0.8);
   function moving() {
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => paint(Math.min(full, 0.8)));
+    frame = requestAnimationFrame(() => {
+      sharp.resume();
+      paint(true);
+    });
     clearTimeout(timer);
-    timer = setTimeout(() => (frame = requestAnimationFrame(() => paint(full))), 180);
+    timer = setTimeout(() => (frame = requestAnimationFrame(() => paint(false))), 180);
   }
 
   const caption = el('div', { class: 'idline' });
@@ -257,7 +265,8 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
         view.cut = (view.cut + (Math.min(100, now - last) / 8000) * 100) % 100;
         last = now;
         cut.input.value = String(view.cut);
-        paint(Math.min(full, 0.8));
+        sharp.resume();
+        paint(true);
         playing = requestAnimationFrame(run);
       };
       playing = requestAnimationFrame(run);
@@ -330,7 +339,7 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
   );
   const watch = new ResizeObserver(moving);
   watch.observe(stage);
-  paint(full);
+  paint(false);
   if (view.level !== item.surfaceLevel) refind();
   return {
     report: () => ({

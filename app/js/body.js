@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { keepSharp } from './sharp.js';
 
 const HOVER = new THREE.Color(0x61bfda);
 const SELECT = new THREE.Color(0xff8a39);
@@ -16,7 +17,7 @@ export class BodyView {
     this.canvas = canvas; this.onRender=onRender;
     this.onHover = onHover; this.onSelect = onSelect; this.onProgress = onProgress; this.onView = onView;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.sharp = keepSharp(this.renderer); this.dragging = false;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
     this.camera.position.set(0, 0.1, 4.2);
@@ -28,14 +29,13 @@ export class BodyView {
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.addEventListener('start',()=>{
       this.tween=null; this.setHover(null);
-      if(this.renderer.getPixelRatio()>1)this.renderer.setPixelRatio(1);
+      this.dragging=true; this.sharp.resume(); this.dirty=true;
     });
     this.controls.enableDamping = !still(); this.controls.dampingFactor = 0.09;
     this.controls.minDistance = 0.03; this.controls.maxDistance = 9; this.controls.autoRotateSpeed = 1.1;
     this.controls.addEventListener('change', () => { this.dirty = true; });
     this.controls.addEventListener('end', () => {
-      const ratio=Math.min(window.devicePixelRatio||1,2);
-      if(ratio!==this.renderer.getPixelRatio()){this.renderer.setPixelRatio(ratio);this.dirty=true;}
+      this.dragging=false; if(this.sharp.rest())this.dirty=true;
       this.onView?.();
     });
 
@@ -89,7 +89,7 @@ export class BodyView {
       this.pointer.moved = false; this.lastPick=now;
       this.setHover(this.pick(this.pointer.x, this.pointer.y));
     }
-    if (this.dirty) { this.dirty = false; this.renderer.render(this.scene, this.camera); this.onRender?.(this); }
+    if (this.dirty) { this.dirty = false; if (this.dragging) this.sharp.frame(now); this.renderer.render(this.scene, this.camera); this.onRender?.(this); }
   }
 
   // --- loading -----------------------------------------------------------
