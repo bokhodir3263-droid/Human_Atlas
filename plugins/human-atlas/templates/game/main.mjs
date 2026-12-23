@@ -145,7 +145,7 @@ $('hint').onclick = () => {
   const ghost = active.group.clone();
   ghost.position.set(0, 0, 0);
   ghost.traverse((m) => {
-    if (m.isMesh) m.material = new T.MeshStandardMaterial({ color: 0x155fc8, transparent: true, opacity: 0.35 });
+    if (m.isMesh) m.material = new T.MeshStandardMaterial({ color: 0x0d5c46, transparent: true, opacity: 0.35 });
   });
   stage.scene.add(ghost);
   stage.draw();

@@ -20,27 +20,27 @@ const bone = /vertebra|rib|sacrum|hip|scapula|clavic|femur|humerus|sternum|carti
 const look = {
   bone: new T.MeshStandardMaterial({ color: 0xded6c6, roughness: 0.9 }),
   soft: new T.MeshStandardMaterial({ color: 0xc98b7c, roughness: 0.75, transparent: true, opacity: 0.22, depthWrite: false }),
-  target: new T.MeshStandardMaterial({ color: 0x155fc8, roughness: 0.6 }),
+  target: new T.MeshStandardMaterial({ color: 0x0d5c46, roughness: 0.6 }),
   crossed: new T.MeshStandardMaterial({ color: 0xd06a1f, roughness: 0.6 }),
 };
 const meshes = new Map();
 torso.traverse((m) => m.isMesh && meshes.set(m.userData.atlasId, m));
 skin.traverse((m) => {
-  if (m.isMesh) m.material = new T.MeshStandardMaterial({ color: 0xb9c6d6, transparent: true, opacity: 0.2, depthWrite: false, roughness: 1 });
+  if (m.isMesh) m.material = new T.MeshStandardMaterial({ color: 0xb7c7be, transparent: true, opacity: 0.2, depthWrite: false, roughness: 1 });
 });
 stage.scene.add(torso, skin);
 
 // The needle is drawn 5 mm wide so that it stays visible. The measurements use a line without width.
-const needle = new T.Mesh(new T.CylinderGeometry(0.0025, 0.0025, 1, 12), new T.MeshStandardMaterial({ color: 0x16253a, roughness: 0.4 }));
+const needle = new T.Mesh(new T.CylinderGeometry(0.0025, 0.0025, 1, 12), new T.MeshStandardMaterial({ color: 0x13221c, roughness: 0.4 }));
 // Needle and target also show faintly through the tissue in front of them.
 const through = (color, opacity) => new T.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false });
-const needleGhost = new T.Mesh(needle.geometry, through(0x16253a, 0.5)),
-  targetGhost = new T.Mesh(undefined, through(0x155fc8, 0.35));
+const needleGhost = new T.Mesh(needle.geometry, through(0x13221c, 0.5)),
+  targetGhost = new T.Mesh(undefined, through(0x0d5c46, 0.35));
 needle.add(needleGhost);
 needleGhost.renderOrder = 3;
 targetGhost.renderOrder = 2;
-const guide = new T.Line(new T.BufferGeometry(), new T.LineDashedMaterial({ color: 0x16253a, dashSize: 0.005, gapSize: 0.004 }));
-const mark = new T.Mesh(new T.SphereGeometry(0.004, 16, 12), new T.MeshStandardMaterial({ color: 0x16253a }));
+const guide = new T.Line(new T.BufferGeometry(), new T.LineDashedMaterial({ color: 0x13221c, dashSize: 0.005, gapSize: 0.004 }));
+const mark = new T.Mesh(new T.SphereGeometry(0.004, 16, 12), new T.MeshStandardMaterial({ color: 0x13221c }));
 stage.scene.add(needle, guide, mark, targetGhost);
 
 for (const p of [...scan.parts].sort((a, b) => a.title.localeCompare(b.title))) $('target').add(new Option(p.title, p.value));
@@ -131,7 +131,7 @@ function slice(way, depth) {
       picture.data[k + 3] = 255;
     }
   ctx.putImageData(picture, 0, 0);
-  for (const [wide, color] of [[7, '#0c1624'], [3, '#ffcb54']]) {
+  for (const [wide, color] of [[7, '#0a1411'], [3, '#ffcb54']]) {
     ctx.lineWidth = wide;
     ctx.strokeStyle = color;
     ctx.beginPath();

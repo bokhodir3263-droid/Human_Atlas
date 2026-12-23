@@ -64,6 +64,7 @@ const mime = {
   '.json': 'application/json',
   '.html': 'text/html',
   '.css': 'text/css',
+  '.woff2': 'font/woff2',
   '.glb': 'model/gltf-binary',
   '.wasm': 'application/wasm',
   '.webp': 'image/webp',

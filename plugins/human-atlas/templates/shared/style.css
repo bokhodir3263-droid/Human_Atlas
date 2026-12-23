@@ -1,19 +1,19 @@
 /* Colors and sizes of Human Atlas. Change them here for the whole project. */
 :root {
-  --bg: #eef2f6;
+  --bg: #dfe8e2;
   --panel: #ffffff;
-  --tool: #f4f6f9;
-  --active: #e6effe;
-  --line: #dce2e9;
-  --line-strong: #b7c2d0;
-  --text: #16253a;
-  --muted: #536379;
-  --accent: #155fc8;
-  --accent-strong: #0e4ea9;
-  --good: #176b4b;
-  --bad: #a82f26;
-  --well: #0c1624;
-  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif;
+  --tool: #e9efea;
+  --active: #d2e2d8;
+  --line: #d3ddd6;
+  --line-strong: #9aada2;
+  --text: #13221c;
+  --muted: #4a5e55;
+  --accent: #0d5c46;
+  --accent-strong: #083f30;
+  --good: #1a6649;
+  --bad: #9f2c23;
+  --well: #0a1411;
+  --font: 'Jost', 'Avenir Next', 'Century Gothic', system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -33,7 +33,7 @@ body {
 .stage {
   position: relative;
   min-height: 0;
-  background: radial-gradient(ellipse at 56% 46%, #fdfefe 0%, #eef2f6 58%, #e8edf3 92%);
+  background: radial-gradient(ellipse at 56% 46%, #e4ebe6 0%, #dfe8e2 58%, #d5e0d9 92%);
 }
 .stage canvas {
   display: block;
@@ -142,7 +142,7 @@ button.primary:hover {
   background: var(--color);
 }
 .warn {
-  color: #7d4f06;
+  color: #744a05;
 }
 .number {
   font-variant-numeric: tabular-nums;
