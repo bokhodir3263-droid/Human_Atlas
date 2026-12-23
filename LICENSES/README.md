@@ -14,6 +14,7 @@
 | ODC PDDL 1.0 | Brain MRI excerpt in the image reader | [official text](https://opendatacommons.org/licenses/pddl/1-0/) |
 | BSD 3-Clause | 3Dmol.js | [BSD-3-Clause.txt](BSD-3-Clause.txt) |
 | ISC | Lucide icons | [ISC.txt](ISC.txt) |
+| OFL 1.1 | Jost, the typeface of the interface | [OFL-1.1.txt](OFL-1.1.txt) |
 | CC BY-SA 2.1 Japan | BodyParts3D body, share-alike | [official text](https://creativecommons.org/licenses/by-sa/2.1/jp/legalcode) |
 | CC BY-SA 4.0 | Z-Anatomy body, share-alike | [official text](https://creativecommons.org/licenses/by-sa/4.0/legalcode) |
 | GPL 3.0 or later | Regional viewer and its study records | [GPL-3.0-or-later.txt](GPL-3.0-or-later.txt) |

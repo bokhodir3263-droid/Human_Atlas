@@ -255,6 +255,7 @@ The [specimen manifest](data/catalog/specimens.json) records the originating fil
 - Geoffrey Karl Aguirre, [gkaModelEye](https://github.com/gkaguirrelab/gkaModelEye/tree/15cabea5e050c5cded9a31bed64b9e66e74c2f93), [MIT](data/eye/LICENSE.md). Adapted the human optical model, generated surfaces and ray diagrams, and rendered an eye thumbnail. See [methods](research/eye.md).
 - Ylem, [030608 Pupil.jpg](https://commons.wikimedia.org/wiki/File:030608_Pupil.jpg), 21 March 2008, public domain. The original file is intact. UV mapping uses a sampled iris ring for illustration.
 - [Lucide](https://lucide.dev/license) 1.94.0, [ISC and MIT](app/vendor/icons/license-lucide.txt), and [Health Icons](https://healthicons.org/) 3.1.0, [CC0](app/vendor/icons/license-healthicons.txt). Selected outline paths are sized by the app.
+- The Jost Project Authors, [Jost](https://github.com/indestructible-type/Jost) 3.710, [SIL Open Font License 1.1](app/fonts/OFL.txt). Packed as WOFF2 for the web. The outlines and weights are unchanged. Two characters that Uzbek needs, U+02BB and U+02BC, point to quotation marks that the font already draws, and the empty signature table is left out.
 
 ## Moving scans
 

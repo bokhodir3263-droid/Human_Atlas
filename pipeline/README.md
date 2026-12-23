@@ -131,7 +131,7 @@ node pipeline/write-coverage.mjs
 node pipeline/build-agent.mjs
 ```
 
-The [texture](../research/textures.md), [heart](../research/cardiac-sections.md), [lung](../research/respiration.md) and [eye](../research/eye.md) methods specify the inputs, transforms and limits. For the [icons](../app/vendor/icons/README.md), use the pinned npm archives. For navigation previews, start the local static server and install the optional test dependencies. Run `node pipeline/render-organ-previews.mjs` with Chrome. It writes nine WebP files and a separate manifest with input hashes. These rendering outputs can vary with the installed browser.
+The [texture](../research/textures.md), [heart](../research/cardiac-sections.md), [lung](../research/respiration.md) and [eye](../research/eye.md) methods specify the inputs, transforms and limits. For the [icons](../app/vendor/icons/README.md), use the pinned npm archives. The interface typeface is packed with `node pipeline/build-font.mjs <Jost.ttf>` from the variable TrueType file of Jost 3.710, whose hash the script checks. For navigation previews, start the local static server and install the optional test dependencies. Run `node pipeline/render-organ-previews.mjs` with Chrome. It writes nine WebP files and a separate manifest with input hashes. These rendering outputs can vary with the installed browser.
 
 ## Gated intensity studies
 

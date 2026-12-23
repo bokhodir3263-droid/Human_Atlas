@@ -289,6 +289,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2014 University of Pittsburgh and contributors"
 SPDX-License-Identifier = "BSD-3-Clause"
 
+# The typeface of the interface, packed for the web by pipeline/build-font.mjs.
+[[annotations]]
+path = ["app/fonts/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2020 The Jost Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
+
 [[annotations]]
 path = ["app/vendor/icons/**"]
 precedence = "override"
