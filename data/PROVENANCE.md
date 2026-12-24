@@ -271,12 +271,13 @@ Each catalog records byte counts and digests. [Motion previews](catalog/motion-p
 
 ## Organ pages
 
-[organ-pages.json](catalog/organ-pages.json) lists the 62 packed files with byte counts and digests before and after compression. [fetch-organ-pages.py](../pipeline/fetch-organ-pages.py) names every source file and checks it against the CRC-32 or size its archive gives. [organ-pages.json](../pipeline/organ-pages.json) names the chosen patients and recordings. [Sources, changes and limits](../research/organ-pages.md) and [credits](../ATTRIBUTION.md#organ-pages).
+[organ-pages.json](catalog/organ-pages.json) lists the 67 packed files with byte counts and digests before and after compression. [fetch-organ-pages.py](../pipeline/fetch-organ-pages.py) names every source file and checks it against the CRC-32 or size its archive gives. [organ-pages.json](../pipeline/organ-pages.json) names the chosen patients and recordings. [Sources, changes and limits](../research/organ-pages.md) and [credits](../ATTRIBUTION.md#organ-pages).
 
 | Files | Source | Derivation |
 |---|---|---|
 | `organ-pages/spine-*` | SPIDER, Zenodo 8009680, gradings 10159224 | T1, T2 and masks of 12 patients on one grid, 8 bit. Meshes from the masks, moved by at most 0.1 mm when packed |
 | `organ-pages/ear*` | Zenodo 3355272 | CT, micro-CT and labels of F07. Surfaces of 20 ears in cochlear coordinates |
+| `organ-pages/eye*` | [Left eye](https://doi.org/10.48539/HBM525.TRWD.376), its muscles, nerve and vessels in `body/female`, from the [female set](https://doi.org/10.48539/HBM637.DWBM.744) of the Human Reference Atlas | A drawn model. [unpack-eye.mjs](../pipeline/unpack-eye.mjs) takes 36 parts out of the bundled body. Surfaces moved by at most 0.013 mm when packed. Twenty closed parts filled into three label grids of 0.1, 0.04 and 0.025 mm |
 | `organ-pages/muscle-*` | Zenodo 5873883 | Two blocks averaged to 0.06 µm with labels and meshes |
 | `organ-pages/cell*` | jrc_hela-2, scale levels s3 and s4 | Eight surfaces and one inverted section |
 | `organ-pages/ecg-rhythms.gz` | PTB-XL 1.0.3 | Ten recordings, 16 bit, unchanged |

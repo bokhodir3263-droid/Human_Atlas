@@ -203,6 +203,12 @@ SPDX-FileCopyrightText = "2019 Wilhelm Wimmer and colleagues, https://doi.org/10
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
+path = ["data/organ-pages/eye*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2024 Kristen Browne and Heidi Schlehlein, HuBMAP Human Reference Atlas, https://doi.org/10.48539/HBM525.TRWD.376"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
 path = ["data/organ-pages/muscle-*"]
 precedence = "override"
 SPDX-FileCopyrightText = "2019 Brian J. Caffrey and colleagues, https://doi.org/10.5281/zenodo.5873883"

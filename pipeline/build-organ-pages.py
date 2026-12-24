@@ -1,7 +1,8 @@
 """Prepare the small files of the organ pages from the cache written by fetch-organ-pages.py.
 
-Usage: python3 pipeline/build-organ-pages.py [spine ear muscle cell ecg walking]
+Usage: python3 pipeline/build-organ-pages.py [spine ear eye muscle cell ecg walking]
 Then:  node pipeline/pack-organ-pages.mjs
+The eye comes from data/body: run node pipeline/unpack-eye.mjs before its step.
 
 Needs numpy, scipy, scikit-image, nibabel and Pillow. Every volume is stored on its own regular grid, and every
 position is in millimetres of one display frame: x to the patient's left, y up, z to the front. Microscope
@@ -277,6 +278,138 @@ def ear():
     case["images"] = images
     case["marks"] = {k: [round(float(t), 3) for t in ((np.array(p) - middle) * [-1, 1, 1])[[0, 2, 1]]] for k, p in d["LANDMARKS"].items()}
     save("ear", {"case": case, "specimens": 23, "ears": ears, "glb": mesh("ears", meshes)})
+
+
+# ------------------------------------------------------------------ eye
+def solid(v, f, zero, step, size):
+    """Which grid points lie inside a closed surface: along each line of sight, between an odd and an even crossing."""
+    nz, ny, nx = size
+    # A shift far below the size of a triangle keeps the lines off edges and corners.
+    p = (v - zero) / step + [1.13e-4, 2.71e-4, 0]
+    hits = np.zeros((nz + 1, ny, nx), np.int32)
+    t = p[f]
+    low = np.ceil(t[:, :, :2].min(1)).astype(int)
+    high = np.floor(t[:, :, :2].max(1)).astype(int)
+    for (a, b, c), (x0, y0), (x1, y1) in zip(t, np.maximum(low, 0), np.minimum(high, [nx - 1, ny - 1])):
+        if x1 < x0 or y1 < y0:
+            continue
+        x, y = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+        whole = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+        if whole == 0:
+            continue
+        u = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (y - a[1])) / whole
+        w = ((b[0] - a[0]) * (y - a[1]) - (x - a[0]) * (b[1] - a[1])) / whole
+        inside = (u >= 0) & (w >= 0) & (u + w <= 1)
+        if inside.any():
+            z = a[2] + u[inside] * (b[2] - a[2]) + w[inside] * (c[2] - a[2])
+            np.add.at(hits, (np.clip(np.ceil(z).astype(int), 0, nz), y[inside], x[inside]), 1)
+    inside = np.cumsum(hits, 0)[:nz] % 2 == 1
+    # A line that enters and never leaves went through a gap in the drawn surface. Its neighbours decide.
+    lost = hits.sum(0) % 2 == 1
+    if lost.any():
+        sure = nd.convolve((inside & ~lost).astype(np.float32), np.ones((1, 3, 3), np.float32), mode="constant")
+        of = nd.convolve((~lost).astype(np.float32), np.ones((3, 3), np.float32), mode="constant")
+        inside = np.where(lost, sure > of / 2, inside)
+    return inside, float(lost.sum() / max(1, hits.any(0).sum()))
+
+
+def eye():
+    """The left eye of the female reference body (HRA v2.6), a drawn model. unpack-eye.mjs reads it from data/body."""
+    folder = CACHE / "eye"
+    given = json.loads((folder / "parts.json").read_text())
+
+    def part(name):
+        v = np.fromfile(folder / f"{name}.xyz", "<f4").reshape(-1, 3).astype(float) * 1000
+        points, same = np.unique(np.round(v, 4), axis=0, return_inverse=True)
+        f = same.reshape(-1)[np.fromfile(folder / f"{name}.tri", "<u4").reshape(-1, 3)]
+        return points, f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]
+
+    # The middle of the globe: the sphere that fits the outer face of the white coat best.
+    v = part("sclera")[0]
+    for _ in range(2):
+        x = np.linalg.lstsq(np.c_[2 * v, np.ones(len(v))], (v**2).sum(1), rcond=None)[0]
+        middle, radius = x[:3], float(np.sqrt(x[3] + (x[:3] ** 2).sum()))
+        away = np.linalg.norm(part("sclera")[0] - middle, axis=1)
+        v = part("sclera")[0][away > np.median(away)]
+    parts = {k: (p - middle, f) for k, (p, f) in ((k, part(k)) for k in given)}
+
+    # Labels for the flat cut. Small parts are written last, so that a larger one does not cover them.
+    order = ["sclera", "vitreous_humor", "retina", "optic_choroid", "lens", "cornea", "aqueous_humor", "ciliary_body", "ciliary_muscle", "iris", "corneo_scleral_junction",
+             "optic_nerve", "ciliary_processes", "macula_lutea", "optic_disc", "trabecular_meshwork", "suspensory_ligament_of_lens", "ora_serrata_of_retina", "schlemms_canal", "fovea"]
+    # The whole globe, the back wall with the fovea and the blind spot, and the corner where the fluid leaves.
+    grids = {"whole": (0.1, [-13.2, -13.2, -14.2], [13.2, 13.2, 14.2]), "back": (0.04, [-7.4, -3.6, -13.4], [3.8, 3.6, -6.2]), "angle": (0.025, [2.6, -1.2, 6.2], [8.2, 1.2, 11.4])}
+    record = {"parts": [], "labels": {}}
+    for i, k in enumerate(order):
+        p, f = parts[k]
+        edges = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1)
+        _, times = np.unique(edges, axis=0, return_counts=True)
+        _, exact = outward(p, f)
+        record["parts"].append({"key": k, "label": i + 1, "node": given[k]["node"], "id": given[k]["id"], "mm3": round(exact, 2), "open": round(float((times == 1).mean()), 4)})
+        print(record["parts"][-1])
+    for name, (step, low, high) in grids.items():
+        size = tuple(int(round((high[a] - low[a]) / step)) + 1 for a in (2, 1, 0))
+        label = np.zeros(size, np.uint8)
+        for i, k in enumerate(order):
+            inside, lost = solid(*parts[k], np.array(low), step, size)
+            assert lost < 0.02, (k, "has too many gaps", lost)
+            label[inside] = i + 1
+            if name == "whole" and k != "optic_nerve":
+                # The two ways of measuring a part have to agree. The threads of the lens are drawn with small gaps.
+                got, exact, gaps = inside.sum() * step**3, record["parts"][i]["mm3"], record["parts"][i]["open"]
+                assert abs(got - exact) < (0.15 if gaps > 0.01 else 0.05) * exact + 0.15, (k, got, exact)
+        record["labels"][name] = {"axes": ["x", "y", "z"], "size": list(size[::-1]), "step": [step] * 3, "zero": low, "shown": sorted({order[n - 1] for n in np.unique(label) if n}), **store(f"eye-{name}.gz", label, delta=False)}
+        print(name, size, record["labels"][name]["bytes"], record["labels"][name]["shown"])
+
+    def short(v, f, end):
+        """Shorten a part at z = end and close it there with a flat lid."""
+        f = f[(v[f, 2] > end).any(1)]
+        v = np.where((v[:, 2] < end)[:, None], v * [1, 1, 0] + [0, 0, end], v)
+        edges = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+        _, first, times = np.unique(np.sort(edges, 1), axis=0, return_index=True, return_counts=True)
+        rim = edges[first[times == 1]]
+        lid = np.c_[rim[:, ::-1], np.full(len(rim), len(v))]
+        return np.vstack([v, v[np.unique(rim)].mean(0)]), np.vstack([f, lid])
+
+    # The nerve runs far behind the eye. The model of the globe ends it where the cut ends.
+    record["glb"] = mesh("eye", [(k, *(short(*parts[k], -14.2) if k == "optic_nerve" else parts[k]), 16000) for k in order])
+
+    # Around the globe: six muscles, the nerve and the vessels
+    muscles = ["superior_rectus", "inferior_rectus", "medial_rectus", "lateral_rectus", "superior_oblique", "inferior_oblique"]
+    others = ["sclera", "cornea", "iris", "optic_nerve", "superior_ophthalmic_vein", "inferior_ophthalmic_vein", "ophthalmic_vein", "central_retinal_artery", "central_retinal_vein", "long_posterior_ciliary_artery"]
+    record["around"] = {"glb": mesh("eye-around", [(k, *parts[k], 14000) for k in muscles + others]), "radius": round(radius, 2), "muscles": []}
+    outer = parts["sclera"][0]
+    for k in muscles:
+        p, f = parts[k]
+        oblique = "oblique" in k
+        # Where it holds the globe: the straight muscles at their front end, the oblique ones where they lie on it.
+        touching = p[np.linalg.norm(p, axis=1) < radius + 0.35]
+        if oblique:
+            far = p[:, 0] > np.quantile(touching[:, 0], 0.8)
+            hold = p[far & (np.linalg.norm(p, axis=1) < radius + 0.35)].mean(0)
+            # Both pull from the front of the inner wall: one through its pulley, one from the floor.
+            pull = p[p[:, 0] < p[:, 0].min() + 6][:, :]
+            pull = pull[pull[:, 2] > pull[:, 2].max() - 3].mean(0)
+        else:
+            hold = p[p[:, 2] > p[:, 2].max() - 1.5].mean(0)
+            pull = p[p[:, 2] < p[:, 2].min() + 1.5].mean(0)
+        axis = np.cross(hold, pull)
+        axis /= np.linalg.norm(axis)
+        record["around"]["muscles"].append({"key": k, "hold": [round(float(t), 2) for t in hold], "pull": [round(float(t), 2) for t in pull], "axis": [round(float(t), 3) for t in axis]})
+        # Left eye, x to the left: turning about -x looks up, about +y looks outward, about +z rolls its top inward.
+        print(k, "up %.2f out %.2f top inward %.2f" % (-axis[0], axis[1], axis[2]))
+    marks = {k: parts[k][0].mean(0) for k in ("fovea", "optic_disc")}
+    record["measures"] = {
+        "length": round(float(parts["cornea"][0][:, 2].max() - outer[:, 2].min()), 2),
+        "axis": round(float(parts["cornea"][0][:, 2].max() - marks["fovea"][2]), 2),
+        "width": round(float(np.ptp(outer[:, 0])), 2),
+        "discToFovea": round(float(np.linalg.norm(marks["fovea"] - marks["optic_disc"])), 2),
+        "macula": round(float(np.ptp(parts["macula_lutea"][0][:, 0])), 2),
+        "disc": round(float(np.ptp(parts["optic_disc"][0][:, 1])), 2),
+        "fovea": [round(float(t), 2) for t in marks["fovea"]],
+        "opticDisc": [round(float(t), 2) for t in marks["optic_disc"]],
+    }
+    print(record["measures"])
+    save("eye", record)
 
 
 # ------------------------------------------------------------------ muscle fibres
@@ -587,6 +720,6 @@ def walking():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    jobs = {f.__name__: f for f in (spine, ear, muscle, cell, ecg, walking)}
+    jobs = {f.__name__: f for f in (spine, ear, eye, muscle, cell, ecg, walking)}
     for name in sys.argv[1:] or jobs:
         jobs[name]()
