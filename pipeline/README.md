@@ -138,7 +138,7 @@ The [texture](../research/textures.md), [heart](../research/cardiac-sections.md)
 
 ## Gated intensity studies
 
-Run `python3 pipeline/build-cine-heart.py` with the [cine MRI dependencies](../research/cine-heart.md) and `python3 pipeline/build-breath-images.py` with the [4D-Lung dependencies](../research/breath-images.md) and existing pipeline npm packages. Both verify public inputs and write to separate case-specific folders. All download caches remain local. With the server on port 8000, run `node pipeline/render-organ-previews.mjs`. Update coverage, rebuild the agent index and run the scan checks before publishing.
+Run `python3 pipeline/build-cine-heart.py` with the [cine MRI dependencies](../research/cine-heart.md) and `python3 pipeline/build-breath-images.py` with the [4D-Lung dependencies](../research/breath-images.md) and existing pipeline npm packages. Both verify public inputs and write to separate case-specific folders. The [15 healthy hearts](../research/heart-films.md) need `fetch-heart-films.py` (9.06 GB) and then `build-heart-films.py` with `shapes`, `masks`, `films` and `list`, in this order. All download caches remain local. With the server on port 8000, run `node pipeline/render-organ-previews.mjs`. Update coverage, rebuild the agent index and run the scan checks before publishing.
 
 ## Motion studies
 

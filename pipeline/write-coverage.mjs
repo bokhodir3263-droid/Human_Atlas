@@ -59,6 +59,8 @@ out += `- ${ctFrames.length} full-grid Duke labelmaps for moving heart sections.
 out += `- ${lungs.frames.length} MRI-derived breathing states from one volunteer at ${lungs.fps} frames per second. Two surface envelopes per state.\n`;
 const chest = json('catalog/breath-images.json').models[0], atrium = json('catalog/cine-heart.json').models[0];
 out += `- ${atrium.frames.length} cine MRI phases with registered signal and a left atrial cavity mask from one volunteer. See [cine MRI](cine-heart.md).\n`;
+const hearts = json('catalog/heart-films.json');
+out += `- ${hearts.people.length} healthy volunteers with MRI films and outlines of both ventricles at ${hearts.moments} moments of a beat, and ${hearts.people.flatMap(p => p.levels).length} real-time films at rest and during exercise. See [healthy hearts](heart-films.md).\n`;
 out += `- ${chest.frames.length} respiratory CT phases with ${chest.frames[0].parts.length} contours per phase in one lung cancer case. See [4D-Lung](breath-images.md).\n`;
 out += `- ${eye.frames.length} settings of one human optical model. Four surfaces with ${eye.frames.length * Object.keys(eye.frames[0].rays).length} computed ray bundles. The iris photograph is illustrative.\n\n`;
 out += 'See [evidence and limits](functional-atlas.md) before comparing studies. The original counts above exclude the additional motion studies listed here.\n\n';

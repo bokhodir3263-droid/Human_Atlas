@@ -83,6 +83,7 @@ BodyParts3D parts carry FMA ids and the drawings are keyed by Uberon ids, so no 
 - 10 full-grid Duke labelmaps for moving heart sections. CT intensities are absent from this separate series.
 - 11 MRI-derived breathing states from one volunteer at 2.25 frames per second. Two surface envelopes per state.
 - 20 cine MRI phases with registered signal and a left atrial cavity mask from one volunteer. See [cine MRI](cine-heart.md).
+- 15 healthy volunteers with MRI films and outlines of both ventricles at 25 moments of a beat, and 45 real-time films at rest and during exercise. See [healthy hearts](heart-films.md).
 - 10 respiratory CT phases with 6 contours per phase in one lung cancer case. See [4D-Lung](breath-images.md).
 - 17 settings of one human optical model. Four surfaces with 51 computed ray bundles. The iris photograph is illustrative.
 

@@ -17,6 +17,7 @@ No anatomist, radiologist or cardiologist has checked these pages. Every stateme
 | Drug on its target | [6JXT](https://www.rcsb.org/structure/6JXT), CC0. [Paper](https://doi.org/10.1021/acs.jmedchem.0c00891) | The whole entry | None |
 | Myosin on actin | [8ZI9](https://www.rcsb.org/structure/8ZI9), Li and colleagues, CC0. No paper yet | The whole entry | None |
 | Course of a bend | [Breen and colleagues](https://doi.org/10.3389/fbioe.2021.745837), CC BY 4.0 | Average share of four joints at every percent of the way, 127 adults | Scaled so that the four joints add up to 100% |
+| Fifteen healthy hearts, rest and exercise | [Schilling and colleagues](https://doi.org/10.5281/zenodo.10639392), CC BY 4.0. [Paper](https://doi.org/10.1038/s41598-024-54164-z) | MRI films and outlines of 15 volunteers | [Listed on a page of its own](heart-films.md) |
 
 The other views use recordings the atlas already had.
 
@@ -27,6 +28,7 @@ The other views use recordings the atlas already had.
 - **Muscle fibre.** Two samples cannot describe an age or a group. The picture of GT109 is wider than its outlines. The atlas found the place where the outlines fit best, which is an estimate. The microscope gives no direction in the body.
 - **Cancer cell.** HeLa cells come from a cervical cancer. On the lung page the cell stands for a human cancer cell and not for a lung cell, and the page says so.
 - **Muscle signals.** Each recording is scaled to its own highest value. The curves show when a muscle is active. They cannot compare the strength of two people or two muscles.
+- **Fifteen healthy hearts.** Software drew the outlines. People corrected them at two moments of the beat, and the page marks those. The slices lie 6.6 mm apart, so the surface between them is filled in.
 - **6JXT.** The structure comes from insect cells and carries changes at residues 865 to 867. It shows wild-type EGFR with osimertinib bound to cysteine 797.
 - **8ZI9.** The entry names a human left ventricle as the source and says nothing about the donor. It shows one myosin head on one actin molecule, not the filaments, and leaves out the two light chains. The myosin holds no ATP, and an ADP sits in the actin. The authors give a resolution of 3.08 Å. The [validation data of the PDB](https://www.rcsb.org/structure/8ZI9) compute 3.8 Å from the half maps at the same threshold. No paper describes the sample yet, so the atlas shows it as a structure and draws no conclusion from it.
 

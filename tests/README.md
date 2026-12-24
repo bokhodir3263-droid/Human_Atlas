@@ -57,6 +57,8 @@ The first browser test checks all axes, source sample fixtures, section picking,
 
 ## Moving scans
 
+`node tests/check-heart-films.mjs` checks the 15 healthy hearts: checksums, published volumes, closed surfaces and the averages in the text. It is part of the data checks.
+
 Run `node tests/check-cine-heart.mjs --browser`, `node tests/check-breath-images.mjs` and `node tests/check-scans.mjs`. The browser tests use the static server on port 8000. Checks cover the MRI crops, linked orthogonal planes, mask intensities, matched CT context, GLB integrity, mobile layout, enlargement and switching studies. The existing viewer test also checks these studies through the paired local agent.
 
 ## Movement, blood flow and endoscopy

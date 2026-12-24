@@ -66,6 +66,7 @@ export const groups = [
     items: [
       { id: 'heartbeat', title: 'Beating heart', note: 'Ten phases as models, with CT planes', glyph: 'heartOrgan', paths: ['data/specimens/beat-*', 'data/cardiac-sections/**', 'data/catalog/cardiac-sections.json'], sources: ['duke-heart'] },
       { id: 'atrium', title: 'Left atrium, MRI', note: 'Twenty phases of one heartbeat', glyph: 'heartOrgan', paths: ['data/cine-heart/**', 'data/catalog/cine-heart.json'], sources: ['cine-heart'] },
+      { id: 'heart-films', title: 'Fifteen healthy hearts, MRI', note: 'Films and outlines of 15 volunteers at rest and during exercise', glyph: 'heartOrgan', paths: ['data/heart-films/**', 'data/catalog/heart-films.json'], sources: ['heart-films'] },
       { id: 'breathing', title: 'Breathing lungs, MRI', note: 'Eleven states as models', glyph: 'lung', paths: ['data/respiration/**', 'data/catalog/respiration.json'], sources: ['psi-lungs'] },
       { id: 'breathing-ct', title: 'Breathing chest, CT', note: 'Ten states with CT planes', glyph: 'lung', paths: ['data/breath-images/**', 'data/catalog/breath-images.json'], sources: ['tcia-4d-lung'] },
       { id: 'blood-flow', title: 'Blood flow', note: 'Measured blood speed', glyph: 'flow', paths: ['data/flow/**', 'data/catalog/flow.json'], sources: ['inlet-flow', 'cmr-flow'] },
