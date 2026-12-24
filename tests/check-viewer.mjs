@@ -4,7 +4,8 @@ import { run } from '../plugins/human-atlas/atlas.mjs';
 import { createViewer } from '../plugins/human-atlas/viewer.mjs';
 const browser = await chromium.launch({
   channel: 'chrome',
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  // GPU=1 draws on the graphics chip of a Mac, which leaves the processor free.
+  args: process.env.GPU ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
 const p = await browser.newPage({ viewport: { width: 1350, height: 880 }, reducedMotion: 'reduce' });
 let opened = 0,

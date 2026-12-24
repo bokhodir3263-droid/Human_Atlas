@@ -4,7 +4,8 @@ import { chromium } from 'playwright';
 const base = process.argv[2] || 'http://localhost:8000/app/';
 const browser = await chromium.launch({
   channel: 'chrome',
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  // GPU=1 draws on the graphics chip of a Mac, which leaves the processor free.
+  args: process.env.GPU ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
 try {
   const p = await browser.newPage({ viewport: { width: 1380, height: 860 }, reducedMotion: 'reduce' });

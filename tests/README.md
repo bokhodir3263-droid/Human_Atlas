@@ -9,7 +9,7 @@ Run `node tests/check-workspace.mjs` with Chrome and Playwright installed, while
 
 ## Studio checks
 
-Use `npm ci --prefix tests` for both browser drivers. Run `node tests/check-studio.mjs` with Chrome and the local server running. Set `SHOTS` to an existing folder for visual inspection. The test denies external requests, checks All views, the other pages and all three learning paths, checks view widths including 320, 390, 1024 and 1380 pixels, and reports navigation geometry transfer and elapsed local startup time. `check-workspace.mjs` also covers the ten molecular coordinate sets and phone controls. `check-app.mjs` checks the original routes with Puppeteer.
+Use `npm ci --prefix tests` for both browser drivers. Run `node tests/check-studio.mjs` with Chrome and the local server running. `GPU=1` draws on the graphics chip of a Mac, here and in `check-viewer.mjs`. Set `SHOTS` to an existing folder for visual inspection. The test denies external requests, checks All views, the other pages and all three learning paths, checks view widths including 320, 390, 1024 and 1380 pixels, and reports navigation geometry transfer and elapsed local startup time. `check-workspace.mjs` also covers the ten molecular coordinate sets and phone controls. `check-app.mjs` checks the original routes with Puppeteer.
 
 `node tests/check-data.mjs` includes `check-field.mjs`, which validates the local field files, marker voxel counts, navigation model names and counts after compression, named atom serials, and voxel boundary volumes. The data checks use Node without browser packages.
 
