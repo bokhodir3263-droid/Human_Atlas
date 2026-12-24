@@ -42,7 +42,8 @@ Generated from [explore-facts.mjs](../app/js/explore-facts.mjs) by [write-statem
 | Every fourth beat comes early and has another shape. Such beats start in a ventricle, and their QRS complex is usually longer than 120 ms. | [Koester et al. 2020](https://doi.org/10.7759/cureus.6585), [Corrado et al. 2020](https://doi.org/10.1136/bjsports-2018-100529) | Heart rhythms |
 | A second connection between atrium and ventricle skips the wait. The ECG shows it as a short PR interval and a slurred start of the QRS complex, the delta wave. | [Ungaro et al. 2024](https://doi.org/10.3390/jcdd11100324) | Heart rhythms |
 | The usual path joins in. With its early start the QRS complex becomes longer than 120 ms. | [Ungaro et al. 2024](https://doi.org/10.3390/jcdd11100324) | Heart rhythms |
-| Most of the oxygen in blood travels in red blood cells, bound to hemoglobin. One molecule can carry four molecules of oxygen. | [OpenStax, Anatomy and Physiology 2e, 22.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases) | Chest to heart wall |
+| Heads of myosin pull on the thin filaments of actin, and the muscle shortens. A new ATP lets a head go, so that it can pull again. | [OpenStax, Anatomy and Physiology 2e, 10.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation), [OpenStax, Anatomy and Physiology 2e, 19.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity) | Chest to molecules |
+| Most of the oxygen in blood travels in red blood cells, bound to hemoglobin. One molecule can carry four molecules of oxygen. | [OpenStax, Anatomy and Physiology 2e, 22.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases) | Chest to molecules |
 
 ## Lungs
 
@@ -89,6 +90,8 @@ Generated from [explore-facts.mjs](../app/js/explore-facts.mjs) by [write-statem
 | Tear in the ring of the disc: 19% at 20 years, 29% at 80 years | [Brinjikji et al. 2015](https://doi.org/10.3174/ajnr.A4173) (abstract) | Backs without pain |
 | The five grades of disc wear describe how bright the core is on T2 and whether core and ring can be told apart. | [Scarcia et al. 2022](https://doi.org/10.3390/jpm12111810) | Two backs side by side |
 | Fat is bright on T1 pictures. T2 pictures bring out water. | [Javor et al. 2025](https://doi.org/10.3390/bioengineering12121358) | Two backs side by side |
+| The upper joints lead when a person bends forward. After a tenth of the way L2/L3 has made about 50% of the turn and L5/S1 about 7%. At the end it is 26% and 16%. | [Breen et al. 2021](https://doi.org/10.3389/fbioe.2021.745837) | How far each joint bends |
+| On the way back up the joints share the turn more evenly than on the way down. | [Breen et al. 2021](https://doi.org/10.3389/fbioe.2021.745837) | How far each joint bends |
 | People differ widely. Only 7 of 125 patients followed the average pattern from level to level when they bent forward and back. | [Anderst et al. 2025](https://doi.org/10.1002/jsp2.70069) | How far each joint bends |
 | In 639 volunteers without symptoms, the lower joints of the back moved less the more their discs were worn. | [Yamada et al. 2025](https://doi.org/10.22603/ssrr.2024-0087) | How far each joint bends |
 | Standing and bending forward, filmed with X-rays. 127 adults without back pain. The joint between L1 and L2 was not measured. not measured, 9.5 ± 3.87°, 10.6 ± 2.96°, 10.4 ± 3.93°, 5.7 ± 5.6° | [Breen et al. 2021](https://doi.org/10.3389/fbioe.2021.745837) | How far each joint bends |
@@ -128,3 +131,5 @@ Generated from [explore-facts.mjs](../app/js/explore-facts.mjs) by [write-statem
 | One of the hamstrings, which bend the knee. | [OpenStax, Anatomy and Physiology 2e, 11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) | Muscle signals of 215 people, Which muscle is it? |
 | Raises the front of the foot. | [OpenStax, Anatomy and Physiology 2e, 11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) | Muscle signals of 215 people, Which muscle is it? |
 | Pushes the front of the foot down. | [Santuz et al. 2022](https://doi.org/10.1371/journal.pone.0269417) | Muscle signals of 215 people, Which muscle is it? |
+| Heads of myosin pull on the thin filaments of actin, and the muscle shortens. A new ATP lets a head go, so that it can pull again. | [OpenStax, Anatomy and Physiology 2e, 10.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation) | Leg to molecules |
+| The myosin of this structure, myosin-7, is found in the heart and in skeletal muscle. | [UniProt P12883](https://www.uniprot.org/uniprotkb/P12883/entry) | Leg to molecules |
