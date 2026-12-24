@@ -72,7 +72,7 @@ if (process.argv.includes('--browser')) {
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   const base = 'http://127.0.0.1:' + server.address().port + '/app/';
   const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const pages = ['explore/heart/cut/probe', 'explore/heart/move/rhythm', 'explore/spine/practise/herniated?q=3', 'explore/lung/zoom/drug', 'explore/spine/look/painless', 'explore/spine/move/bend', 'explore/ear/move/tones', 'body/bp3d', 'anatomy', 'organ/beat', 'organ/sio-liver', 'organ/gait', 'sections/F/chest', 'scan', 'tissue', 'cell', 'molecule/4HHB', 'microscope/kidney', 'physiology', 'radiology/ct', 'learn/kidney', 'learn/kidney/quiz', 'reference', 'research', 'present', 'downloads', 'downloads/storage'];
+  const pages = ['explore/heart/cut/probe', 'explore/heart/move/rhythm', 'explore/spine/practise/herniated?q=3', 'explore/lung/zoom/drug', 'explore/spine/look/painless', 'explore/spine/move/bend', 'explore/ear/move/tones', 'explore/eye/look/inside', 'explore/eye/move/gaze', 'body/bp3d', 'anatomy', 'organ/beat', 'organ/sio-liver', 'organ/gait', 'sections/F/chest', 'scan', 'tissue', 'cell', 'molecule/4HHB', 'microscope/kidney', 'physiology', 'radiology/ct', 'learn/kidney', 'learn/kidney/quiz', 'reference', 'research', 'present', 'downloads', 'downloads/storage'];
   const open = async (language, width, height) => {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', locale: 'en-US' });
     const p = await context.newPage();
@@ -195,7 +195,9 @@ if (process.argv.includes('--browser')) {
   try {
     const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
     const parts = { use: [use], header: [header], layout: sizes.map((size) => () => layout(size)) };
-    const jobs = [...(parts[only] || Object.values(parts).flat())];
+    // One size can run on its own, for example --only=390.
+    for (const size of sizes) parts[size[0]] = [() => layout(size)];
+    const jobs = [...(parts[only] || [...parts.use, ...parts.header, ...parts.layout])];
     const work = async () => {
       for (let job; (job = jobs.shift()); ) await job().catch((e) => failures.push(e.message.split('\n').slice(0, 3).join(' ')));
     };
