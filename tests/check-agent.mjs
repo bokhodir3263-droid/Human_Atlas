@@ -53,10 +53,16 @@ for (const args of [
   assert.throws(() => run('view', args));
 assert.equal(run('view', { id: 'organ:sio-lungs', panel: 'ct' }).route, '#/organ/sio-lungs?sections=1&ct=1');
 assert.throws(() => run('view', { id: 'organ:beat', panel: 'ct' }));
-assert.equal(coverage.records, 22615);
-// The organ pages: 63 views, each with a source, a status and a way to open it.
-assert.equal(coverage.kinds.page, 63);
-for (const [id, status] of [['page:spine/move/bend', 'reference'], ['page:spine/look/painless', 'reference'], ['page:ear/move/tones', 'model']]) {
+assert.equal(coverage.records, 22626);
+// The organ pages: 74 views, each with a source, a status and a way to open it.
+assert.equal(coverage.kinds.page, 74);
+// A view that leads to a recording names the people who made it.
+{
+  const film = run('get', { id: 'page:heart/move/film' }),
+    of = run('get', { id: 'organ:scope-heart' });
+  assert.deepEqual([(film.item || film).status, (film.item || film).source], ['measured', (of.item || of).source]);
+}
+for (const [id, status] of [['page:spine/move/bend', 'reference'], ['page:spine/look/painless', 'reference'], ['page:ear/move/tones', 'model'], ['page:eye/look/inside', 'model'], ['page:eye/move/gaze', 'model']]) {
   const got = run('get', { id });
   const item = got.item || got;
   assert.equal(item.status, status, id);

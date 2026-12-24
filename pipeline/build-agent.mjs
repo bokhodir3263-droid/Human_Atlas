@@ -571,40 +571,6 @@ for (const c of review.claims) {
     }),
   );
 }
-// The organ pages. A view that shows an earlier study keeps the status of that study.
-const known = new Map(data.map((r) => [r.id, r]));
-for (const v of allViews) {
-  const shown = v.route && known.get(v.route.split('?')[0].replace('/', ':'));
-  const paper = { bend: 'bend', findings: 'painless', tones: 'greenwood' }[v.kind];
-  const credit = shown ? shown.source : paper ? { name: papers[paper][0], url: 'https://doi.org/' + papers[paper][1], license: 'Numbers cited with their source' } : v.credit?.[0];
-  data.push(
-    record(
-      'page:' + v.key,
-      organs[v.organ].title + ' · ' + v.title,
-      'page',
-      shown ? shown.status : v.kind === 'gap' ? 'unresolved' : v.kind === 'tones' ? 'model' : paper ? 'reference' : credit && v.kind !== 'quiz' ? 'measured' : 'draft',
-      'explore/' + v.key,
-      ...[credit || { name: 'Human Atlas contributors', url: 'https://github.com/bokhodir3263-droid/Human_Atlas', license: 'CC BY 4.0' }],
-      {
-        organ: v.organ,
-        section: v.part,
-        about: v.about,
-        ...(pageFacts(v).length ? { statements: pageFacts(v).map(([text, source]) => ({ text, sources: [source].flat().map((k) => ({ name: papers[k][0], url: papers[k][1].startsWith('http') ? papers[k][1] : 'https://doi.org/' + papers[k][1] })) })) } : {}),
-        aliases: [...(viewTerms[v.key] || []), v.kind === 'quiz' ? 'practice question quiz' : '', v.kind === 'ladder' ? 'scales zoom steps' : ''].filter(Boolean),
-        links: [...(shown ? [shown.id] : []), ...(v.steps || []).map((s) => s.route?.split('?')[0].replace('molecule/', 'pdb:')).filter((id) => known.has(id))],
-        ...(v.steps ? { steps: v.steps.map((s) => ({ size: s.size, title: s.title, note: s.note })), missing: v.gap } : {}),
-        caveat:
-          v.kind === 'rhythm'
-            ? 'The ECG recordings are measured. The path of the signal beside them is a drawing. No expert has reviewed the page.'
-            : v.kind === 'bend'
-              ? 'The numbers are published averages of groups. The model beside them is a drawing that turns the bones of one patient by these averages.'
-              : v.kind === 'tones'
-                ? 'The places are computed with a published formula for the average human ear. Nothing was recorded in one ear.'
-                : 'Short texts were written for the atlas. An expert review is recorded in data/catalog/reviews.json when there is one.',
-      },
-    ),
-  );
-}
 const signals = {};
 for (const [id, spec] of Object.entries(motionRecords)) {
   const m = motionDataset(id, catalog(motionCatalog(id)));
@@ -679,6 +645,46 @@ for (const [id, spec] of Object.entries(motionRecords)) {
               sourceFirstFrame: m.sourceFirstFrame ?? m.firstFrame,
             }
           : {}),
+      },
+    ),
+  );
+}
+// The organ pages. A view that shows an earlier study keeps the status of that study.
+const known = new Map(data.map((r) => [r.id, r]));
+for (const v of allViews) {
+  const shown = v.route && known.get(v.route.split('?')[0].replace('/', ':'));
+  const paper = { bend: 'bend', findings: 'painless', tones: 'greenwood' }[v.kind];
+  // The eye is a drawn model on every view that does not lead to another study.
+  const drawn = v.organ === 'eye' && !shown;
+  const credit = shown ? shown.source : paper ? { name: papers[paper][0], url: 'https://doi.org/' + papers[paper][1], license: 'Numbers cited with their source' } : v.credit?.[0];
+  data.push(
+    record(
+      'page:' + v.key,
+      organs[v.organ].title + ' · ' + v.title,
+      'page',
+      shown ? shown.status : v.kind === 'gap' ? 'unresolved' : v.kind === 'tones' || (drawn && !['quiz', 'ladder'].includes(v.kind)) ? 'model' : paper ? 'reference' : credit && v.kind !== 'quiz' ? 'measured' : 'draft',
+      'explore/' + v.key,
+      ...[credit || { name: 'Human Atlas contributors', url: 'https://github.com/bokhodir3263-droid/Human_Atlas', license: 'CC BY 4.0' }],
+      {
+        organ: v.organ,
+        section: v.part,
+        about: v.about,
+        ...(pageFacts(v).length ? { statements: pageFacts(v).map(([text, source]) => ({ text, sources: [source].flat().map((k) => ({ name: papers[k][0], url: papers[k][1].startsWith('http') ? papers[k][1] : 'https://doi.org/' + papers[k][1] })) })) } : {}),
+        aliases: [...(viewTerms[v.key] || []), v.kind === 'quiz' ? 'practice question quiz' : '', v.kind === 'ladder' ? 'scales zoom steps' : ''].filter(Boolean),
+        links: [...(shown ? [shown.id] : []), ...(v.steps || []).map((s) => s.route?.split('?')[0].replace('molecule/', 'pdb:')).filter((id) => known.has(id))],
+        ...(v.steps ? { steps: v.steps.map((s) => ({ size: s.size, title: s.title, note: s.note })), missing: v.gap } : {}),
+        caveat:
+          v.kind === 'rhythm'
+            ? 'The ECG recordings are measured. The path of the signal beside them is a drawing. No expert has reviewed the page.'
+            : v.kind === 'bend'
+              ? 'The numbers are published averages of groups. The model beside them is a drawing that turns the bones of one patient by these averages.'
+              : v.kind === 'gaze'
+                ? 'The directions are published main actions for an eye that looks straight ahead. The movement and its size of 25° are drawn. Nothing was recorded.'
+              : drawn && v.kind !== 'ladder'
+                ? 'A drawn model of one left eye. Its artists changed the size and place of the muscles and the optic nerve. It is not a scan and does not show how eyes differ.'
+              : v.kind === 'tones'
+                ? 'The places are computed with a published formula for the average human ear. Nothing was recorded in one ear.'
+                : 'Short texts were written for the atlas. An expert review is recorded in data/catalog/reviews.json when there is one.',
       },
     ),
   );
