@@ -14,6 +14,7 @@ const readers = {
   case: () => import('./case-view.js').then((m) => m.caseView),
   twin: () => import('./case-view.js').then((m) => m.twinView),
   live: () => import('./live-volume.js').then((m) => m.liveView),
+  effort: () => import('./heart-effort.js').then((m) => m.effortView),
   rhythm: () => import('./rhythm.js').then((m) => m.rhythmView),
   walk: () => import('./walk-signals.js').then((m) => m.walkView),
   ears: () => import('./ear-gallery.js').then((m) => m.earsView),

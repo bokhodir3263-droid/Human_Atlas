@@ -18,6 +18,16 @@ function reader() {
   return loader;
 }
 export async function surfaces(url, signal, parts) {
+  // A model worked out in the browser: { part: { position, index } }
+  if (typeof url === 'function')
+    return new Map(
+      Object.entries(url()).map(([key, { position, index }]) => {
+        const g = new T.BufferGeometry();
+        g.setAttribute('position', new T.BufferAttribute(position, 3));
+        g.setIndex(new T.BufferAttribute(index, 1));
+        return [key, g];
+      }),
+    );
   // Some models keep one file per part
   if (Array.isArray(url)) {
     const found = new Map(),
@@ -33,7 +43,7 @@ export async function surfaces(url, signal, parts) {
   return found;
 }
 
-// files: one GLB address per frame. parts: [{ key, title, color, faded }]
+// files: one GLB address per frame, or a function that gives its surfaces. parts: [{ key, title, color, faded }]
 export async function stage(host, { files, parts, signal, label, yaw = 0, pitch = 0, zoom = 1.14, onPick, two = false }) {
   const canvas = el('canvas', { tabindex: '0', role: 'img', 'aria-label': label });
   const hint = el('span', { class: 'ex-name', hidden: '' });

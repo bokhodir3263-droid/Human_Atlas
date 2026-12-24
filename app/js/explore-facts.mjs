@@ -20,6 +20,8 @@ export const papers = {
   gases: book('22.5', '22-5-transport-of-gases'),
   myosin: ['UniProt P12883', 'https://www.uniprot.org/uniprotkb/P12883/entry'],
   adults: ['Kawel-Boehm et al. 2020', '10.1186/s12968-020-00683-3'],
+  effort: ['Schilling et al. 2024', '10.1038/s41598-024-54164-z'],
+  pulses: ['Schilling et al. 2024, tables 6 and 7', 'https://arxiv.org/abs/2311.14049v4'],
   views: ['Robinson et al. 2020', '10.1530/ERP-20-0026'],
   park: ['Park and Fishman 2017', '10.3390/jcdd4020007'],
   avb: ['Fumarulo et al. 2025', '10.3390/jcdd12080310'],
@@ -71,6 +73,11 @@ export const notes = {
     2: ['Pumps blood to the lungs.', 'heart'],
     3: ['Receives blood coming back from the lungs.', 'cycle'],
     4: ['Receives blood coming back from the body.', 'cycle'],
+  },
+  volunteers: {
+    1: ['Pumps blood into the aorta and to the whole body. The outline counts the small muscles inside the chamber as space.', ['heart', 'effort']],
+    5: ['The muscle around the left ventricle, between its outer and its inner outline. The wall of the right ventricle was not outlined.', 'effort'],
+    2: ['Pumps blood to the lungs.', 'heart'],
   },
   ear: { micro: ['The hollow in the bone that holds the fluid and the membranes of hearing and balance. This surface was drawn from the micro-CT.', 'labyrinth'] },
   muscle: {
@@ -185,6 +192,17 @@ export const studies = {
     ['In a cut straight across, the left ventricle is round and the right one lies in front of it like a crescent.', 'views'],
   ],
   'heart/move/beat': [valves, ['When the ventricles relax, the aortic and pulmonary valves close. Then the mitral and tricuspid valves open and the ventricles fill again.', 'cycle']],
+  'heart/move/volunteers': [
+    ['Fifteen healthy people took part, 7 men and 8 women, on average 55 years old.', 'effort'],
+    ['Software drew the outlines. People corrected them at the fullest and at the emptiest moment of the beat.', 'effort'],
+  ],
+  'heart/move/exercise': [
+    ['On average the hearts beat 67 times a minute at rest and 113 times during exercise.', 'pulses'],
+    ['The left ventricle pumped 79 ml with each beat at rest and 90 ml during exercise, on average. Most of the extra blood came from beating faster.', 'pulses'],
+    ['The blood pumped each minute is the pulse times the blood pumped with each beat.', 'rate'],
+    ['The volunteers exercised lying on their backs. The effort rose until the heart beat about 110 times a minute, and then to the hardest each person could manage.', 'effort'],
+    ['In three volunteers the films of the hardest effort were too poor to outline.', 'effort'],
+  ],
   'heart/move/rhythm': [
     ['At rest an adult heart usually beats 60 to 100 times a minute.', 'rate'],
     ['A first-degree block delays the beat. In a second-degree block some beats are lost. In a complete block atria and ventricles beat without each other.', 'conduction'],
@@ -254,7 +272,7 @@ export const studies = {
 };
 
 // Everything a view states, for the review fingerprint, the agent index and the tests: [sentence, sources]
-const subjects = { heart: 'heart', ear: 'ear', muscle: 'muscle', cell: 'cell' };
+const subjects = { heart: 'heart', volunteers: 'volunteers', ear: 'ear', muscle: 'muscle', cell: 'cell' };
 export function pageFacts(view) {
   const list = [...(studies[view.key] || [])];
   if (['case', 'twin'].includes(view.kind) && subjects[view.subject]) list.push(...Object.values(notes[view.subject]));

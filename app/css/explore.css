@@ -187,6 +187,100 @@ body.folded .ex-chips {
   pointer-events: none;
 }
 
+/* Three films on one clock */
+.ex-panels[data-n='3'] {
+  --n: 3;
+}
+.ex-rate {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 16px;
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--well-muted);
+}
+.ex-rate strong {
+  font: 500 var(--t-xl) / 1.1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--well-text);
+}
+.ex-lanes .trace {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.ex-lanes .spot {
+  fill: var(--pick);
+  stroke: var(--panel);
+  stroke-width: 1.5;
+}
+.ex-lanes .value {
+  font-variant-numeric: tabular-nums;
+  fill: var(--text);
+}
+.ex-chart small {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.ex-chart .hand {
+  fill: var(--panel);
+  stroke-width: 2;
+}
+
+/* Everyone at rest and during exercise, one dot for each person */
+.ex-spread {
+  margin-top: 14px;
+}
+.ex-spread > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.ex-spread > div span {
+  flex: 1;
+}
+.ex-spread strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ex-spread small {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+.ex-spread svg {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.ex-spread text {
+  font: 400 12px var(--font);
+  fill: var(--muted);
+}
+.ex-spread .grid {
+  stroke: var(--line);
+}
+.ex-spread circle {
+  fill: color-mix(in srgb, var(--accent) 45%, var(--panel));
+  stroke: var(--panel);
+  stroke-width: 1;
+  cursor: pointer;
+}
+.ex-spread .mean {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.ex-spread .link {
+  stroke: var(--pick-line);
+  stroke-width: 2;
+}
+.ex-spread .mine {
+  fill: var(--pick);
+  stroke-width: 2;
+  cursor: default;
+}
+
 /* Tools of the cut */
 .ex-range input {
   width: clamp(64px, 6.4vw, 140px);
@@ -882,6 +976,23 @@ html.embed body {
   /* Two pictures that are compared get the same size and so the same scale. */
   .ex-panels[data-n='2']:not(:has(.ex-3d)) {
     grid-template-rows: repeat(2, minmax(195px, 1fr));
+  }
+  .ex-panels[data-n='3'] {
+    flex: none;
+    height: 62vw;
+  }
+  .ex-films figcaption {
+    left: 8px;
+    max-width: calc(100% - 12px);
+    font-size: var(--t-xs);
+  }
+  .ex-rate {
+    bottom: 6px;
+    left: 8px;
+    font-size: var(--t-xs);
+  }
+  .ex-rate strong {
+    font-size: var(--t-md);
   }
   .ex-heart svg {
     position: absolute;

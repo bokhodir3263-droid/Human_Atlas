@@ -24,13 +24,13 @@ export function healthyRange(s) {
   const box = el('section', { class: 'ex-healthy' }, el('h2', { text: 'Beside healthy adults' }));
   for (const r of adults.rows) {
     const i = s.parts.findIndex((p) => p.label === r.part),
-      values = s.frames.map((f) => f.values[i]),
+      values = s.measured?.[r.part] || s.frames.map((f) => f.values[i]),
       full = Math.max(...values),
       empty = Math.min(...values);
     box.append(el('h3', { text: r.title }), row('Filled', full, ' ml', r.full, 260), row('After pumping', empty, ' ml', r.empty, 260), row('Share pumped out', (100 * (full - empty)) / full, '%', r.share, 100));
   }
   box.append(
-    el('p', { class: 'quiet', text: 'The orange line is this heart. The bars hold about 95% of healthy adults, measured by MRI. This heart was measured by CT, and the sex of the patient was not published, so this is a comparison and not a diagnosis.' }),
+    el('p', { class: 'quiet', text: s.rangeNote || 'The orange line is this heart. The bars hold about 95% of healthy adults, measured by MRI. This heart was measured by CT, and the sex of the patient was not published, so this is a comparison and not a diagnosis.' }),
     cite(adults.source),
   );
   return box;

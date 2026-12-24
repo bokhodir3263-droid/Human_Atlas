@@ -3,6 +3,7 @@
 import { steadyFetch } from './steady-fetch.mjs';
 import { notes } from './explore-facts.mjs';
 import { volumeOf, unpackLabels, refine, heartFrame, heartPlane, norm, cross, rotate, add } from './volume-plane.mjs';
+import { chamber, wall, ringOf, fill } from './heart-rings.mjs';
 
 const DATA = new URL('../../data/', import.meta.url);
 const catalogs = new Map();
@@ -79,22 +80,23 @@ function planes(volume, views, centre = middleOf(volume), room) {
     reach = (d) => Math.abs(d[0]) * span[0] + Math.abs(d[1]) * span[1] + Math.abs(d[2]) * span[2];
   return Object.entries(views).map(([id, v]) => {
     const normal = cross(v.across, v.down),
-      width = reach(v.across),
-      height = reach(v.down),
+      width = v.width || reach(v.across),
+      height = v.height || reach(v.down),
       depth = reach(normal);
     return {
       id,
       title: v.title,
       width,
       height,
-      slide: [-depth / 2, depth / 2],
+      slide: v.slide || [-depth / 2, depth / 2],
+      step: v.step,
       at({ slide = 0, turn = 0, tilt = 0 }) {
         // Turn swings the cut about its upright, tilt about its level axis. Both keep its middle in place.
         let across = rotate(v.across, v.down, turn),
           n = cross(across, v.down);
         const down = norm(rotate(v.down, across, tilt));
         n = cross(across, down);
-        const middle = add(centre, n, slide);
+        const middle = add(v.centre || centre, n, slide);
         return { centre: add(middle, down, -height / 2), across: norm(across), down };
       },
     };
@@ -170,6 +172,129 @@ async function heart(_, signal) {
     look: { yaw: 18, pitch: 8 },
     probe: frame,
     empty: 'Labels only. The gray CT pictures of this heart were not released.',
+  };
+}
+
+// ---------------------------------------------------------------- fifteen volunteers on MRI
+// A film stored as one picture that holds all its moments side by side
+export async function tiles(entry, signal) {
+  const r = await steadyFetch(new URL(entry.file, DATA), { signal });
+  if (!r.ok) throw Error('A film file answered ' + r.status);
+  const page = await createImageBitmap(await r.blob());
+  signal?.throwIfAborted();
+  return page;
+}
+function grayOf(page, { room, columns, count }) {
+  const c = document.createElement('canvas');
+  c.width = page.width;
+  c.height = page.height;
+  const pen = c.getContext('2d', { willReadFrequently: true });
+  pen.drawImage(page, 0, 0);
+  const { data } = pen.getImageData(0, 0, c.width, c.height),
+    out = new Uint8Array(count * room * room);
+  for (let i = 0, o = 0; i < count; i++)
+    for (let y = 0; y < room; y++) {
+      let from = ((Math.floor(i / columns) * room + y) * page.width + (i % columns) * room) * 4;
+      for (let x = 0; x < room; x++, from += 4) out[o++] = data[from] || 1; // 0 is kept for places outside the film
+    }
+  return out;
+}
+export const volunteer = (id) => 'Volunteer ' + Number(id);
+async function volunteers(id, signal) {
+  const c = await catalog('heart-films'),
+    p = c.people.find((x) => x.id === id) || c.people.find((x) => x.id === '14'),
+    { film } = p,
+    room = film.room,
+    pixel = c.pixelMm;
+  const [raw, page] = await Promise.all([load(p.rings, signal), tiles(film, signal)]);
+  const store = { data: new Int16Array(raw.buffer, raw.byteOffset, raw.length / 2), shape: p.rings.shape, empty: c.empty, unit: c.unitMm, step: c.stepMm };
+  const all = grayOf(page, film);
+  page.close();
+  // The middle of the outlines is the middle of the model. The film reaches further, up to the atria and the great vessels.
+  const [first, last] = p.slices,
+    middle = (first + last) / 2,
+    left = (film.corner[0] - p.middle[0]) * pixel,
+    top = (film.corner[1] - p.middle[1]) * pixel;
+  const volume = (data) => volumeOf(data, [room, room, film.slices], [left, -top, middle * c.stepMm], [pixel, -pixel, -c.stepMm]);
+  const each = room * room,
+    grays = [],
+    marks = [];
+  function gray(f) {
+    if (!grays[f]) {
+      const out = new Uint8Array(each * film.slices);
+      for (let s = 0; s < film.slices; s++) out.set(all.subarray((s * film.moments + f) * each, (s * film.moments + f + 1) * each), s * each);
+      grays[f] = volume(out);
+    }
+    return grays[f];
+  }
+  function labels(f) {
+    if (!marks[f]) {
+      const out = new Uint8Array(each * film.slices);
+      for (let s = first; s <= last; s++)
+        for (const [kind, label] of [[1, 5], [0, 1], [2, 2]]) {
+          const ring = ringOf(store, f, kind, s - first);
+          if (ring) fill(out, s * each, room, ring, { unit: c.unitMm, left, top, pixel }, label);
+        }
+      marks[f] = volume(out);
+    }
+    return marks[f];
+  }
+  // The line between the middles of both ventricles gives the direction of the long cuts.
+  const centre = (kind) => {
+    let x = 0,
+      y = 0,
+      n = 0;
+    for (let s = 0; s <= last - first; s++) {
+      const ring = ringOf(store, 0, kind, s);
+      for (let i = 0; ring && i < ring.length; i += 2, n++) {
+        x += ring[i] * c.unitMm;
+        y -= ring[i + 1] * c.unitMm;
+      }
+    }
+    return [x / n, y / n, 0];
+  };
+  const lv = centre(0),
+    rv = centre(2),
+    along = norm([lv[0] - rv[0], lv[1] - rv[1], 0]),
+    aside = [along[1], -along[0], 0],
+    tall = film.slices * c.stepMm,
+    reach = [-room * pixel * 0.3, room * pixel * 0.3],
+    up = (middle - (film.slices - 1) / 2) * c.stepMm;
+  const views = {
+    across: { title: 'Across', across: [1, 0, 0], down: [0, -1, 0], centre: [left + ((room - 1) / 2) * pixel, -top - ((room - 1) / 2) * pixel, 0], width: room * pixel, height: room * pixel, slide: [-middle * c.stepMm, (film.slices - 1 - middle) * c.stepMm], step: c.stepMm },
+    both: { title: 'Lengthwise', across: along, down: [0, 0, 1], centre: [(lv[0] + rv[0]) / 2, (lv[1] + rv[1]) / 2, up], width: room * pixel, height: tall, slide: reach },
+    left: { title: 'Left side', across: aside, down: [0, 0, 1], centre: [lv[0], lv[1], up], width: room * pixel, height: tall, slide: reach },
+  };
+  const part = (key, label, title, note, more) => ({ key: 'volunteer-' + key, label, title, color: heartColors[label], note: note?.[0], source: note?.[1], ...more });
+  const n = notes.volunteers;
+  return {
+    id: p.id,
+    title: volunteer(p.id),
+    unit: 'mm',
+    body: false,
+    window: 68,
+    images: [{ key: 'mri', title: 'MRI' }],
+    gray: async (_, f = 0) => gray(f),
+    labels: async (f = 0) => labels(f),
+    parts: [part('left', 1, 'Left ventricle', n[1]), part('wall', 5, 'Wall of the left ventricle', n[5], { faded: 0.42 }), part('right', 2, 'Right ventricle', n[2])],
+    frames: p.volumes.map(([inner, outer, right], i) => ({
+      title: Math.round((100 * i) / c.moments) + '% of the beat',
+      values: [inner, outer - inner, right],
+      file: () => ({ 'volunteer-left': chamber(store, i, 0), 'volunteer-wall': wall(store, i, 1, 0), 'volunteer-right': chamber(store, i, 2) }),
+      i,
+    })),
+    frameMs: 40,
+    curves: {
+      title: 'Space inside each ventricle', unit: 'ml', of: [0, 2], cycle: 'Share of one beat',
+      marks: [['lv', 0], ['rv', 1]].flatMap(([side, line]) => Object.values(p.corrected[side]).map(([frame, value]) => ({ line, frame, value }))),
+      note: 'Lines: drawn by software. Rings: corrected by people.',
+    },
+    measured: { 1: Object.values(p.corrected.lv).map((x) => x[1]), 2: Object.values(p.corrected.rv).map((x) => x[1]) },
+    rangeNote: 'The orange line is this volunteer, from the outlines corrected by people. The bars hold about 95% of healthy adults. Both were measured by MRI, and both count the small muscles inside the chamber as space.',
+    planes: planes(gray(0), views),
+    look: { yaw: -38, pitch: 14 },
+    choices: c.people.map((x) => [x.id, volunteer(x.id)]),
+    info: 'A healthy volunteer at rest. Software drew the outlines at all 25 moments. The slices lie 6.6 mm apart, so the surface between them is filled in, and the tip and the base end flat.',
   };
 }
 
@@ -440,5 +565,5 @@ async function cell() {
   };
 }
 
-const makers = { heart, lungs, 'heart-window': heartWindow, column, tumour, spine, ear, muscle, cell };
+const makers = { heart, volunteers, lungs, 'heart-window': heartWindow, column, tumour, spine, ear, muscle, cell };
 export const subject = (name, id, signal) => makers[name](id, signal);

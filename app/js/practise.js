@@ -2,7 +2,7 @@
 // The questions follow one number, so a shared link asks the same ones.
 import { el } from './ui.js';
 import { icon } from './icons.js';
-import { subject, spineCases, landmarks } from './explore-load.js';
+import { subject, spineCases, landmarks, catalog } from './explore-load.js';
 import { regions, cross, sub, dot } from './volume-plane.mjs';
 import { slicer } from './slice.js';
 import { stage, T } from './stage3d.js';
@@ -131,8 +131,8 @@ async function find({ view, place, signal, facts }) {
   const box = panel('');
   place.append(box);
   let subjectNow, labels, gray, shown, answerOn = null, hit;
-  const slice = slicer(box, { label: 'A cut through the scan. Click the part that is asked for, or show the choices.', signal, unit: view.subject === 'muscle' ? 'µm' : 'mm', body: view.subject !== 'muscle', onPick: (h) => hit?.(h) });
-  const cases = view.subject === 'spine' ? (await spineCases()).map((c) => c.patient) : view.subject === 'muscle' ? ['GT073_A3', 'GT109_A1'] : [null];
+  const slice = slicer(box, { label: 'A cut through the scan. Click the part that is asked for, or show the choices.', signal, unit: view.subject === 'muscle' ? 'µm' : 'mm', body: !['muscle', 'volunteers'].includes(view.subject), onPick: (h) => hit?.(h) });
+  const cases = view.subject === 'spine' ? (await spineCases()).map((c) => c.patient) : view.subject === 'muscle' ? ['GT073_A3', 'GT109_A1'] : view.subject === 'volunteers' ? (await catalog('heart-films')).people.map((p) => p.id) : [null];
   let queue = [];
   function draw(names) {
     slice.draw({ ...shown, gray, labels, parts: subjectNow.parts, selected: names ? answerOn : null, outlines: !!names, tint: 0, names: !!names, words: say, clear: true });

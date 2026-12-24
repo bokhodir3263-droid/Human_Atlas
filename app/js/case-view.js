@@ -188,7 +188,7 @@ export async function caseView(root, { view, settings, signal, facts, changed, s
       label: 'The cut as a flat picture. Step through it with the arrow keys.',
       signal,
       unit: s.unit,
-      body: s.unit === 'mm',
+      body: s.body ?? s.unit === 'mm',
       onStep: (n) => controls.step(n),
       onPick: (hit) => pick(s.parts.find((p) => p.label === hit?.label)?.key || null),
     });
@@ -200,6 +200,21 @@ export async function caseView(root, { view, settings, signal, facts, changed, s
 
   function redraw() {
     if (!queued) queued = requestAnimationFrame(paint);
+  }
+  // A film that reaches far beyond the model is shown in the model through a round window, `s.window` mm wide to each side.
+  const round = document.createElement('canvas');
+  function look({ centre, across, down }) {
+    const { image, mm } = slice,
+      pen = round.getContext('2d'),
+      at = (d) => -centre.reduce((sum, v, i) => sum + v * d[i], 0) / mm;
+    if (round.width !== image.width || round.height !== image.height) Object.assign(round, { width: image.width, height: image.height });
+    else pen.clearRect(0, 0, round.width, round.height);
+    pen.save();
+    pen.beginPath();
+    pen.arc(at(across) + image.width / 2, at(down), s.window / mm, 0, 7);
+    pen.clip();
+    pen.drawImage(image, 0, 0);
+    pen.restore();
   }
   function paint() {
     queued = 0;
@@ -217,9 +232,11 @@ export async function caseView(root, { view, settings, signal, facts, changed, s
       fan: view.probe && frame.fan,
       marks: s.marks?.map((m) => ({ ...m, near: s.unit === 'mm' ? 0.6 : 0.2 })),
       words: say,
-      clear: true,
+      // Dark places inside a film belong to it. Only what lies outside is left out.
+      clear: s.window ? 1 : true,
     });
-    card ||= three.card('cut', slice.image);
+    if (s.window) look(plane);
+    card ||= three.card('cut', s.window ? round : slice.image);
     card.set(plane, slice.mm, state.open);
     if (probe) {
       const y = new T.Vector3(...plane.down).negate(),
@@ -474,16 +491,18 @@ function curves(s, go) {
   const lines = s.curves.sum
     ? [{ title: s.curves.title, color: 'var(--accent)', values: s.frames.map((f) => s.curves.sum.reduce((t, i) => t + f.values[i], 0)) }]
     : s.curves.of.map((i) => ({ title: s.parts[i].title, color: s.parts[i].color, values: s.frames.map((f) => f.values[i]) }));
-  const every = lines.flatMap((l) => l.values),
+  const every = [...lines.flatMap((l) => l.values), ...(s.curves.marks || []).map((m) => m.value)],
     top = Math.max(...every),
     low = s.curves.sum ? Math.min(...every) : 0;
   const pad = s.curves.sum ? (top - low) * 0.15 : 0,
     a = low - pad,
     b = top * (s.curves.sum ? 1 : 1.06) + pad;
-  const W = 720,
+  // A phone gets a narrower drawing, so its words stay readable. The names stand above it there.
+  const small = innerWidth < 600,
+    W = small ? 372 : 720,
     H = 150,
-    L = 46,
-    R = 128,
+    L = small ? 34 : 46,
+    R = small ? 10 : 128,
     X = (i) => L + ((W - L - R) * i) / (n - 1),
     Y = (v) => 14 + (H - 38) * (1 - (v - a) / (b - a));
   const picture = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': say(s.curves.title) });
@@ -496,13 +515,15 @@ function curves(s, go) {
   const over = Math.max(0, (ends.at(-1)?.y || 0) - (H - 20));
   for (const { l, y } of ends) {
     picture.append(svg('path', { d: l.values.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(''), fill: 'none', stroke: l.color, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
-    if (lines.length > 1) picture.append(Object.assign(svg('text', { x: X(n - 1) + 10, y: y - over }), { textContent: say(l.title) }));
+    if (lines.length > 1 && !small) picture.append(Object.assign(svg('text', { x: X(n - 1) + 10, y: y - over }), { textContent: say(l.title) }));
   }
   const cursor = svg('line', { y1: 10, y2: H - 24, class: 'cursor' }),
     dots = lines.map((l) => svg('circle', { r: 4, fill: l.color, class: 'dot' }));
+  // Moments that people measured themselves, where the line comes from software
+  for (const m of s.curves.marks || []) picture.append(svg('circle', { cx: X(m.frame), cy: Y(m.value), r: 6, class: 'hand', stroke: lines[m.line].color }));
   picture.append(cursor, ...dots, Object.assign(svg('text', { x: L, y: H - 6 }), { textContent: say(s.curves.cycle) + ' →' }));
   const values = el('div', { class: 'ex-values' });
-  const box = el('div', { class: 'ex-chart' }, el('div', {}, el('b', { text: s.curves.title }), values), picture);
+  const box = el('div', { class: 'ex-chart' }, el('div', {}, el('b', { text: s.curves.title }), values, s.curves.note ? el('small', { text: s.curves.note }) : null), picture);
   picture.addEventListener('pointerdown', (e) => {
     const r = picture.getBoundingClientRect(),
       x = ((e.clientX - r.left) / r.width) * W;

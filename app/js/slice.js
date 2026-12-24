@@ -68,7 +68,7 @@ export function slicer(host, { label, signal, onPick, onStep, unit = 'mm', body 
             b += (c[2] - b) * t;
           }
           // Air around the body is left out, so the cut stands in the model without a black frame.
-          if (s.clear && gray[i] < 14 && !k) a = 0;
+          if (s.clear && gray[i] < (s.clear === true ? 14 : s.clear) && !k) a = 0;
         } else {
           const c = colors[k];
           if (!c) a = 0;

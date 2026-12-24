@@ -1,8 +1,8 @@
 // The organ pages: five parts each, every route and source exists, the files match their checksums, the cuts
 // are placed correctly and a review counts only for the text it was given for.
 // --browser opens every view on a desktop and a phone, answers a question of every kind and uses a framed view.
-// SHOTS=<folder> keeps pictures. ONLY=<text> limits the views. PART=desktop, phone or use runs one part, so that
-// the three can run side by side.
+// SHOTS=<folder> keeps pictures. ONLY=<text> limits the views. PART=desktop, phone or use runs one part, and
+// STEP=probe, quiz, hearts, bend, tones or frames one step of use, so that parts can run side by side.
 import { run as plugin } from '../plugins/human-atlas/atlas.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -35,7 +35,7 @@ for (const v of allViews) {
   keys.add(v.key);
   assert(v.title && v.about && v.about.length < 330, v.key + ' text');
   for (const c of v.credit || []) assert(credits[c], v.key + ' names the unknown source ' + c);
-  if (['case', 'twin', 'live', 'rhythm', 'walk', 'ears', 'quiz', 'bend'].includes(v.kind)) assert(v.credit?.length, v.key + ' has no source');
+  if (['case', 'twin', 'live', 'rhythm', 'walk', 'ears', 'quiz', 'bend', 'effort'].includes(v.kind)) assert(v.credit?.length, v.key + ' has no source');
   if (v.kind === 'page') assert(v.route, v.key + ' has no route');
   for (const s of v.steps || []) {
     if (s.view) assert(organs[v.organ].views.some((x) => x.id === s.view), v.key + ' step ' + s.view);
@@ -221,6 +221,151 @@ async function browser() {
       for (const e of page.querySelectorAll('.ex-3d, .ex-cut, .ex-body iframe')) if (e.checkVisibility() && e.clientHeight < 120) out.push(e.className + ' is only ' + e.clientHeight + ' high');
       return out;
     });
+  const steps = {
+    async probe(p) {
+      await p.goto(base + '#/explore/heart/cut/probe');
+      await visit(p, 'explore/heart/cut/probe');
+      // The probe: the cut and the address follow the control, and the link opens the same cut.
+      const before = await report(p);
+      const tilt = p.getByRole('slider', { name: 'Tilt', exact: true });
+      await tilt.focus();
+      for (let i = 0; i < 5; i++) await p.keyboard.press('ArrowRight');
+      await p.waitForFunction(() => /tilt=/.test(location.hash));
+      const after = await report(p);
+      assert.notDeepEqual(after, before);
+      const address = await p.evaluate(() => location.hash);
+      await p.goto('about:blank');
+      await p.goto(base + address);
+      await visit(p, address.slice(2));
+      assert.deepEqual(await report(p), after, 'a link opens the same cut');
+      // The five parts stay on the page of the organ.
+      await p.locator('.ex-parts-tabs [data-part=practise]').click();
+      await p.waitForFunction(() => location.hash.startsWith('#/explore/heart/practise/'));
+    },
+    async quiz(p) {
+      // One question of each kind, answered right through the list of choices or the picture
+      for (const x of allViews.filter((y) => y.kind === 'quiz')) {
+        const ask = async () => {
+          await p.goto('about:blank');
+          await p.goto(base + '#/' + x.address + '?q=11');
+          await visit(p, x.address + '?q=11');
+          const help = p.getByRole('button', { name: 'Show choices', exact: true });
+          if (await help.isVisible()) await help.click();
+          const now = await report(p);
+          assert.equal(now.question, 11, x.key);
+          assert.equal(now.answer, null, x.key + ' tells the answer before it is given');
+          return now;
+        };
+        const first = await ask();
+        await p.locator('.ex-answers button').first().click();
+        const { answer } = await report(p);
+        assert(answer, x.key + ' has no answer');
+        const second = await ask();
+        assert.equal(second.text, first.text, x.key + ' asks something else through the same link');
+        await p.locator(`.ex-answers button[data-answer="${answer}"]`).click();
+        if (x.quiz === 'find') assert.equal((await report(p)).unit, x.subject === 'muscle' ? 'µm' : 'mm', x.key + ' scale');
+        assert.deepEqual([(await report(p)).right, await p.locator('.ex-ask').getAttribute('data-result')], [1, 'right'], x.key);
+        await shot(p, 'answer-' + x.key);
+        await p.keyboard.press('Enter');
+        await p.waitForFunction(() => /q=12/.test(location.hash)).catch(async () => assert.fail(x.key + ' stays at ' + (await p.evaluate(() => location.hash + ' ' + document.activeElement.outerHTML.slice(0, 90)))));
+      }
+    },
+    async hearts(p) {
+      // The heart beside healthy adults: six bars, and every sentence on the page links to its paper
+      await p.goto(base + '#/explore/heart/look/chambers');
+      await visit(p, 'explore/heart/look/chambers');
+      assert.equal(await p.locator('.ex-healthy .ex-range-row').count(), 6);
+      assert.equal(await p.locator('.ex-studies li').count(), await p.locator('.ex-studies li .ex-cite a[href^="https://"]').count());
+      // Fifteen healthy hearts: another volunteer brings another heart, and the chart marks four corrected values.
+      await visit(p, 'explore/heart/move/volunteers?play=0&frame=9');
+      const heart = await report(p);
+      assert.equal(await p.locator('.ex-chart .hand').count(), 4);
+      assert.equal(await p.locator('.ex-healthy .ex-range-row').count(), 6);
+      await shot(p, 'use-volunteers');
+      await p.locator('.tray select').first().selectOption('05');
+      await p.waitForFunction(() => /case=05/.test(location.hash));
+      await visit(p, 'explore/heart/move/volunteers?play=0&frame=9&case=05');
+      assert.notDeepEqual(await report(p), heart);
+      // Rest and exercise: the films follow one clock, and three volunteers have no outlines at the hardest effort.
+      await visit(p, 'explore/heart/move/exercise?play=0&at=30');
+      const calm = await report(p);
+      assert.deepEqual([calm.case, calm.at, calm.seconds, calm.running], ['07', 30, 1, false]);
+      assert(calm.areas.most > 0 && calm.exercise.rate > calm.rest.rate);
+      assert.equal(await p.locator('.ex-spread').count(), 4);
+      assert.equal(await p.locator('.ex-spread').first().locator('circle').count(), 30);
+      await p.getByRole('button', { name: 'Play', exact: true }).click();
+      await p.waitForTimeout(700);
+      await p.getByRole('button', { name: 'Pause', exact: true }).click();
+      const later = await report(p);
+      assert(later.at > 34 && later.at < 90, 'the films run in real time, now at ' + later.at);
+      await p.locator('.ex-spread circle[data-id="05"]').first().click();
+      await p.waitForFunction(() => /case=05/.test(location.hash));
+      await visit(p, 'explore/heart/move/exercise?play=0&case=05');
+      assert.equal((await report(p)).areas.most, null);
+      assert.equal(await p.getByText('The authors could not outline this film.').count(), 1);
+      await shot(p, 'use-exercise');
+    },
+    async bend(p) {
+      // The bending back: another group changes the numbers, the model and the address.
+      await visit(p, 'explore/spine/move/bend?at=50');
+      const forward = await report(p);
+      assert.equal(forward.at, 50);
+      assert.deepEqual(forward.degrees, [null, 9.5, 10.6, 10.4, 5.7]);
+      assert.deepEqual([forward.way, forward.shares], ['down', [41, 35, 18, 5]]);
+      await p.getByRole('button', { name: 'Coming back up' }).click();
+      await p.waitForFunction(() => /way=up/.test(location.hash));
+      assert.deepEqual((await report(p)).shares, [16, 27, 37, 20]);
+      await p.locator('.ex-course .band').first().click();
+      assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').innerText().then((t) => t.slice(0, 5)), 'L2/L3');
+      assert.equal(await p.locator('.ex-course .band[data-on=true]').count(), 1);
+      await p.locator('.tray select').selectOption('side');
+      await p.waitForFunction(() => /group=side/.test(location.hash));
+      assert.deepEqual((await report(p)).degrees, [8.8, 9.1, 8.4, 5.9, 2.7]);
+      assert.equal(await p.locator('.ex-bars button').count(), 5);
+      assert.equal(await p.locator('.ex-course').count(), 0);
+      await p.locator('.ex-bars button').last().click();
+      assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').count(), 1);
+    },
+    async tones(p) {
+      // The tone map: a tone from the table moves the mark, and the sound stops by itself or by hand.
+      await visit(p, 'explore/ear/move/tones');
+      await p.getByRole('button', { name: '4 kHz', exact: true }).click();
+      assert.deepEqual(await report(p).then((r) => [r.hz, r.mm, r.sounding]), [4000, 11.55, false]);
+      await p.getByRole('button', { name: 'Play the tone' }).click();
+      assert.equal((await report(p)).sounding, true);
+      await p.getByRole('button', { name: 'Stop the tone' }).click();
+      assert.equal((await report(p)).sounding, false);
+      // A muscle tells what it does and when these people used it.
+      await visit(p, 'explore/muscle/move/walk');
+      await p.getByRole('button', { name: 'Tibialis anterior', exact: true }).click();
+      assert.match(await p.locator('.ex-fact').innerText(), /Raises the front of the foot[\s\S]*OpenStax[\s\S]*% of the stride/);
+      await p.waitForFunction(() => /muscle=TA/.test(location.hash));
+    },
+    async frames(p) {
+      // A framed view shows its source and no menus.
+      await p.goto(base + '?embed=1#/explore/spine/cut/planes');
+      await visit(p, 'explore/spine/cut/planes');
+      assert(await p.locator('.ex-source').isVisible());
+      assert(!(await p.locator('.levels').isVisible()) && !(await p.locator('.ex-parts-tabs').isVisible()));
+      await shot(p, 'embed');
+      // The box with the link, the code and the lesson
+      await p.goto(base + '#/explore/ear/look/many');
+      await visit(p, 'explore/ear/look/many');
+      await p.locator('.ex-use').click();
+      const code = await p.getByRole('textbox', { name: 'On another website' }).inputValue();
+      assert.match(code, /^<iframe src="http:\/\/127\.0\.0\.1:\d+\/app\/\?embed=1#\/explore\/ear\/look\/many/);
+      await shot(p, 'use');
+      await p.getByRole('link', { name: 'Open the ready lesson' }).click();
+      await p.waitForFunction(() => location.hash.startsWith('#/present/lesson/'));
+      await p.waitForTimeout(500);
+      await shot(p, 'lesson');
+      // A lesson packed by the agent plugin opens in the app
+      const made = plugin('lesson', { title: 'Agent’s lesson', ids: ['page:heart/move/rhythm', 'pdb:6JXT'] });
+      await p.goto(base + made.route);
+      await p.getByRole('heading', { name: 'Agent’s lesson' }).waitFor();
+      assert.equal(await p.locator('.lesson-steps li').count(), 2);
+    },
+  };
   const only = process.env.ONLY,
     list = allViews.filter((x) => !only || x.address.includes(only));
   try {
@@ -251,115 +396,24 @@ async function browser() {
     );
     if (!only && (!part || part === 'use')) await use(await open({ viewport: { width: 1280, height: 840 } }, 'use'));
   } finally {
-    await chrome.close();
+    // Chrome sometimes does not confirm that it closed. Everything is checked by then, so do not wait for it for long.
+    const closed = await Promise.race([chrome.close().then(() => true), new Promise((done) => setTimeout(done, 8000))]);
+    if (!closed) console.log('  the browser did not confirm that it closed');
+    server.closeAllConnections();
     server.close();
   }
   async function use(p) {
     p.setDefaultTimeout(12000);
-    await p.goto(base + '#/explore/heart/cut/probe');
-    await visit(p, 'explore/heart/cut/probe');
-    // The probe: the cut and the address follow the control, and the link opens the same cut.
-    const before = await report(p);
-    const tilt = p.getByRole('slider', { name: 'Tilt', exact: true });
-    await tilt.focus();
-    for (let i = 0; i < 5; i++) await p.keyboard.press('ArrowRight');
-    await p.waitForFunction(() => /tilt=/.test(location.hash));
-    const after = await report(p);
-    assert.notDeepEqual(after, before);
-    const address = await p.evaluate(() => location.hash);
-    await p.goto('about:blank');
-    await p.goto(base + address);
-    await visit(p, address.slice(2));
-    assert.deepEqual(await report(p), after, 'a link opens the same cut');
-    // The five parts stay on the page of the organ.
-    await p.locator('.ex-parts-tabs [data-part=practise]').click();
-    await p.waitForFunction(() => location.hash.startsWith('#/explore/heart/practise/'));
-    // One question of each kind, answered right through the list of choices or the picture
-    for (const x of allViews.filter((y) => y.kind === 'quiz')) {
-      const ask = async () => {
-        await p.goto('about:blank');
-        await p.goto(base + '#/' + x.address + '?q=11');
-        await visit(p, x.address + '?q=11');
-        const help = p.getByRole('button', { name: 'Show choices', exact: true });
-        if (await help.isVisible()) await help.click();
-        const now = await report(p);
-        assert.equal(now.question, 11, x.key);
-        assert.equal(now.answer, null, x.key + ' tells the answer before it is given');
-        return now;
-      };
-      const first = await ask();
-      await p.locator('.ex-answers button').first().click();
-      const { answer } = await report(p);
-      assert(answer, x.key + ' has no answer');
-      const second = await ask();
-      assert.equal(second.text, first.text, x.key + ' asks something else through the same link');
-      await p.locator(`.ex-answers button[data-answer="${answer}"]`).click();
-      if (x.quiz === 'find') assert.equal((await report(p)).unit, x.subject === 'muscle' ? 'µm' : 'mm', x.key + ' scale');
-      assert.deepEqual([(await report(p)).right, await p.locator('.ex-ask').getAttribute('data-result')], [1, 'right'], x.key);
-      await shot(p, 'answer-' + x.key);
-      await p.keyboard.press('Enter');
-      await p.waitForFunction(() => /q=12/.test(location.hash)).catch(async () => assert.fail(x.key + ' stays at ' + (await p.evaluate(() => location.hash + ' ' + document.activeElement.outerHTML.slice(0, 90)))));
+    await p.goto(base + '#/explore/heart');
+    // STEP=<name> runs one of these alone.
+    for (const [name, step] of Object.entries(steps)) {
+      if (process.env.STEP && process.env.STEP !== name) continue;
+      const began = Date.now();
+      await step(p);
+      console.log('  ' + name + ', ' + Math.round((Date.now() - began) / 1000) + ' s');
     }
-    // The heart beside healthy adults: six bars, and every sentence on the page links to its paper
-    await p.goto(base + '#/explore/heart/look/chambers');
-    await visit(p, 'explore/heart/look/chambers');
-    assert.equal(await p.locator('.ex-healthy .ex-range-row').count(), 6);
-    assert.equal(await p.locator('.ex-studies li').count(), await p.locator('.ex-studies li .ex-cite a[href^="https://"]').count());
-    // The bending back: another group changes the numbers, the model and the address.
-    await visit(p, 'explore/spine/move/bend?at=50');
-    const forward = await report(p);
-    assert.equal(forward.at, 50);
-    assert.deepEqual(forward.degrees, [null, 9.5, 10.6, 10.4, 5.7]);
-    assert.deepEqual([forward.way, forward.shares], ['down', [41, 35, 18, 5]]);
-    await p.getByRole('button', { name: 'Coming back up' }).click();
-    await p.waitForFunction(() => /way=up/.test(location.hash));
-    assert.deepEqual((await report(p)).shares, [16, 27, 37, 20]);
-    await p.locator('.ex-course .band').first().click();
-    assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').innerText().then((t) => t.slice(0, 5)), 'L2/L3');
-    assert.equal(await p.locator('.ex-course .band[data-on=true]').count(), 1);
-    await p.locator('.tray select').selectOption('side');
-    await p.waitForFunction(() => /group=side/.test(location.hash));
-    assert.deepEqual((await report(p)).degrees, [8.8, 9.1, 8.4, 5.9, 2.7]);
-    assert.equal(await p.locator('.ex-bars button').count(), 5);
-    assert.equal(await p.locator('.ex-course').count(), 0);
-    await p.locator('.ex-bars button').last().click();
-    assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').count(), 1);
-    // The tone map: a tone from the table moves the mark, and the sound stops by itself or by hand.
-    await visit(p, 'explore/ear/move/tones');
-    await p.getByRole('button', { name: '4 kHz', exact: true }).click();
-    assert.deepEqual(await report(p).then((r) => [r.hz, r.mm, r.sounding]), [4000, 11.55, false]);
-    await p.getByRole('button', { name: 'Play the tone' }).click();
-    assert.equal((await report(p)).sounding, true);
-    await p.getByRole('button', { name: 'Stop the tone' }).click();
-    assert.equal((await report(p)).sounding, false);
-    // A muscle tells what it does and when these people used it.
-    await visit(p, 'explore/muscle/move/walk');
-    await p.getByRole('button', { name: 'Tibialis anterior', exact: true }).click();
-    assert.match(await p.locator('.ex-fact').innerText(), /Raises the front of the foot[\s\S]*OpenStax[\s\S]*% of the stride/);
-    await p.waitForFunction(() => /muscle=TA/.test(location.hash));
-    // A framed view shows its source and no menus.
-    await p.goto(base + '?embed=1#/explore/spine/cut/planes');
-    await visit(p, 'explore/spine/cut/planes');
-    assert(await p.locator('.ex-source').isVisible());
-    assert(!(await p.locator('.levels').isVisible()) && !(await p.locator('.ex-parts-tabs').isVisible()));
-    await shot(p, 'embed');
-    // The box with the link, the code and the lesson
-    await p.goto(base + '#/explore/ear/look/many');
-    await visit(p, 'explore/ear/look/many');
-    await p.locator('.ex-use').click();
-    const code = await p.getByRole('textbox', { name: 'On another website' }).inputValue();
-    assert.match(code, /^<iframe src="http:\/\/127\.0\.0\.1:\d+\/app\/\?embed=1#\/explore\/ear\/look\/many/);
-    await shot(p, 'use');
-    await p.getByRole('link', { name: 'Open the ready lesson' }).click();
-    await p.waitForFunction(() => location.hash.startsWith('#/present/lesson/'));
-    await p.waitForTimeout(500);
-    await shot(p, 'lesson');
-    // A lesson packed by the agent plugin opens in the app
-    const made = plugin('lesson', { title: 'Agent’s lesson', ids: ['page:heart/move/rhythm', 'pdb:6JXT'] });
-    await p.goto(base + made.route);
-    await p.getByRole('heading', { name: 'Agent’s lesson' }).waitFor();
-    assert.equal(await p.locator('.lesson-steps li').count(), 2);
   }
   assert.deepEqual(failures, []);
   console.log('organ pages in the browser: ok');
+  process.exit(0);
 }
