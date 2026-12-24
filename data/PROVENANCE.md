@@ -280,7 +280,7 @@ Each catalog records byte counts and digests. [Motion previews](catalog/motion-p
 | `organ-pages/cell*` | jrc_hela-2, scale levels s3 and s4 | Eight surfaces and one inverted section |
 | `organ-pages/ecg-rhythms.gz` | PTB-XL 1.0.3 | Ten recordings, 16 bit, unchanged |
 | `organ-pages/walking-muscles.gz` | Zenodo 6655815 | Mean and quarters of three groups, 13 muscles, 200 points |
-| [`catalog/bend-course.json`](catalog/bend-course.json) | Breen and colleagues 2021, supplement Presentation1.PPTX, SHA-256 in the file | Average curves of four joints on the way down and up, read every 5% from the pixels of twelve charts by [read-bend-course.py](../pipeline/read-bend-course.py) |
+| [`catalog/bend-course.json`](catalog/bend-course.json) | Breen and colleagues 2021, supplement Table1.XLSX, SHA-256 in the file | Average share of four joints on the way down and up at every percent from 5 to 100, rounded to two decimals by [read-bend-course.py](../pipeline/read-bend-course.py) |
 
 [reviews.json](catalog/reviews.json) holds signed reviews by experts. It is empty.
 

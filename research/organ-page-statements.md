@@ -90,7 +90,7 @@ Generated from [explore-facts.mjs](../app/js/explore-facts.mjs) by [write-statem
 | Tear in the ring of the disc: 19% at 20 years, 29% at 80 years | [Brinjikji et al. 2015](https://doi.org/10.3174/ajnr.A4173) (abstract) | Backs without pain |
 | The five grades of disc wear describe how bright the core is on T2 and whether core and ring can be told apart. | [Scarcia et al. 2022](https://doi.org/10.3390/jpm12111810) | Two backs side by side |
 | Fat is bright on T1 pictures. T2 pictures bring out water. | [Javor et al. 2025](https://doi.org/10.3390/bioengineering12121358) | Two backs side by side |
-| The upper joints lead when a person bends forward. After a tenth of the way L2/L3 has made about 50% of the turn and L5/S1 about 7%. At the end it is 26% and 16%. | [Breen et al. 2021](https://doi.org/10.3389/fbioe.2021.745837) | How far each joint bends |
+| The upper joints lead when a person bends forward. After a tenth of the way L2/L3 has made about half of the turn and L5/S1 about 7%. At the end it is 26% and 16%. | [Breen et al. 2021](https://doi.org/10.3389/fbioe.2021.745837) | How far each joint bends |
 | On the way back up the joints share the turn more evenly than on the way down. | [Breen et al. 2021](https://doi.org/10.3389/fbioe.2021.745837) | How far each joint bends |
 | People differ widely. Only 7 of 125 patients followed the average pattern from level to level when they bent forward and back. | [Anderst et al. 2025](https://doi.org/10.1002/jsp2.70069) | How far each joint bends |
 | In 639 volunteers without symptoms, the lower joints of the back moved less the more their discs were worn. | [Yamada et al. 2025](https://doi.org/10.22603/ssrr.2024-0087) | How far each joint bends |

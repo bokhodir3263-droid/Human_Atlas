@@ -21,7 +21,7 @@ Rebuilds `data/` from the upstream files. Not needed to run the atlas.
 | `build-agent.mjs [--check]` | The catalogs, tables and models | `plugins/human-atlas/index/` and `share-alike/`. It calls `build-assets.mjs`, which reads every reusable surface, scan and movement and records its hash, frame, size, credit and license |
 | `make-public-copy.mjs --out <folder> --author <no-reply address>` | The committed files | A copy without the old history, checked for private details and broken links. It sends nothing. See `docs/release.md` |
 | `write-coverage.mjs` | The catalogs | `research/coverage.md`: what each body contains per system, and how far the kidney route reaches. `--check` only compares |
-| `read-bend-course.py` | Charts in the supplement of Breen and colleagues 2021, given as a file | `data/catalog/bend-course.json` |
+| `read-bend-course.py` | Table in the supplement of Breen and colleagues 2021, given as a file. The charts of the same supplement can be given to compare | `data/catalog/bend-course.json` |
 | `fetch-molecules.mjs` | `data/catalog/molecules.json`, files.rcsb.org | `data/molecule/<ID>.pdb`, `data/catalog/molecule-files.json` |
 
 Order: `fetch-hra.mjs`, `build-body.mjs` for both donors, `build-bp3d.mjs`, `build-catalog.mjs`, `build-markers.mjs`, `build-scan.mjs`, `write-credits.mjs`, `write-coverage.mjs`, then `node ../tests/check-data.mjs`. For HRA v2.6:

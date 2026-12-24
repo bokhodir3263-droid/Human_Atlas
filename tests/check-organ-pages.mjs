@@ -71,11 +71,13 @@ for (const b of bends) assert(b.levels.length === 5 && b.levels.every((l) => !l 
 // The course of a bend: four joints that add up to the whole turn, and shares at the end that fit the average turns.
 const course = JSON.parse(fs.readFileSync(path.join(root, 'data/catalog/bend-course.json'), 'utf8'));
 for (const way of ['down', 'up']) {
-  assert.deepEqual([course[way].length, ...course[way].map((j) => j.length)], [4, 20, 20, 20, 20]);
-  course.at.forEach((at, i) => assert(Math.abs(course[way].reduce((sum, j) => sum + j[i], 0) - 100) < 1, way + ' at ' + at));
+  assert.deepEqual([course[way].length, ...course[way].map((j) => j.length)], [4, 96, 96, 96, 96]);
+  course.at.forEach((at, i) => assert.equal(at, i + 5));
+  course.at.forEach((at, i) => assert(Math.abs(course[way].reduce((sum, j) => sum + j[i], 0) - 100) < 1.5, way + ' at ' + at));
 }
 const forwardTurns = bends.find((b) => b.course).levels.slice(1).map((l) => l[0]);
-forwardTurns.forEach((turn, i) => assert(Math.abs((course.down[i].at(-1) / 100) * forwardTurns.reduce((a, b) => a + b) - turn) < 0.25, course.joints[i]));
+const add = (list) => list.reduce((a, b) => a + b);
+forwardTurns.forEach((turn, i) => assert(Math.abs((course.down[i].at(-1) / add(course.down.map((j) => j.at(-1)))) * add(forwardTurns) - turn) < 0.1, course.joints[i]));
 assert(Math.abs(toneAt(1) - 20677) < 1, 'the highest tone lies at the base');
 for (const hz of [20, 125, 1000, 8000, 20000]) assert(Math.abs(toneAt(placeOf(hz)) - hz) < 1e-6 * hz, hz + ' Hz');
 assert(Math.abs((placeOf(16000) - placeOf(8000)) * cochlea.mm - 4.9) < 0.05, 'the octave from 8 to 16 kHz');
@@ -308,10 +310,10 @@ async function browser() {
     const forward = await report(p);
     assert.equal(forward.at, 50);
     assert.deepEqual(forward.degrees, [null, 9.5, 10.6, 10.4, 5.7]);
-    assert.deepEqual([forward.way, forward.shares], ['down', [42, 35, 18, 5]]);
+    assert.deepEqual([forward.way, forward.shares], ['down', [41, 35, 18, 5]]);
     await p.getByRole('button', { name: 'Coming back up' }).click();
     await p.waitForFunction(() => /way=up/.test(location.hash));
-    assert.deepEqual((await report(p)).shares, [16, 28, 36, 20]);
+    assert.deepEqual((await report(p)).shares, [16, 27, 37, 20]);
     await p.locator('.ex-course .band').first().click();
     assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').innerText().then((t) => t.slice(0, 5)), 'L2/L3');
     assert.equal(await p.locator('.ex-course .band[data-on=true]').count(), 1);

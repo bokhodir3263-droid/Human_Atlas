@@ -40,11 +40,12 @@ export async function bendView(root, { settings, signal, facts, changed }) {
   // How far the back has bent, `at`, means a tenth of the way down at 10 and a tenth of the way up at 90.
   const done = () => (state.way === 'up' ? 100 - state.at : state.at);
   // The share of joint i in the turn so far. The published averages jump in the first five percent, so these keep the value at five.
-  function shareOf(i, part, way = state.way) {
-    const list = course[way][i],
-      k = Math.max(0, Math.min(list.length - 1, part / 5 - 1)),
+  function shareOf(i, part) {
+    const k = Math.max(0, Math.min(course.at.length - 1, part - course.at[0])),
       low = Math.floor(k);
-    return list[low] + (k - low) * ((list[low + 1] ?? list[low]) - list[low]);
+    const at = (list) => list[low] + (k - low) * ((list[low + 1] ?? list[low]) - list[low]);
+    // The averages of the table add up to about 101 percent, so they are scaled to 100.
+    return (100 * at(course[state.way][i])) / course[state.way].reduce((sum, list) => sum + at(list), 0);
   }
   // Part of its average turn that the joint i, counted from L1/L2, has reached
   function reached(i) {
@@ -90,19 +91,18 @@ export async function bendView(root, { settings, signal, facts, changed }) {
   const wide = 250,
     high = 180;
   const write = (text, at) => Object.assign(svg('text', at), { textContent: say(text) });
-  const whole = (i, part) => Math.round((100 * shareOf(i, part)) / course.joints.reduce((sum, _, k) => sum + shareOf(k, part), 0));
+  const whole = (i, part) => Math.round(shareOf(i, part));
   let line = null,
     says = [];
   function bands() {
     const parts = course.at.map((at) => ({ at, x: ((state.way === 'up' ? 100 - at : at) / 100) * wide, shares: course.joints.map((_, i) => shareOf(i, at)) }));
-    for (const p of parts) p.total = p.shares.reduce((a, b) => a + b);
-    const edge = (i) => parts.map((p) => [p.x, (high * p.shares.slice(0, i).reduce((a, b) => a + b, 0)) / p.total]);
+    const edge = (i) => parts.map((p) => [p.x, (high * p.shares.slice(0, i).reduce((a, b) => a + b, 0)) / 100]);
     const last = state.way === 'up' ? parts[0] : parts.at(-1);
     const drawing = svg('svg', { viewBox: `-1 -1 352 ${high + 24}`, role: 'img', 'aria-label': say('Share of each joint in the turn so far') });
     says = course.joints.map((name, i) => {
       const points = [...edge(i), ...edge(i + 1).reverse()].map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
       drawing.append(svg('polygon', { points, class: 'band', 'data-level': 4 - i, 'data-on': String(state.level === 4 - i), style: `--n:${i}` }));
-      const y = (high * (last.shares.slice(0, i).reduce((a, b) => a + b, 0) + last.shares[i] / 2)) / last.total + 5;
+      const y = (high * (last.shares.slice(0, i).reduce((a, b) => a + b, 0) + last.shares[i] / 2)) / 100 + 5;
       const value = svg('text', { x: 350, y, 'text-anchor': 'end', class: 'value' });
       drawing.append(write(names[i + 1], { x: wide + 10, y }), value);
       return value;
@@ -178,7 +178,7 @@ export async function bendView(root, { settings, signal, facts, changed }) {
     return [
       el('h2', { text: state.way === 'up' ? 'The way back up' : 'The way down' }),
       table,
-      el('p', { class: 'quiet', text: 'Read from the charts of the paper, to within half a point. The first 5% are left out, because the averages jump there.' }),
+      el('p', { class: 'quiet', text: 'From the table of the paper. Its averages add up to about 101%, so they are scaled to 100% here. The first 5% are left out, because the averages jump there.' }),
     ];
   }
   function play(on) {

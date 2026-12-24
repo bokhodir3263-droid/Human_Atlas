@@ -221,7 +221,7 @@ export const studies = {
     ['Fat is bright on T1 pictures. T2 pictures bring out water.', 'contrast'],
   ],
   'spine/move/bend': [
-    ['The upper joints lead when a person bends forward. After a tenth of the way L2/L3 has made about 50% of the turn and L5/S1 about 7%. At the end it is 26% and 16%.', 'bend'],
+    ['The upper joints lead when a person bends forward. After a tenth of the way L2/L3 has made about half of the turn and L5/S1 about 7%. At the end it is 26% and 16%.', 'bend'],
     ['On the way back up the joints share the turn more evenly than on the way down.', 'bend'],
     ['People differ widely. Only 7 of 125 patients followed the average pattern from level to level when they bent forward and back.', 'backpain'],
     ['In 639 volunteers without symptoms, the lower joints of the back moved less the more their discs were worn.', 'volunteers'],
