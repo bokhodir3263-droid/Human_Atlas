@@ -1,12 +1,14 @@
 // How far each joint of the lower back bends. The bars are published averages of living people.
 // The model only shows them: it turns the bones of one patient about the middle of each disc.
+// For bending forward a paper also gives the course: how much each joint has done at every part of the way.
 import { el } from './ui.js';
 import { icon } from './icons.js';
 import { choice } from './field.js';
 import { cite } from './cite.js';
 import { stage, T } from './stage3d.js';
-import { subject } from './explore-load.js';
-import { panel } from './case-view.js';
+import { subject, catalog } from './explore-load.js';
+import { panel, svg } from './case-view.js';
+import { say } from './language.js';
 import { bends } from './explore-facts.mjs';
 
 const names = ['L1/L2', 'L2/L3', 'L3/L4', 'L4/L5', 'L5/S1'],
@@ -16,7 +18,7 @@ export async function bendView(root, { settings, signal, facts, changed }) {
     panels = el('div', { class: 'ex-panels', 'data-n': 2 }, wait),
     tray = el('div', { class: 'tray' });
   root.append(panels, tray);
-  const s = await subject('spine', '40', signal);
+  const [s, course] = await Promise.all([subject('spine', '40', signal), catalog('bend-course')]);
   const model = panel('The lower back, turned by the averages'),
     sheet = el('div', { class: 'ex-sheet' }),
     chart = panel('Average turn at each joint', sheet);
@@ -31,19 +33,34 @@ export async function bendView(root, { settings, signal, facts, changed }) {
     return g.boundingBox.getCenter(new T.Vector3());
   };
   const middles = [1, 2, 3, 4, 5].map((n) => centre('disc', n));
-  const state = { group: bends.some((b) => b.id === settings.group) ? settings.group : bends[0].id, at: Math.max(0, Math.min(100, settings.at === undefined ? 100 : +settings.at || 0)), level: 0 };
+  const state = { group: bends.some((b) => b.id === settings.group) ? settings.group : bends[0].id, at: Math.max(0, Math.min(100, settings.at === undefined ? 100 : +settings.at || 0)), way: settings.way === 'up' ? 'up' : 'down', level: 0 };
   const now = () => bends.find((b) => b.id === state.group);
   let timer = 0,
     running = false;
+  // How far the back has bent, `at`, means a tenth of the way down at 10 and a tenth of the way up at 90.
+  const done = () => (state.way === 'up' ? 100 - state.at : state.at);
+  // The share of joint i in the turn so far. The published averages jump in the first five percent, so these keep the value at five.
+  function shareOf(i, part, way = state.way) {
+    const list = course[way][i],
+      k = Math.max(0, Math.min(list.length - 1, part / 5 - 1)),
+      low = Math.floor(k);
+    return list[low] + (k - low) * ((list[low + 1] ?? list[low]) - list[low]);
+  }
+  // Part of its average turn that the joint i, counted from L1/L2, has reached
+  function reached(i) {
+    const b = now();
+    if (!b.course || !i) return state.at / 100 + b.from;
+    const turned = ((done() / 100) * shareOf(i - 1, done())) / shareOf(i - 1, 100);
+    return state.way === 'up' ? 1 - turned : turned;
+  }
   // From the sacrum up, every bone keeps the turns of the joints below it.
   function pose() {
     const b = now(),
       axis = b.axis === 'x' ? new T.Vector3(1, 0, 0) : new T.Vector3(0, 0, 1),
-      share = state.at / 100 + b.from,
       below = new T.Matrix4();
     const turned = (middle, angle) => new T.Matrix4().makeTranslation(middle.x, middle.y, middle.z).multiply(new T.Matrix4().makeRotationAxis(axis, angle)).multiply(new T.Matrix4().makeTranslation(-middle.x, -middle.y, -middle.z));
     for (let level = 1; level <= 5; level++) {
-      const angle = (((b.levels[5 - level]?.[0] || 0) * Math.PI) / 180) * share;
+      const angle = (((b.levels[5 - level]?.[0] || 0) * Math.PI) / 180) * reached(5 - level);
       for (const [kind, part] of [['disc', angle / 2], ['vertebra', angle]]) {
         const mesh = three.meshes.get(parts.find((p) => p.kind === kind && p.level === level).key);
         mesh.matrixAutoUpdate = false;
@@ -61,12 +78,52 @@ export async function bendView(root, { settings, signal, facts, changed }) {
     slider.value = state.at;
     out.textContent = Math.round(state.at) + '%';
     pose();
+    place();
   }
-  const tell = () => changed({ ...(state.group !== bends[0].id && { group: state.group }), ...(state.at !== 100 && { at: Math.round(state.at) }) });
+  const tell = () => changed({ ...(state.group !== bends[0].id && { group: state.group }), ...(state.at !== 100 && { at: Math.round(state.at) }), ...(now().course && state.way === 'up' && { way: 'up' }) });
   function choose(level) {
     state.level = level === state.level ? 0 : level;
     three.select(state.level ? parts.find((p) => p.kind === 'disc' && p.level === state.level).key : null);
-    for (const r of sheet.querySelectorAll('button')) r.setAttribute('aria-pressed', String(+r.dataset.level === state.level));
+    for (const r of sheet.querySelectorAll('[data-level]')) r.setAttribute(r.tagName === 'BUTTON' ? 'aria-pressed' : 'data-on', String(+r.dataset.level === state.level));
+  }
+  // The course as four bands, one joint above the other as in the body. The full height is the whole turn so far.
+  const wide = 250,
+    high = 180;
+  const write = (text, at) => Object.assign(svg('text', at), { textContent: say(text) });
+  const whole = (i, part) => Math.round((100 * shareOf(i, part)) / course.joints.reduce((sum, _, k) => sum + shareOf(k, part), 0));
+  let line = null,
+    says = [];
+  function bands() {
+    const parts = course.at.map((at) => ({ at, x: ((state.way === 'up' ? 100 - at : at) / 100) * wide, shares: course.joints.map((_, i) => shareOf(i, at)) }));
+    for (const p of parts) p.total = p.shares.reduce((a, b) => a + b);
+    const edge = (i) => parts.map((p) => [p.x, (high * p.shares.slice(0, i).reduce((a, b) => a + b, 0)) / p.total]);
+    const last = state.way === 'up' ? parts[0] : parts.at(-1);
+    const drawing = svg('svg', { viewBox: `-1 -1 352 ${high + 24}`, role: 'img', 'aria-label': say('Share of each joint in the turn so far') });
+    says = course.joints.map((name, i) => {
+      const points = [...edge(i), ...edge(i + 1).reverse()].map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+      drawing.append(svg('polygon', { points, class: 'band', 'data-level': 4 - i, 'data-on': String(state.level === 4 - i), style: `--n:${i}` }));
+      const y = (high * (last.shares.slice(0, i).reduce((a, b) => a + b, 0) + last.shares[i] / 2)) / last.total + 5;
+      const value = svg('text', { x: 350, y, 'text-anchor': 'end', class: 'value' });
+      drawing.append(write(names[i + 1], { x: wide + 10, y }), value);
+      return value;
+    });
+    line = svg('line', { y1: -1, y2: high + 1, class: 'now' });
+    drawing.append(line, write('Standing', { x: 0, y: high + 18 }), write('Fully bent', { x: wide, y: high + 18, 'text-anchor': 'end' }));
+    drawing.addEventListener('click', (e) => e.target.dataset.level && choose(+e.target.dataset.level));
+    return drawing;
+  }
+  function place() {
+    if (!line) return;
+    const x = (state.at / 100) * wide;
+    line.setAttribute('x1', x);
+    line.setAttribute('x2', x);
+    says.forEach((t, i) => (t.textContent = done() < 5 ? '–' : whole(i, done()) + '%'));
+  }
+  function turnAround(way) {
+    if (way === state.way) return;
+    state.way = way;
+    draw();
+    move();
   }
   function draw() {
     const b = now();
@@ -88,6 +145,22 @@ export async function bendView(root, { settings, signal, facts, changed }) {
       ),
       el('p', { class: 'quiet', text: 'The thin line spans one standard deviation to each side of the average.' }),
     );
+    line = null;
+    if (b.course)
+      sheet.append(
+        el(
+          'section',
+          { class: 'ex-course' },
+          el('h3', { text: 'Share of each joint in the turn so far' }),
+          el('div', { class: 'seg', role: 'group', 'aria-label': 'Direction' }, ...[['down', 'Bending down'], ['up', 'Coming back up']].map(([id, text]) => el('button', { type: 'button', text, 'aria-pressed': String(state.way === id), onclick: () => {
+            play(false);
+            turnAround(id);
+            tell();
+            sheet.querySelector('.seg [aria-pressed=true]').focus();
+          } }))),
+          bands(),
+        ),
+      );
     const table = el('table', { class: 'ex-table' }, el('tr', {}, ...['Joint', 'Average', 'Standard deviation'].map((t) => el('th', { text: t }))));
     b.levels.forEach((v, i) => table.append(el('tr', {}, el('td', { text: names[i] }), el('td', { text: v ? v[0].toFixed(1) + '°' : '–' }), el('td', { text: v ? v[1].toFixed(1) + '°' : '–' }))));
     facts.replaceChildren(
@@ -95,18 +168,32 @@ export async function bendView(root, { settings, signal, facts, changed }) {
       el('p', { text: b.note }),
       cite(b.source),
       table,
-      el('p', { class: 'quiet', text: 'The model is a drawing. It shares the turn evenly over the movement and places it in the middle of each disc. In life both change while a person bends.' }),
+      ...(b.course ? courseTable() : []),
+      el('p', { class: 'quiet', text: b.course ? 'The model is a drawing. It follows these average shares and turns each bone about the middle of the disc. In life that point moves while a person bends.' : 'The model is a drawing. It shares the turn evenly over the movement and places it in the middle of each disc. In life both change while a person bends.' }),
     );
+  }
+  function courseTable() {
+    const table = el('table', { class: 'ex-table' }, el('tr', {}, ...['Share so far', '10%', '50%', '100%'].map((t) => el('th', { text: t }))));
+    course.joints.forEach((name, i) => table.append(el('tr', {}, el('td', { text: name }), ...[10, 50, 100].map((at) => el('td', { text: whole(i, at) + '%' })))));
+    return [
+      el('h2', { text: state.way === 'up' ? 'The way back up' : 'The way down' }),
+      table,
+      el('p', { class: 'quiet', text: 'Read from the charts of the paper, to within half a point. The first 5% are left out, because the averages jump there.' }),
+    ];
   }
   function play(on) {
     running = on;
     start.replaceChildren(icon(on ? 'pause' : 'play'), el('span', { text: on ? 'Pause' : 'Play' }));
     cancelAnimationFrame(timer);
     if (!on) return;
-    const from = performance.now() - (Math.acos(1 - state.at / 50) / Math.PI) * 2600;
+    const back = now().course && state.way === 'up' ? 2600 : 0,
+      phase = (Math.acos(1 - state.at / 50) / Math.PI) * 2600,
+      from = performance.now() - (back ? 5200 - phase : phase);
     const tick = (t) => {
       if (!running || signal.aborted) return;
-      state.at = 50 - 50 * Math.cos((Math.max(0, t - from) / 2600) * Math.PI);
+      const gone = Math.max(0, t - from);
+      state.at = 50 - 50 * Math.cos((gone / 2600) * Math.PI);
+      if (now().course) turnAround(gone % 5200 < 2600 ? 'down' : 'up');
       move();
       timer = requestAnimationFrame(tick);
     };
@@ -135,12 +222,13 @@ export async function bendView(root, { settings, signal, facts, changed }) {
   return {
     set(next) {
       if (bends.some((b) => b.id === next.group)) group(next.group);
+      if (['down', 'up'].includes(next.way)) turnAround(next.way);
       if ('at' in next) {
         play(false);
         state.at = Math.max(0, Math.min(100, +next.at || 0));
         move();
       }
     },
-    report: () => ({ group: state.group, at: Math.round(state.at), degrees: now().levels.map((v) => v && v[0]), model: three.report() }),
+    report: () => ({ group: state.group, at: Math.round(state.at), ...(now().course && { way: state.way, shares: done() < 5 ? null : course.joints.map((_, i) => whole(i, done())) }), degrees: now().levels.map((v) => v && v[0]), model: three.report() }),
   };
 }

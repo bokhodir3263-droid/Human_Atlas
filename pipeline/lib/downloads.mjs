@@ -53,7 +53,7 @@ export const groups = [
       scan('kidney-s', 'Kidney scan', 'The whole kidney and one region up close'),
       { id: 'torso', title: 'Torso CT with labels', note: 'One CT and a model of every labelled region', glyph: 'torso', paths: ['data/ct-atlas/**', 'data/catalog/ct-atlas.json'], sources: ['totalsegmentator'] },
       { id: 'brain-mri', title: 'Brain MRI with labels', note: 'One MRI and a model of every labelled region', glyph: 'brain', paths: ['data/brain-mri/**', 'data/catalog/brain-mri.json'], sources: ['chuv-brain'] },
-      { id: 'spine-mri', title: 'Lower backs, MRI', note: 'Twelve patients with outlined and graded discs', glyph: 'bone', paths: ['data/organ-pages/spine-*'], sources: ['spider'] },
+      { id: 'spine-mri', title: 'Lower backs, MRI', note: 'Twelve patients with outlined and graded discs', glyph: 'bone', paths: ['data/organ-pages/spine-*', 'data/catalog/bend-course.json'], sources: ['spider', 'bend-course'] },
       { id: 'inner-ear', title: 'Inner ears', note: 'Twenty labyrinths as models and one ear in two scanners', glyph: 'scan', paths: ['data/organ-pages/ear*'], sources: ['inner-ear'] },
       { id: 'body-ct', title: 'Head-to-foot CT, overview', note: 'Both donors at 2 mm and 4 mm', glyph: 'sections', paths: ['data/sections/[fm]-[24]mm.gz', 'data/sections/*-sources.json', 'data/sections/README.md', 'data/catalog/sections.json'], sources: ['visible-human-ct'] },
       { id: 'body-ct-female', title: 'Head-to-foot CT, female, every slice', note: 'Original resolution. Add the overview for the list of slices', glyph: 'sections', paths: ['data/sections/f-[0-9][0-9][0-9][0-9].gz'], sources: ['visible-human-ct'] },
@@ -83,7 +83,7 @@ export const groups = [
       { id: 'tissue', title: 'Tissue units', note: 'Reviewed drawings of the smallest working units', glyph: 'tissue', paths: ['data/tissue/**', 'data/catalog/tissue.json', 'data/catalog/cells.json', 'data/catalog/markers.json'], sources: ['hubmap-hra', 'hra-asctb'] },
       { id: 'slices', title: 'Slices, stained tissue and ECG', note: 'CT, MRI, electron microscopy, slides and a heart recording', glyph: 'microscope', paths: ['data/field/**', 'data/catalog/field.json'], sources: ['ts-ct-v2', 'la5c', 'openorganelle', 'hpa-tissue', 'npod-figure', 'ptb-xl'] },
       { id: 'muscle-fibre', title: 'Muscle fibre and cancer cell', note: 'Electron microscope recordings with outlined parts', glyph: 'microscope', paths: ['data/organ-pages/muscle-*', 'data/organ-pages/cell*'], sources: ['muscle-fibsem', 'hela-cell'] },
-      { id: 'molecules', title: 'Molecules', note: 'Atoms of ten proteins and one piece of DNA', glyph: 'molecule', paths: ['data/molecule/**', 'data/catalog/molecules.json', 'data/catalog/molecule-files.json'], sources: ['rcsb-pdb'] },
+      { id: 'molecules', title: 'Molecules', note: 'Atoms of eleven protein structures and one piece of DNA', glyph: 'molecule', paths: ['data/molecule/**', 'data/catalog/molecules.json', 'data/catalog/molecule-files.json'], sources: ['rcsb-pdb'] },
       { id: 'tables', title: 'Anatomical tables', note: 'Parts, nerves, cell types and markers', glyph: 'reference', paths: ['data/reference/**', 'data/catalog/reference.json', 'data/catalog/hra-sources.json', 'data/catalog/organs.json', 'data/catalog/terms.json'], sources: ['hra-asctb', 'uberon', 'cell-ontology'] },
     ],
   },
@@ -126,8 +126,8 @@ export function listDownloads(root, { from = root, site = false, slabs } = {}) {
   const left = new Set(files.filter((f) => f.startsWith('data/') && !always.includes(f)));
   const describe = ({ id, title, note, glyph, sources: from = [] }, names) => {
     const list = names.map(entry),
-      // Catalogs describe the files. Only the one with pupil sizes holds measurements of its own.
-      spdx = [...new Set(names.filter((f) => !/README\.md$|^data\/catalog\/(?!pupil)/.test(f)).flatMap((f) => licenseOf(f).split(' AND ')))].sort();
+      // Catalogs describe the files. Only those with pupil sizes and with the bending back hold measurements of their own.
+      spdx = [...new Set(names.filter((f) => !/README\.md$|^data\/catalog\/(?!pupil|bend-course)/.test(f)).flatMap((f) => licenseOf(f).split(' AND ')))].sort();
     return {
       id,
       title,

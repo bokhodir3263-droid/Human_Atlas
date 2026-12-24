@@ -18,6 +18,7 @@ export const papers = {
   senses: book('14.1', '14-1-sensory-perception'),
   lungs: book('22.2', '22-2-the-lungs'),
   gases: book('22.5', '22-5-transport-of-gases'),
+  myosin: ['UniProt P12883', 'https://www.uniprot.org/uniprotkb/P12883/entry'],
   adults: ['Kawel-Boehm et al. 2020', '10.1186/s12968-020-00683-3'],
   views: ['Robinson et al. 2020', '10.1530/ERP-20-0026'],
   park: ['Park and Fishman 2017', '10.3390/jcdd4020007'],
@@ -145,7 +146,7 @@ export const painless = {
 // How far one vertebra turns against the next: [average, standard deviation] in degrees, from L1/L2 down to L5/S1
 export const bends = [
   {
-    id: 'forward', title: 'Forward, no back pain', source: 'bend', axis: 'x', from: 0, people: 127,
+    id: 'forward', title: 'Forward, no back pain', source: 'bend', axis: 'x', from: 0, people: 127, course: true,
     note: 'Standing and bending forward, filmed with X-rays. 127 adults without back pain. The joint between L1 and L2 was not measured.',
     levels: [null, [9.5, 3.87], [10.6, 2.96], [10.4, 3.93], [5.7, 5.6]],
   },
@@ -166,6 +167,7 @@ export const cochlea = { source: ['greenwood', 'tones'], A: 165.4, a: 2.1, k: 0.
 export const toneAt = (x) => cochlea.A * (10 ** (cochlea.a * x) - cochlea.k);
 export const placeOf = (hz) => Math.log10(hz / cochlea.A + cochlea.k) / cochlea.a;
 
+const heads = 'Heads of myosin pull on the thin filaments of actin, and the muscle shortens. A new ATP lets a head go, so that it can pull again.';
 const common = ['Wear of the discs is common without any back pain. It was seen in 37% of people aged 20 and in 96% of people aged 80.', 'painless'];
 const strides = ['The foot is on the ground for about 60% of a stride and in the air for about 40%.', 'stride'];
 const working = ['Knee and hip muscles take up the weight, calf muscles push off, the shin muscle starts the swing, and the muscles that bend the knee end it.', 'signals'];
@@ -188,7 +190,10 @@ export const studies = {
     ['A first-degree block delays the beat. In a second-degree block some beats are lost. In a complete block atria and ventricles beat without each other.', 'conduction'],
     ['In the Framingham study 1.6% of people had a PR interval longer than 200 ms.', 'avb'],
   ],
-  'heart/zoom/levels': [['Most of the oxygen in blood travels in red blood cells, bound to hemoglobin. One molecule can carry four molecules of oxygen.', 'gases']],
+  'heart/zoom/levels': [
+    [heads, ['contraction', 'conduction']],
+    ['Most of the oxygen in blood travels in red blood cells, bound to hemoglobin. One molecule can carry four molecules of oxygen.', 'gases'],
+  ],
   'lung/look/lobes': [
     ['The right lung has three lobes and the left lung has two.', 'lungs'],
     ['The grooves between the lobes are not always complete. In 70 preserved lungs, the long groove was incomplete on the outer surface in 19% of the right and 21% of the left ones.', 'fissures'],
@@ -216,6 +221,8 @@ export const studies = {
     ['Fat is bright on T1 pictures. T2 pictures bring out water.', 'contrast'],
   ],
   'spine/move/bend': [
+    ['The upper joints lead when a person bends forward. After a tenth of the way L2/L3 has made about 50% of the turn and L5/S1 about 7%. At the end it is 26% and 16%.', 'bend'],
+    ['On the way back up the joints share the turn more evenly than on the way down.', 'bend'],
     ['People differ widely. Only 7 of 125 patients followed the average pattern from level to level when they bent forward and back.', 'backpain'],
     ['In 639 volunteers without symptoms, the lower joints of the back moved less the more their discs were worn.', 'volunteers'],
   ],
@@ -239,6 +246,10 @@ export const studies = {
   ],
   'muscle/cut/samples': [['The collection holds samples of ten people between 22 and 81 years old.', 'samples']],
   'muscle/move/walk': [strides, working, ['In older people the bursts of muscle activity last longer than in young people.', 'signals']],
+  'muscle/zoom/levels': [
+    [heads, 'contraction'],
+    ['The myosin of this structure, myosin-7, is found in the heart and in skeletal muscle.', 'myosin'],
+  ],
   'muscle/practise/signal': [working],
 };
 

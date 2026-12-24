@@ -68,6 +68,14 @@ for (const k of Object.keys(studies)) assert(keys.has(k), 'studies for the unkno
 for (const r of adults.rows) for (const range of [r.full, r.empty, r.share]) for (const [mean, low, high] of Object.values(range)) assert(low < mean && mean < high, r.title);
 for (const [name, young, old] of painless.rows) assert(young < old && old <= 100, name);
 for (const b of bends) assert(b.levels.length === 5 && b.levels.every((l) => !l || (l[0] > 0 && l[1] > 0)), b.id);
+// The course of a bend: four joints that add up to the whole turn, and shares at the end that fit the average turns.
+const course = JSON.parse(fs.readFileSync(path.join(root, 'data/catalog/bend-course.json'), 'utf8'));
+for (const way of ['down', 'up']) {
+  assert.deepEqual([course[way].length, ...course[way].map((j) => j.length)], [4, 20, 20, 20, 20]);
+  course.at.forEach((at, i) => assert(Math.abs(course[way].reduce((sum, j) => sum + j[i], 0) - 100) < 1, way + ' at ' + at));
+}
+const forwardTurns = bends.find((b) => b.course).levels.slice(1).map((l) => l[0]);
+forwardTurns.forEach((turn, i) => assert(Math.abs((course.down[i].at(-1) / 100) * forwardTurns.reduce((a, b) => a + b) - turn) < 0.25, course.joints[i]));
 assert(Math.abs(toneAt(1) - 20677) < 1, 'the highest tone lies at the base');
 for (const hz of [20, 125, 1000, 8000, 20000]) assert(Math.abs(toneAt(placeOf(hz)) - hz) < 1e-6 * hz, hz + ' Hz');
 assert(Math.abs((placeOf(16000) - placeOf(8000)) * cochlea.mm - 4.9) < 0.05, 'the octave from 8 to 16 kHz');
@@ -300,10 +308,18 @@ async function browser() {
     const forward = await report(p);
     assert.equal(forward.at, 50);
     assert.deepEqual(forward.degrees, [null, 9.5, 10.6, 10.4, 5.7]);
+    assert.deepEqual([forward.way, forward.shares], ['down', [42, 35, 18, 5]]);
+    await p.getByRole('button', { name: 'Coming back up' }).click();
+    await p.waitForFunction(() => /way=up/.test(location.hash));
+    assert.deepEqual((await report(p)).shares, [16, 28, 36, 20]);
+    await p.locator('.ex-course .band').first().click();
+    assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').innerText().then((t) => t.slice(0, 5)), 'L2/L3');
+    assert.equal(await p.locator('.ex-course .band[data-on=true]').count(), 1);
     await p.locator('.tray select').selectOption('side');
     await p.waitForFunction(() => /group=side/.test(location.hash));
     assert.deepEqual((await report(p)).degrees, [8.8, 9.1, 8.4, 5.9, 2.7]);
     assert.equal(await p.locator('.ex-bars button').count(), 5);
+    assert.equal(await p.locator('.ex-course').count(), 0);
     await p.locator('.ex-bars button').last().click();
     assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').count(), 1);
     // The tone map: a tone from the table moves the mark, and the sound stops by itself or by hand.
