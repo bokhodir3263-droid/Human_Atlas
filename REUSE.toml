@@ -232,6 +232,12 @@ precedence = "override"
 SPDX-FileCopyrightText = "2021 Alexander Breen and colleagues, https://doi.org/10.3389/fbioe.2021.745837"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+[[annotations]]
+path = ["data/heart-films/*.gz", "data/heart-films/*.webp", "data/catalog/heart-films.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2024 Martin Schilling, Martin Uecker and Christina Unterberg-Buchwald, https://doi.org/10.5281/zenodo.10639392"
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # Protein Data Bank entries.
 [[annotations]]
 path = ["data/molecule/*.pdb"]

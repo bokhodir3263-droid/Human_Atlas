@@ -7,6 +7,7 @@ import './check-eye.mjs';
 import './check-textures.mjs';
 import './check-cardiac-sections.mjs';
 import './check-cine-heart.mjs';
+import './check-heart-films.mjs';
 import './check-breath-images.mjs';
 import './check-gait.mjs';
 import './check-running.mjs';
