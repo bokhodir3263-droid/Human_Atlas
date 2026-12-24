@@ -77,6 +77,13 @@
    "sha256": "3602a7683cfea5810ee68d64239ee9d64009853d1d24a7ff34d5f8a5a8c81029",
    "from": "https://files.rcsb.org/download/6JXT.pdb",
    "fetched": "2026-12-23"
+  },
+  "8ZI9": {
+   "file": "molecule/8ZI9.pdb",
+   "bytes": 756297,
+   "sha256": "7405feafad279b69f29271126222824daf1ee9b5dd5d1460b6ee80ab4a8f86b4",
+   "from": "https://files.rcsb.org/download/8ZI9.pdb",
+   "fetched": "2026-12-24"
   }
  }
 }

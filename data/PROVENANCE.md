@@ -164,7 +164,7 @@ Exact counts are printed by `node tests/check-data.mjs`.
 
 ## Local coordinate records and display previews
 
-[The molecule manifest](catalog/molecule-files.json) identifies the ten unmodified RCSB PDB downloads, fetch dates, byte counts and SHA-256 revisions. See the respective [entry citations](catalog/molecules.json). The app uses serials within each deposited model. Distances are Euclidean distances in its coordinate system. The synthetic 1BNA example remains separate. No new assignment of tissue or donor is implied.
+[The molecule manifest](catalog/molecule-files.json) identifies the twelve unmodified RCSB PDB downloads, fetch dates, byte counts and SHA-256 revisions. See the respective [entry citations](catalog/molecules.json). The app uses serials within each deposited model. Distances are Euclidean distances in its coordinate system. The synthetic 1BNA example remains separate. No new assignment of tissue or donor is implied.
 
 [The preview manifest](catalog/previews.json) maps each WebP to exact SHA-256 inputs and output. The script `pipeline/build-previews.mjs` fits each of 27 original HRA SVGs on a 480 × 280 background and renders the three reference views independently with the app's default visibility and colors at 510 × 1080. These lossy derivatives are for navigation only. No shape is inferred. HRA previews retain CC BY 4.0 and the BodyParts3D preview retains CC BY-SA 2.1 Japan. The projection viewer computes a maximum over nearest sampled, windowed scan voxels on each orthographic ray. The optional depth control clips in the file's Y axis. No new scan is stored.
 
@@ -280,6 +280,7 @@ Each catalog records byte counts and digests. [Motion previews](catalog/motion-p
 | `organ-pages/cell*` | jrc_hela-2, scale levels s3 and s4 | Eight surfaces and one inverted section |
 | `organ-pages/ecg-rhythms.gz` | PTB-XL 1.0.3 | Ten recordings, 16 bit, unchanged |
 | `organ-pages/walking-muscles.gz` | Zenodo 6655815 | Mean and quarters of three groups, 13 muscles, 200 points |
+| [`catalog/bend-course.json`](catalog/bend-course.json) | Breen and colleagues 2021, supplement Presentation1.PPTX, SHA-256 in the file | Average curves of four joints on the way down and up, read every 5% from the pixels of twelve charts by [read-bend-course.py](../pipeline/read-bend-course.py) |
 
 [reviews.json](catalog/reviews.json) holds signed reviews by experts. It is empty.
 

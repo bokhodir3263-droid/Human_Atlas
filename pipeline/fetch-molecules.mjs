@@ -1,5 +1,6 @@
 // Downloads the PDB entries named in data/catalog/molecules.json so the molecule level works offline.
-// Usage: node pipeline/fetch-molecules.mjs [--from <url with {id}>]
+// Usage: node pipeline/fetch-molecules.mjs [--missing] [--from <url with {id}>]
+// --missing fetches only the entries that are not bundled yet or differ from their checksum.
 // Needs Node.js 18 or newer and access to files.rcsb.org. No packages.
 // Writes data/molecule/<ID>.pdb (unchanged bytes) and data/catalog/molecule-files.json (size, checksum, date).
 import fs from 'node:fs';
@@ -10,6 +11,11 @@ import { fileURLToPath } from 'node:url';
 const data = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const catalog = JSON.parse(fs.readFileSync(path.join(data, 'catalog', 'molecules.json'), 'utf8'));
 const at = process.argv.indexOf('--from');
+const unknown = process.argv.slice(2).filter((x, i, all) => !['--missing', '--from'].includes(x) && all[i - 1] !== '--from');
+if (unknown.length) {
+  console.error(`Unknown option ${unknown.join(' ')}. Usage: node pipeline/fetch-molecules.mjs [--missing] [--from <url with {id}>]`);
+  process.exit(2);
+}
 const template = at > 0 ? process.argv[at + 1] : catalog.files;
 if (!template || !template.includes('{id}')) {
   console.error('The address must contain {id}.');

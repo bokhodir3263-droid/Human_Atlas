@@ -193,7 +193,7 @@ The 27 diagram thumbnails and two donor previews derive from the HuBMAP HRA file
 
 ### RCSB Protein Data Bank
 
-- Ten original coordinate files are bundled from [RCSB PDB](https://files.rcsb.org) with [checksums and download URLs](data/catalog/molecule-files.json). PDB data is CC0. Each entry's title and primary citation are shown beside the structure.
+- Twelve original coordinate files are bundled from [RCSB PDB](https://files.rcsb.org) with [checksums and download URLs](data/catalog/molecule-files.json). PDB data is CC0. Each entry's title and primary citation are shown beside the structure.
 
 ### Linked, not bundled
 
@@ -266,13 +266,14 @@ The two previews use the first reconstruction of each study. The search index in
 
 ## Organ pages
 
-All six collections are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The atlas selected, cropped, resampled and compressed them as listed in [the method note](research/organ-pages.md). The authors do not endorse these changes.
+All seven sources are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The atlas selected, cropped, resampled and compressed them as listed in [the method note](research/organ-pages.md). The authors do not endorse these changes.
 
 - Jasper W. van der Graaf, Miranda L. van Hooff, Constantinus F. M. Buckens, Matthieu Rutten, Job L. C. van Susante, Robert Jan Kroeze, Marinus de Kleuver, Bram van Ginneken and Nikolas Lessmann. [SPIDER, lumbar spine segmentation in MR images](https://doi.org/10.5281/zenodo.8009680), 2023, and [the paper](https://doi.org/10.1038/s41597-024-03090-w).
 - Wilhelm Wimmer, Lukas Anschuetz, Stefan Weder, Franca Wagner, Hervé Delingette and Marco Caversaccio. [Human Bony Labyrinth](https://doi.org/10.5281/zenodo.3355272), version 1.0, 2019, and [the paper](https://doi.org/10.1016/j.dib.2019.104782).
 - Brian J. Caffrey, Alexander Maltsev, Marta Gonzalez-Freire, Lisa M. Hartnell, Luigi Ferrucci and Sriram Subramaniam. [Human skeletal muscle in FIB-SEM images, 1 of 6](https://doi.org/10.5281/zenodo.5873883), 2019.
 - FIB-SEM Technology Group, CellMap Project Team, Davis Bennett, Harald Hess, Amalia Pasolli, Gleb Shtengel, Aubrey Weigel and C. Shan Xu. [jrc_hela-2](https://doi.org/10.25378/janelia.13114211), version 2, 2024.
 - Patrick Wagner, Nils Strodthoff, Ralf-Dieter Bousseljot, Wojciech Samek and Tobias Schaeffter. [PTB-XL 1.0.3](https://doi.org/10.13026/kfzx-aw45), PhysioNet, 2022, and [the paper](https://doi.org/10.1038/s41597-020-0495-6).
+- Alexander Breen, Diana De Carvalho, Martha Funabashi, Greg Kawchuk, Isabelle Pagé, Arnold Y. L. Wong and Alan Breen. [A reference database of standardised continuous lumbar intervertebral motion analysis for conducting patient-specific comparisons](https://doi.org/10.3389/fbioe.2021.745837), 2021. The atlas read the average curves from the charts of the supplement.
 - Alessandro Santuz, Lars Janshen, Leon Brüll, Victor Munoz-Martel, Juri Taborri, Stefano Rossi and Adamantios Arampatzis. [Muscle activation patterns for locomotion](https://doi.org/10.5281/zenodo.6655815), version 2.0.0, 2022, and [the paper](https://doi.org/10.1371/journal.pone.0269417).
 
 ## Motion and flow
