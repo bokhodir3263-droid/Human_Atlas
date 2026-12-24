@@ -55,7 +55,7 @@ export const groups = [
       { id: 'brain-mri', title: 'Brain MRI with labels', note: 'One MRI and a model of every labelled region', glyph: 'brain', paths: ['data/brain-mri/**', 'data/catalog/brain-mri.json'], sources: ['chuv-brain'] },
       { id: 'spine-mri', title: 'Lower backs, MRI', note: 'Twelve patients with outlined and graded discs', glyph: 'bone', paths: ['data/organ-pages/spine-*', 'data/catalog/bend-course.json'], sources: ['spider', 'bend-course'] },
       { id: 'inner-ear', title: 'Inner ears', note: 'Twenty labyrinths as models and one ear in two scanners', glyph: 'scan', paths: ['data/organ-pages/ear*'], sources: ['inner-ear'] },
-      { id: 'eye-model', title: 'Drawn eye', note: 'A left eye with its muscles, and labels for the cuts', glyph: 'iris', paths: ['data/organ-pages/eye*'], sources: ['hubmap-hra'] },
+      { id: 'eye-drawn', title: 'Drawn eye', note: 'A left eye with its muscles, and labels for the cuts', glyph: 'iris', paths: ['data/organ-pages/eye*'], sources: ['hubmap-hra'] },
       { id: 'body-ct', title: 'Head-to-foot CT, overview', note: 'Both donors at 2 mm and 4 mm', glyph: 'sections', paths: ['data/sections/[fm]-[24]mm.gz', 'data/sections/*-sources.json', 'data/sections/README.md', 'data/catalog/sections.json'], sources: ['visible-human-ct'] },
       { id: 'body-ct-female', title: 'Head-to-foot CT, female, every slice', note: 'Original resolution. Add the overview for the list of slices', glyph: 'sections', paths: ['data/sections/f-[0-9][0-9][0-9][0-9].gz'], sources: ['visible-human-ct'] },
       { id: 'body-ct-male', title: 'Head-to-foot CT, male, every slice', note: 'Original resolution. Add the overview for the list of slices', glyph: 'sections', paths: ['data/sections/m-[0-9][0-9][0-9][0-9].gz'], sources: ['visible-human-ct'] },
@@ -126,6 +126,7 @@ export function listDownloads(root, { from = root, site = false, slabs } = {}) {
     return [file, bytes.length, crc32(bytes)];
   };
   const left = new Set(files.filter((f) => f.startsWith('data/') && !always.includes(f)));
+  const named = new Set();
   const describe = ({ id, title, note, glyph, sources: from = [] }, names) => {
     const list = names.map(entry),
       // Catalogs describe the files. Only those with pupil sizes and with the bending back hold measurements of their own.
@@ -153,6 +154,8 @@ export function listDownloads(root, { from = root, site = false, slabs } = {}) {
     items: g.items.map((item) => {
       const patterns = item.paths.map(matcher),
         names = files.filter((f) => patterns.some((p) => p.test(f)));
+      if (named.has(item.id)) throw Error('Two downloads are called ' + item.id);
+      named.add(item.id);
       for (const [i, p] of patterns.entries()) if (!names.some((f) => p.test(f))) throw Error(item.id + ' names a path without files: ' + item.paths[i]);
       for (const f of names) if (!left.delete(f)) throw Error('Two downloads hold ' + f);
       return describe(item, names);
