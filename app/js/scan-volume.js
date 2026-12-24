@@ -262,7 +262,7 @@ export function scanModel(host, item, { voxels, map, first, find }, state) {
       let last = performance.now();
       const run = (now) => {
         // One pass takes eight seconds.
-        view.cut = (view.cut + (Math.min(100, now - last) / 8000) * 100) % 100;
+        view.cut = (view.cut + (Math.max(0, Math.min(100, now - last)) / 8000) * 100) % 100;
         last = now;
         cut.input.value = String(view.cut);
         sharp.resume();

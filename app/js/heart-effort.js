@@ -170,7 +170,8 @@ export async function effortView(root, { view, settings, signal, facts, changed 
     const tick = (now) => {
       if (!running || signal.aborted) return;
       // The clock decides which picture is due, so a slow computer skips pictures and keeps the time.
-      const i = Math.floor(first + ((now - from) * +state.speed) / frameMs) % count;
+      // A browser may stamp the first turn a little before the press, so the time gone is never below zero.
+      const i = Math.floor(first + (Math.max(0, now - from) * +state.speed) / frameMs) % count;
       if (i !== state.at && !document.hidden) go(i);
       timer = requestAnimationFrame(tick);
     };

@@ -591,7 +591,7 @@ export async function organs(page, parts, signal, ctx) {
         label(false);
         return;
       }
-      at += ((now - last) / 7000) * max;
+      at += (Math.max(0, now - last) / 7000) * max;
       last = now;
       if (at > max) at = 0;
       const value = Math.round(at);

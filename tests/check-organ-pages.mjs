@@ -298,6 +298,16 @@ async function browser() {
       await p.getByRole('button', { name: 'Pause', exact: true }).click();
       const later = await report(p);
       assert(later.at > 34 && later.at < 90, 'the films run in real time, now at ' + later.at);
+      // A browser may stamp the first turn before the press. The films must start all the same.
+      await visit(p, 'explore/heart/move/exercise?play=0');
+      await p.evaluate(() => {
+        const next = (window.nextTurn = window.requestAnimationFrame);
+        window.requestAnimationFrame = (f) => next.call(window, (t) => f(t - 60));
+      });
+      await p.getByRole('button', { name: 'Play', exact: true }).click();
+      await p.waitForFunction(async () => (await document.querySelector('#view-explore .studio-page').viewerReady)().at > 3);
+      await p.evaluate(() => (window.requestAnimationFrame = window.nextTurn));
+      await p.getByRole('button', { name: 'Pause', exact: true }).click();
       await p.locator('.ex-spread circle[data-id="05"]').first().click();
       await p.waitForFunction(() => /case=05/.test(location.hash));
       await visit(p, 'explore/heart/move/exercise?play=0&case=05');
