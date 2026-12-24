@@ -16,7 +16,7 @@ Human Atlas inson tanasini butun gavdadan bitta atomgacha koʻrsatadi: 3D tana v
 
 ## Har bir organga bitta sahifa
 
-[Yurak](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/heart), [oʻpka](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/lung), [umurtqa pogʻonasi](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/spine), [ichki quloq](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/ear) va [mushak](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/muscle). Har bir sahifada bir xil besh qism bor: koʻrish, kesish, harakat, yaqinlashish va mashq. Istalgan koʻrinishni dars havolasiga qoʻshish yoki boshqa saytga joylash mumkin.
+[Yurak](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/heart), [oʻpka](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/lung), [umurtqa pogʻonasi](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/spine), [ichki quloq](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/ear), [koʻz](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/eye) va [mushak](https://bokhodir3263-droid.github.io/Human_Atlas/?lang=uz#/explore/muscle). Har bir sahifada bir xil besh qism bor: koʻrish, kesish, harakat, yaqinlashish va mashq. Istalgan koʻrinishni dars havolasiga qoʻshish yoki boshqa saytga joylash mumkin.
 
 ## Oʻz loyihangizda ishlatish
 

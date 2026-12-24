@@ -8,7 +8,7 @@ Six sections hold 37 pages. The bar at the left names the sections. The contents
 
 | Section | Contents |
 | --- | --- |
-| Organs | One page each for the heart, lungs, spine, inner ear and muscle |
+| Organs | One page each for the heart, lungs, spine, inner ear, eye and muscle |
 | Anatomy | Whole body, organs, dissection, regions and nerves, body models, layers |
 | Scans | Whole organs, torso CT, brain MRI, head-to-foot CT, CT and MRI slices |
 | Motion | Heartbeat, breathing, shoulder, walking, blood flow, voice, eye focus, ECG, all studies |

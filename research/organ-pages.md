@@ -1,6 +1,6 @@
 # One page per organ
 
-The [organ pages](../app/js/explore-data.mjs) gather what the atlas holds about the heart, lungs, spine, inner ear and muscle. Every page has the same five parts: Look, Cut, Move, Zoom in and Practise. A view that already existed elsewhere opens inside the page. The files are built by [build-organ-pages.py](../pipeline/build-organ-pages.py) and [pack-organ-pages.mjs](../pipeline/pack-organ-pages.mjs) and listed with their checksums in [organ-pages.json](../data/catalog/organ-pages.json).
+The [organ pages](../app/js/explore-data.mjs) gather what the atlas holds about the heart, lungs, spine, inner ear, eye and muscle. Every page has the same five parts: Look, Cut, Move, Zoom in and Practise. A view that already existed elsewhere opens inside the page. The files are built by [build-organ-pages.py](../pipeline/build-organ-pages.py) and [pack-organ-pages.mjs](../pipeline/pack-organ-pages.mjs) and listed with their checksums in [organ-pages.json](../data/catalog/organ-pages.json).
 
 No anatomist, radiologist or cardiologist has checked these pages. Every statement names a published source. [How a review works](#reviews) is described below.
 
@@ -10,6 +10,7 @@ No anatomist, radiologist or cardiologist has checked these pages. Every stateme
 |---|---|---|---|
 | Spine | [SPIDER](https://doi.org/10.5281/zenodo.8009680), van der Graaf and colleagues, CC BY 4.0. [Paper](https://doi.org/10.1038/s41597-024-03090-w) | T1 and T2 MRI, masks and gradings of 12 of 218 patients | Cropped around the spine. Gray values stored as 8 bits between percentiles 1 and 99.6. Where the T1 grid differs it is read at the T2 positions |
 | Inner ear | [Wimmer and colleagues](https://doi.org/10.5281/zenodo.3355272), CC BY 4.0. [Paper](https://doi.org/10.1016/j.dib.2019.104782) | CT and micro-CT of ear F07, surfaces and landmarks of 20 ears | All ears turned into the cochlear coordinates of the authors. Volumes computed from the CT surfaces |
+| Eye | [Left eye of the Human Reference Atlas](https://doi.org/10.48539/HBM525.TRWD.376), Browne and Schlehlein, CC BY 4.0, already in the atlas as part of the female body | Twenty parts of the globe, six muscles, the nerve and six vessels | [What was done](#the-eye) |
 | Muscle fibre | [Caffrey and colleagues](https://doi.org/10.5281/zenodo.5873883), CC BY 4.0 | One block each from samples GT073 and GT109 with the outlines of mitochondria and Z-discs | Cropped to one size and averaged to 0.06 µm |
 | Cancer cell | [OpenOrganelle jrc_hela-2](https://doi.org/10.25378/janelia.13114211), Janelia, CC BY 4.0 | Eight kinds of parts at a reduced scale and one section | Surfaces of the automatic outlines, section inverted |
 | Heart rhythms | [PTB-XL 1.0.3](https://doi.org/10.13026/kfzx-aw45), Wagner and colleagues, CC BY 4.0. [Paper](https://doi.org/10.1038/s41597-020-0495-6) | Ten recordings at 100 samples a second with their reports | Signal unchanged. The atlas finds the beats itself |
@@ -25,6 +26,7 @@ The other views use recordings the atlas already had.
 
 - **Spine.** The masks were made by a computer model and corrected by hand. One radiologist with 26 years of experience graded the discs. The 12 patients were picked to show a range of grades, so they say nothing about how common a finding is. Discs are counted from below, as in the source. A name such as L4 is the usual one for that place, and some people have another number of lumbar vertebrae. The slices are thick from side to side, so cuts from other directions look coarse.
 - **Inner ear.** The collection has 23 specimens. F12, T03 and T08 were published without a surface and are missing here. The shape is the hollow in the bone. It does not show the membranes and hair cells inside.
+- **Eye.** One drawn left eye. It shows where the parts lie, not how eyes differ. The optical model, the pupil recording and the scan on the same page come from other people.
 - **Muscle fibre.** Two samples cannot describe an age or a group. The picture of GT109 is wider than its outlines. The atlas found the place where the outlines fit best, which is an estimate. The microscope gives no direction in the body.
 - **Cancer cell.** HeLa cells come from a cervical cancer. On the lung page the cell stands for a human cancer cell and not for a lung cell, and the page says so.
 - **Muscle signals.** Each recording is scaled to its own highest value. The curves show when a muscle is active. They cannot compare the strength of two people or two muscles.
@@ -41,6 +43,21 @@ The view cuts the labels of the [Duke heart](cardiac-sections.md) at any angle. 
 - Short axis: the plane square to that axis, half way along the ventricle
 
 The [guideline of the British Society of Echocardiography](https://doi.org/10.1530/ERP-20-0026) uses the four-chamber and two-chamber views to measure the left ventricle and shows a round left and a crescent-shaped right ventricle in the short axis. [Nagre 2019](https://doi.org/10.4103/aca.ACA_88_18) describes the four-chamber and short axis views. A probe on a living chest is limited by ribs and lungs, and this model is not.
+
+## The eye
+
+The eye is a drawn model and the page says so on every view. Its artists worked from the Visible Human data. [The record of the model](../data/catalog/organs.json) names Angela Kruse, Christine Curcio and Jeff Messinger as its reviewers. It also says that the artists added a vessel and a finer iris, moved the optic nerve and made it twice as thick, and thinned and shifted the muscles.
+
+[unpack-eye.mjs](../pipeline/unpack-eye.mjs) takes 36 parts out of the bundled body. The [builder](../pipeline/build-organ-pages.py) moves the middle of the globe to zero and fills the twenty closed parts into three grids: the whole eye at 0.1 mm, the back wall at 0.04 mm and the corner where the fluid drains at 0.025 mm. It stops when the volume of a filled part differs from the volume of its surface by more than 5%, or by 15% for the fine threads and folds that are drawn with small gaps. In the cut, the borders between the colours are rounded, because the steps of the grid mean nothing in a drawing. The optic nerve ends where the picture ends.
+
+| Compared | This model | People |
+|---|---|---|
+| Cornea to fovea | 23.3 mm | 23.30 ± 1.10 mm in [5,707 adults](https://doi.org/10.1371/journal.pone.0211186), measured with ultrasound |
+| Width of the macula | 3.9 mm | about 5.5 mm in a [review](https://doi.org/10.51329/mehdiophthal1520) |
+
+**Which way a muscle turns the eye** comes from table 1 of [Ordon and Loba](https://doi.org/10.3389/abp.2026.17270), CC BY 4.0, and from OpenStax. The model shows the main action and turns by 25°, a value chosen to be seen. As a check, the builder works out the turn that each drawn muscle would give if it pulled in a straight line. All six agree with the published main action. The drawn superior oblique holds the globe in front of its middle, so on its own it would also turn the eye inward. The published action is outward. For that reason the page follows the paper and not the geometry.
+
+**The scan of a whole eye** stands beside the drawing and is not aligned with it. Its record gives no directions, and its parts carry no labels. The front can be guessed from the shape, but not which way is up.
 
 ## Heart rhythms
 
@@ -79,7 +96,7 @@ What the check changed:
 
 ## Not found yet
 
-The atlas looked for open recordings of the following and shows a note where they would stand: single vertebrae moving in one person, the inner ear moving, ultrasound clips of the heart with an open license, cells of a human disc, human hair cells and a human heart muscle cell. The walking data set of Fukuchi and colleagues has no license statement and was left out. CADS, a large collection of automatic CT labels, was left out because its labels are automatic and its license asks for share-alike.
+The atlas looked for open recordings of the following and shows a note where they would stand: an eye moving with its muscles, human rods and cones, single vertebrae moving in one person, the inner ear moving, ultrasound clips of the heart with an open license, cells of a human disc, human hair cells and a human heart muscle cell. The walking data set of Fukuchi and colleagues has no license statement and was left out. CADS, a large collection of automatic CT labels, was left out because its labels are automatic and its license asks for share-alike.
 
 ## Reviews
 
@@ -103,6 +120,7 @@ The [guide for lessons](../plugins/human-atlas/guides/lesson.md) shows how an ag
 
 ```sh
 python3 pipeline/fetch-organ-pages.py
+node pipeline/unpack-eye.mjs
 pipeline/.cache/sio/env/bin/python pipeline/build-organ-pages.py
 node pipeline/pack-organ-pages.mjs
 node tests/check-organ-pages.mjs

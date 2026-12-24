@@ -1,6 +1,6 @@
 # Lessons, quizzes and views on other websites
 
-Use this when a teacher or a site owner wants ready views of the heart, lungs, spine, inner ear or muscle, without writing a program.
+Use this when a teacher or a site owner wants ready views of the heart, lungs, spine, inner ear, eye or muscle, without writing a program.
 
 ```
 atlas_lesson { title: "How the heart beats", ids: ["page:heart/look/chambers", "page:heart/move/beat", "page:heart/move/rhythm", "page:heart/practise/find"] }
