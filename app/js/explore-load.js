@@ -1,7 +1,7 @@
 // Turns the stored scans of the organ pages into one shape: a gray volume, a label volume, surfaces and names.
 // Nothing is filled in. A subject without gray values, such as the beating heart, says so.
 import { steadyFetch } from './steady-fetch.mjs';
-import { notes } from './explore-facts.mjs';
+import { notes, eyeTurns } from './explore-facts.mjs';
 import { volumeOf, unpackLabels, refine, heartFrame, heartPlane, norm, cross, rotate, add } from './volume-plane.mjs';
 import { chamber, wall, ringOf, fill } from './heart-rings.mjs';
 
@@ -513,6 +513,109 @@ async function ear(id, signal) {
   };
 }
 
+// ---------------------------------------------------------------- eye
+// A drawn model, so it has labels and surfaces but no gray values. [name, colour, share of see-through, too thin for a name in the cut]
+const eyeParts = {
+  sclera: ['Sclera', '#d9d2c0'],
+  cornea: ['Cornea', '#4a94b5', 0.42],
+  corneo_scleral_junction: ['Limbus', '#9a7b52', 0, true],
+  aqueous_humor: ['Aqueous humor', '#a9dbe3', 0.3],
+  iris: ['Iris', '#4d7386'],
+  lens: ['Lens', '#ecd48a'],
+  suspensory_ligament_of_lens: ['Zonular fibres', '#a9a4c4', 0, true],
+  ciliary_body: ['Ciliary body', '#8a4a3f'],
+  ciliary_muscle: ['Ciliary muscle', '#c4524c', 0, true],
+  ciliary_processes: ['Ciliary processes', '#d08a5e', 0, true],
+  trabecular_meshwork: ['Trabecular meshwork', '#7d5ba6', 0, true],
+  schlemms_canal: ['Schlemm’s canal', '#2f7fb0', 0, true],
+  vitreous_humor: ['Vitreous body', '#c3d9d6'],
+  retina: ['Retina', '#e0a24f'],
+  ora_serrata_of_retina: ['Ora serrata', '#4b8f86', 0, true],
+  macula_lutea: ['Macula', '#c97a1f', 0, true],
+  fovea: ['Fovea', '#a6320f', 0, true],
+  optic_disc: ['Optic disc', '#f2dc9b', 0, true],
+  optic_choroid: ['Choroid', '#7a3b34'],
+  optic_nerve: ['Optic nerve', '#e3c565'],
+};
+const drawnEye = 'Drawn for the Human Reference Atlas from the data of the Visible Human. Angela Kruse, Christine Curcio and Jeff Messinger reviewed the eye there. The artists changed the size and place of the muscles and the optic nerve.';
+// The whole eye and two close-ups, each cut out of the same model on a finer grid: [name of the grid, middle of the cuts, size of the picture, how far the model is shown around it]
+const eyeRooms = {
+  eye: ['whole', [0, -0.25, 0], [25.6, 25.6, 27.6]],
+  'eye-back': ['back', [-1.8, -0.25, -9.8], [11, 7, 7], 6.5],
+  'eye-drain': ['angle', [5.4, 0, 8.8], [5.6, 2.4, 5.2], 8],
+};
+const eyeRoom = (id) => async (_, signal) => {
+  const { eye: c } = await catalog('organ-pages'),
+    [grid, middle, room, around] = eyeRooms[id],
+    l = c.labels[grid],
+    volume = (data) => ({ ...volumeOf(data, l.size, l.zero, l.step, l.axes), soft: true }),
+    step = around ? 0.05 : 0.1;
+  return {
+    title: 'Left eye, drawn model',
+    unit: 'mm',
+    labels: async () => volume(await load(l, signal)),
+    glb: url(c.glb),
+    parts: Object.entries(eyeParts)
+      .filter(([key]) => l.shown.includes(key))
+      .map(([key, [title, color, faded, thin]]) => ({
+        key,
+        label: c.parts.find((p) => p.key === key).label,
+        title,
+        color,
+        faded: faded || 0,
+        thin: !!thin && !around,
+        // The nerve leaves the picture, so it does not set its frame.
+        apart: key === 'optic_nerve',
+        note: notes.eye[key][0],
+        source: notes.eye[key][1],
+      })),
+    planes: planes(volume(null), cuts, middle, room).map((p) => ({ ...p, step, fine: step })),
+    look: { yaw: 40, pitch: 14 },
+    fine: 640,
+    two: true,
+    focus: around && { at: middle, radius: around },
+    empty: drawnEye,
+  };
+};
+
+export const eyeMuscles = {
+  superior_rectus: ['Superior rectus', '#c4524c'],
+  inferior_rectus: ['Inferior rectus', '#e0964a'],
+  medial_rectus: ['Medial rectus', '#b0478f'],
+  lateral_rectus: ['Lateral rectus', '#3f72c0'],
+  superior_oblique: ['Superior oblique', '#3f9a72'],
+  inferior_oblique: ['Inferior oblique', '#8a5a33'],
+};
+async function eyeAround() {
+  const { eye: c } = await catalog('organ-pages');
+  const rest = {
+    sclera: ['Sclera', '#d9d2c0'],
+    cornea: ['Cornea', '#4a94b5', 0.42],
+    iris: ['Iris', '#4d7386'],
+    optic_nerve: ['Optic nerve', '#e3c565'],
+    superior_ophthalmic_vein: ['Superior ophthalmic vein', '#8a93a8'],
+    inferior_ophthalmic_vein: ['Inferior ophthalmic vein', '#8a93a8'],
+    ophthalmic_vein: ['Ophthalmic vein', '#8a93a8'],
+    central_retinal_vein: ['Central retinal vein', '#8a93a8'],
+    central_retinal_artery: ['Central retinal artery', '#b23b34'],
+    long_posterior_ciliary_artery: ['Long posterior ciliary artery', '#b23b34'],
+  };
+  return {
+    title: 'Left eye, drawn model',
+    unit: 'mm',
+    glb: url(c.around.glb),
+    radius: c.around.radius,
+    parts: Object.entries({ ...eyeMuscles, ...rest }).map(([key, [title, color, faded]]) => {
+      const { text, source } = eyeTurns[key] || {},
+        [note, from] = text ? [text, source] : notes.eye[key] || [];
+      return { key, title, color, faded: faded || 0, note, source: from };
+    }),
+    planes: [],
+    look: { yaw: 52, pitch: 24 },
+    empty: drawnEye,
+  };
+}
+
 // ---------------------------------------------------------------- muscle fibre
 async function muscle(id, signal) {
   const { cases } = (await catalog('organ-pages')).muscle,
@@ -565,5 +668,5 @@ async function cell() {
   };
 }
 
-const makers = { heart, volunteers, lungs, 'heart-window': heartWindow, column, tumour, spine, ear, muscle, cell };
+const makers = { heart, volunteers, lungs, 'heart-window': heartWindow, column, tumour, spine, ear, eye: eyeRoom('eye'), 'eye-back': eyeRoom('eye-back'), 'eye-drain': eyeRoom('eye-drain'), 'eye-around': eyeAround, muscle, cell };
 export const subject = (name, id, signal) => makers[name](id, signal);

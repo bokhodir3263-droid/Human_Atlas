@@ -2,7 +2,8 @@
 // The questions follow one number, so a shared link asks the same ones.
 import { el } from './ui.js';
 import { icon } from './icons.js';
-import { subject, spineCases, landmarks, catalog } from './explore-load.js';
+import { subject, spineCases, landmarks, eyeMuscles, catalog } from './explore-load.js';
+import { eyeTurns } from './explore-facts.mjs';
 import { regions, cross, sub, dot } from './volume-plane.mjs';
 import { slicer } from './slice.js';
 import { stage, T } from './stage3d.js';
@@ -135,7 +136,7 @@ async function find({ view, place, signal, facts }) {
   const cases = view.subject === 'spine' ? (await spineCases()).map((c) => c.patient) : view.subject === 'muscle' ? ['GT073_A3', 'GT109_A1'] : view.subject === 'volunteers' ? (await catalog('heart-films')).people.map((p) => p.id) : [null];
   let queue = [];
   function draw(names) {
-    slice.draw({ ...shown, gray, labels, parts: subjectNow.parts, selected: names ? answerOn : null, outlines: !!names, tint: 0, names: !!names, words: say, clear: true });
+    slice.draw({ ...shown, gray, labels, fine: subjectNow.fine, parts: subjectNow.parts, selected: names ? answerOn : null, outlines: !!names, tint: 0, names: !!names, words: say, clear: true });
   }
   return {
     async question(d, done) {
@@ -182,7 +183,7 @@ async function find({ view, place, signal, facts }) {
             others = d.mix(spots.filter((p) => p !== mine)).slice(0, 3),
             list = d.mix([mine, ...others].filter(Boolean));
           const fake = list.map((p, i) => ({ key: 'k' + i, label: p.label, title: 'ABCD'[i], color: '#ffcb54' }));
-          slice.draw({ ...shown, gray, labels, parts: s.parts.map((p) => fake.find((f) => f.label === p.label) && { ...p, title: fake.find((f) => f.label === p.label).title, small: false }).filter(Boolean), selected: null, outlines: false, names: true, words: say, clear: true });
+          slice.draw({ ...shown, gray, labels, fine: s.fine, parts: s.parts.map((p) => fake.find((f) => f.label === p.label) && { ...p, title: fake.find((f) => f.label === p.label).title, small: false }).filter(Boolean), selected: null, outlines: false, names: true, words: say, clear: true });
           return list.map((p, i) => [s.parts.find((x) => x.label === p.label).key, 'ABCD'[i]]);
         },
         after: (good, key) => (good ? 'Right: ' + part.title : wrong(s.parts.find((p) => p.key === key)?.label)),
@@ -296,6 +297,38 @@ async function mark({ view, place, signal }) {
   };
 }
 
+// ---------------------------------------------------------------- muscles of the eye: the marked one, or the one for a movement
+const asks = { up: 'up', down: 'down', inward: 'toward the nose', outward: 'away from the nose' };
+async function turn({ view, place, signal, facts }) {
+  const s = await subject('eye-around', null, signal),
+    box = panel(s.title),
+    keys = Object.keys(eyeMuscles);
+  place.append(box);
+  const three = await stage(box, { files: [s.glb], parts: s.parts, signal, label: 'A left eye with its six muscles', yaw: s.look.yaw, pitch: s.look.pitch });
+  let last;
+  return {
+    async question(d) {
+      const key = d.one(keys.filter((k) => k !== last)),
+        { main } = eyeTurns[key],
+        named = d.next() < 0.5,
+        name = eyeMuscles[key][0];
+      last = key;
+      three.select(named ? key : null);
+      return {
+        text: named ? 'Which muscle is marked?' : main in asks ? 'Which muscle mainly turns the eye ' + asks[main] + '?' : 'Which muscle mainly rolls the top of the eye ' + (main === 'top inward' ? 'toward the nose?' : 'away from the nose?'),
+        answer: key,
+        choices: d.mix([key, ...d.mix(keys.filter((k) => k !== key)).slice(0, 3)]).map((k) => [k, eyeMuscles[k][0]]),
+        after: (good) => (good ? 'Right: ' : 'It is: ') + name,
+        reveal() {
+          three.select(key);
+          facts.replaceChildren(partFacts(s.parts.find((p) => p.key === key), s));
+        },
+        state: () => ({ muscle: key, named, view: view.id, model: three.report() }),
+      };
+    },
+  };
+}
+
 // ---------------------------------------------------------------- name the rhythm
 async function rhythm({ place, signal, facts }) {
   const data = await recordings(signal),
@@ -355,4 +388,4 @@ async function emg({ place, signal, facts }) {
     },
   };
 }
-const games = { find, plane, grade, mark, rhythm, emg };
+const games = { find, plane, grade, mark, turn, rhythm, emg };

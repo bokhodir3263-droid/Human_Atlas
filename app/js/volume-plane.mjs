@@ -50,6 +50,10 @@ export function cutPlane(v, { centre, across, down }, { width, height, mm }, out
       y = start[1] + below[1] * j,
       z = start[2] + below[2] * j;
     for (let i = 0; i < width; i++, o++, x += right[0], y += right[1], z += right[2]) {
+      if (!smooth && v.soft && x >= 0 && y >= 0 && z >= 0 && x < nx - 1 && y < ny - 1 && z < nz - 1) {
+        out[o] = vote(data, (x | 0) + nx * (y | 0) + plane * (z | 0), nx, plane, x % 1, y % 1, z % 1);
+        continue;
+      }
       if (!smooth) {
         const c = Math.round(x),
           r = Math.round(y),
@@ -76,6 +80,27 @@ export function cutPlane(v, { centre, across, down }, { width, height, mm }, out
     }
   }
   return out;
+}
+
+// Between eight labels the one with the largest share wins, which rounds the steps of a coarse grid.
+// Only drawn models use it (`soft` on the volume). The labels of a scan keep the voxels they were given.
+const near8 = new Uint8Array(8),
+  share8 = new Float64Array(8);
+function vote(data, k, nx, plane, u, w, t) {
+  const first = data[k];
+  if (first === data[k + 1] && first === data[k + nx] && first === data[k + nx + 1] && first === data[k + plane] && first === data[k + plane + 1] && first === data[k + plane + nx] && first === data[k + plane + nx + 1]) return first;
+  let n = 0,
+    best = 0;
+  for (let i = 0; i < 8; i++) {
+    const label = data[k + (i & 1) + (i & 2 ? nx : 0) + (i & 4 ? plane : 0)],
+      part = (i & 1 ? u : 1 - u) * (i & 2 ? w : 1 - w) * (i & 4 ? t : 1 - t);
+    let at = 0;
+    while (at < n && near8[at] !== label) at++;
+    if (at === n) [near8[n], share8[n++]] = [label, 0];
+    share8[at] += part;
+    if (share8[at] > share8[best]) best = at;
+  }
+  return near8[best];
 }
 
 // Label runs (offset steps as 32-bit, lengths as 16-bit) of one part after another, unpacked on every n-th

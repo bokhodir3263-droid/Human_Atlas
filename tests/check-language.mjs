@@ -14,7 +14,7 @@ Object.assign(globalThis, {
 const { translator, languages } = await import('../app/js/language.js');
 const { allViews, organList, parts } = await import('../app/js/explore-data.mjs');
 const { rhythms } = await import('../app/js/rhythm-paths.mjs');
-const { notes, grades, actions, studies, painless, bends, adults } = await import('../app/js/explore-facts.mjs');
+const { notes, grades, actions, studies, painless, bends, adults, eyeTurns } = await import('../app/js/explore-facts.mjs');
 const failures = [];
 const numbers = (s) => (s.match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,/g, '')).sort().join(' ');
 const slots = (s) => (s.match(/\{n\}|\{\*\}/g) || []).join(' ');
@@ -53,7 +53,7 @@ for (const [code, name] of languages.slice(1)) {
   for (const r of Object.values(rhythms)) pageTexts.push(r.title, ...[r.also, r.drawn].filter(Boolean), ...r.steps.map((s) => s.text));
   pageTexts.push(...allViews.flatMap((v) => studies[v.key] || []).map(([text]) => text));
   for (const group of [notes, grades, { actions }]) for (const list of Object.values(group)) pageTexts.push(...Object.values(list).map(([text]) => text));
-  pageTexts.push(...bends.flatMap((b) => [b.title, b.note]), ...painless.rows.map(([text]) => text), ...adults.rows.map((r) => r.title));
+  pageTexts.push(...Object.values(eyeTurns).map((m) => m.text), ...bends.flatMap((b) => [b.title, b.note]), ...painless.rows.map(([text]) => text), ...adults.rows.map((r) => r.title));
   for (const text of new Set(pageTexts)) if (!t(text)) failures.push(name + ' organ pages lack: ' + text);
   console.log(name + ':', entries, 'texts');
 }

@@ -2,7 +2,7 @@
 // are placed correctly and a review counts only for the text it was given for.
 // --browser opens every view on a desktop and a phone, answers a question of every kind and uses a framed view.
 // SHOTS=<folder> keeps pictures. ONLY=<text> limits the views. PART=desktop, phone or use runs one part, and
-// STEP=probe, quiz, hearts, bend, tones or frames one step of use, so that parts can run side by side.
+// STEP=probe, quiz, hearts, bend, eye, tones or frames one step of use, so that parts can run side by side.
 import { run as plugin } from '../plugins/human-atlas/atlas.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { organs, parts, credits, allViews, resolve } from '../app/js/explore-data.mjs';
 import { fingerprint } from '../app/js/review-key.mjs';
 import { rhythms, paths, shapes, lit } from '../app/js/rhythm-paths.mjs';
-import { papers, studies, adults, painless, bends, cochlea, toneAt, placeOf, pageFacts } from '../app/js/explore-facts.mjs';
+import { papers, studies, adults, painless, bends, cochlea, toneAt, placeOf, pageFacts, eyeTurns, notes } from '../app/js/explore-facts.mjs';
 import { volumeOf, sample, toIndex, toPoint, cutPlane, rotate, dot } from '../app/js/volume-plane.mjs';
 import { sections, locate } from '../app/js/site-map.mjs';
 
@@ -35,7 +35,7 @@ for (const v of allViews) {
   keys.add(v.key);
   assert(v.title && v.about && v.about.length < 330, v.key + ' text');
   for (const c of v.credit || []) assert(credits[c], v.key + ' names the unknown source ' + c);
-  if (['case', 'twin', 'live', 'rhythm', 'walk', 'ears', 'quiz', 'bend', 'effort'].includes(v.kind)) assert(v.credit?.length, v.key + ' has no source');
+  if (['case', 'twin', 'live', 'rhythm', 'walk', 'ears', 'quiz', 'bend', 'effort', 'gaze'].includes(v.kind)) assert(v.credit?.length, v.key + ' has no source');
   if (v.kind === 'page') assert(v.route, v.key + ' has no route');
   for (const s of v.steps || []) {
     if (s.view) assert(organs[v.organ].views.some((x) => x.id === s.view), v.key + ' step ' + s.view);
@@ -115,6 +115,23 @@ for (const c of data.spine.cases) {
 }
 assert.equal(data.ear.ears.length, 20);
 assert.equal(data.ear.specimens, 23);
+// The drawn eye: three label grids of one model, and muscles whose drawn pull was compared with their published action.
+const { eye } = data;
+assert.equal(eye.parts.length, 20);
+assert.deepEqual(eye.parts.map((p) => p.key).sort(), Object.keys(notes.eye).sort());
+for (const [name, l] of Object.entries(eye.labels)) {
+  const seen = new Set(zlib.gunzipSync(fs.readFileSync(path.join(root, 'data', l.file))));
+  assert.equal(l.size[0] * l.size[1] * l.size[2], l.rawBytes, name);
+  assert.deepEqual(eye.parts.filter((p) => seen.has(p.label)).map((p) => p.key).sort(), l.shown, name + ' parts');
+}
+assert(Math.abs(eye.measures.axis - 23.3) < 0.1 && Math.abs(eye.measures.macula - 3.9) < 0.1, 'the sizes named on the page');
+// Left eye, x to the outside: turning about −x looks up, about y outward, about z rolls the top inward.
+const pulls = { up: [0, -1], down: [0, 1], inward: [1, -1], outward: [1, 1], 'top inward': [2, 1], 'top outward': [2, -1] };
+assert.deepEqual(eye.around.muscles.map((m) => m.key).sort(), Object.keys(eyeTurns).sort());
+for (const { key, axis } of eye.around.muscles) {
+  const [i, sign] = pulls[eyeTurns[key].main];
+  assert(axis[i] * sign > 0.8, key + ' is drawn against its published main action');
+}
 const raw = zlib.gunzipSync(fs.readFileSync(path.join(root, 'data', data.ecg.file)));
 assert.equal(raw.length, 10 * 12 * 1000 * 2);
 assert.deepEqual(Object.keys(rhythms).sort(), data.ecg.records.map((r) => r.id).sort());
@@ -335,6 +352,39 @@ async function browser() {
       assert.equal(await p.locator('.ex-course').count(), 0);
       await p.locator('.ex-bars button').last().click();
       assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').count(), 1);
+    },
+    async eye(p) {
+      // Each muscle turns the eye the published way, and the address follows.
+      const ways = { superior_rectus: [0, 1, 0], inferior_rectus: [0, -1, 0], medial_rectus: [-1, 0, 0], lateral_rectus: [1, 0, 0], superior_oblique: [0, 0, -1], inferior_oblique: [0, 0, 1] };
+      await visit(p, 'explore/eye/move/gaze');
+      for (const [key, [x, y, roll]] of Object.entries(ways)) {
+        await p.locator('.tray select').selectOption(key);
+        const now = await report(p);
+        assert.equal(now.muscle, key);
+        // Left eye, x to the outside. A roll moves only the top of the eye.
+        const [lx, ly] = now.looks;
+        assert(Math.abs(lx - x * 0.423) < 0.01 && Math.abs(ly - y * 0.423) < 0.01 && Math.abs((roll ? now.top[0] : 0) - roll * 0.423) < 0.01, key + ' ' + JSON.stringify([now.looks, now.top]));
+      }
+      await p.waitForFunction(() => /muscle=inferior_oblique/.test(location.hash));
+      assert.match(await p.locator('.ex-fact').innerText(), /away from the nose[\s\S]*Ordon and Loba/);
+      await p.getByRole('button', { name: 'Play', exact: true }).click();
+      await p.waitForFunction(async () => ((await document.querySelector('#view-explore .studio-page').viewerReady)().at < 60));
+      await p.getByRole('button', { name: 'Pause', exact: true }).click();
+      await shot(p, 'use-gaze');
+      // Picking a part marks it in the list, the model and the cut.
+      await visit(p, 'explore/eye/look/inside');
+      await p.getByRole('button', { name: 'Lens', exact: true }).click();
+      const eye = await report(p);
+      assert.deepEqual([eye.part, eye.model.selected], ['lens', 'lens']);
+      assert(eye.cut.areas[5] > 500, 'the level cut shows the lens');
+      // The first cut of the close-up shows the fovea and the blind spot together.
+      await visit(p, 'explore/eye/cut/back');
+      const back = (await report(p)).cut.areas;
+      for (const key of ['fovea', 'macula_lutea', 'optic_disc', 'optic_nerve']) assert(back[data.eye.parts.find((q) => q.key === key).label] > 30, key);
+      await visit(p, 'explore/eye/cut/drain');
+      const drain = (await report(p)).cut.areas;
+      for (const key of ['trabecular_meshwork', 'schlemms_canal', 'iris', 'cornea', 'ciliary_body']) assert(drain[data.eye.parts.find((q) => q.key === key).label] > 30, key);
+      await shot(p, 'use-drain');
     },
     async tones(p) {
       // The tone map: a tone from the table moves the mark, and the sound stops by itself or by hand.

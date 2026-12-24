@@ -44,7 +44,7 @@ export async function surfaces(url, signal, parts) {
 }
 
 // files: one GLB address per frame, or a function that gives its surfaces. parts: [{ key, title, color, faded }]
-export async function stage(host, { files, parts, signal, label, yaw = 0, pitch = 0, zoom = 1.14, onPick, two = false }) {
+export async function stage(host, { files, parts, signal, label, yaw = 0, pitch = 0, zoom = 1.14, onPick, two = false, focus }) {
   const canvas = el('canvas', { tabindex: '0', role: 'img', 'aria-label': label });
   const hint = el('span', { class: 'ex-name', hidden: '' });
   const box = el('div', { class: 'ex-3d' }, canvas, hint);
@@ -127,6 +127,8 @@ export async function stage(host, { files, parts, signal, label, yaw = 0, pitch 
   const bounds = new T.Box3();
   for (const m of meshes.values()) if (m.geometry.attributes.position && !m.userData.apart) bounds.expandByObject(m);
   const ball = bounds.getBoundingSphere(new T.Sphere());
+  // A close-up looks at one place of a larger model: { at, radius } in millimetres.
+  if (focus) ball.set(new T.Vector3(...focus.at).divideScalar(1000), focus.radius / 1000);
   controls.target.copy(ball.center);
   function look(y = yaw, p = pitch, z = zoom) {
     const w = canvas.clientWidth || 1,

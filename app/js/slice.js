@@ -135,14 +135,42 @@ export function slicer(host, { label, signal, onPick, onStep, unit = 'mm', body 
     }
     // A name that would cover another one moves a line down or up, or is left out.
     const taken = [];
+    if (body) {
+      const right = toward(plane.across),
+        low = toward(plane.down),
+        other = (t) => ends.find((e) => e.includes(t))?.find((e) => e !== t);
+      const words = state.words || ((t) => t);
+      // The words for the sides have a fixed place, so the names keep clear of them.
+      const side = (t, tx, ty, align) => {
+        t = words(t);
+        text(t, tx, ty, 12, align, '#c4d3cb');
+        const wide = ink.measureText(t).width,
+          from = tx - (align === 'right' ? wide : align === 'center' ? wide / 2 : 0);
+        taken.push([from - 3, ty - 12, from + wide + 3, ty + 4]);
+      };
+      if (right) {
+        side(right, w - 10, h / 2, 'right');
+        side(other(right), 10, h / 2, 'left');
+      }
+      if (low) {
+        // Below the title of the panel, which can be long
+        if (!fan) {
+          const title = over.closest('.ex-panel')?.querySelector('figcaption'),
+            reach = title ? title.offsetLeft + title.offsetWidth : 0;
+          side(other(low), w / 2, reach > w / 2 - 24 ? title.offsetTop + title.offsetHeight + 16 : 20, 'center');
+        }
+        side(low, w / 2, h - 10, 'center');
+      }
+    }
     const settle = (t, tx, ty, size) => {
       ink.font = '500 ' + size + 'px ' + family;
       const half = ink.measureText(t).width / 2 + 3;
+      tx = Math.max(half + 2, Math.min(w - half - 2, tx));
       for (const shift of [0, 16, -16, 30, -30]) {
         const b = [tx - half, ty + shift - size, tx + half, ty + shift + 4];
         if (taken.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
         taken.push(b);
-        return [Math.max(half + 2, Math.min(w - half - 2, tx)), ty + shift];
+        return [tx, ty + shift];
       }
     };
     if (names)
@@ -151,7 +179,7 @@ export function slicer(host, { label, signal, onPick, onStep, unit = 'mm', body 
         if (!p || (selected && p.key !== selected)) continue;
         const t = p.short3 || p.title,
           room = at.room * k;
-        if (p.small && room < 60 && p.key !== selected) continue;
+        if ((p.small || p.thin) && room < 60 && p.key !== selected) continue;
         const size = w < 420 ? 12 : 13,
           words = state.words ? state.words(t) : t,
           spot = settle(words, x + at.x * k, y + at.y * k + 4, size);
@@ -169,26 +197,6 @@ export function slicer(host, { label, signal, onPick, onStep, unit = 'mm', body 
       ink.lineWidth = 2;
       ink.stroke();
       if (m.title) text(state.words ? state.words(m.title) : m.title, mx, my - 10, 13, 'center', '#ffcb54');
-    }
-    if (body) {
-      const right = toward(plane.across),
-        low = toward(plane.down),
-        other = (t) => ends.find((e) => e.includes(t))?.find((e) => e !== t);
-      const quiet = '#c4d3cb';
-      const words = state.words || ((t) => t);
-      if (right) {
-        text(words(right), w - 10, h / 2, 12, 'right', quiet);
-        text(words(other(right)), 10, h / 2, 12, 'left', quiet);
-      }
-      if (low) {
-        // Below the title of the panel, which can be long
-        if (!fan) {
-          const title = over.closest('.ex-panel')?.querySelector('figcaption'),
-            reach = title ? title.offsetLeft + title.offsetWidth : 0;
-          text(words(other(low)), w / 2, reach > w / 2 - 24 ? title.offsetTop + title.offsetHeight + 16 : 20, 12, 'center', quiet);
-        }
-        text(words(low), w / 2, h - 10, 12, 'center', quiet);
-      }
     }
     // The bar is a round length at the scale of the picture.
     const length = nice((w * 0.24 * state.mm) / k),

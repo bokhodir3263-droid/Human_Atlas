@@ -16,8 +16,19 @@ export const papers = {
   contraction: book('10.3', '10-3-muscle-fiber-contraction-and-relaxation'),
   legs: book('11.6', '11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs'),
   senses: book('14.1', '14-1-sensory-perception'),
+  sightpath: book('14.2', '14-2-central-processing'),
+  reflex: book('15.3', '15-3-central-control'),
   lungs: book('22.2', '22-2-the-lungs'),
   gases: book('22.5', '22-5-transport-of-gases'),
+  torsion: ['Ordon and Loba 2026', '10.3389/abp.2026.17270'],
+  length: ['Bikbov et al. 2019', '10.1371/journal.pone.0211186'],
+  cones: ['Hussey et al. 2022', '10.3389/fcell.2022.878350'],
+  macula: ['Koksaldi et al. 2025', '10.51329/mehdiophthal1520'],
+  aqueous: ['Goel et al. 2010', '10.2174/1874364101004010052'],
+  outflow: ['Lewczuk et al. 2021', '10.1111/aos.15027'],
+  limbus: ['Bizheva et al. 2024', '10.1167/tvst.13.12.29'],
+  ora: ['Guedes et al. 2024', '10.3390/vision8020030'],
+  presbyopia: ['Davies 2026', '10.1007/s44402-026-00083-7'],
   myosin: ['UniProt P12883', 'https://www.uniprot.org/uniprotkb/P12883/entry'],
   adults: ['Kawel-Boehm et al. 2020', '10.1186/s12968-020-00683-3'],
   effort: ['Schilling et al. 2024', '10.1038/s41598-024-54164-z'],
@@ -52,6 +63,7 @@ export const papers = {
   backpain: ['Anderst et al. 2025', '10.1002/jsp2.70069'],
   shrink: ['Rashed et al. 2023', '10.3171/2023.6.SPINE23367'],
   count: ['Byvaltsev et al. 2023', '10.4103/jcvjs.jcvjs_149_22'],
+  drawing: ['Browne and Schlehlein 2024, Human Reference Atlas', '10.48539/HBM525.TRWD.376'],
   labyrinth: ['Wimmer et al. 2019', '10.1016/j.dib.2019.104782'],
   turns: ['Agrawal et al. 2026', '10.1111/joa.70175'],
   cochlea: ['Micaletti et al. 2025', '10.1007/s10162-025-01002-2'],
@@ -80,6 +92,28 @@ export const notes = {
     2: ['Pumps blood to the lungs.', 'heart'],
   },
   ear: { micro: ['The hollow in the bone that holds the fluid and the membranes of hearing and balance. This surface was drawn from the micro-CT.', 'labyrinth'] },
+  eye: {
+    sclera: ['The white outer coat. It makes up five sixths of the surface of the eye.', 'senses'],
+    cornea: ['The clear front window. It lets light in and, together with the lens, focuses it on the retina.', 'senses'],
+    corneo_scleral_junction: ['A ring about 1.5 mm wide between the clear cornea and the white sclera.', 'limbus'],
+    aqueous_humor: ['A watery fluid between the cornea and the lens. The ciliary processes make it.', ['senses', 'aqueous']],
+    iris: ['The coloured part of the eye. It makes the pupil smaller in bright light and wider in dim light.', 'senses'],
+    lens: ['Focuses light on the retina together with the cornea. The zonular fibres hold it.', 'senses'],
+    suspensory_ligament_of_lens: ['Fibres that link the lens to the ciliary body. They pass the force of the ciliary muscle on to the lens.', 'presbyopia'],
+    ciliary_body: ['A muscular ring that the zonular fibres join to the lens. Together they bend the lens, so that it focuses light on the back of the eye.', 'senses'],
+    ciliary_muscle: ['The muscle inside the ciliary body. Its force changes the shape of the lens.', 'presbyopia'],
+    ciliary_processes: ['Small outgrowths of the ciliary body, about 70 in one eye and each 0.5 to 0.8 mm high. They make the aqueous humor.', ['ora', 'aqueous']],
+    trabecular_meshwork: ['A porous tissue in the corner between the iris and the cornea. Most of the aqueous humor leaves the eye through it.', ['outflow', 'aqueous']],
+    schlemms_canal: ['A ring-shaped channel behind the trabecular meshwork. It takes up the aqueous humor and leads it to small veins.', ['outflow', 'aqueous']],
+    vitreous_humor: ['A thick fluid that fills the large space behind the lens.', 'senses'],
+    retina: ['The innermost layer. Its rods and cones respond to light, and its nerve cells pass the signal on.', 'senses'],
+    ora_serrata_of_retina: ['The toothed line where the retina ends at the front.', 'ora'],
+    macula_lutea: ['The central area of the retina, about 5.5 mm across. This model draws it smaller, 3.9 mm.', 'macula'],
+    fovea: ['A small pit in the centre of the macula. Sight is sharpest here.', ['senses', 'macula']],
+    optic_disc: ['The place where the nerve fibres of the retina leave the eye. It has no rods or cones, so it is a blind spot.', 'senses'],
+    optic_choroid: ['A layer full of blood vessels that supplies the eye with blood.', 'senses'],
+    optic_nerve: ['Carries the signals of the retina out of the eye. The artists of this model moved it and made it twice as thick.', ['senses', 'drawing']],
+  },
   muscle: {
     mitochondria: ['Make most of the ATP that a muscle uses at rest and in moderate work.', 'contraction'],
     'z-discs': ['Mark the ends of each sarcomere, the unit that contracts.', 'fibre'],
@@ -177,6 +211,15 @@ export const placeOf = (hz) => Math.log10(hz / cochlea.A + cochlea.k) / cochlea.
 const heads = 'Heads of myosin pull on the thin filaments of actin, and the muscle shortens. A new ATP lets a head go, so that it can pull again.';
 const common = ['Wear of the discs is common without any back pain. It was seen in 37% of people aged 20 and in 96% of people aged 80.', 'painless'];
 const strides = ['The foot is on the ground for about 60% of a stride and in the air for about 40%.', 'stride'];
+// The six muscles of the eye. `main` is the movement the model shows. Each text gives the main action first.
+export const eyeTurns = {
+  superior_rectus: { main: 'up', source: ['torsion', 'senses'], text: 'Mainly turns the eye up. It also rolls the top of the eye toward the nose and turns the eye inward. The oculomotor nerve drives it.' },
+  inferior_rectus: { main: 'down', source: ['torsion', 'senses'], text: 'Mainly turns the eye down. It also rolls the top of the eye away from the nose and turns the eye inward. The oculomotor nerve drives it.' },
+  medial_rectus: { main: 'inward', source: ['torsion', 'senses'], text: 'Turns the eye inward, toward the nose. The oculomotor nerve drives it.' },
+  lateral_rectus: { main: 'outward', source: ['torsion', 'senses'], text: 'Turns the eye outward, away from the nose. The abducens nerve drives it.' },
+  superior_oblique: { main: 'top inward', source: ['torsion', 'senses'], text: 'Mainly rolls the top of the eye toward the nose. It also turns the eye down and outward. Its tendon runs through a small pulley, the trochlea. The trochlear nerve drives it.' },
+  inferior_oblique: { main: 'top outward', source: ['torsion', 'senses'], text: 'Mainly rolls the top of the eye away from the nose. It also turns the eye up and outward. The oculomotor nerve drives it.' },
+};
 const working = ['Knee and hip muscles take up the weight, calf muscles push off, the shin muscle starts the swing, and the muscles that bend the knee end it.', 'signals'];
 const consent = ['The cells come from Henrietta Lacks, who was treated for cancer in 1951. She was never asked for consent to use them in research.', 'hela'];
 const valves = ['When the ventricles contract, the mitral and tricuspid valves close first. Then the aortic and pulmonary valves are pushed open.', 'cycle'];
@@ -258,6 +301,25 @@ export const studies = {
     ['High tones move the membrane near the base of the cochlea, low tones near its tip.', 'senses'],
     ['The membrane was 34.6 mm long on average and between 31.5 and 36.9 mm in the ears that were scanned.', 'tones'],
   ],
+  'eye/look/inside': [
+    ['In 5,707 people over 40 in Russia the eye was 23.3 mm long on average, and between 21.4 and 25.9 mm in 95% of them. From the cornea to the fovea this model measures 23.3 mm.', 'length'],
+    ['The cornea and the lens bring light together on the retina.', 'senses'],
+  ],
+  'eye/look/muscles': [['Six muscles move the eye. They come from the bones around it and hold the eyeball at its surface.', 'senses']],
+  'eye/cut/drain': [
+    ['The ciliary processes make the aqueous humor. About 83 to 96% of it leaves through the trabecular meshwork and Schlemm’s canal.', ['aqueous', 'outflow']],
+    ['In most forms of glaucoma the pressure inside the eye is too high and harms the optic nerve.', 'aqueous'],
+  ],
+  'eye/cut/back': [
+    ['The human retina has about 92 million rods and 4.6 million cones. The very centre has cones only.', 'cones'],
+    ['In the fovea each light cell has its own nerve cell. Toward the edge of the retina up to 50 share one.', 'senses'],
+  ],
+  'eye/move/focus': [['With age the lens becomes stiffer and the eye focuses less well on near things.', 'presbyopia']],
+  'eye/move/pupil': [['Light in one eye makes both pupils smaller.', 'reflex']],
+  'eye/zoom/levels': [
+    ['The human retina has about 92 million rods and 4.6 million cones. The very centre has cones only.', 'cones'],
+    ['Nerve fibres from the inner half of each retina cross to the other side of the brain.', 'sightpath'],
+  ],
   'muscle/cut/fibre': [
     ['One sarcomere is about 2 µm long.', 'fibre'],
     ['At rest and in moderate work about 95% of the ATP of a muscle comes from mitochondria.', 'contraction'],
@@ -272,11 +334,12 @@ export const studies = {
 };
 
 // Everything a view states, for the review fingerprint, the agent index and the tests: [sentence, sources]
-const subjects = { heart: 'heart', volunteers: 'volunteers', ear: 'ear', muscle: 'muscle', cell: 'cell' };
+const subjects = { heart: 'heart', volunteers: 'volunteers', ear: 'ear', eye: 'eye', 'eye-drain': 'eye', 'eye-back': 'eye', muscle: 'muscle', cell: 'cell' };
 export function pageFacts(view) {
   const list = [...(studies[view.key] || [])];
-  if (['case', 'twin'].includes(view.kind) && subjects[view.subject]) list.push(...Object.values(notes[view.subject]));
+  if (['case', 'twin'].includes(view.kind) && subjects[view.subject]) list.push(...Object.values(notes[subjects[view.subject]]));
   if (view.subject === 'spine' && view.kind !== 'bend') for (const scale of Object.values(grades)) list.push(...Object.values(scale));
+  if (view.kind === 'gaze' || view.quiz === 'turn' || view.subject === 'eye-around') list.push(...Object.values(eyeTurns).map((t) => [t.text, t.source]));
   if (view.kind === 'rhythm') for (const r of Object.values(rhythms)) list.push(...r.steps.filter((s) => s.source).map((s) => [s.text, s.source]));
   if (view.kind === 'walk' || view.quiz === 'emg') list.push(...Object.values(actions));
   if (view.kind === 'bend') list.push(...bends.map((b) => [b.note + ' ' + b.levels.map((l) => (l ? l.join(' ± ') + '°' : 'not measured')).join(', '), b.source]));

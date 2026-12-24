@@ -19,6 +19,7 @@ const readers = {
   walk: () => import('./walk-signals.js').then((m) => m.walkView),
   ears: () => import('./ear-gallery.js').then((m) => m.earsView),
   bend: () => import('./spine-bend.js').then((m) => m.bendView),
+  gaze: () => import('./eye-gaze.js').then((m) => m.gazeView),
   findings: () => import('./findings.js').then((m) => m.findingsView),
   tones: () => import('./tone-map.js').then((m) => m.tonesView),
   quiz: () => import('./practise.js').then((m) => m.practiseView),

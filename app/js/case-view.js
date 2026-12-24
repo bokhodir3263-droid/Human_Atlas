@@ -53,7 +53,7 @@ export const milliliters = (ml) => (ml >= 100 ? Math.round(ml) : ml >= 1 ? ml.to
 // The settings of the cut that every linked view shares
 function cutControls(planes, state, { redraw, changed, unit, probe, turnTo }) {
   const now = () => planes.find((p) => p.id === state.cut) || planes[0];
-  const fine = unit === 'mm' ? 0.5 : 0.05;
+  const fine = planes[0].fine || (unit === 'mm' ? 0.5 : 0.05);
   const depth = range(probe ? 'Slide' : 'Depth', now().slide, state.slide, fine, unit, (v) => ((state.slide = v), redraw(), changed()));
   const turn = range('Turn', [-90, 90], state.turn, 1, '°', (v) => ((state.turn = v), redraw(), changed()));
   const tilt = range('Tilt', probe ? [-60, 60] : [-90, 90], state.tilt, 1, '°', (v) => ((state.tilt = v), redraw(), changed()));
@@ -181,6 +181,8 @@ export async function caseView(root, { view, settings, signal, facts, changed, s
     label: view.title + '. Three-dimensional model. Turn it with the arrow keys.',
     yaw: s.look.yaw,
     pitch: s.look.pitch,
+    two: s.two,
+    focus: s.focus,
     onPick: pick,
   });
   if (flat) {
@@ -226,6 +228,7 @@ export async function caseView(root, { view, settings, signal, facts, changed, s
       frame,
       gray,
       labels,
+      fine: s.fine,
       parts: s.parts,
       selected: state.part,
       names: state.names,
