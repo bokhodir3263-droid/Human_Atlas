@@ -656,13 +656,15 @@ for (const v of allViews) {
   const paper = { bend: 'bend', findings: 'painless', tones: 'greenwood' }[v.kind];
   // The eye is a drawn model on every view that does not lead to another study.
   const drawn = v.organ === 'eye' && !shown;
-  const credit = shown ? shown.source : paper ? { name: papers[paper][0], url: 'https://doi.org/' + papers[paper][1], license: 'Numbers cited with their source' } : v.credit?.[0];
+  // The dissection by layers has no record of its own. Its model is drawn by Z-Anatomy.
+  const layers = v.route?.startsWith('lab/');
+  const credit = shown ? shown.source : layers ? 'z-anatomy' : paper ? { name: papers[paper][0], url: 'https://doi.org/' + papers[paper][1], license: 'Numbers cited with their source' } : v.credit?.[0];
   data.push(
     record(
       'page:' + v.key,
       organs[v.organ].title + ' · ' + v.title,
       'page',
-      shown ? shown.status : v.kind === 'gap' ? 'unresolved' : v.kind === 'tones' || (drawn && !['quiz', 'ladder'].includes(v.kind)) ? 'model' : paper ? 'reference' : credit && v.kind !== 'quiz' ? 'measured' : 'draft',
+      shown ? shown.status : v.kind === 'gap' ? 'unresolved' : layers || v.kind === 'tones' || (drawn && !['quiz', 'ladder'].includes(v.kind)) ? 'model' : paper ? 'reference' : credit && v.kind !== 'quiz' ? 'measured' : 'draft',
       'explore/' + v.key,
       ...[credit || { name: 'Human Atlas contributors', url: 'https://github.com/bokhodir3263-droid/Human_Atlas', license: 'CC BY 4.0' }],
       {
@@ -680,6 +682,8 @@ for (const v of allViews) {
               ? 'The numbers are published averages of groups. The model beside them is a drawing that turns the bones of one patient by these averages.'
               : v.kind === 'gaze'
                 ? 'The directions are published main actions for an eye that looks straight ahead. The movement and its size of 25° are drawn. Nothing was recorded.'
+              : layers
+                ? 'A drawn model. It is not a scan and does not show how people differ.'
               : drawn && v.kind !== 'ladder'
                 ? 'A drawn model of one left eye. Its artists changed the size and place of the muscles and the optic nerve. It is not a scan and does not show how eyes differ.'
               : v.kind === 'tones'

@@ -56,6 +56,12 @@ assert.throws(() => run('view', { id: 'organ:beat', panel: 'ct' }));
 assert.equal(coverage.records, 22626);
 // The organ pages: 74 views, each with a source, a status and a way to open it.
 assert.equal(coverage.kinds.page, 74);
+// No view that shows the work of other people names the atlas as its source.
+for (const { key, route, kind } of (await import('../app/js/explore-data.mjs')).allViews) {
+  if (!route || kind === 'gap') continue;
+  const got = run('get', { id: 'page:' + key });
+  assert.notEqual((got.item || got).source.name, 'Human Atlas contributors', key);
+}
 // A view that leads to a recording names the people who made it.
 {
   const film = run('get', { id: 'page:heart/move/film' }),
