@@ -4,7 +4,7 @@ This note records why the menus look the way they do, what evidence supports eac
 
 ## The structure
 
-Six sections hold 37 pages. The bar at the left names the sections. The contents column beside it lists the pages of the open section, and directly under them stands the list of the open page, such as the anatomy tree, the scans or the layers. Any page is at most two clicks away. A deep link lights up the section and page it belongs to.
+Six sections hold 38 pages. The bar at the left names the sections. The contents column beside it lists the pages of the open section, and directly under them stands the list of the open page, such as the anatomy tree, the scans or the layers. Any page is at most two clicks away. A deep link lights up the section and page it belongs to.
 
 | Section | Contents |
 | --- | --- |
