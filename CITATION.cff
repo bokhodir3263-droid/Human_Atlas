@@ -4,7 +4,7 @@ title: "Human Atlas"
 type: software
 authors:
   - name: "Human Atlas contributors"
-version: 1.16.0
+version: 1.16.1
 date-released: 2026-12-24
 license: Apache-2.0
 repository-code: "https://github.com/bokhodir3263-droid/Human_Atlas"

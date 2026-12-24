@@ -1,6 +1,6 @@
 {
   "name": "human-atlas-share-alike",
-  "version": "1.16.0",
+  "version": "1.16.1",
   "description": "Optional records for human-atlas from BodyParts3D, Z-Anatomy and Live Anatomy Atlas. Each part keeps its share-alike or GPL license.",
   "license": "CC-BY-SA-4.0 AND CC-BY-SA-2.1-JP AND GPL-3.0-or-later",
   "repository": {
@@ -20,6 +20,6 @@
     "gpl-3.txt"
   ],
   "peerDependencies": {
-    "human-atlas": "1.16.0"
+    "human-atlas": "1.16.1"
   }
 }
