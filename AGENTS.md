@@ -25,7 +25,7 @@ For a game, a simulation, a 3D print, a lesson or an analysis, start with `node 
 | Task | Start here |
 |---|---|
 | Launch and navigation | `index.html`, `app/index.html`, `app/js/main.js`, `app/js/studio.js`, `app/js/navigation.js`, `app/js/shell.js`, `app/js/site-map.mjs`, [menu structure](research/navigation.md) |
-| One page per organ, quizzes, embedding, expert reviews | `app/js/explore-data.mjs` lists the views, `app/js/explore.js`, `explore-load.js`, `practise.js`, `reviews.js`, `pipeline/build-organ-pages.py`, `pipeline/add-review.mjs`, [sources and limits](research/organ-pages.md) |
+| One page per organ, quizzes, embedding, expert reviews | `app/js/explore-data.mjs` lists the views, `app/js/explore-facts.mjs` holds every statement with its paper (then run `node pipeline/write-statements.mjs`), `app/js/explore.js`, `explore-load.js`, `practise.js`, `reviews.js`, `pipeline/build-organ-pages.py`, `pipeline/add-review.mjs`, [sources and limits](research/organ-pages.md) |
 | Colours, type and shared controls | `app/css/tokens.css` for the three themes, `app/css/base.css` for the tray, page side and details, `app/fonts/`. Use the tokens in new styles |
 | Measured planes and dissection | `app/js/dissection.js`, `organ-studies.js`, `scan-tools.js`, `scan-probe.mjs`, `specimen-textures.js`, [grid conventions](research/scan-probe.md) |
 | Shown and hidden parts, panel of the picked part, saving a part as GLB | `app/js/atlas-tree.js`, `organ-panel.js`, `save-part.js`, `sharp.js`, [design rules](DESIGN.md) |

@@ -195,8 +195,10 @@ The [16 registered views](dissection.md) reuse the same donor and existing mesh 
 
 Written on 2026-12-23 for the [pages of the heart, lungs, spine, ear and muscle](organ-pages.md).
 
-- **Texts that need a source or an expert.** The [list](organ-pages.md#waiting-for-a-source-or-an-expert) names them. The steps of atrial fibrillation, first-degree block and complete block matter most, because people learn from them.
-- **Recordings not found under an open license.** Single vertebrae moving, the inner ear moving, ultrasound clips of the heart, gray CT of a beating heart with labels, a human heart muscle cell, human hair cells and cells of a human disc.
+- **Texts that need an expert.** Every statement now has a [published source](organ-page-statements.md). An expert should still read the steps of the heart rhythms first, because people learn from them. The [open points](organ-pages.md#waiting-for-an-expert-or-a-better-source) are listed too.
+- **Abstract only.** Six papers and the original of Greenwood could not be read in full. Their list says “abstract”. Compare the ages between 20 and 80 in Brinjikji and colleagues before drawing them.
+- **Candidates with an open license, not downloaded.** Human cardiac actin with myosin (PDB 8ZI9, CC0, unpublished) and the human cardiac thin filament on rabbit actin (PDB 6KN8) would fill the gap between heart wall and molecule. Zenodo 10639392 holds beating heart MRI of 15 healthy volunteers with outlines, CC BY 4.0, 7.6 GB. The supplement of Breen and colleagues holds the course of bending at each level, CC BY.
+- **Recordings not found under an open license.** Single vertebrae of one person moving, the inner ear moving, ultrasound clips of the heart, gray CT of a beating heart with labels, a human heart muscle cell, human hair cells and cells of a human disc.
 - **Vessel in the blood flow view.** The source outlines one volume and does not name the vessel. The page says that it is unknown.
 - **Spine gradings.** One radiologist graded the discs. A second reading would show how much two readers differ.
 - **Three ears without a surface.** F12, T03 and T08 have label volumes at the source. Surfaces could be computed from them.

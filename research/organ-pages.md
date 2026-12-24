@@ -2,7 +2,7 @@
 
 The [organ pages](../app/js/explore-data.mjs) gather what the atlas holds about the heart, lungs, spine, inner ear and muscle. Every page has the same five parts: Look, Cut, Move, Zoom in and Practise. A view that already existed elsewhere opens inside the page. The files are built by [build-organ-pages.py](../pipeline/build-organ-pages.py) and [pack-organ-pages.mjs](../pipeline/pack-organ-pages.mjs) and listed with their checksums in [organ-pages.json](../data/catalog/organ-pages.json).
 
-No anatomist, radiologist or cardiologist has checked these pages. [How a review works](#reviews) is described below.
+No anatomist, radiologist or cardiologist has checked these pages. Every statement names a published source. [How a review works](#reviews) is described below.
 
 ## New recordings
 
@@ -35,36 +35,44 @@ The view cuts the labels of the [Duke heart](cardiac-sections.md) at any angle. 
 - Two chambers: the first plane after a quarter turn around that axis
 - Short axis: the plane square to that axis, half way along the ventricle
 
-[Nagre 2019](https://doi.org/10.4103/aca.ACA_88_18) describes the same views for ultrasound. A probe on a living chest is limited by ribs and lungs, and this model is not.
+The [guideline of the British Society of Echocardiography](https://doi.org/10.1530/ERP-20-0026) uses the four-chamber and two-chamber views to measure the left ventricle and shows a round left and a crescent-shaped right ventricle in the short axis. [Nagre 2019](https://doi.org/10.4103/aca.ACA_88_18) describes the four-chamber and short axis views. A probe on a living chest is limited by ribs and lungs, and this model is not.
 
 ## Heart rhythms
 
-The ECG lines are measured. The heart beside them is a drawing. It flashes the ventricles at each beat found in the recording, and every other moment is drawn. The steps and their sources:
+The ECG lines are measured. The heart beside them is a drawing. It flashes the ventricles at each beat found in the recording, and every other moment is drawn. Steps taken from research name their paper on the page. Steps that only explain the drawing say so, and steps read from the recording say that too. The place of the extra connection, of the extra beats and of the pacemaker in complete block is drawn. The recordings do not contain it.
 
-| Statement | Source |
-|---|---|
-| The usual path from sinus node to Purkinje fibres and the delay in the AV node | [Park and Fishman 2017](https://doi.org/10.3390/jcdd4020007) |
-| Order of activation in left bundle branch block | [Breithardt and Breithardt 2012](https://doi.org/10.1007/s12265-011-9344-5) |
-| ECG signs of right bundle branch block | [Ikeda 2021](https://doi.org/10.2174/1573403X16666200708111553) |
-| Circuit of typical flutter and its rate | [Abdala-Lizarraga et al. 2024](https://doi.org/10.31083/j.rcm2501011) |
-| Slow and fast path at the AV node | [Nagashima et al. 2024](https://doi.org/10.1002/joa3.13112) |
-| Extra connection, short PR interval and delta wave | [Ungaro et al. 2024](https://doi.org/10.3390/jcdd11100324) |
-| Shape of a beat that starts in a ventricle | [Corrado et al. 2020](https://doi.org/10.1136/bjsports-2018-100529) |
+## What the pages state
 
-Steps without a source carry the note “No checked source yet” on the page. The place of the extra connection, of the extra beats and of the pacemaker in complete block is drawn. The recordings do not contain it.
+Every sentence about anatomy, function or disease sits in [explore-facts.mjs](../app/js/explore-facts.mjs) with the paper behind it. The page shows the paper beneath the sentence, agents get it with the page record, and [this list](organ-page-statements.md) holds all of them. On 2026-12-24 each sentence was compared with the wording of its source. This was done by an AI assistant and does not replace a review by an expert.
 
-## Waiting for a source or an expert
+What the check changed:
 
-These short texts are common textbook knowledge, but the atlas has not tied them to a checked source:
+- The heart is called the heart of a patient. It was called a living heart, which could be read as a healthy one.
+- The page no longer says that the chambers cannot be told apart without contrast dye. No source was found for that sentence.
+- Steps for first-degree block, complete block and atrial fibrillation now rest on papers. The wrong DOI for the circle at the AV node was replaced.
+- The bypass tract no longer “meets” the usual wave as the reason for a wide QRS complex. The source gives the length of the complex and not that reason.
+- Discs without wear are no longer called healthy discs. Patient 40 has no disc wear and still has a Modic type 2 change.
+- 6JXT is called the working part of normal EGFR. The page does not call it the switch part any more.
 
-- What each heart chamber receives and pumps
-- “Supply the energy for contraction” for mitochondria and “Mark the ends of each contracting unit” for Z-discs
-- What the cochlea and the semicircular canals sense
-- The steps of atrial fibrillation, first-degree block and complete block
+## Comparisons and models
+
+- **Beside healthy adults.** The volumes of the Duke heart stand beside [tables 5 and 10 of Kawel-Boehm and colleagues](https://doi.org/10.1186/s12968-020-00683-3), CC BY 4.0. Those are MRI values that count the papillary muscles as space, and the bars reach two standard deviations to each side. The Duke heart was measured by CT, and the sex of the patient is unknown. The bars give an idea of the range and no diagnosis.
+- **Backs without pain.** Four findings at the ages of 20 and 80 from the abstract of [Brinjikji and colleagues](https://doi.org/10.3174/ajnr.A4173). The ages in between were not checked and are not drawn.
+- **How far each joint bends.** The bars are averages with one standard deviation from [Breen and colleagues](https://doi.org/10.3389/fbioe.2021.745837), CC BY, and [Anderst and colleagues](https://doi.org/10.1002/jsp2.70069). The two studies measured different people in different ways, so their numbers should not be subtracted from each other. The model turns the bones of SPIDER patient 40 by the chosen averages. The turning point in the middle of the disc, the even share over the movement and the half turn of each disc are choices for the drawing. The source of the bones was scanned lying down.
+- **Where each tone is heard.** The place comes from the function of [Greenwood](https://doi.org/10.1121/1.399052), `F = 165.4 × (10^(2.1x) − 0.88)`, with `x` from the tip to the base, set on the mean length of 34.6 mm from [Li and colleagues](https://doi.org/10.1038/s41598-021-83225-w), CC BY. The computed places give back the bands that paper prints. The spiral is a drawing with [2.58 turns](https://doi.org/10.1111/joa.70175).
+- **Most active in these recordings.** The moment is read from the average curve of each group and counted in percent of a whole stride.
+
+## Waiting for an expert or a better source
+
+- Lipid droplets, actin and other parts of the cell without a sentence. The atlas shows their names only.
+- A range for the volume of the whole bony labyrinth in healthy people. The 20 ears on the page are the only numbers shown.
+- How often fissures of the lung are incomplete. Reports differ widely. The page quotes one study of 70 lungs and gives its size.
+- The words for the five grades of disc wear follow a review. The radiologist of SPIDER may have drawn the line between two grades elsewhere.
+- OpenStax states CC BY-NC-SA 4.0 for the pages used here. The atlas cites facts and copies no text or picture.
 
 ## Not found yet
 
-The atlas looked for open recordings of the following and shows a note where they would stand: single vertebrae moving, the inner ear moving, ultrasound clips of the heart with an open license, cells of a human disc, human hair cells and a human heart muscle cell. The walking data set of Fukuchi and colleagues has no license statement and was left out. CADS, a large collection of automatic CT labels, was left out because its labels are automatic and its license asks for share-alike.
+The atlas looked for open recordings of the following and shows a note where they would stand: single vertebrae moving in one person, the inner ear moving, ultrasound clips of the heart with an open license, cells of a human disc, human hair cells and a human heart muscle cell. The walking data set of Fukuchi and colleagues has no license statement and was left out. CADS, a large collection of automatic CT labels, was left out because its labels are automatic and its license asks for share-alike.
 
 ## Reviews
 
