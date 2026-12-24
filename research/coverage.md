@@ -145,7 +145,7 @@ Of the 169 frozen-specimen models, 30 soft organs open with their photographed i
 
 ## Regional anatomy and imaging
 
-Z-Anatomy includes 2,695 meshes. It has 2 disputed sides, 16 license exclusions and 2 quarantined parts. The 273 regional profiles contain 201 draft relationships and 448 draft notes. Attachment patches cover the left upper limb only. The evidence view checks 13 specific claims.
+Z-Anatomy includes 2,695 meshes. It has 2 disputed sides, 16 license exclusions and 2 quarantined parts. The 273 regional profiles contain 201 draft relationships and 448 draft notes. Attachment patches cover the left upper limb only. The evidence view checks 14 specific claims.
 
 - Head to feet · 1,734 Visible Human sections
 - Head to thighs · 1,245 Visible Human sections

@@ -165,6 +165,16 @@
         "kidney-table"
       ],
       "view": "reference/kidney"
+    },
+    {
+      "id": "disc-findings",
+      "status": "contradicted",
+      "title": "A worn or bulging disc on a scan does not have to be the cause of pain",
+      "finding": "A review of 33 studies counted findings in 3,110 people without symptoms. Disc wear rose from 37% at 20 years to 96% at 80 years, and bulging discs from 30% to 84%. Only the abstract was read.",
+      "sources": [
+        "spine-without-pain"
+      ],
+      "view": "explore/spine/look/painless"
     }
   ]
 }

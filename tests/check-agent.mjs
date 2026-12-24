@@ -53,9 +53,15 @@ for (const args of [
   assert.throws(() => run('view', args));
 assert.equal(run('view', { id: 'organ:sio-lungs', panel: 'ct' }).route, '#/organ/sio-lungs?sections=1&ct=1');
 assert.throws(() => run('view', { id: 'organ:beat', panel: 'ct' }));
-assert.equal(coverage.records, 22607);
-// The organ pages: 57 views, each with a source, a status and a way to open it.
-assert.equal(coverage.kinds.page, 57);
+assert.equal(coverage.records, 22611);
+// The organ pages: 60 views, each with a source, a status and a way to open it.
+assert.equal(coverage.kinds.page, 60);
+for (const [id, status] of [['page:spine/move/bend', 'reference'], ['page:spine/look/painless', 'reference'], ['page:ear/move/tones', 'model']]) {
+  const got = run('get', { id });
+  const item = got.item || got;
+  assert.equal(item.status, status, id);
+  assert(item.statements.length > 1 && item.statements.every((s) => s.text && s.sources.every((x) => x.name && x.url.startsWith('https://'))), id + ' statements');
+}
 const probePage = run('get', { id: 'page:heart/cut/probe' });
 assert.equal((probePage.item || probePage).status, 'measured');
 assert.equal(run('search', { query: 'slipped disc', kind: 'page' }).items.length, 3);
