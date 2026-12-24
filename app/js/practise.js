@@ -10,7 +10,7 @@ import { panel, partFacts } from './case-view.js';
 import { say } from './language.js';
 import { recordings, strip } from './rhythm.js';
 import { rhythms } from './rhythm-paths.mjs';
-import { signals, signalPlot, muscleNames } from './walk-signals.js';
+import { signals, signalPlot, muscleNames, muscleFacts } from './walk-signals.js';
 
 // A small repeatable random source
 export function dice(seed) {
@@ -330,7 +330,7 @@ async function rhythm({ place, signal, facts }) {
 
 // ---------------------------------------------------------------- which muscle makes this signal
 const kinds = [['VM', 'VL', 'RF'], ['ST', 'BF'], ['TA'], ['GM', 'GL', 'SO', 'PL'], ['MA', 'ME', 'FL']];
-async function emg({ place, signal }) {
+async function emg({ place, signal, facts }) {
   const d0 = await signals(signal),
     box = el('div', { class: 'ex-walk ex-one' });
   place.append(box);
@@ -349,6 +349,7 @@ async function emg({ place, signal }) {
         answer: key,
         choices: d.mix([key, ...others]).map((k) => [k, muscleNames[k]]),
         after: (good) => (good ? 'Right: ' : 'It is: ') + muscleNames[key],
+        reveal: () => facts.replaceChildren(muscleFacts(d0, key, [0])),
         state: () => ({ muscle: key }),
       };
     },

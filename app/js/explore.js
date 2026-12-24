@@ -7,6 +7,7 @@ import { parts, organs, credits, resolve, viewKey } from './explore-data.mjs';
 import { catalog } from './explore-load.js';
 import { useDialog } from './explore-share.js';
 import { reviewNote } from './reviews.js';
+import { studyList } from './cite.js';
 
 export const embedded = new URLSearchParams(location.search).has('embed');
 const readers = {
@@ -16,6 +17,9 @@ const readers = {
   rhythm: () => import('./rhythm.js').then((m) => m.rhythmView),
   walk: () => import('./walk-signals.js').then((m) => m.walkView),
   ears: () => import('./ear-gallery.js').then((m) => m.earsView),
+  bend: () => import('./spine-bend.js').then((m) => m.bendView),
+  findings: () => import('./findings.js').then((m) => m.findingsView),
+  tones: () => import('./tone-map.js').then((m) => m.tonesView),
   quiz: () => import('./practise.js').then((m) => m.practiseView),
 };
 
@@ -115,6 +119,8 @@ export async function explore(page, segments, signal, ctx) {
       ),
     );
   page.replaceChildren(work, side);
+  const found = studyList(viewKey(organ, view));
+  if (found) side.append(found);
   reviewNote(viewKey(organ, view), view.title).then((note) => signal.aborted || side.append(note));
 
   // The address always names what is on screen, so it can be saved, shared or put in a lesson.

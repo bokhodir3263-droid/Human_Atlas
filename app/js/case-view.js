@@ -7,6 +7,9 @@ import { stage, T } from './stage3d.js';
 import { slicer } from './slice.js';
 import { subject } from './explore-load.js';
 import { regions } from './volume-plane.mjs';
+import { cite } from './cite.js';
+import { grades } from './explore-facts.mjs';
+import { healthyRange } from './healthy.js';
 import { say } from './language.js';
 
 const pressed = (glyph, text, on, act) => {
@@ -236,6 +239,7 @@ export async function caseView(root, { view, settings, signal, facts, changed, s
   }
 
   // ------------------------------------------------ what is shown, in words
+  let healthy;
   function describe() {
     facts.replaceChildren();
     const list = el('div', { class: 'ex-parts', role: 'group', 'aria-label': 'Parts' });
@@ -253,6 +257,7 @@ export async function caseView(root, { view, settings, signal, facts, changed, s
     if (p) facts.append(partFacts(p, s, state));
     else if (s.info || s.empty) facts.append(el('p', { text: s.info || s.empty }));
     facts.append(el('h2', { text: 'Parts' }), list);
+    if (view.healthy) facts.append((healthy ||= healthyRange(s)));
   }
 
   // ------------------------------------------------ tools
@@ -381,6 +386,7 @@ export function partFacts(p, s, state) {
   const box = el('div', { class: 'ex-fact' }, el('h2', {}, el('i', { style: '--dot:' + p.color }), el('span', { text: p.title })));
   if (p.usual) box.append(el('p', { text: 'Counted from below. In most people this is ' + p.usual + '.' }));
   if (p.note) box.append(el('p', { text: p.note }));
+  if (p.source) box.append(cite(p.source));
   const rows = [];
   const values = s.frames?.[state?.frame || 0]?.values,
     i = s.parts.indexOf(p);
@@ -392,7 +398,11 @@ export function partFacts(p, s, state) {
   if (p.grades)
     for (const [k, [name, read]] of Object.entries(gradeNames)) if (k in p.grades) rows.push([name, read ? read(p.grades[k]) : p.grades[k] ? 'yes' : 'no']);
   if (rows.length) box.append(el('dl', {}, ...rows.flatMap(([a, b]) => [el('dt', { text: a }), el('dd', { text: b })])));
-  if (p.grades) box.append(el('p', { class: 'quiet', text: 'Graded by one radiologist with 26 years of experience.' }));
+  for (const [k, scale] of Object.entries(grades)) {
+    const words = scale[Number(p.grades?.[k])];
+    if (words) box.append(el('p', { text: words[0] }), cite(words[1]));
+  }
+  if (p.grades) box.append(el('p', { class: 'quiet', text: 'Graded by one radiologist with 26 years of experience.' }), cite('spider'));
   return box;
 }
 

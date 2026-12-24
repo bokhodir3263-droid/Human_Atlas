@@ -5,7 +5,8 @@ import { icon } from './icons.js';
 import { choice } from './field.js';
 import { catalog, load } from './explore-load.js';
 import { svg } from './case-view.js';
-import { rhythms, shapes, around, paths, papers, lit } from './rhythm-paths.mjs';
+import { rhythms, shapes, around, paths, lit } from './rhythm-paths.mjs';
+import { cite } from './cite.js';
 import { say } from './language.js';
 
 export async function recordings(signal) {
@@ -223,10 +224,6 @@ export function heartDrawing(host) {
   };
 }
 
-const paper = (key) => {
-  const [name, doi] = papers[key];
-  return el('a', { href: 'https://doi.org/' + doi, target: '_blank', rel: 'noopener', text: name });
-};
 export const plainRate = (r) => {
   const gaps = r.beats.slice(1).map((b, i) => b - r.beats[i]),
     mean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
@@ -311,7 +308,7 @@ export async function rhythmView(root, { settings, signal, facts, changed }) {
           'li',
           {},
           el('button', { type: 'button', 'aria-pressed': String(state.step === i + 1), onclick: () => go(state.step === i + 1 ? 0 : i + 1) }, el('span', { text: s.text })),
-          el('small', {}, s.source ? paper(s.source) : s.recorded ? 'From this recording' : 'No checked source yet. An expert should review this step.'),
+          s.source ? cite(s.source) : el('small', { text: s.recorded ? 'From this recording' : 'Drawn for the lesson' }),
         ),
       ),
     );

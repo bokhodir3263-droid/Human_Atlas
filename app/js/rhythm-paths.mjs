@@ -1,14 +1,5 @@
 // What the drawing of each rhythm shows. Times are seconds before (-) or after the beat found in the recording.
-// `source` names a checked paper for that sentence. Without one, the page says that the step waits for a review.
-export const papers = {
-  park: ['Park and Fishman 2017', '10.3390/jcdd4020007'],
-  flutter: ['Abdala-Lizarraga et al. 2024', '10.31083/j.rcm2501011'],
-  avnrt: ['Nagashima et al. 2024', '10.1002/joa3.13112'],
-  wpw: ['Ungaro et al. 2024', '10.3390/jcdd11100324'],
-  lbbb: ['Breithardt and Breithardt 2012', '10.1007/s12265-011-9344-5'],
-  rbbb: ['Ikeda 2021', '10.2174/1573403X16666200708111553'],
-  pvc: ['Corrado et al. 2020', '10.1136/bjsports-2018-100529'],
-};
+// `source` names a paper in explore-facts.mjs. `recorded` steps are read from the recording. The others only explain the drawing.
 
 // One schematic heart, seen from the front. The left side of the body is on the right.
 // The wall and the great vessels are only there to make the drawing readable.
@@ -79,8 +70,8 @@ export const rhythms = {
     ],
     steps: [
       { from: -0.28, to: -0.18, text: 'The beat starts as usual.', source: 'park' },
-      { from: -0.19, to: -0.035, text: 'The wait in the AV node is drawn longer than in the normal beat.' },
-      { from: -0.035, to: 0.07, text: 'After the wait every beat still gets through.' },
+      { from: -0.19, to: -0.035, text: 'In a first-degree block the PR interval is longer than 200 ms. The long wait is drawn in the AV node.', source: 'avb' },
+      { from: -0.035, to: 0.07, text: 'The beat arrives late, but it arrives.', source: 'conduction' },
     ],
   },
   959: {
@@ -97,7 +88,7 @@ export const rhythms = {
     stop: [188, 194],
     steps: [
       { from: -0.2, to: -0.05, text: 'The stored report counts 98 beats a minute in the atria and 40 in the ventricles.', recorded: true },
-      { from: -0.05, to: 0.1, text: 'The ventricles beat on their own. The starting point of their beat is drawn, not measured.' },
+      { from: -0.05, to: 0.1, text: 'In a complete block the atria and the ventricles beat without each other. The starting point of the ventricular beat is drawn, not measured.', source: 'conduction' },
     ],
   },
   10053: {
@@ -117,7 +108,7 @@ export const rhythms = {
     steps: [
       { from: -0.18, to: -0.09, text: 'The beat starts as usual.', source: 'park' },
       { from: -0.09, to: -0.02, text: 'A second connection between atrium and ventricle skips the wait. The ECG shows it as a short PR interval and a slurred start of the QRS complex, the delta wave.', source: 'wpw' },
-      { from: -0.035, to: 0.07, text: 'The usual path joins in and both waves meet. This is why the QRS complex becomes wide.', source: 'wpw' },
+      { from: -0.035, to: 0.07, text: 'The usual path joins in. With its early start the QRS complex becomes longer than 120 ms.', source: 'wpw' },
     ],
     drawn: 'The bridge is drawn on the left side. Its real place in this patient is not in the recording.',
   },
@@ -133,8 +124,8 @@ export const rhythms = {
       { at: 0.0, to: 0.12, chamber: ['ra', 'la'] },
     ],
     steps: [
-      { from: -0.18, to: -0.03, text: 'One common circuit is a small circle at the AV node: down a slow path and back up a fast one.', source: 'avnrt' },
-      { from: -0.035, to: 0.07, text: 'Every turn of the circle sends one beat to the ventricles.' },
+      { from: -0.18, to: -0.03, text: 'One common circuit is a small circle at the AV node: down a slow path and back up a fast one.', source: ['pathways', 'avnrt'] },
+      { from: -0.035, to: 0.07, text: 'In this drawing every turn of the circle sends one beat to the ventricles.' },
     ],
     drawn: 'The report names the fast rhythm, not its circuit. This drawing shows one possible circuit.',
   },
@@ -157,7 +148,7 @@ export const rhythms = {
     flicker: true,
     beat: [...down, ...both],
     steps: [
-      { from: -0.2, to: 0, text: 'The atria are drawn without a shared beat.' },
+      { from: -0.2, to: 0, text: 'In atrial fibrillation the ECG has no P waves, only small irregular ones. The atria are drawn without a shared beat.', source: 'af' },
       { from: -0.035, to: 0.07, text: 'The time between two beats keeps changing. The numbers above are measured in this recording.', recorded: true },
     ],
   },
@@ -196,7 +187,7 @@ export const rhythms = {
     ],
     steps: [
       { from: -0.18, to: -0.01, text: 'The beat reaches the bundle of His as usual.', source: 'park' },
-      { from: -0.01, to: 0.05, text: 'The left ventricle is activated through its own branch.' },
+      { from: -0.01, to: 0.05, text: 'The left ventricle is activated through its own branch.', source: 'rbbb' },
       { from: 0.04, to: 0.14, text: 'The right ventricle follows late. The ECG shows a second peak in lead V1 and a QRS complex of at least 120 ms.', source: 'rbbb' },
     ],
   },
@@ -213,7 +204,7 @@ export const rhythms = {
     focus: [282, 262],
     steps: [
       { from: -0.18, to: 0.07, text: 'Three usual beats come first.', recorded: true },
-      { from: -0.06, to: 0.13, odd: true, text: 'Every fourth beat has another shape. A beat that starts in a ventricle spreads outside the usual path, and its QRS complex is wide.', source: 'pvc' },
+      { from: -0.06, to: 0.13, odd: true, text: 'Every fourth beat comes early and has another shape. Such beats start in a ventricle, and their QRS complex is usually longer than 120 ms.', source: ['pvc', 'narrow'] },
     ],
     drawn: 'The starting point is drawn. Its real place is not in the recording.',
   },

@@ -1,6 +1,9 @@
-// A review counts only for the text it was given for. This short fingerprint changes with every edit.
+import { pageFacts } from './explore-facts.mjs';
+
+// A review counts only for the text it was given for, facts and their sources included.
+// This short fingerprint changes with every edit.
 export function fingerprint(view) {
-  const text = JSON.stringify([view.title, view.about, view.gap || '', view.kind, view.subject || view.route || '', (view.steps || []).map((s) => [s.size, s.title, s.note])]);
+  const text = JSON.stringify([view.title, view.about, view.gap || '', view.kind, view.subject || view.route || '', (view.steps || []).map((s) => [s.size, s.title, s.note]), pageFacts(view)]);
   let a = 0xdeadbeef,
     b = 0x41c6ce57;
   for (let i = 0; i < text.length; i++) {

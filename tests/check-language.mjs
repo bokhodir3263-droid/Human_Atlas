@@ -14,6 +14,7 @@ Object.assign(globalThis, {
 const { translator, languages } = await import('../app/js/language.js');
 const { allViews, organList, parts } = await import('../app/js/explore-data.mjs');
 const { rhythms } = await import('../app/js/rhythm-paths.mjs');
+const { notes, grades, actions, studies, painless, bends, adults } = await import('../app/js/explore-facts.mjs');
 const failures = [];
 const numbers = (s) => (s.match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,/g, '')).sort().join(' ');
 const slots = (s) => (s.match(/\{n\}|\{\*\}/g) || []).join(' ');
@@ -50,6 +51,9 @@ for (const [code, name] of languages.slice(1)) {
   const pageTexts = [...parts.flatMap((p) => [p.title, p.note]), ...organList.flatMap((o) => [o.title, o.note])];
   for (const v of allViews) pageTexts.push(v.title, v.about, ...(v.gap ? [v.gap] : []), ...(v.steps || []).flatMap((s) => [s.title, s.note]));
   for (const r of Object.values(rhythms)) pageTexts.push(r.title, ...[r.also, r.drawn].filter(Boolean), ...r.steps.map((s) => s.text));
+  pageTexts.push(...allViews.flatMap((v) => studies[v.key] || []).map(([text]) => text));
+  for (const group of [notes, grades, { actions }]) for (const list of Object.values(group)) pageTexts.push(...Object.values(list).map(([text]) => text));
+  pageTexts.push(...bends.flatMap((b) => [b.title, b.note]), ...painless.rows.map(([text]) => text), ...adults.rows.map((r) => r.title));
   for (const text of new Set(pageTexts)) if (!t(text)) failures.push(name + ' organ pages lack: ' + text);
   console.log(name + ':', entries, 'texts');
 }
@@ -68,7 +72,7 @@ if (process.argv.includes('--browser')) {
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   const base = 'http://127.0.0.1:' + server.address().port + '/app/';
   const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const pages = ['explore/heart/cut/probe', 'explore/heart/move/rhythm', 'explore/spine/practise/herniated?q=3', 'explore/lung/zoom/drug', 'body/bp3d', 'anatomy', 'organ/beat', 'organ/sio-liver', 'organ/gait', 'sections/F/chest', 'scan', 'tissue', 'cell', 'molecule/4HHB', 'microscope/kidney', 'physiology', 'radiology/ct', 'learn/kidney', 'learn/kidney/quiz', 'reference', 'research', 'present', 'downloads', 'downloads/storage'];
+  const pages = ['explore/heart/cut/probe', 'explore/heart/move/rhythm', 'explore/spine/practise/herniated?q=3', 'explore/lung/zoom/drug', 'explore/spine/look/painless', 'explore/spine/move/bend', 'explore/ear/move/tones', 'body/bp3d', 'anatomy', 'organ/beat', 'organ/sio-liver', 'organ/gait', 'sections/F/chest', 'scan', 'tissue', 'cell', 'molecule/4HHB', 'microscope/kidney', 'physiology', 'radiology/ct', 'learn/kidney', 'learn/kidney/quiz', 'reference', 'research', 'present', 'downloads', 'downloads/storage'];
   const open = async (language, width, height) => {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', locale: 'en-US' });
     const p = await context.newPage();

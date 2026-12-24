@@ -1,6 +1,7 @@
 // Turns the stored scans of the organ pages into one shape: a gray volume, a label volume, surfaces and names.
 // Nothing is filled in. A subject without gray values, such as the beating heart, says so.
 import { steadyFetch } from './steady-fetch.mjs';
+import { notes } from './explore-facts.mjs';
 import { volumeOf, unpackLabels, refine, heartFrame, heartPlane, norm, cross, rotate, add } from './volume-plane.mjs';
 
 const DATA = new URL('../../data/', import.meta.url);
@@ -103,13 +104,7 @@ function planes(volume, views, centre = middleOf(volume), room) {
 // ---------------------------------------------------------------- heart
 const heartColors = { 1: '#c9493f', 2: '#4b7fb0', 3: '#e08c6c', 4: '#86b9c4', 5: '#8e3d3c' };
 const heartNames = { 1: 'Left ventricle', 2: 'Right ventricle', 3: 'Left atrium', 4: 'Right atrium', 5: 'Heart muscle' };
-const heartNotes = {
-  1: 'Pumps blood into the aorta and to the whole body.',
-  2: 'Pumps blood to the lungs.',
-  3: 'Receives blood coming back from the lungs.',
-  4: 'Receives blood coming back from the body.',
-  5: 'The label covers the muscle around the left ventricle. The thinner walls of the other chambers were not outlined.',
-};
+const muscleNote = 'The label covers the muscle around the left ventricle. The walls of the other chambers were not outlined.';
 async function heart(_, signal) {
   const [sections, specimens] = await Promise.all([catalog('cardiac-sections'), catalog('specimens')]);
   const beat = specimens.models.find((m) => m.id === 'beat'),
@@ -164,13 +159,13 @@ async function heart(_, signal) {
     frameMs: 100,
     parts: beat.frames[0].parts.map((p) => {
       const k = p.labels[0];
-      return { key: p.key, label: k, title: heartNames[k], color: heartColors[k], note: heartNotes[k], faded: 0 };
+      return { key: p.key, label: k, title: heartNames[k], color: heartColors[k], note: notes.heart[k]?.[0] || muscleNote, source: notes.heart[k]?.[1], faded: 0 };
     }),
     curves: { title: 'Space inside each chamber', unit: 'ml', of: [0, 1, 2, 3], cycle: 'Share of one beat' },
     planes: [
       view('four', 'Four chambers', 'All four chambers at once, seen from the tip of the heart.'),
       view('two', 'Two chambers', 'Only the left atrium and the left ventricle, a quarter turn from the first view.'),
-      view('short', 'Short axis', 'Straight across the ventricles. The left one is round, the right one wraps around it.'),
+      view('short', 'Short axis', 'Straight across the ventricles. The left one is round, the right one lies in front of it like a crescent.'),
     ],
     look: { yaw: 18, pitch: 8 },
     probe: frame,
@@ -359,7 +354,7 @@ async function spine(id, signal) {
     planes: planes(shape, spineCuts),
     planesAt: (centre, room) => planes(shape, spineCuts, centre, room),
     look: { yaw: 58, pitch: 6 },
-    choices: cases.map((x) => [x.patient, 'Patient ' + x.patient + (x.parts.some((p) => p.grades?.['disc-herniation']) ? ' · herniated disc' : x.parts.every((p) => !p.grades || p.grades.pfirrman === 1) ? ' · healthy discs' : '')]),
+    choices: cases.map((x) => [x.patient, 'Patient ' + x.patient + (x.parts.some((p) => p.grades?.['disc-herniation']) ? ' · herniated disc' : x.parts.every((p) => !p.grades || p.grades.pfirrman === 1) ? ' · discs without wear' : '')]),
   };
 }
 
@@ -386,7 +381,7 @@ async function ear(id, signal) {
     },
     labels: async () => volumeOf(await load(c.labels, signal), fine.size, fine.zero, fine.step, fine.axes),
     glb: url(c.glb),
-    parts: [{ key: 'micro', label: 1, title: 'Bony labyrinth', color: '#c9a24a', note: 'The hollow in the bone, filled with fluid in life. A surface drawn from the micro-CT.' }],
+    parts: [{ key: 'micro', label: 1, title: 'Bony labyrinth', color: '#c9a24a', note: notes.ear.micro[0], source: notes.ear.micro[1] }],
     marks: Object.entries(c.marks).map(([k, at]) => ({ key: k, title: landmarks[k], at })),
     planes: planes(shape, cuts),
     look: { yaw: -40, pitch: 12 },
@@ -411,7 +406,8 @@ async function muscle(id, signal) {
       title: p.key === 'mitochondria' ? 'Mitochondria' : 'Z-discs',
       one: p.key === 'mitochondria' ? 'a mitochondrion' : 'a Z-disc',
       color: p.key === 'mitochondria' ? '#c4632c' : '#4b8f86',
-      note: p.key === 'mitochondria' ? 'Supply the energy for contraction.' : 'Mark the ends of each contracting unit.',
+      note: notes.muscle[p.key][0],
+      source: notes.muscle[p.key][1],
     })),
     planes: planes(volume(null), blockCuts),
     look: { yaw: 28, pitch: 18 },
@@ -436,7 +432,7 @@ async function cell() {
     title: 'HeLa cell',
     unit: 'µm',
     glb: url(c.glb),
-    parts: c.parts.map((p) => ({ ...p, title: cellParts[p.key][0], color: cellParts[p.key][1], faded: cellParts[p.key][2] || 0 })),
+    parts: c.parts.map((p) => ({ ...p, title: cellParts[p.key][0], color: cellParts[p.key][1], faded: cellParts[p.key][2] || 0, note: notes.cell[p.key]?.[0], source: notes.cell[p.key]?.[1] })),
     planes: [],
     section: { ...c.section, file: url(c.section.file) },
     look: { yaw: 0, pitch: 62 },

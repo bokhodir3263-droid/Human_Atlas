@@ -5,6 +5,7 @@
 // the three can run side by side.
 import { run as plugin } from '../plugins/human-atlas/atlas.mjs';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -13,7 +14,8 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { organs, parts, credits, allViews, resolve } from '../app/js/explore-data.mjs';
 import { fingerprint } from '../app/js/review-key.mjs';
-import { rhythms, papers, paths, shapes, lit } from '../app/js/rhythm-paths.mjs';
+import { rhythms, paths, shapes, lit } from '../app/js/rhythm-paths.mjs';
+import { papers, studies, adults, painless, bends, cochlea, toneAt, placeOf, pageFacts } from '../app/js/explore-facts.mjs';
 import { volumeOf, sample, toIndex, toPoint, cutPlane, rotate, dot } from '../app/js/volume-plane.mjs';
 import { sections, locate } from '../app/js/site-map.mjs';
 
@@ -33,7 +35,7 @@ for (const v of allViews) {
   keys.add(v.key);
   assert(v.title && v.about && v.about.length < 330, v.key + ' text');
   for (const c of v.credit || []) assert(credits[c], v.key + ' names the unknown source ' + c);
-  if (['case', 'twin', 'live', 'rhythm', 'walk', 'ears', 'quiz'].includes(v.kind)) assert(v.credit?.length, v.key + ' has no source');
+  if (['case', 'twin', 'live', 'rhythm', 'walk', 'ears', 'quiz', 'bend'].includes(v.kind)) assert(v.credit?.length, v.key + ' has no source');
   if (v.kind === 'page') assert(v.route, v.key + ' has no route');
   for (const s of v.steps || []) {
     if (s.view) assert(organs[v.organ].views.some((x) => x.id === s.view), v.key + ' step ' + s.view);
@@ -45,6 +47,32 @@ for (const v of allViews) {
 assert.equal(resolve(['nothing']).organ, 'heart');
 assert.equal(sections[0].id, 'organs');
 for (const [id, [name, license, url]] of Object.entries(credits)) assert(name && /^(CC|MIT|Public)/.test(license) && url.startsWith('https://'), 'source ' + id);
+
+// Every sentence from research names a paper that has an address, and every paper is used.
+const cited = new Set(['spider']);
+for (const v of allViews)
+  for (const [text, source] of pageFacts(v)) {
+    assert(text.length > 15 && text.length < 330, v.key + ' statement: ' + text);
+    assert([source].flat().length, v.key + ' statement without a source: ' + text);
+    for (const k of [source].flat()) {
+      assert(papers[k], v.key + ' cites the unknown source ' + k);
+      cited.add(k);
+    }
+  }
+for (const [k, [name, address]] of Object.entries(papers)) {
+  assert(name && /^(10\.\d{4,}\/\S+|https:\/\/\S+)$/.test(address), 'paper ' + k);
+  assert(cited.has(k), 'paper ' + k + ' is not used');
+}
+for (const k of Object.keys(studies)) assert(keys.has(k), 'studies for the unknown view ' + k);
+// Published numbers keep their order, and the tone map gives back what the paper reports.
+for (const r of adults.rows) for (const range of [r.full, r.empty, r.share]) for (const [mean, low, high] of Object.values(range)) assert(low < mean && mean < high, r.title);
+for (const [name, young, old] of painless.rows) assert(young < old && old <= 100, name);
+for (const b of bends) assert(b.levels.length === 5 && b.levels.every((l) => !l || (l[0] > 0 && l[1] > 0)), b.id);
+assert(Math.abs(toneAt(1) - 20677) < 1, 'the highest tone lies at the base');
+for (const hz of [20, 125, 1000, 8000, 20000]) assert(Math.abs(toneAt(placeOf(hz)) - hz) < 1e-6 * hz, hz + ' Hz');
+assert(Math.abs((placeOf(16000) - placeOf(8000)) * cochlea.mm - 4.9) < 0.05, 'the octave from 8 to 16 kHz');
+
+execFileSync(process.execPath, [path.join(root, 'pipeline/write-statements.mjs'), '--check'], { stdio: 'pipe' });
 
 // Files
 const files = new Map();
@@ -262,6 +290,35 @@ async function browser() {
       await p.keyboard.press('Enter');
       await p.waitForFunction(() => /q=12/.test(location.hash)).catch(async () => assert.fail(x.key + ' stays at ' + (await p.evaluate(() => location.hash + ' ' + document.activeElement.outerHTML.slice(0, 90)))));
     }
+    // The heart beside healthy adults: six bars, and every sentence on the page links to its paper
+    await p.goto(base + '#/explore/heart/look/chambers');
+    await visit(p, 'explore/heart/look/chambers');
+    assert.equal(await p.locator('.ex-healthy .ex-range-row').count(), 6);
+    assert.equal(await p.locator('.ex-studies li').count(), await p.locator('.ex-studies li .ex-cite a[href^="https://"]').count());
+    // The bending back: another group changes the numbers, the model and the address.
+    await visit(p, 'explore/spine/move/bend?at=50');
+    const forward = await report(p);
+    assert.equal(forward.at, 50);
+    assert.deepEqual(forward.degrees, [null, 9.5, 10.6, 10.4, 5.7]);
+    await p.locator('.tray select').selectOption('side');
+    await p.waitForFunction(() => /group=side/.test(location.hash));
+    assert.deepEqual((await report(p)).degrees, [8.8, 9.1, 8.4, 5.9, 2.7]);
+    assert.equal(await p.locator('.ex-bars button').count(), 5);
+    await p.locator('.ex-bars button').last().click();
+    assert.equal(await p.locator('.ex-bars button[aria-pressed=true]').count(), 1);
+    // The tone map: a tone from the table moves the mark, and the sound stops by itself or by hand.
+    await visit(p, 'explore/ear/move/tones');
+    await p.getByRole('button', { name: '4 kHz', exact: true }).click();
+    assert.deepEqual(await report(p).then((r) => [r.hz, r.mm, r.sounding]), [4000, 11.55, false]);
+    await p.getByRole('button', { name: 'Play the tone' }).click();
+    assert.equal((await report(p)).sounding, true);
+    await p.getByRole('button', { name: 'Stop the tone' }).click();
+    assert.equal((await report(p)).sounding, false);
+    // A muscle tells what it does and when these people used it.
+    await visit(p, 'explore/muscle/move/walk');
+    await p.getByRole('button', { name: 'Tibialis anterior', exact: true }).click();
+    assert.match(await p.locator('.ex-fact').innerText(), /Raises the front of the foot[\s\S]*OpenStax[\s\S]*% of the stride/);
+    await p.waitForFunction(() => /muscle=TA/.test(location.hash));
     // A framed view shows its source and no menus.
     await p.goto(base + '?embed=1#/explore/spine/cut/planes');
     await visit(p, 'explore/spine/cut/planes');

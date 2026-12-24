@@ -19,7 +19,7 @@ After installing the pinned viewer dependencies, run `node tests/check-teaching.
 
 ## Organ pages
 
-`node tests/check-organ-pages.mjs` checks that each organ has all five parts, that every source, file and checksum exists, the geometry of a cut, the ECG beats and the reviews. With `--browser` it starts its own server and Chrome, opens every view on a desktop and a phone, answers every quiz, and tries the embedded form and a lesson link. `PART=desktop`, `PART=phone` or `PART=use` runs one third, `ONLY=heart` limits the views and `SHOTS` saves pictures in an existing folder.
+`node tests/check-organ-pages.mjs` checks that each organ has all five parts, that every source, file and checksum exists, the geometry of a cut, the ECG beats and the reviews. It also checks that every sentence from research names a paper and that `research/organ-page-statements.md` is up to date. With `--browser` it starts its own server and Chrome, opens every view on a desktop and a phone, answers every quiz, and tries the embedded form and a lesson link. `PART=desktop`, `PART=phone` or `PART=use` runs one third, `ONLY=heart` limits the views and `SHOTS` saves pictures in an existing folder.
 
 ## Reference and agent checks
 

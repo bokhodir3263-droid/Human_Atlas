@@ -4,6 +4,8 @@ import { icon } from './icons.js';
 import { catalog, load } from './explore-load.js';
 import { svg } from './case-view.js';
 import { say } from './language.js';
+import { cite } from './cite.js';
+import { actions } from './explore-facts.mjs';
 
 export const muscleNames = {
   ME: 'Gluteus medius', MA: 'Gluteus maximus', FL: 'Tensor fasciae latae', RF: 'Rectus femoris', VM: 'Vastus medialis', VL: 'Vastus lateralis',
@@ -18,6 +20,18 @@ export async function signals(signal) {
     n = c.points,
     k = c.muscles.length;
   return { ...c, curve: (g, q, m) => data.subarray((((g * 3 + q) * k + m) * n), ((g * 3 + q) * k + m + 1) * n), top: data.reduce((a, b) => Math.max(a, b), 0) };
+}
+// What the muscle does, and when each group of these recordings used it most
+export function muscleFacts(d, key, groups) {
+  const m = d.muscles.indexOf(key),
+    [text, source] = actions[key];
+  const rows = groups.flatMap((g) => {
+    const line = d.curve(g, 1, m),
+      i = line.indexOf(line.reduce((a, b) => Math.max(a, b), 0)),
+      stance = d.groups[g].stance;
+    return [el('dt', { text: groupNames[d.groups[g].group][0] }), el('dd', { text: Math.round(100 * (i < 100 ? (i / 100) * stance : stance + ((i - 100) / 100) * (1 - stance))) + '% of the stride' })];
+  });
+  return el('div', { class: 'ex-fact', 'data-muscle': key }, el('h2', { text: muscleNames[key] }), el('p', { text }), cite(source), el('p', { text: 'Most active in these recordings at:' }), el('dl', {}, ...rows));
 }
 const W = 260,
   H = 96;
@@ -53,6 +67,13 @@ export async function walkView(root, { settings, signal, facts, changed }) {
     running = false,
     raf = 0,
     plots = [];
+  let picked = muscleNames[settings.muscle] ? settings.muscle : null;
+  const about = el('div');
+  function pick(key) {
+    picked = key === picked ? null : key;
+    draw();
+    tell();
+  }
   const grid = el('div', { class: 'ex-muscles' }),
     page = el('div', { class: 'ex-walk' }, grid),
     tray = el('div', { class: 'tray' });
@@ -62,6 +83,7 @@ export async function walkView(root, { settings, signal, facts, changed }) {
     start = el('button', { type: 'button', class: 'accent', onclick: () => play(!running) });
   function draw() {
     grid.replaceChildren();
+    about.replaceChildren(picked ? muscleFacts(d, picked, [...on]) : el('p', { class: 'quiet', text: 'Pick the name of a muscle to see what it does.' }));
     plots = d.muscles.map((key, m) => {
       const { plot, X, Y } = signalPlot(d, m, [...on]);
       const cursor = svg('line', { y1: 0, y2: H, class: 'cursor' }),
@@ -74,7 +96,7 @@ export async function walkView(root, { settings, signal, facts, changed }) {
         const r = plot.getBoundingClientRect();
         go(Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (d.points - 1)));
       });
-      grid.append(el('figure', {}, el('figcaption', {}, el('b', { text: muscleNames[key] }), el('small', { text: places[key] })), plot));
+      grid.append(el('figure', { 'data-on': picked === key ? '' : null }, el('figcaption', {}, el('button', { type: 'button', 'aria-pressed': String(picked === key), onclick: () => pick(key) }, el('b', { text: muscleNames[key] })), el('small', { text: places[key] })), plot));
       return { X, Y, cursor, dots, m };
     });
     mark();
@@ -91,7 +113,7 @@ export async function walkView(root, { settings, signal, facts, changed }) {
       });
     }
   }
-  const tell = () => changed({ ...(at && { at }), groups: [...on].map((g) => d.groups[g].group).join() });
+  const tell = () => changed({ ...(at && { at }), ...(picked && { muscle: picked }), groups: [...on].map((g) => d.groups[g].group).join() });
   function go(i) {
     at = i;
     mark();
@@ -144,6 +166,7 @@ export async function walkView(root, { settings, signal, facts, changed }) {
   const table = el('table', { class: 'ex-table' }, el('tr', {}, ...['Group', 'People', 'Age', 'Steps'].map((t) => el('th', { text: t }))));
   for (const g of d.groups) table.append(el('tr', {}, el('td', { text: groupNames[g.group][0] }), el('td', { text: String(g.people) }), el('td', { class: 'whole', text: g.age[0] + '–' + g.age[2] }), el('td', { text: g.steps.toLocaleString('en-US') })));
   facts.append(
+    about,
     el('h2', { text: 'Who was measured' }),
     table,
     el('p', { class: 'quiet', text: 'Some people both walked and ran, so the groups add up to more than 215.' }),
@@ -155,7 +178,8 @@ export async function walkView(root, { settings, signal, facts, changed }) {
   return {
     set(next) {
       if ('at' in next) go(next.at);
+      if (muscleNames[next.muscle]) pick(next.muscle);
     },
-    report: () => ({ at, groups: [...on].map((g) => d.groups[g].group), muscles: d.muscles.length, playing: running }),
+    report: () => ({ at, muscle: picked, groups: [...on].map((g) => d.groups[g].group), muscles: d.muscles.length, playing: running }),
   };
 }
